@@ -21,6 +21,11 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 const MARCA_FIXA = 'LIEBE';
 const MARCAS_MATRIZ = ['LIEBE', 'LIEBE MOVE'] as const;
 const MARCA_STORAGE_KEY = 'pp_marca_matriz';
+// Marcas escolhidas viram "LIEBE,LIEBE MOVE", sempre na ordem de MARCAS_MATRIZ.
+function marcasValidas(valor: string): string {
+  const escolhidas = new Set(String(valor || '').split(',').map((m) => m.trim()));
+  return MARCAS_MATRIZ.filter((m) => escolhidas.has(m)).join(',');
+}
 const STATUS_FIXO = 'EM LINHA,NOVA COLECAO';
 const CENARIO_STORAGE_KEY = 'pp_cenario_projecao';
 const CENARIO_MODO_STORAGE_KEY = 'pp_cenario_modo';
@@ -223,6 +228,7 @@ export default function Home() {
   // null ate ler a escolha salva: a primeira carga ja sai na marca certa.
   const [marca, setMarca] = useState<string | null>(null);
   const marcaAtual = marca || MARCA_FIXA;
+  const marcasSelecionadas = marcaAtual.split(',');
   const requisicaoMatrizRef = useRef(0);
   const [refreshing,   setRefreshing]   = useState(false);
   const [refreshMsg,   setRefreshMsg]   = useState<string | null>(null);
@@ -347,8 +353,8 @@ export default function Home() {
     verificarRotinaRecuperarNegativos();
     let marcaSalva: string = MARCA_FIXA;
     try {
-      const v = localStorage.getItem(MARCA_STORAGE_KEY) || '';
-      if ((MARCAS_MATRIZ as readonly string[]).includes(v)) marcaSalva = v;
+      const v = marcasValidas(localStorage.getItem(MARCA_STORAGE_KEY) || '');
+      if (v) marcaSalva = v;
     } catch { /* sem storage: fica na LIEBE */ }
     setMarca(marcaSalva); // dispara buscarDados e o status do cache da marca
     buscarProjecoes('sistema', 'reducao').finally(() => setCarregandoCenario(false));
@@ -750,26 +756,32 @@ export default function Home() {
     setLoading(true);
     setError(null);
     try {
-      const params = new URLSearchParams({
-        limit: '5000',
-        marca: marcaAtual,
-        status: STATUS_FIXO,
-        prefer_cache: 'true'
-      });
-      const res    = await fetchNoCache(`${API_URL}/api/producao/matriz?${params}`);
-      if (!res.ok) throw new Error(`Erro ${res.status}`);
-      const payload = await res.json();
+      // Uma requisicao por marca (cada uma tem o seu cache) e as linhas somadas.
+      const payloads = await Promise.all(marcaAtual.split(',').map(async (umaMarca) => {
+        const params = new URLSearchParams({
+          limit: '5000',
+          marca: umaMarca,
+          status: STATUS_FIXO,
+          prefer_cache: 'true'
+        });
+        const res = await fetchNoCache(`${API_URL}/api/producao/matriz?${params}`);
+        if (!res.ok) throw new Error(`Erro ${res.status} (${umaMarca})`);
+        const payload = await res.json();
+        if (!payload.success) throw new Error(`${payload.error || 'Erro no servidor'} (${umaMarca})`);
+        return payload;
+      }));
       if (minha !== requisicaoMatrizRef.current) return;
-      if (!payload.success) throw new Error(payload.error || 'Erro no servidor');
-      const rows = payload.data as Planejamento[];
+      const rows = payloads.flatMap((p) => p.data as Planejamento[]);
       setDados(rows);
-      setExecucaoPlanoResumo((payload.execucaoPlanoResumo || null) as ExecucaoPlanoResumo | null);
-      const ids = rows
+      // O resumo de execucao do plano e o da primeira marca (LIEBE quando ela esta marcada).
+      setExecucaoPlanoResumo((payloads[0]?.execucaoPlanoResumo || null) as ExecucaoPlanoResumo | null);
+      // Mesmo teto de 2500 de antes, mas por marca: a Move nao fica de fora atras da LIEBE.
+      const ids = payloads.flatMap((p) => (p.data as Planejamento[])
         .map((i) => Number(i.produto.idproduto))
         .filter((n) => Number.isFinite(n))
-        .slice(0, 2500);
+        .slice(0, 2500));
       carregarVendasReais(ids);
-      setFromCache(payload.fromCache ?? false);
+      setFromCache(payloads.every((p) => p.fromCache));
     } catch (err) {
       if (minha !== requisicaoMatrizRef.current) return;
       setError(err instanceof Error ? err.message : 'Erro ao carregar dados');
@@ -1810,7 +1822,7 @@ export default function Home() {
               PLANO DE PRODUÇÃO
             </h1>
             <p className="text-white/70 text-xs font-secondary font-light">
-              {marcaAtual} · {STATUS_FIXO} · Continuidade › Referência › Cor/Tam
+              {marcasSelecionadas.join(' + ')} · {STATUS_FIXO} · Continuidade › Referência › Cor/Tam
             </p>
           </div>
 
@@ -2116,21 +2128,30 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <label className="inline-flex h-8 items-center gap-1.5 rounded-md border border-gray-200 bg-white px-2 shadow-sm">
+                  <div className="inline-flex h-8 items-center gap-2 rounded-md border border-gray-200 bg-white px-2 shadow-sm">
                     <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 whitespace-nowrap">Marca</span>
-                    <select
-                      value={marcaAtual}
-                      disabled={loading || building}
-                      onChange={(e) => {
-                        const nova = e.target.value;
-                        try { localStorage.setItem(MARCA_STORAGE_KEY, nova); } catch { /* sem storage */ }
-                        setMarca(nova);
-                      }}
-                      className="bg-transparent text-xs text-gray-700 outline-none disabled:opacity-50"
-                    >
-                      {MARCAS_MATRIZ.map((m) => <option key={m} value={m}>{m}</option>)}
-                    </select>
-                  </label>
+                    {MARCAS_MATRIZ.map((m) => {
+                      const marcada = marcasSelecionadas.includes(m);
+                      return (
+                        <label key={m} className="inline-flex items-center gap-1 text-xs text-gray-700 whitespace-nowrap">
+                          <input
+                            type="checkbox"
+                            checked={marcada}
+                            // Pelo menos uma marca fica marcada.
+                            disabled={loading || building || (marcada && marcasSelecionadas.length === 1)}
+                            onChange={(e) => {
+                              const outras = marcasSelecionadas.filter((x) => x !== m);
+                              const nova = marcasValidas((e.target.checked ? [...outras, m] : outras).join(','));
+                              if (!nova) return;
+                              try { localStorage.setItem(MARCA_STORAGE_KEY, nova); } catch { /* sem storage */ }
+                              setMarca(nova);
+                            }}
+                          />
+                          {m}
+                        </label>
+                      );
+                    })}
+                  </div>
 
                   <div>
                     <div className={`relative ${abrirSeletorLinha ? 'z-[200]' : 'z-10'}`}>
@@ -2678,7 +2699,7 @@ export default function Home() {
           {/* Tabela */}
           {!loading && !error && dadosPagina.length > 0 && (
             <div className="text-xs text-gray-500 -mb-2">
-              Filtros da matriz: <span className="font-semibold text-brand-dark">{marcaAtual}</span> · <span className="font-semibold text-brand-dark">{STATUS_FIXO}</span>
+              Filtros da matriz: <span className="font-semibold text-brand-dark">{marcasSelecionadas.join(' + ')}</span> · <span className="font-semibold text-brand-dark">{STATUS_FIXO}</span>
             </div>
           )}
           {!loading && !error && dadosPagina.length > 0 && (

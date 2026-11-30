@@ -45,15 +45,30 @@ router.post('/login', async (req, res) => {
   });
 });
 
+// `marca` pode ser uma lista separada por virgula ("LIEBE,LIEBE MOVE"). Vazia = LIEBE.
+function listaDeMarcas(valor) {
+  const lista = String(valor || '').split(',').map((m) => m.trim()).filter(Boolean);
+  return lista.length ? [...new Set(lista)] : [null];
+}
+
+// Status de varias marcas: vale o cache mais velho (ou o que nao existe), que e o que
+// pede "Atualizar dados".
+async function statusDasMarcas(valor) {
+  const todos = await Promise.all(listaDeMarcas(valor).map((m) => getCacheStatusByKey(chaveMatrizPorMarca(m))));
+  const faltando = todos.find((c) => !c.exists);
+  if (faltando) return faltando;
+  return todos.reduce((velho, c) => (c.timestamp < velho.timestamp ? c : velho));
+}
+
 // ── GET /api/admin/status ─────────────────────────────────────────────────────
-// `?marca=` escolhe o cache da marca (sem marca = LIEBE, a chave de sempre).
+// `?marca=` escolhe o cache da(s) marca(s) (sem marca = LIEBE, a chave de sempre).
 router.get('/status', auth, async (req, res) => {
-  return res.json({ success: true, cache: await getCacheStatusByKey(chaveMatrizPorMarca(req.query.marca)) });
+  return res.json({ success: true, cache: await statusDasMarcas(req.query.marca) });
 });
 
 // ── GET /api/admin/build-status ───────────────────────────────────────────────
 router.get('/build-status', auth, async (req, res) => {
-  return res.json({ success: true, buildState, cache: await getCacheStatusByKey(chaveMatrizPorMarca(req.query.marca)) });
+  return res.json({ success: true, buildState, cache: await statusDasMarcas(req.query.marca) });
 });
 
 // ── POST /api/admin/refresh ───────────────────────────────────────────────────
@@ -86,25 +101,31 @@ router.post('/refresh', auth, (req, res) => {
 
   (async () => {
     try {
-      const data = await buscarMatrizPlanejamentoRapida(pool, { marca, status });
-      if (data.length === 0) throw new Error('Rebuild retornou 0 produtos — cache não gravado');
-      const execucaoPlanoResumo = await buscarExecucaoPlanoResumo(pool, {
-        marca: marca || 'LIEBE',
-        status: status || 'EM LINHA',
-      });
-      await writeCacheByKey(chaveMatrizPorMarca(marca), {
-        rows: data,
-        execucaoPlanoResumo,
-      }, { marca, status, schema: MATRIZ_CACHE_SCHEMA, geradoPor: 'admin/refresh' });
-      // A curva ABC e da LIEBE: so a reconstroi quem atualiza a LIEBE.
-      if (chaveMatrizPorMarca(marca) === chaveMatrizPorMarca(null)) {
-        const curvaAbc = await calcularCurvaAbcReferencias(pool);
-        await writeCacheByKey(CURVA_ABC_CACHE_KEY, curvaAbc, {
-          marca: 'LIEBE',
-          status: 'EM LINHA',
-          geradoPor: 'admin/refresh'
+      // Uma marca por vez, cada uma na sua chave do cache.
+      let total = 0;
+      for (const umaMarca of listaDeMarcas(marca)) {
+        const data = await buscarMatrizPlanejamentoRapida(pool, { marca: umaMarca, status });
+        if (data.length === 0) throw new Error(`Rebuild retornou 0 produtos (${umaMarca || 'LIEBE'}) — cache não gravado`);
+        const execucaoPlanoResumo = await buscarExecucaoPlanoResumo(pool, {
+          marca: umaMarca || 'LIEBE',
+          status: status || 'EM LINHA',
         });
+        await writeCacheByKey(chaveMatrizPorMarca(umaMarca), {
+          rows: data,
+          execucaoPlanoResumo,
+        }, { marca: umaMarca, status, schema: MATRIZ_CACHE_SCHEMA, geradoPor: 'admin/refresh' });
+        // A curva ABC e da LIEBE: so a reconstroi quem atualiza a LIEBE.
+        if (chaveMatrizPorMarca(umaMarca) === chaveMatrizPorMarca(null)) {
+          const curvaAbc = await calcularCurvaAbcReferencias(pool);
+          await writeCacheByKey(CURVA_ABC_CACHE_KEY, curvaAbc, {
+            marca: 'LIEBE',
+            status: 'EM LINHA',
+            geradoPor: 'admin/refresh'
+          });
+        }
+        total += data.length;
       }
+      const data = { length: total };
 
       const ms = Date.now() - buildState.startedAt;
       console.log(`[admin/refresh] Cache reconstruído: ${data.length} produtos em ${ms}ms`);
