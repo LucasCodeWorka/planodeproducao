@@ -12,6 +12,8 @@
   cod_situacao?: string;
   linha?: string;
   grupo?: string;
+  /** Coleção do ERP (classificação 21). Ausente em cache montado antes de 30/11/2026. */
+  colecao?: string | null;
   marca: string;
   cd_empresa: number;
 }

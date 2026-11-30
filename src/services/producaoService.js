@@ -709,6 +709,16 @@ async function buscarMatrizPlanejamentoRapida(pool, options = {}) {
     )
   );
 
+  const rColecao = await timedStep('dim-e-colecao', () =>
+    // Q8.4 – coleção (tipoclas 21: VERAO 19/20, INVERNO 21...), filtro da tela principal
+    pool.query(
+      `SELECT cd_produto::BIGINT AS idproduto,
+              f_dic_prd_classificacao(cd_produto,'DS'::text,21::bigint) AS colecao
+       FROM vr_prd_prdgrade WHERE cd_produto = ANY($1)`,
+      [ids]
+    )
+  );
+
   const rEstoque = await timedStep('estoque', () =>
     // Q9 – estoque atual
     pool.query(
@@ -759,6 +769,7 @@ async function buscarMatrizPlanejamentoRapida(pool, options = {}) {
   const linhaMap  = new Map(rLinha.rows.map(r  => [Number(r.idproduto), r.linha]));
   const grupoMap  = new Map(rGrupo.rows.map(r  => [Number(r.idproduto), r.grupo]));
   const situacaoMap = new Map(rSituacao.rows.map(r => [Number(r.idproduto), r.cod_situacao]));
+  const colecaoMap = new Map(rColecao.rows.map(r => [Number(r.idproduto), r.colecao]));
   const estMap    = new Map(rEstoque.rows.map(r=> [Number(r.idproduto), parseFloat(r.estoque) || 0]));
   const saldoMap  = new Map(rSaldo.rows.map(r  => [Number(r.idproduto), parseFloat(r.saldo)  || 0]));
   const emprocMap = new Map(rEmProcesso.rows.map(r => [Number(r.idproduto), parseFloat(r.qt_em_processo) || 0]));
@@ -1004,6 +1015,7 @@ async function buscarMatrizPlanejamentoRapida(pool, options = {}) {
         linha:        linhaMap.get(id) || null,
         grupo:        grupoMap.get(id) || null,
         cod_situacao: situacaoMap.get(id) || null,
+        colecao:      colecaoMap.get(id) || null,
         marca:        marca           || null,
         cd_empresa:   cdEmpresa
       },

@@ -311,6 +311,8 @@ export default function Home() {
   const [filtroFamilia, setFiltroFamilia] = useState<string[]>([]);
   const [abrirSeletorLinha, setAbrirSeletorLinha] = useState(false);
   const [abrirSeletorFamilia, setAbrirSeletorFamilia] = useState(false);
+  const [filtroColecao, setFiltroColecao] = useState<string[]>([]);
+  const [abrirSeletorColecao, setAbrirSeletorColecao] = useState(false);
   const [considerarProjecaoNova, setConsiderarProjecaoNova] = useState(false);
   const [reprojecaoPreview, setReprojecaoPreview] = useState<ReprojecaoPreview[]>([]);
   const [recalculandoProjecao, setRecalculandoProjecao] = useState(false);
@@ -796,6 +798,7 @@ export default function Home() {
     if (!marca) return;
     setFiltroLinha([]);
     setFiltroFamilia([]);
+    setFiltroColecao([]);
     buscarDados();
     buscarStatusCache(marca);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1032,6 +1035,10 @@ export default function Home() {
       base = base.filter((i) => selecionadas.has((i.produto.linha || '').trim()));
     }
 
+    if (filtroColecao.length > 0) {
+      const selecionadas = new Set(filtroColecao.map((v) => String(v || '').trim()));
+      base = base.filter((i) => selecionadas.has((i.produto.colecao || '').trim()));
+    }
     if (filtroFamilia.length > 0) {
       const selecionadas = new Set(filtroFamilia.map((v) => String(v || '').trim()));
       base = base.filter((i) => selecionadas.has((i.produto.idfamilia || '').trim()));
@@ -1074,7 +1081,7 @@ export default function Home() {
     }
 
     return base;
-  }, [dadosAtivosComEstoqueLojas, filtroContinuidade, filtroSuspensos, filtroLinha, filtroFamilia, filtroCurvaABC, curvaABC, referenciasDeParaSet, idsDeParaSet, filtroSomenteComPlano]);
+  }, [dadosAtivosComEstoqueLojas, filtroContinuidade, filtroSuspensos, filtroLinha, filtroFamilia, filtroColecao, filtroCurvaABC, curvaABC, referenciasDeParaSet, idsDeParaSet, filtroSomenteComPlano]);
 
   const projecoesAtivas = useMemo<ProjecoesMap>(() => {
     // Se não tem preview de reprojeção, retorna projeções originais
@@ -1709,6 +1716,11 @@ export default function Home() {
     [dadosAtivos]
   );
 
+  const opcoesColecao = useMemo(
+    () => Array.from(new Set(dadosAtivos.map((i) => (i.produto.colecao || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
+    [dadosAtivos]
+  );
+
   const opcoesFamilia = useMemo(
     () => Array.from(new Set(dadosAtivos.map((i) => (i.produto.idfamilia || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b)),
     [dadosAtivos]
@@ -2262,6 +2274,68 @@ export default function Home() {
                               </label>
                             ))}
                           </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className={`relative ${abrirSeletorColecao ? 'z-[200]' : 'z-10'}`}>
+                      <button
+                        type="button"
+                        onClick={() => setAbrirSeletorColecao((v) => !v)}
+                        className="inline-flex h-8 w-[170px] items-center gap-1.5 rounded-md border border-gray-200 bg-white px-2 text-left shadow-sm hover:bg-gray-50"
+                      >
+                        <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 whitespace-nowrap">Coleção</span>
+                        <span className="flex-1 truncate text-xs text-gray-700">
+                          {filtroColecao.length === 0 ? 'Todas' : `${filtroColecao.length} selec.`}
+                        </span>
+                        <span className="text-[9px] text-gray-400">{abrirSeletorColecao ? '▲' : '▼'}</span>
+                      </button>
+                      {abrirSeletorColecao && (
+                        <div className="absolute z-[200] mt-1 w-[220px] border border-gray-300 rounded p-2 bg-white shadow-xl">
+                          <div className="mb-1 flex items-center justify-between">
+                            <span className="text-[11px] text-gray-500">Escolha as coleções</span>
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => setFiltroColecao(opcoesColecao)}
+                                className="px-2 py-0.5 text-[11px] rounded border border-gray-300 text-gray-600 hover:bg-gray-50"
+                              >
+                                Todas
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setFiltroColecao([])}
+                                className="px-2 py-0.5 text-[11px] rounded border border-gray-300 text-gray-600 hover:bg-gray-50"
+                              >
+                                Limpar
+                              </button>
+                            </div>
+                          </div>
+                          {opcoesColecao.length === 0 ? (
+                            // Cache montado antes da coleção existir na matriz.
+                            <p className="text-[11px] text-gray-500">Sem coleção nos dados. Clique em &quot;Atualizar dados&quot;.</p>
+                          ) : (
+                            <div className="max-h-36 overflow-auto space-y-1 pr-1">
+                              {opcoesColecao.map((c) => (
+                                <label key={c} className="flex items-center gap-2 text-[11px] text-gray-700">
+                                  <input
+                                    type="checkbox"
+                                    checked={filtroColecao.includes(c)}
+                                    onChange={(e) => {
+                                      const checked = e.target.checked;
+                                      setFiltroColecao((prev) => {
+                                        if (checked) return prev.includes(c) ? prev : [...prev, c];
+                                        return prev.filter((v) => v !== c);
+                                      });
+                                    }}
+                                  />
+                                  <span className="truncate">{c}</span>
+                                </label>
+                              ))}
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>
