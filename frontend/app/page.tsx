@@ -16,7 +16,11 @@ import { fetchNoCache } from './lib/api';
 import { definirFatorMesRestante, projecaoMesPlanejamento } from './lib/projecao';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+// MARCA_FIXA continua sendo a LIEBE para o que e so dela (rotina de recuperar negativos).
+// A matriz segue a marca escolhida no filtro MARCA (30/11/2026: LIEBE MOVE entrou no plano).
 const MARCA_FIXA = 'LIEBE';
+const MARCAS_MATRIZ = ['LIEBE', 'LIEBE MOVE'] as const;
+const MARCA_STORAGE_KEY = 'pp_marca_matriz';
 const STATUS_FIXO = 'EM LINHA,NOVA COLECAO';
 const CENARIO_STORAGE_KEY = 'pp_cenario_projecao';
 const CENARIO_MODO_STORAGE_KEY = 'pp_cenario_modo';
@@ -216,6 +220,10 @@ export default function Home() {
   const [error,        setError]        = useState<string | null>(null);
   const [fromCache,    setFromCache]    = useState(false);
   const [cacheStatus,  setCacheStatus]  = useState<CacheStatus | null>(null);
+  // null ate ler a escolha salva: a primeira carga ja sai na marca certa.
+  const [marca, setMarca] = useState<string | null>(null);
+  const marcaAtual = marca || MARCA_FIXA;
+  const requisicaoMatrizRef = useRef(0);
   const [refreshing,   setRefreshing]   = useState(false);
   const [refreshMsg,   setRefreshMsg]   = useState<string | null>(null);
   const [building,     setBuilding]     = useState(false);
@@ -337,8 +345,12 @@ export default function Home() {
     } catch { /* navegador sem storage: nada a limpar */ }
 
     verificarRotinaRecuperarNegativos();
-    buscarDados();
-    buscarStatusCache();
+    let marcaSalva: string = MARCA_FIXA;
+    try {
+      const v = localStorage.getItem(MARCA_STORAGE_KEY) || '';
+      if ((MARCAS_MATRIZ as readonly string[]).includes(v)) marcaSalva = v;
+    } catch { /* sem storage: fica na LIEBE */ }
+    setMarca(marcaSalva); // dispara buscarDados e o status do cache da marca
     buscarProjecoes('sistema', 'reducao').finally(() => setCarregandoCenario(false));
     buscarCortesMinimos();
     buscarCfgCurvas();
@@ -402,9 +414,9 @@ export default function Home() {
     } catch { /* silencioso */ }
   }
 
-  async function buscarStatusCache() {
+  async function buscarStatusCache(marcaCache: string = marcaAtual) {
     try {
-      const res = await fetchNoCache(`${API_URL}/api/admin/status`, { headers: authHeaders() });
+      const res = await fetchNoCache(`${API_URL}/api/admin/status?marca=${encodeURIComponent(marcaCache)}`, { headers: authHeaders() });
       if (!res.ok) return;
       const data = await res.json();
       if (data.success) setCacheStatus(data.cache);
@@ -712,7 +724,7 @@ export default function Home() {
     try {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 180000);
-      const r = await fetchNoCache(`${API_URL}/api/producao/estoque-minimo-fechamentos?marca=${MARCA_FIXA}&status=${encodeURIComponent(STATUS_FIXO)}`, {
+      const r = await fetchNoCache(`${API_URL}/api/producao/estoque-minimo-fechamentos?marca=${encodeURIComponent(marcaAtual)}&status=${encodeURIComponent(STATUS_FIXO)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...authHeaders() },
         body: JSON.stringify({ ids: ids.map(String) }),
@@ -733,18 +745,21 @@ export default function Home() {
   }
 
   const buscarDados = useCallback(async () => {
+    // Troca de marca no meio de uma carga: so a ultima requisicao escreve na tela.
+    const minha = ++requisicaoMatrizRef.current;
     setLoading(true);
     setError(null);
     try {
       const params = new URLSearchParams({
         limit: '5000',
-        marca: MARCA_FIXA,
+        marca: marcaAtual,
         status: STATUS_FIXO,
         prefer_cache: 'true'
       });
       const res    = await fetchNoCache(`${API_URL}/api/producao/matriz?${params}`);
       if (!res.ok) throw new Error(`Erro ${res.status}`);
       const payload = await res.json();
+      if (minha !== requisicaoMatrizRef.current) return;
       if (!payload.success) throw new Error(payload.error || 'Erro no servidor');
       const rows = payload.data as Planejamento[];
       setDados(rows);
@@ -756,12 +771,23 @@ export default function Home() {
       carregarVendasReais(ids);
       setFromCache(payload.fromCache ?? false);
     } catch (err) {
+      if (minha !== requisicaoMatrizRef.current) return;
       setError(err instanceof Error ? err.message : 'Erro ao carregar dados');
       setExecucaoPlanoResumo(null);
     } finally {
-      setLoading(false);
+      if (minha === requisicaoMatrizRef.current) setLoading(false);
     }
-  }, [taxaMeses]);
+  }, [taxaMeses, marcaAtual]);
+
+  // A marca manda na matriz: cada troca recarrega os dados e o status do cache dela.
+  useEffect(() => {
+    if (!marca) return;
+    setFiltroLinha([]);
+    setFiltroFamilia([]);
+    buscarDados();
+    buscarStatusCache(marca);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [marca]);
 
   useEffect(() => {
     // O historico mensal sera reativado por cache consolidado; nao consultar a view pesada na abertura.
@@ -775,7 +801,7 @@ export default function Home() {
     pollRef.current = setInterval(async () => {
       setBuildElapsed(Math.round((Date.now() - startedAt) / 1000));
       try {
-        const res  = await fetchNoCache(`${API_URL}/api/admin/build-status`, { headers: authHeaders() });
+        const res  = await fetchNoCache(`${API_URL}/api/admin/build-status?marca=${encodeURIComponent(marcaAtual)}`, { headers: authHeaders() });
         if (res.status === 401) {
           clearToken();
           if (pollRef.current) {
@@ -827,7 +853,7 @@ export default function Home() {
       const res  = await fetchNoCache(`${API_URL}/api/admin/refresh`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...authHeaders() },
-        body: JSON.stringify({ marca: MARCA_FIXA, status: STATUS_FIXO }),
+        body: JSON.stringify({ marca: marcaAtual, status: STATUS_FIXO }),
       });
       if (res.status === 401) {
         setRefreshing(false);
@@ -1784,7 +1810,7 @@ export default function Home() {
               PLANO DE PRODUÇÃO
             </h1>
             <p className="text-white/70 text-xs font-secondary font-light">
-              {MARCA_FIXA} · {STATUS_FIXO} · Continuidade › Referência › Cor/Tam
+              {marcaAtual} · {STATUS_FIXO} · Continuidade › Referência › Cor/Tam
             </p>
           </div>
 
@@ -2089,6 +2115,22 @@ export default function Home() {
                       )}
                     </div>
                   </div>
+
+                  <label className="inline-flex h-8 items-center gap-1.5 rounded-md border border-gray-200 bg-white px-2 shadow-sm">
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 whitespace-nowrap">Marca</span>
+                    <select
+                      value={marcaAtual}
+                      disabled={loading || building}
+                      onChange={(e) => {
+                        const nova = e.target.value;
+                        try { localStorage.setItem(MARCA_STORAGE_KEY, nova); } catch { /* sem storage */ }
+                        setMarca(nova);
+                      }}
+                      className="bg-transparent text-xs text-gray-700 outline-none disabled:opacity-50"
+                    >
+                      {MARCAS_MATRIZ.map((m) => <option key={m} value={m}>{m}</option>)}
+                    </select>
+                  </label>
 
                   <div>
                     <div className={`relative ${abrirSeletorLinha ? 'z-[200]' : 'z-10'}`}>
@@ -2636,7 +2678,7 @@ export default function Home() {
           {/* Tabela */}
           {!loading && !error && dadosPagina.length > 0 && (
             <div className="text-xs text-gray-500 -mb-2">
-              Filtros fixos da matriz: <span className="font-semibold text-brand-dark">{MARCA_FIXA}</span> · <span className="font-semibold text-brand-dark">{STATUS_FIXO}</span>
+              Filtros da matriz: <span className="font-semibold text-brand-dark">{marcaAtual}</span> · <span className="font-semibold text-brand-dark">{STATUS_FIXO}</span>
             </div>
           )}
           {!loading && !error && dadosPagina.length > 0 && (

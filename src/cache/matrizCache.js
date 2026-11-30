@@ -118,6 +118,15 @@ async function getCacheStatusByKey(key = CACHE_KEY) {
   }
 }
 
+// A chave `matriz_planejamento` e da LIEBE e continua sendo: capacidade, laboratorio,
+// consumo de MP e analises leem ela sem filtrar marca. Outra marca (LIEBE MOVE, 30/11/2026)
+// ganha chave propria para a tela principal, sem entrar nessas contas.
+function chaveMatrizPorMarca(marca) {
+  const m = String(marca || '').trim().toUpperCase();
+  if (!m || m === 'LIEBE') return CACHE_KEY;
+  return `${CACHE_KEY}:${m}`;
+}
+
 async function readCache() {
   return readCacheByKey(CACHE_KEY);
 }
@@ -185,5 +194,6 @@ module.exports = {
   readCacheByKey,
   writeCacheByKey,
   getCacheStatusByKey,
+  chaveMatrizPorMarca,
   filterCache
 };

@@ -1,6 +1,6 @@
 const express  = require('express');
 const { buscarMatrizPlanejamentoRapida, buscarExecucaoPlanoResumo } = require('../services/producaoService');
-const { writeCache, writeCacheByKey, getCacheStatus }     = require('../cache/matrizCache');
+const { writeCacheByKey, getCacheStatusByKey, chaveMatrizPorMarca } = require('../cache/matrizCache');
 const { calcularCurvaAbcReferencias } = require('../services/curvaAbcService');
 
 const CURVA_ABC_CACHE_KEY = 'curva_abc_referencias';
@@ -10,6 +10,7 @@ const router = express.Router();
 
 // ── estado do build em memória ────────────────────────────────────────────────
 let buildState = {
+  marca:      null,
   running:    false,
   startedAt:  null,
   finishedAt: null,
@@ -40,18 +41,19 @@ router.post('/login', async (req, res) => {
   return res.json({
     success: true,
     token:   expected,
-    cache:   await getCacheStatus()
+    cache:   await getCacheStatusByKey(chaveMatrizPorMarca(null))
   });
 });
 
 // ── GET /api/admin/status ─────────────────────────────────────────────────────
+// `?marca=` escolhe o cache da marca (sem marca = LIEBE, a chave de sempre).
 router.get('/status', auth, async (req, res) => {
-  return res.json({ success: true, cache: await getCacheStatus() });
+  return res.json({ success: true, cache: await getCacheStatusByKey(chaveMatrizPorMarca(req.query.marca)) });
 });
 
 // ── GET /api/admin/build-status ───────────────────────────────────────────────
 router.get('/build-status', auth, async (req, res) => {
-  return res.json({ success: true, buildState, cache: await getCacheStatus() });
+  return res.json({ success: true, buildState, cache: await getCacheStatusByKey(chaveMatrizPorMarca(req.query.marca)) });
 });
 
 // ── POST /api/admin/refresh ───────────────────────────────────────────────────
@@ -71,6 +73,7 @@ router.post('/refresh', auth, (req, res) => {
   const status = statusRaw || null;
 
   buildState = {
+    marca,
     running:    true,
     startedAt:  Date.now(),
     finishedAt: null,
@@ -89,21 +92,25 @@ router.post('/refresh', auth, (req, res) => {
         marca: marca || 'LIEBE',
         status: status || 'EM LINHA',
       });
-      await writeCache({
+      await writeCacheByKey(chaveMatrizPorMarca(marca), {
         rows: data,
         execucaoPlanoResumo,
       }, { marca, status, schema: MATRIZ_CACHE_SCHEMA, geradoPor: 'admin/refresh' });
-      const curvaAbc = await calcularCurvaAbcReferencias(pool);
-      await writeCacheByKey(CURVA_ABC_CACHE_KEY, curvaAbc, {
-        marca: 'LIEBE',
-        status: 'EM LINHA',
-        geradoPor: 'admin/refresh'
-      });
+      // A curva ABC e da LIEBE: so a reconstroi quem atualiza a LIEBE.
+      if (chaveMatrizPorMarca(marca) === chaveMatrizPorMarca(null)) {
+        const curvaAbc = await calcularCurvaAbcReferencias(pool);
+        await writeCacheByKey(CURVA_ABC_CACHE_KEY, curvaAbc, {
+          marca: 'LIEBE',
+          status: 'EM LINHA',
+          geradoPor: 'admin/refresh'
+        });
+      }
 
       const ms = Date.now() - buildState.startedAt;
       console.log(`[admin/refresh] Cache reconstruído: ${data.length} produtos em ${ms}ms`);
 
       buildState = {
+        marca:      buildState.marca,
         running:    false,
         startedAt:  buildState.startedAt,
         finishedAt: Date.now(),
@@ -115,6 +122,7 @@ router.post('/refresh', auth, (req, res) => {
       const ms = Date.now() - buildState.startedAt;
       console.error('[admin/refresh] Erro:', err.message);
       buildState = {
+        marca:      buildState.marca,
         running:    false,
         startedAt:  buildState.startedAt,
         finishedAt: Date.now(),

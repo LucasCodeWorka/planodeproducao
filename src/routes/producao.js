@@ -20,7 +20,7 @@ const { alocarEPersistirProduto } = require("../services/alocacaoPedidosService"
 const { calcularEPersistirNegativo } = require("../services/negativoService");
 const { buscarHistoriaProduto } = require("../services/historiaProdutoService");
 
-const { readCache, filterCache } = require("../cache/matrizCache");
+const { readCache, readCacheByKey, chaveMatrizPorMarca, filterCache } = require("../cache/matrizCache");
 const {
   carregarPares,
   parAtivoNoMes,
@@ -474,7 +474,8 @@ router.get("/matriz", async (req, res) => {
       : [];
 
     // ── tenta servir do cache ───────────────────────────────────────────────
-    const cached = await readCache();
+    // Cada marca tem a sua chave (LIEBE continua em `matriz_planejamento`).
+    const cached = await readCacheByKey(chaveMatrizPorMarca(marca));
     const cacheMarca = cached?.meta?.marca ? String(cached.meta.marca).trim().toUpperCase() : null;
     const cacheStatus = cached?.meta?.status ? String(cached.meta.status).trim().toUpperCase() : null;
     const reqMarca   = marca ? marca.toUpperCase() : null;
