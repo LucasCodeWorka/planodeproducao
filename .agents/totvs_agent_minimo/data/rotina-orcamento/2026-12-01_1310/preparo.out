@@ -1,0 +1,86 @@
+[matrizCache] Tabela app_cache pronta
+Lotes ja virados no ERP (MA = 2026-12).
+Lotes fora do padrao de rotulo: 36266 MA 2026-11 MOSTRUARIO MA INVERNO 27 | 36863 MA 2026-11 NOVEMBRO MA PERMANENTE 21 09
+Buscando matriz atual no banco...
+[matriz/paralela] Fase 1 — filtro: marca=LIEBE, status=EM LINHA,NOVA COLECAO, refs=
+[matriz/paralela] Fase 1 concluída em 215.9s — 3424 produtos
+[de-para] Adicionados 2427 IDs de refs antigas para busca de dados
+[períodos] Semestral : 2025-07-01 → 2026-01-01
+[períodos] 3M fechado: 2026-09-01 → 2026-12-01
+[matriz/paralela] Fase 2 — 5851 IDs, dimensoes em blocos e fatos isolados
+[matriz/fase2/dim-a-ref-prod-status] concluida em 17.3s
+[matriz/fase2/dim-b-familia-continuidade] concluida em 25.7s
+[matriz/fase2/dim-c-linha-grupo] concluida em 14.6s
+[matriz/fase2/dim-d-situacao] concluida em 47.1s
+[matriz/fase2/dim-e-colecao] concluida em 9.7s
+[matriz/fase2/estoque] concluida em 3.4s
+[matriz/fase2/saldo] concluida em 5.5s
+[matriz/fase2/vendas] concluida em 512.3s
+[matriz/paralela] Fase 2 concluída em 635.5s
+[de-para] Buscou 633 produtos de 13 refs antigas em outras marcas
+[de-para] 70 origem(ns) sem destino seguem visiveis: 703001 BRANCO/44 | 703001 BRANCO/46 | 703001 CALLAS/44 | 703001 CALLAS/46 | 703001 CEREJA / ROXO/44 ...
+[matriz/paralela] Total: 857.0s — 3203 produtos retornados
+Matriz: 3203 SKUs, 2078 com plano.
+Calculando consumo atual de MP...
+[consumo-mp/analise] Queries paralelas concluídas em 109.9s
+Consumo: 1166 MPs.
+Consultando custo TOTVS em lotes de 500...
+[TOTVS] Buscando custos para lote 1 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 2 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 3 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 4 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 5 de 5 - MPs: 166
+[TOTVS] Custos processados: 1166 MPs com custo
+{
+  "resumo": {
+    "criadoEm": "2026-12-01T16:28:02.335Z",
+    "periodos": {
+      "MA": "2026-12",
+      "PX": "2027-01",
+      "UL": "2027-02",
+      "QT": "2027-03",
+      "QU": "2027-04"
+    },
+    "referenciaCompras": "2026-12-01",
+    "virada": {
+      "simulada": false,
+      "deslocamento": 0,
+      "mesMaErp": "2026-12",
+      "mesMaApp": "2026-12",
+      "votos": {
+        "2026-12": 20,
+        "2026-11": 2
+      },
+      "foraDoPadrao": [
+        {
+          "lote": "36266",
+          "rotulo": "MA",
+          "descricao": "2026-11 MOSTRUARIO MA INVERNO 27",
+          "mes": "2026-11"
+        },
+        {
+          "lote": "36863",
+          "rotulo": "MA",
+          "descricao": "2026-11 NOVEMBRO MA PERMANENTE 21 09",
+          "mes": "2026-11"
+        }
+      ]
+    },
+    "skus": 3203,
+    "mps": 1166,
+    "mpsComValor": 717,
+    "valorFuturo": 1174920.1,
+    "valorComprado": 1539016.35,
+    "semDespesa": 0,
+    "comDespesaForaPlano": 1,
+    "semPrecoComNecessidade": 1
+  },
+  "arquivo": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\rotina-orcamento\\2026-12-01_1310\\preparo.json"
+}
+SEM_DESPESA []
+FORA_PLANO_TOP_30 [ { mp: '1002550', despesa: 11262, valor: 318.69 } ]
+
+(node:32496) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ce_lu/OneDrive/Documentos/Nova%20pasta%20(4)/planodeproducao/frontend/app/lib/orcamentoMp.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

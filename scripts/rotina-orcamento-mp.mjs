@@ -73,7 +73,10 @@ try {
   const arqPreparo = path.join(pasta, 'preparo.json');
   const arqConferencia = path.join(pasta, 'conferencia.json');
   const tempos = {
-    preparo: etapa('preparo', 'preparar-valores-fcpfm017.mjs', [arqPreparo]),
+    // Matriz FRESCA, nunca a do cache: a virada e detectada nos lotes ao vivo, e o plano tem que
+    // vir do mesmo instante. 01/12/2026: o Fagner virou os lotes as 9h30, o cache da matriz ainda
+    // tinha os rotulos velhos e a rotina das 11:38 saiu um mes atrasada (724 celulas "erradas").
+    preparo: etapa('preparo', 'preparar-valores-fcpfm017.mjs', [arqPreparo, '--matriz-fresca']),
     conferencia: etapa('conferencia', 'conferir-orcamento-necessidade-atual.mjs', [arqPreparo, arqConferencia]),
     lote: etapa('lote', 'montar-lote-fcpfm017.mjs', [arqPreparo, arqConferencia, pasta]),
   };

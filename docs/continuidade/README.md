@@ -50,15 +50,10 @@ conversa nova e peça "leia docs/continuidade/README.md e docs/orcamento-mp/proc
 - Antes de qualquer lote, rode `ver-tela` e confira a captura.
 - Não tocar no CDFFM011 (fechamento diário), que abre sozinho no primeiro login do dia.
 
-## 5. Onde estamos (01/12/2026)
+## 5. Onde estamos
 
-| Componente | Situação |
-|---|---|
-| FCPFM003 despesas | ok, exceto 11262 bloqueada no cadastro (decisão humana) |
-| FCPFM043 vínculo plano 500/CC 506 | ok, exceto a 11262 |
-| FCPFM017 valores | 945 iguais; 52 com pequeno ajuste do dia (rotina semanal cuida) |
-| Produtos (despesa padrão) | **próxima frente**: 0 de 717 certos (565 sem padrão, 152 na genérica 3/CC1) |
-| Pedidos em aberto (CMPFM045) | impedido: 1.220 itens, R$ 1,69 mi apontando para despesa errada |
+O estado atual e as regras ficam em **`AGENTS.md`** na raiz, que o Codex lê sozinho. Atualize
+esse arquivo ao fechar cada etapa.
 
 Processo completo: `docs/orcamento-mp/processo.md`. Tela: `/orcamento-totvs`.
 A rotina semanal está agendada só **nesta** máquina (tarefa do Windows "Liebe - Orcamento MP x

@@ -1,0 +1,4 @@
+[11:42:46] AVISO: começando a paridade do orçamento (etapa 2); lote lote-fcpfm017-2026-12-01-paridade.json
+[11:42:48] FCPFM017 fechado (par não conferido descartado)
+[11:43:06] tela FCPFM017 aberta
+[11:43:16] fcpfm017_paridade: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-12-01_1138\lote-fcpfm017-2026-12-01-paridade.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-12-01_1138\noite\resultado-fcpfm017-paridade.jsonl --ajustar --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\paridade_20261201\fcpfm017_paridade
