@@ -1,0 +1,117 @@
+{
+  "fonte": "C:/Users/ce_lu/AppData/Local/Temp/claude/78f7ac92d8b1c97b/5c31d147-41aa-4f89-9c6f-2c708c4a58d1/scratchpad/lista-0927/classificacao-despesas-orcamento-mp-2026-11-27.json",
+  "plano": 500,
+  "centroCusto": 506,
+  "pai": 26081,
+  "despesas": 6,
+  "valorCentavos": 869076,
+  "semFiltro": [
+    {
+      "codigo": 11346,
+      "descricao": "CADARCO JO 11MM REF. CHOCOLATE U"
+    },
+    {
+      "codigo": 11089,
+      "descricao": "BJ 13-023 (REMOVIVEL) NUDE 42"
+    },
+    {
+      "codigo": 1553,
+      "descricao": "CADARCO JO 11MM REF. CALLAS U"
+    },
+    {
+      "codigo": 11344,
+      "descricao": "CADARCO JO 11MM REF. NUDE U"
+    },
+    {
+      "codigo": 1608,
+      "descricao": "CADARCO JO 11MM REF. DUNA U"
+    },
+    {
+      "codigo": 1567,
+      "descricao": "LINHA MISTA 2.500 METROS (CA02) NAVY U"
+    },
+    {
+      "codigo": 1524,
+      "descricao": "CADARCO JO 11MM REF. BRANCO U"
+    },
+    {
+      "codigo": 1549,
+      "descricao": "LINHA MISTA 2.500 METROS (CA02) MAUVE U"
+    }
+  ],
+  "jaVinculadas": [],
+  "itens": [
+    {
+      "codigo": 11348,
+      "descricao": "BJ 214.254 - AUMENTAX TAM:40 CHOCOLATE U",
+      "filtro": {
+        "texto": "40 CHOCOLATE",
+        "resultados": 1
+      },
+      "totalCentavos": 730283,
+      "mps": [
+        "1000474"
+      ]
+    },
+    {
+      "codigo": 11707,
+      "descricao": "ELAST. NILLO 16MM C/100MT AMEIXA U",
+      "filtro": {
+        "texto": "0MT AMEIXA U",
+        "resultados": 1
+      },
+      "totalCentavos": 62000,
+      "mps": [
+        "1016056"
+      ]
+    },
+    {
+      "codigo": 11079,
+      "descricao": "MP AVIAMENTO BARBATANA (PALHETA) 6 CM FERMOPLAST UNICA U",
+      "filtro": {
+        "texto": "6 CM FERMOPL",
+        "resultados": 1
+      },
+      "totalCentavos": 5,
+      "mps": [
+        "1011863"
+      ]
+    },
+    {
+      "codigo": 11187,
+      "descricao": "ARGOLA DE 18MM APA 005 SUEDE U",
+      "filtro": {
+        "texto": "005 SUEDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 2,
+      "mps": [
+        "1007315"
+      ]
+    },
+    {
+      "codigo": 11297,
+      "descricao": "REGULADOR APR 016 POM  18 MM BRANCO U",
+      "filtro": {
+        "texto": "8 MM BRANCO",
+        "resultados": 1
+      },
+      "totalCentavos": 0,
+      "mps": [
+        "1004042"
+      ]
+    },
+    {
+      "codigo": 11351,
+      "descricao": "BJ TQC S/BOLHA 113.153 TAM:44 ESTLIEBE U",
+      "filtro": {
+        "texto": "4 ESTLIEBE U",
+        "resultados": 2
+      },
+      "totalCentavos": 76786,
+      "mps": [
+        "1005812"
+      ]
+    }
+  ]
+}

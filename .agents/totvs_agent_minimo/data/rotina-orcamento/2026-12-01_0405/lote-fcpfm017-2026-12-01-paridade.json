@@ -1,0 +1,31 @@
+{
+  "fonte": "preparo.json",
+  "criterio": "ORCAMENTO_MAIS_COMPRADO_POR_MES__PARIDADE",
+  "status": "PREPARADO_NAO_LANCADO",
+  "espelhoLidoEm": "2026-12-01T07:12:08.199Z",
+  "virada": {
+    "simulada": true,
+    "deslocamento": 1,
+    "mesMaErp": "2026-11",
+    "mesMaApp": "2026-12",
+    "votos": {
+      "2026-11": 29,
+      "2026-10": 1
+    },
+    "foraDoPadrao": [
+      {
+        "lote": "36441",
+        "rotulo": "MA",
+        "descricao": "2026-10 OUTUBRO MA PERMANENTE",
+        "mes": "2026-10"
+      }
+    ]
+  },
+  "plano": 500,
+  "centroCusto": 506,
+  "despesas": 0,
+  "entradas": 0,
+  "zerar": 0,
+  "totalCentavos": 0,
+  "lancamentos": []
+}

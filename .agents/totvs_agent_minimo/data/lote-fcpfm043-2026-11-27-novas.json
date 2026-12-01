@@ -1,0 +1,193 @@
+{
+  "fonte": "despesas criadas em 27/11 (FCPFM003 1626-1640, códigos lidos na tela)",
+  "plano": 500,
+  "centroCusto": 506,
+  "pai": 26081,
+  "despesas": 15,
+  "valorCentavos": 0,
+  "semFiltro": [],
+  "jaVinculadas": [],
+  "itens": [
+    {
+      "codigo": 1626,
+      "descricao": "RENDA ZG05914 CHOCOLATE U",
+      "mps": [
+        "1011790"
+      ],
+      "filtro": {
+        "texto": "914 CHOCOLAT",
+        "resultados": 1
+      },
+      "totalCentavos": 0
+    },
+    {
+      "codigo": 1627,
+      "descricao": "TEC DE MALHA PLUME ACABADO 158746001011 RED VELVET U",
+      "mps": [
+        "1005491"
+      ],
+      "filtro": {
+        "texto": "1 RED VELVET",
+        "resultados": 1
+      },
+      "totalCentavos": 0
+    },
+    {
+      "codigo": 1628,
+      "descricao": "ELAST. DONNA 17MM CHOCOLATE U",
+      "mps": [
+        "1001653"
+      ],
+      "filtro": {
+        "texto": "7MM CHOCOLAT",
+        "resultados": 1
+      },
+      "totalCentavos": 0
+    },
+    {
+      "codigo": 1629,
+      "descricao": "ELAST. MIRELA 13MM AMEIXA U",
+      "mps": [
+        "1015467"
+      ],
+      "filtro": {
+        "texto": "3MM AMEIXA U",
+        "resultados": 1
+      },
+      "totalCentavos": 0
+    },
+    {
+      "codigo": 1630,
+      "descricao": "PELLE 5330 79% POLIAMIDA 21% ELASTANO PRETO U",
+      "mps": [
+        "1003310"
+      ],
+      "filtro": {
+        "texto": "TANO PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 0
+    },
+    {
+      "codigo": 1631,
+      "descricao": "COTTON 30/1 - 3172 PRETO U",
+      "mps": [
+        "1010507"
+      ],
+      "filtro": {
+        "texto": "3172 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 0
+    },
+    {
+      "codigo": 1632,
+      "descricao": "ARCO MF 2001 AA421 UNICA 46",
+      "mps": [
+        "1016386",
+        "1016385"
+      ],
+      "filtro": {
+        "texto": "421 UNICA 46",
+        "resultados": 1
+      },
+      "totalCentavos": 0
+    },
+    {
+      "codigo": 1633,
+      "descricao": "ARGOLA DE 18MM APA 005 TRUFA U",
+      "mps": [
+        "1014878"
+      ],
+      "filtro": {
+        "texto": "005 TRUFA U",
+        "resultados": 1
+      },
+      "totalCentavos": 0
+    },
+    {
+      "codigo": 1634,
+      "descricao": "REGULADOR APR 016 POM  18 MM TRUFA U",
+      "mps": [
+        "1014879"
+      ],
+      "filtro": {
+        "texto": "8 MM TRUFA U",
+        "resultados": 1
+      },
+      "totalCentavos": 0
+    },
+    {
+      "codigo": 1635,
+      "descricao": "ESPARTILHO APE 001 10MM PRETO U",
+      "mps": [
+        "1003566"
+      ],
+      "filtro": {
+        "texto": "1 10MM PRETO",
+        "resultados": 1
+      },
+      "totalCentavos": 0
+    },
+    {
+      "codigo": 1636,
+      "descricao": "REGULADOR APR 000/B - 8MM PLAST CALLAS U",
+      "mps": [
+        "1014081"
+      ],
+      "filtro": {
+        "texto": "AST CALLAS U",
+        "resultados": 2
+      },
+      "totalCentavos": 0
+    },
+    {
+      "codigo": 1637,
+      "descricao": "ARGOLA APA 000/B - 8MM PLAST NUDE U",
+      "mps": [
+        "1013981"
+      ],
+      "filtro": {
+        "texto": "MM PLAST NUD",
+        "resultados": 2
+      },
+      "totalCentavos": 0
+    },
+    {
+      "codigo": 1638,
+      "descricao": "ARGOLA APA 000/B - 8MM PLAST CALLAS U",
+      "mps": [
+        "1014079"
+      ],
+      "filtro": {
+        "texto": "AST CALLAS U",
+        "resultados": 2
+      },
+      "totalCentavos": 0
+    },
+    {
+      "codigo": 1639,
+      "descricao": "ARGOLA APA 000/B - 8MM PLAST CHOCOLATE U",
+      "mps": [
+        "1014078"
+      ],
+      "filtro": {
+        "texto": "ST CHOCOLATE",
+        "resultados": 2
+      },
+      "totalCentavos": 0
+    },
+    {
+      "codigo": 1640,
+      "descricao": "ARGOLA APA 000/B - 8MM PLAST BRANCO U",
+      "mps": [
+        "1010921"
+      ],
+      "filtro": {
+        "texto": "MM PLAST BRA",
+        "resultados": 1
+      },
+      "totalCentavos": 0
+    }
+  ]
+}

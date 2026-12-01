@@ -51,3 +51,10 @@ nul
 
 # TypeScript build info
 frontend/tsconfig.tsbuildinfo
+
+# Prints de execução dos robôs do TOTVS (evidência local, ~170 MB). Os prints de REFERÊNCIA
+# que os robôs comparam (títulos, linha padrão) já estão versionados; um novo precisa de git add -f.
+.agents/totvs_agent_minimo/shots/*/
+.agents/totvs_agent_minimo/shots/ag_*.png
+# Cópia local da conversa do Claude Code (não vai para o git; ver docs/continuidade/README.md)
+.continuidade/

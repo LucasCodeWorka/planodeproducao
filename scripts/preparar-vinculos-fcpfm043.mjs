@@ -22,7 +22,9 @@ function filtroUnico(descricao, universo) {
     for (let tamanho = Math.min(minimo, texto.length); tamanho <= Math.min(maximo, texto.length); tamanho++) {
       for (let inicio = texto.length - tamanho; inicio >= 0; inicio--) {
         const trecho = texto.slice(inicio, inicio + tamanho).trim();
-        if (trecho.length < 8 || /[^A-Z0-9 ]/.test(trecho)) continue;
+        // "." e "()" testados em 27/11/2026 (11346 "REF. CHOCOLATE U", 11089 "REMOVIVEL) NUDE 42",
+        // 1567 "(CA02) NAVY U"): a busca do FCPFM043 os digita certo. "/" continua fora.
+        if (trecho.length < 8 || /[^A-Z0-9 .()]/.test(trecho)) continue;
         const achados = universo.filter((item) => item.includes(trecho));
         if (achados.length === 1) return { texto: trecho, resultados: 1 };
         if (achados.length && (!melhor || achados.length < melhor.resultados)) melhor = { texto: trecho, resultados: achados.length };

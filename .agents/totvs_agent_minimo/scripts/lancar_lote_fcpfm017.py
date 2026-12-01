@@ -136,11 +136,25 @@ def fechar_aviso_nao_salvos(hwnd) -> None:
     raise RuntimeError("Aviso de dados não salvos não fechou")
 
 
+def fechar_alerta_vermelho(hwnd) -> None:
+    """27/11/2026 (1471): a despesa caiu no campo Ano, o TOTVS abriu "Ano inválido!" (alerta
+    vermelho) e as tentativas seguintes digitavam por baixo dele. Fecha no X antes de digitar."""
+    for _ in range(5):
+        r, g, b = tirar(hwnd).convert("RGB").getpixel((300, 330))
+        if not (r > 170 and g < 110 and b < 110):
+            return
+        inp.click(hwnd, 1079, 331)
+        time.sleep(0.8)
+    raise RuntimeError("Alerta vermelho do TOTVS não fechou")
+
+
 def configurar_filtro(hwnd, ano: int, despesa: int, modelos) -> None:
     for tentativa in range(1, 4):
         fechar_aviso_nao_salvos(hwnd)
+        fechar_alerta_vermelho(hwnd)
         inp.set_field(hwnd, 136, 182, str(ano))
         inp.key(hwnd, "tab")
+        time.sleep(0.6)              # o Ano recarrega a tela; clicar cedo devolvia o foco ao Ano
         inp.set_field(hwnd, 138, 246, str(despesa))
         inp.key(hwnd, "tab")
         inp.set_field(hwnd, 249, 246, str(despesa))
@@ -156,7 +170,11 @@ def configurar_filtro(hwnd, ano: int, despesa: int, modelos) -> None:
                 raise
             time.sleep(0.4)
             continue
-        if inferior == superior == str(despesa):
+        try:
+            ano_lido = ler(img, 182, modelos, 104, 172).replace(".", "")
+        except RuntimeError:
+            ano_lido = ""
+        if inferior == superior == str(despesa) and ano_lido == str(ano):
             return
         if tentativa == 3:
             printar(img, f"ERRO_{ano}_{despesa}_campos_filtro.png")
@@ -166,17 +184,20 @@ def configurar_filtro(hwnd, ano: int, despesa: int, modelos) -> None:
         time.sleep(0.4)
 
 
-def chaves_anteriores() -> set[tuple[int, int]]:
-    chaves = set()
+def chaves_anteriores() -> dict[tuple[int, int], dict[int, int]]:
+    """Meses já conferidos por par ano/despesa. Pular pelo PAR deixava de fora mês novo da
+    mesma despesa (27/11/2026: 11349 e 11350 tinham só março; o lote pediu jan/fev)."""
+    feitos: dict[tuple[int, int], dict[int, int]] = {}
     if not RESULTADO.exists():
-        return chaves
+        return feitos
     for linha in RESULTADO.read_text(encoding="utf-8").splitlines():
         if not linha.strip():
             continue
         item = json.loads(linha)
         if item.get("status") in {"VERIFICADO", "JA_EXISTIA_CORRETO"}:
-            chaves.add((int(item["ano"]), int(item["despesa"])))
-    return chaves
+            meses = feitos.setdefault((int(item["ano"]), int(item["despesa"])), {})
+            meses.update({int(m): int(v) for m, v in (item.get("mesesCentavos") or {}).items()})
+    return feitos
 
 
 def registrar(item: dict) -> None:
@@ -204,7 +225,21 @@ def grupos_do_lote(ano: int | None, despesa: int | None):
             continue
         chave = (item["ano"], item["despesa"])
         grupos.setdefault(chave, {})[item["mes"]] = item["valorCentavos"]
+        if "totvsCentavos" in item:
+            ANTERIOR[(item["ano"], item["despesa"], item["mes"])] = int(item["totvsCentavos"])
     return sorted(grupos.items())
+
+
+# Modo --ajustar (27/11/2026, PCP: o FCPFM017 tem que bater 100% com o painel). Só sobrescreve
+# a célula se a tela mostrar EXATAMENTE o valor que o espelho tinha quando o lote foi montado
+# (totvsCentavos do lote); outro valor = alguém mexeu depois, e o lançador para.
+ANTERIOR: dict[tuple[int, int, int], int] = {}
+
+
+def mesmo_valor(lido: str, esperado: str) -> bool:
+    """Vazio e 0,00 são a mesma célula zerada."""
+    zero = {"", "0,00"}
+    return lido == esperado or (lido in zero and esperado in zero)
 
 
 def executar(args):
@@ -217,7 +252,8 @@ def executar(args):
         CAPTURAS = Path(args.capturas).resolve()
     grupos = grupos_do_lote(args.ano, args.despesa)
     feitos = chaves_anteriores()
-    pendentes = [(chave, meses) for chave, meses in grupos if chave not in feitos]
+    pendentes = [(chave, meses) for chave, meses in grupos
+                 if any(feitos.get(chave, {}).get(int(m)) != int(v) for m, v in meses.items())]
     if args.limit is not None:
         pendentes = pendentes[:args.limit]
     print(f"Lote {len(grupos)} pares ano/despesa; pendentes nesta execução {len(pendentes)}", flush=True)
@@ -247,13 +283,18 @@ def executar(args):
         img = tirar(hwnd)
         printar(img, f"{ano}_{despesa}_antes.png")
         faltantes = {}
+        anteriores = {}
         for mes, centavos in meses.items():
             lido = ler(img, 262 + (mes - 1) * 16, modelos)
             esperado = formatar_centavos(centavos)
-            if lido == esperado:
+            if mesmo_valor(lido, esperado):
                 continue
             if lido not in {"", "0,00"}:
-                raise RuntimeError(f"Valor preexistente diferente em {ano}/{despesa}/{mes}: {lido!r} != {esperado!r}")
+                antes = ANTERIOR.get((ano, despesa, mes))
+                if not args.ajustar or antes is None or not mesmo_valor(lido, formatar_centavos(antes)):
+                    raise RuntimeError(f"Valor preexistente diferente em {ano}/{despesa}/{mes}: {lido!r} != {esperado!r}"
+                                       + (f" (espelho tinha {formatar_centavos(antes)})" if antes is not None else ""))
+                anteriores[mes] = antes
             faltantes[mes] = centavos
 
         if faltantes:
@@ -268,34 +309,64 @@ def executar(args):
                         printar(img, f"ERRO_{ano}_{despesa}_{mes}_aviso_na_digitacao.png")
                         raise RuntimeError(f"Aviso inesperado durante digitacao de {ano}/{despesa}/{mes}")
                     lido = ler(img, 262 + (mes - 1) * 16, modelos)
-                    if lido == esperado:
+                    if lido == "" and esperado == "0,00":
+                        # 27/11/2026 (2027/11018): campo selecionado lê vazio mesmo com o valor
+                        # antigo embaixo. Zero só vale depois de uma releitura sem seleção.
+                        time.sleep(0.8)
+                        lido = ler(tirar(hwnd), 262 + (mes - 1) * 16, modelos)
+                    if mesmo_valor(lido, esperado):
                         break
                     if tentativa == 3:
                         printar(img, f"ERRO_{ano}_{despesa}_{mes}_digitacao.png")
                         raise RuntimeError(f"Valor nao entrou em {ano}/{despesa}/{mes}: {lido!r} != {esperado!r}")
-            img = tirar(hwnd)
-            for mes, centavos in meses.items():
-                lido = ler(img, 262 + (mes - 1) * 16, modelos)
-                esperado = formatar_centavos(centavos)
-                if lido != esperado:
-                    printar(img, f"ERRO_{ano}_{despesa}_antes_gravar.png")
-                    raise RuntimeError(f"Valor digitado não confere em {ano}/{despesa}/{mes}: {lido!r} != {esperado!r}")
+            # 26/11/2026 (1538): o último campo às vezes volta a ficar selecionado (azul) e o OCR
+            # lê vazio. Reler algumas vezes antes de concluir que o valor não está lá.
+            # 27/11/2026 (2027/11018): um mês continuou com o valor antigo; redigitar o mês
+            # errado (até 2 vezes) antes de desistir. Nada é gravado sem esta conferência bater.
+            for leitura in range(1, 9):
+                img = tirar(hwnd)
+                erradas = [(mes, ler(img, 262 + (mes - 1) * 16, modelos), formatar_centavos(c))
+                           for mes, c in meses.items()]
+                erradas = [e for e in erradas if not mesmo_valor(e[1], e[2])]
+                if not erradas:
+                    break
+                if leitura in (4, 6):
+                    for mes, _, esperado in erradas:
+                        inp.set_field(hwnd, 845, 262 + (mes - 1) * 16, esperado)
+                        inp.key(hwnd, "tab")
+                        time.sleep(0.6)
+                time.sleep(0.8)
+            if erradas:
+                mes, lido, esperado = erradas[0]
+                printar(img, f"ERRO_{ano}_{despesa}_antes_gravar.png")
+                raise RuntimeError(f"Valor digitado não confere em {ano}/{despesa}/{mes}: {lido!r} != {esperado!r}")
             inp.click(hwnd, 100, 96)
             time.sleep(0.5)
 
         img = aguardar_linha(hwnd, ano, despesa, modelos, consultar(hwnd, ano, despesa, modelos))
-        inp.click(hwnd, 385, 342)
-        time.sleep(0.2)
-        img = tirar(hwnd)
+        # 27/11/2026 (2027/1477): o clique caiu numa linha vazia da grade (ela ainda se
+        # redesenhava), o quadro de meses ficou em branco e o valor gravado pareceu sumido.
+        # Clicar de novo e reler antes de concluir que não persistiu.
+        for leitura in range(1, 5):
+            inp.click(hwnd, 385, 342)
+            time.sleep(0.2 + 0.4 * leitura)
+            img = tirar(hwnd)
+            erradas = [(mes, ler(img, 262 + (mes - 1) * 16, modelos), formatar_centavos(c)) for mes, c in meses.items()]
+            # 27/11/2026: 4 zeros "conferidos" como vazio não gravaram (11421, 1465, 11388): o
+            # quadro de meses em branco (linha errada selecionada) também lê vazio. Se a
+            # célula tinha valor, o zero só vale escrito na tela: "0,00".
+            erradas = [e for e in erradas if not (
+                e[1] == e[2] if e[2] == "0,00" and ANTERIOR.get((ano, despesa, e[0]), 0) else mesmo_valor(e[1], e[2]))]
+            if not erradas:
+                break
         printar(img, f"{ano}_{despesa}_verificado.png")
-        for mes, centavos in meses.items():
-            lido = ler(img, 262 + (mes - 1) * 16, modelos)
-            esperado = formatar_centavos(centavos)
-            if lido != esperado:
-                raise RuntimeError(f"Valor não persistiu em {ano}/{despesa}/{mes}: {lido!r} != {esperado!r}")
+        if erradas:
+            mes, lido, esperado = erradas[0]
+            raise RuntimeError(f"Valor não persistiu em {ano}/{despesa}/{mes}: {lido!r} != {esperado!r}")
         status = "VERIFICADO" if faltantes else "JA_EXISTIA_CORRETO"
         registrar({"status": status, "ano": ano, "despesa": despesa,
-                   "mesesCentavos": meses, "verificadoEm": datetime.now(timezone.utc).isoformat()})
+                   "mesesCentavos": meses, **({"anterioresCentavos": anteriores} if anteriores else {}),
+                   "verificadoEm": datetime.now(timezone.utc).isoformat()})
         print(f"  {status}: {sum(meses.values()) / 100:.2f}", flush=True)
 
 
@@ -305,6 +376,8 @@ if __name__ == "__main__":
     parser.add_argument("--despesa", type=int)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--ajustar", action="store_true",
+                        help="sobrescreve célula preenchida se a tela mostrar o totvsCentavos do lote")
     parser.add_argument("--fonte", type=str, help="Lote JSON; padrao e o lote original de 197 despesas")
     parser.add_argument("--resultado", type=str, help="Arquivo JSONL de resultado")
     parser.add_argument("--capturas", type=str, help="Pasta das capturas de verificacao")

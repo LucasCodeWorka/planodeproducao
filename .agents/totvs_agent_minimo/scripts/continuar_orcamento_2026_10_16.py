@@ -146,9 +146,13 @@ def garantir_plano_500(hwnd):
         return
     inp.set_field(hwnd, 135, 149, "500")
     inp.key(hwnd, "tab")
-    time.sleep(2.0)
-    if not plano_500_visivel(hwnd):
-        raise RuntimeError("Plano 500 não carregou no FCPFM043")
+    # A estrutura do plano 500 leva mais de 2s para montar quando o TOTVS está lento
+    # (30/11/2026 21:48: carregou uns 5s depois e o roteiro tinha parado à toa).
+    for _ in range(20):
+        time.sleep(1.0)
+        if plano_500_visivel(hwnd):
+            return
+    raise RuntimeError("Plano 500 não carregou no FCPFM043")
 
 
 def orcamento_500_1_visivel(hwnd):

@@ -1,0 +1,31 @@
+[21:06:42] AVISO: começando o roteiro da noite (etapa 5).
+[21:06:43] preparo: node scripts/preparar-valores-fcpfm017.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json
+[21:09:17] preparo: saída 0
+[21:09:17] conferencia: node scripts/conferir-orcamento-necessidade-atual.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\conferencia.json
+[21:09:17] conferencia: saída 0
+[21:09:17] montar_lote_017: node scripts/montar-lote-fcpfm017.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\conferencia.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25 --vinculadas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\resultado-fcpfm043-2026-11-25.jsonl,C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\resultado-fcpfm043.jsonl
+[21:09:24] montar_lote_017: saída 0
+[21:09:41] tela FCPFM017 aberta
+[21:09:51] fcpfm017: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\lote-fcpfm017-2026-11-26.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\resultado-fcpfm017.jsonl --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\noite_20261125\fcpfm017
+[21:11:18] fcpfm017: saída 1
+[21:11:18] AVISO: FCPFM017 parou: ^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 87, in consultar
+    raise RuntimeError(f"Consulta nao carregou ano={ano}, despesa={despesa}")
+RuntimeError: Consulta nao carregou ano=2026, despesa=1523
+Resultado: {'VERIFICADO': 1}
+[21:11:19] AVISO: roteiro concluído ✅
+{
+ "CMPFM045 tarde": {
+  "CONFIRMADO": 2,
+  "JA_CORRETO": 2,
+  "PULADO": 12,
+  "DIVERGENTE": 1
+ },
+ "FCPFM043": {
+  "CONFIRMADO": 143
+ },
+ "FCPFM017": {
+  "VERIFICADO": 1
+ },
+ "CMPFM045 noite": {}
+}

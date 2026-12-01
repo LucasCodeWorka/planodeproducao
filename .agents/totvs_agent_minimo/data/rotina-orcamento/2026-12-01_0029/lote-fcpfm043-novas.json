@@ -1,0 +1,144 @@
+{
+  "fonte": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\rotina-orcamento\\2026-12-01_0029\\classificacao-despesas-orcamento-mp-2026-12-01.json",
+  "plano": 500,
+  "centroCusto": 506,
+  "pai": 26081,
+  "despesas": 11,
+  "valorCentavos": 415783,
+  "semFiltro": [],
+  "jaVinculadas": [],
+  "itens": [
+    {
+      "codigo": 1643,
+      "descricao": "ELAST. TATTO 13MM CALLAS U",
+      "filtro": {
+        "texto": "O 13MM CALLA",
+        "resultados": 1
+      },
+      "totalCentavos": 90233,
+      "mps": [
+        "1015339"
+      ]
+    },
+    {
+      "codigo": 1644,
+      "descricao": "ELAST. PAJAU 12 MM CHOCOLATE U",
+      "filtro": {
+        "texto": "2 MM CHOCOLA",
+        "resultados": 1
+      },
+      "totalCentavos": 63940,
+      "mps": [
+        "1001501"
+      ]
+    },
+    {
+      "codigo": 1645,
+      "descricao": "ABOTOADOR 60MM X 04 REGULAGEM - 2752483 TRUFA U",
+      "filtro": {
+        "texto": "2483 TRUFA U",
+        "resultados": 1
+      },
+      "totalCentavos": 32020,
+      "mps": [
+        "1015335"
+      ]
+    },
+    {
+      "codigo": 11262,
+      "descricao": "VIES INTIME 15MM CHOCOLATE U",
+      "filtro": {
+        "texto": "15MM CHOCOLA",
+        "resultados": 1
+      },
+      "totalCentavos": 31869,
+      "mps": [
+        "1002550"
+      ]
+    },
+    {
+      "codigo": 1646,
+      "descricao": "REGULADOR APR 016 POM  18 MM PRETO U",
+      "filtro": {
+        "texto": "M  18 MM PRE",
+        "resultados": 1
+      },
+      "totalCentavos": 29975,
+      "mps": [
+        "1004043"
+      ]
+    },
+    {
+      "codigo": 1647,
+      "descricao": "MANTA ALGODAO D26MC 3MM ESTLIEBE U",
+      "filtro": {
+        "texto": "3MM ESTLIEBE",
+        "resultados": 1
+      },
+      "totalCentavos": 29811,
+      "mps": [
+        "1005831"
+      ]
+    },
+    {
+      "codigo": 1648,
+      "descricao": "ARGOLA DE 18MM APA 005 PRETO U",
+      "filtro": {
+        "texto": "005 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 29707,
+      "mps": [
+        "1002376"
+      ]
+    },
+    {
+      "codigo": 1649,
+      "descricao": "ABOTOADOR 100MM X 05 REGULAGEM - 8758485 PRETO U",
+      "filtro": {
+        "texto": "8485 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 28850,
+      "mps": [
+        "1012182"
+      ]
+    },
+    {
+      "codigo": 1650,
+      "descricao": "MANTA CACHARREL D26MC 3MM 60% POLIURETAN NUDE(ESSENCE) U",
+      "filtro": {
+        "texto": "E(ESSENCE) U",
+        "resultados": 1
+      },
+      "totalCentavos": 27230,
+      "mps": [
+        "1004558"
+      ]
+    },
+    {
+      "codigo": 1652,
+      "descricao": "GANCHO APG 005 10MM PRETO U",
+      "filtro": {
+        "texto": "5 10MM PRETO",
+        "resultados": 1
+      },
+      "totalCentavos": 25010,
+      "mps": [
+        "1002510"
+      ]
+    },
+    {
+      "codigo": 1651,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G MALBEC U",
+      "filtro": {
+        "texto": "200G MALBEC",
+        "resultados": 2
+      },
+      "totalCentavos": 27138,
+      "mps": [
+        "1017012"
+      ]
+    }
+  ]
+}

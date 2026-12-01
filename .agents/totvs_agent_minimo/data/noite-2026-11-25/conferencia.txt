@@ -1,0 +1,5964 @@
+{
+  "resumo": {
+    "calculadoEm": "2026-11-26T00:00:56.525Z",
+    "meses": [
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+    ],
+    "mps": 1202,
+    "mpsComValor": 681,
+    "necessidadeCentavos": 91681193,
+    "lancadoHistoricoCentavos": 53308901,
+    "diferencaCentavos": 38372292,
+    "despesasComNecessidade": 299,
+    "mpsSemDespesa": [
+      {
+        "mp": "1014081",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1013981",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014079",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014078",
+        "totalCentavos": 25000
+      }
+    ],
+    "despesasForaPlano": [
+      {
+        "despesa": 1594,
+        "mps": [
+          "1002246"
+        ],
+        "totalCentavos": 37051
+      },
+      {
+        "despesa": 1596,
+        "mps": [
+          "1002169"
+        ],
+        "totalCentavos": 35892
+      },
+      {
+        "despesa": 1615,
+        "mps": [
+          "1002170"
+        ],
+        "totalCentavos": 25006
+      },
+      {
+        "despesa": 1612,
+        "mps": [
+          "1002756"
+        ],
+        "totalCentavos": 25743
+      },
+      {
+        "despesa": 1616,
+        "mps": [
+          "1002247"
+        ],
+        "totalCentavos": 25006
+      },
+      {
+        "despesa": 1617,
+        "mps": [
+          "1002245"
+        ],
+        "totalCentavos": 25005
+      },
+      {
+        "despesa": 1521,
+        "mps": [
+          "1001350"
+        ],
+        "totalCentavos": 237766
+      },
+      {
+        "despesa": 1618,
+        "mps": [
+          "1002168"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1619,
+        "mps": [
+          "1004041"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 11346,
+        "mps": [
+          "1006527"
+        ],
+        "totalCentavos": 356655
+      },
+      {
+        "despesa": 1517,
+        "mps": [
+          "1001634"
+        ],
+        "totalCentavos": 344912
+      },
+      {
+        "despesa": 1543,
+        "mps": [
+          "1002896"
+        ],
+        "totalCentavos": 191980
+      },
+      {
+        "despesa": 1546,
+        "mps": [
+          "1001373"
+        ],
+        "totalCentavos": 179004
+      },
+      {
+        "despesa": 1534,
+        "mps": [
+          "1016486"
+        ],
+        "totalCentavos": 278434
+      },
+      {
+        "despesa": 1570,
+        "mps": [
+          "1010814"
+        ],
+        "totalCentavos": 96790
+      },
+      {
+        "despesa": 1620,
+        "mps": [
+          "1002509"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1531,
+        "mps": [
+          "1016495"
+        ],
+        "totalCentavos": 289394
+      },
+      {
+        "despesa": 1553,
+        "mps": [
+          "1010816"
+        ],
+        "totalCentavos": 174020
+      },
+      {
+        "despesa": 11344,
+        "mps": [
+          "1006529"
+        ],
+        "totalCentavos": 172304
+      },
+      {
+        "despesa": 1555,
+        "mps": [
+          "1002831"
+        ],
+        "totalCentavos": 156406
+      },
+      {
+        "despesa": 1524,
+        "mps": [
+          "1006526"
+        ],
+        "totalCentavos": 143966
+      },
+      {
+        "despesa": 1558,
+        "mps": [
+          "1014232"
+        ],
+        "totalCentavos": 149564
+      },
+      {
+        "despesa": 1520,
+        "mps": [
+          "1001449"
+        ],
+        "totalCentavos": 145105
+      },
+      {
+        "despesa": 1559,
+        "mps": [
+          "1016487"
+        ],
+        "totalCentavos": 146748
+      },
+      {
+        "despesa": 1622,
+        "mps": [
+          "1002511"
+        ],
+        "totalCentavos": 25003
+      },
+      {
+        "despesa": 1563,
+        "mps": [
+          "1001462"
+        ],
+        "totalCentavos": 114704
+      },
+      {
+        "despesa": 1568,
+        "mps": [
+          "1016492"
+        ],
+        "totalCentavos": 98263
+      },
+      {
+        "despesa": 1566,
+        "mps": [
+          "1001287"
+        ],
+        "totalCentavos": 109630
+      },
+      {
+        "despesa": 1550,
+        "mps": [
+          "1001451"
+        ],
+        "totalCentavos": 84614
+      },
+      {
+        "despesa": 1571,
+        "mps": [
+          "1011139"
+        ],
+        "totalCentavos": 105836
+      },
+      {
+        "despesa": 1579,
+        "mps": [
+          "1011882"
+        ],
+        "totalCentavos": 70180
+      },
+      {
+        "despesa": 1552,
+        "mps": [
+          "1014576"
+        ],
+        "totalCentavos": 169456
+      },
+      {
+        "despesa": 1589,
+        "mps": [
+          "1015466"
+        ],
+        "totalCentavos": 41697
+      },
+      {
+        "despesa": 1614,
+        "mps": [
+          "1015346"
+        ],
+        "totalCentavos": 25034
+      },
+      {
+        "despesa": 1595,
+        "mps": [
+          "1015400"
+        ],
+        "totalCentavos": 36671
+      },
+      {
+        "despesa": 1561,
+        "mps": [
+          "1001500"
+        ],
+        "totalCentavos": 45428
+      },
+      {
+        "despesa": 11089,
+        "mps": [
+          "1012420",
+          "1012418",
+          "1012421",
+          "1012419"
+        ],
+        "totalCentavos": 244974
+      },
+      {
+        "despesa": 1523,
+        "mps": [
+          "5000157"
+        ],
+        "totalCentavos": 433954
+      },
+      {
+        "despesa": 1538,
+        "mps": [
+          "1015954",
+          "1015955",
+          "1015953",
+          "1015956"
+        ],
+        "totalCentavos": 242120
+      },
+      {
+        "despesa": 1576,
+        "mps": [
+          "1013061"
+        ],
+        "totalCentavos": 125274
+      },
+      {
+        "despesa": 1588,
+        "mps": [
+          "1016043"
+        ],
+        "totalCentavos": 44984
+      },
+      {
+        "despesa": 1591,
+        "mps": [
+          "1011447"
+        ],
+        "totalCentavos": 40246
+      },
+      {
+        "despesa": 1592,
+        "mps": [
+          "1015448"
+        ],
+        "totalCentavos": 39740
+      },
+      {
+        "despesa": 1605,
+        "mps": [
+          "1015124"
+        ],
+        "totalCentavos": 28026
+      },
+      {
+        "despesa": 1606,
+        "mps": [
+          "1015123"
+        ],
+        "totalCentavos": 28026
+      },
+      {
+        "despesa": 1582,
+        "mps": [
+          "1015249"
+        ],
+        "totalCentavos": 66520
+      },
+      {
+        "despesa": 1621,
+        "mps": [
+          "1002449"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1597,
+        "mps": [
+          "1015504"
+        ],
+        "totalCentavos": 35560
+      },
+      {
+        "despesa": 1599,
+        "mps": [
+          "1015505"
+        ],
+        "totalCentavos": 34240
+      },
+      {
+        "despesa": 11351,
+        "mps": [
+          "1005812"
+        ],
+        "totalCentavos": 76786
+      },
+      {
+        "despesa": 1600,
+        "mps": [
+          "1015507"
+        ],
+        "totalCentavos": 33308
+      },
+      {
+        "despesa": 1598,
+        "mps": [
+          "1015685"
+        ],
+        "totalCentavos": 34739
+      },
+      {
+        "despesa": 1535,
+        "mps": [
+          "1016981",
+          "1016983",
+          "1016980",
+          "1016982"
+        ],
+        "totalCentavos": 130400
+      },
+      {
+        "despesa": 1604,
+        "mps": [
+          "1014860"
+        ],
+        "totalCentavos": 28488
+      },
+      {
+        "despesa": 1528,
+        "mps": [
+          "1010031"
+        ],
+        "totalCentavos": 340036
+      },
+      {
+        "despesa": 1585,
+        "mps": [
+          "1013959"
+        ],
+        "totalCentavos": 61180
+      },
+      {
+        "despesa": 1601,
+        "mps": [
+          "1016227"
+        ],
+        "totalCentavos": 31355
+      },
+      {
+        "despesa": 1557,
+        "mps": [
+          "1001499"
+        ],
+        "totalCentavos": 27922
+      },
+      {
+        "despesa": 1578,
+        "mps": [
+          "1000607"
+        ],
+        "totalCentavos": 71665
+      },
+      {
+        "despesa": 1603,
+        "mps": [
+          "1013617"
+        ],
+        "totalCentavos": 29680
+      },
+      {
+        "despesa": 1586,
+        "mps": [
+          "1000610"
+        ],
+        "totalCentavos": 60258
+      },
+      {
+        "despesa": 1607,
+        "mps": [
+          "1011874"
+        ],
+        "totalCentavos": 27013
+      },
+      {
+        "despesa": 1577,
+        "mps": [
+          "1014198"
+        ],
+        "totalCentavos": 78164
+      },
+      {
+        "despesa": 1608,
+        "mps": [
+          "1015444"
+        ],
+        "totalCentavos": 26835
+      },
+      {
+        "despesa": 1580,
+        "mps": [
+          "1015562"
+        ],
+        "totalCentavos": 69853
+      },
+      {
+        "despesa": 1610,
+        "mps": [
+          "1015446"
+        ],
+        "totalCentavos": 25920
+      },
+      {
+        "despesa": 1611,
+        "mps": [
+          "1015878"
+        ],
+        "totalCentavos": 25920
+      },
+      {
+        "despesa": 1569,
+        "mps": [
+          "1009918"
+        ],
+        "totalCentavos": 111993
+      },
+      {
+        "despesa": 1593,
+        "mps": [
+          "1000991"
+        ],
+        "totalCentavos": 39518
+      },
+      {
+        "despesa": 1556,
+        "mps": [
+          "1011308"
+        ],
+        "totalCentavos": 154137
+      },
+      {
+        "despesa": 1554,
+        "mps": [
+          "1014203"
+        ],
+        "totalCentavos": 158693
+      },
+      {
+        "despesa": 1587,
+        "mps": [
+          "1014444"
+        ],
+        "totalCentavos": 53559
+      },
+      {
+        "despesa": 1575,
+        "mps": [
+          "1014515"
+        ],
+        "totalCentavos": 82357
+      },
+      {
+        "despesa": 1613,
+        "mps": [
+          "1014862"
+        ],
+        "totalCentavos": 25340
+      },
+      {
+        "despesa": 1609,
+        "mps": [
+          "1011208"
+        ],
+        "totalCentavos": 26666
+      },
+      {
+        "despesa": 1602,
+        "mps": [
+          "1000099"
+        ],
+        "totalCentavos": 30463
+      }
+    ],
+    "mpsSemPreco": [],
+    "competenciasDiferentes": 1085,
+    "lotes": [
+      {
+        "arquivo": "lote-pronto-fcpfm017-2026-10-15.json",
+        "entradas": 513,
+        "totalCentavos": 42767169
+      },
+      {
+        "arquivo": "lote-oito-fcpfm017-2026-10-16.json",
+        "entradas": 16,
+        "totalCentavos": 299338
+      },
+      {
+        "arquivo": "lote-42-fcpfm017-pronto-2026-10-16.json",
+        "entradas": 78,
+        "totalCentavos": 7545659
+      },
+      {
+        "arquivo": "lote-duas-duplicadas-fcpfm017-2026-10-19.json",
+        "entradas": 3,
+        "totalCentavos": 658165
+      },
+      {
+        "arquivo": "lote-embalagens-pino-fcpfm017-2026-10-19.json",
+        "entradas": 36,
+        "totalCentavos": 2038570
+      }
+    ]
+  },
+  "maioresDiferencas": [
+    {
+      "despesa": "11310",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 5153861,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 5153861
+    },
+    {
+      "despesa": "11310",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 4527169,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4527169
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 4462297,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4462297
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 3294461,
+      "lancadoCentavos": 7622,
+      "diferencaCentavos": 3286839
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1060480,
+      "lancadoCentavos": 3936122,
+      "diferencaCentavos": -2875642
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 2295018,
+      "diferencaCentavos": -2295018
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2165646,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2165646
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2024514,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2024514
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1651049,
+      "lancadoCentavos": 3668042,
+      "diferencaCentavos": -2016993
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1949601,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1949601
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1672677,
+      "diferencaCentavos": -1672677
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1624879,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1624879
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 848752,
+      "lancadoCentavos": 2455446,
+      "diferencaCentavos": -1606694
+    },
+    {
+      "despesa": "1485",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1574204,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1574204
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1554219,
+      "diferencaCentavos": -1554219
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1509684,
+      "lancadoCentavos": 4144,
+      "diferencaCentavos": 1505540
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1496411,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1496411
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1350200,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1350200
+    },
+    {
+      "despesa": "11144",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1310710,
+      "diferencaCentavos": -1310710
+    },
+    {
+      "despesa": "11306",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1263035,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1263035
+    },
+    {
+      "despesa": "11103",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1258506,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1258506
+    },
+    {
+      "despesa": "11135",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1246340,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1246340
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1114629,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1114629
+    },
+    {
+      "despesa": "11134",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1113165,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1113165
+    },
+    {
+      "despesa": "11663",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 951037,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 951037
+    }
+  ]
+}
+{
+  "resumo": {
+    "calculadoEm": "2026-11-26T00:04:12.429Z",
+    "meses": [
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+    ],
+    "mps": 1202,
+    "mpsComValor": 681,
+    "necessidadeCentavos": 91681193,
+    "lancadoHistoricoCentavos": 53308901,
+    "diferencaCentavos": 38372292,
+    "despesasComNecessidade": 299,
+    "mpsSemDespesa": [
+      {
+        "mp": "1014081",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1013981",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014079",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014078",
+        "totalCentavos": 25000
+      }
+    ],
+    "despesasForaPlano": [
+      {
+        "despesa": 1594,
+        "mps": [
+          "1002246"
+        ],
+        "totalCentavos": 37051
+      },
+      {
+        "despesa": 1596,
+        "mps": [
+          "1002169"
+        ],
+        "totalCentavos": 35892
+      },
+      {
+        "despesa": 1615,
+        "mps": [
+          "1002170"
+        ],
+        "totalCentavos": 25006
+      },
+      {
+        "despesa": 1612,
+        "mps": [
+          "1002756"
+        ],
+        "totalCentavos": 25743
+      },
+      {
+        "despesa": 1616,
+        "mps": [
+          "1002247"
+        ],
+        "totalCentavos": 25006
+      },
+      {
+        "despesa": 1617,
+        "mps": [
+          "1002245"
+        ],
+        "totalCentavos": 25005
+      },
+      {
+        "despesa": 1521,
+        "mps": [
+          "1001350"
+        ],
+        "totalCentavos": 237766
+      },
+      {
+        "despesa": 1618,
+        "mps": [
+          "1002168"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1619,
+        "mps": [
+          "1004041"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 11346,
+        "mps": [
+          "1006527"
+        ],
+        "totalCentavos": 356655
+      },
+      {
+        "despesa": 1517,
+        "mps": [
+          "1001634"
+        ],
+        "totalCentavos": 344912
+      },
+      {
+        "despesa": 1543,
+        "mps": [
+          "1002896"
+        ],
+        "totalCentavos": 191980
+      },
+      {
+        "despesa": 1546,
+        "mps": [
+          "1001373"
+        ],
+        "totalCentavos": 179004
+      },
+      {
+        "despesa": 1534,
+        "mps": [
+          "1016486"
+        ],
+        "totalCentavos": 278434
+      },
+      {
+        "despesa": 1570,
+        "mps": [
+          "1010814"
+        ],
+        "totalCentavos": 96790
+      },
+      {
+        "despesa": 1620,
+        "mps": [
+          "1002509"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1531,
+        "mps": [
+          "1016495"
+        ],
+        "totalCentavos": 289394
+      },
+      {
+        "despesa": 1553,
+        "mps": [
+          "1010816"
+        ],
+        "totalCentavos": 174020
+      },
+      {
+        "despesa": 11344,
+        "mps": [
+          "1006529"
+        ],
+        "totalCentavos": 172304
+      },
+      {
+        "despesa": 1555,
+        "mps": [
+          "1002831"
+        ],
+        "totalCentavos": 156406
+      },
+      {
+        "despesa": 1524,
+        "mps": [
+          "1006526"
+        ],
+        "totalCentavos": 143966
+      },
+      {
+        "despesa": 1558,
+        "mps": [
+          "1014232"
+        ],
+        "totalCentavos": 149564
+      },
+      {
+        "despesa": 1520,
+        "mps": [
+          "1001449"
+        ],
+        "totalCentavos": 145105
+      },
+      {
+        "despesa": 1559,
+        "mps": [
+          "1016487"
+        ],
+        "totalCentavos": 146748
+      },
+      {
+        "despesa": 1622,
+        "mps": [
+          "1002511"
+        ],
+        "totalCentavos": 25003
+      },
+      {
+        "despesa": 1563,
+        "mps": [
+          "1001462"
+        ],
+        "totalCentavos": 114704
+      },
+      {
+        "despesa": 1568,
+        "mps": [
+          "1016492"
+        ],
+        "totalCentavos": 98263
+      },
+      {
+        "despesa": 1566,
+        "mps": [
+          "1001287"
+        ],
+        "totalCentavos": 109630
+      },
+      {
+        "despesa": 1550,
+        "mps": [
+          "1001451"
+        ],
+        "totalCentavos": 84614
+      },
+      {
+        "despesa": 1571,
+        "mps": [
+          "1011139"
+        ],
+        "totalCentavos": 105836
+      },
+      {
+        "despesa": 1579,
+        "mps": [
+          "1011882"
+        ],
+        "totalCentavos": 70180
+      },
+      {
+        "despesa": 1552,
+        "mps": [
+          "1014576"
+        ],
+        "totalCentavos": 169456
+      },
+      {
+        "despesa": 1589,
+        "mps": [
+          "1015466"
+        ],
+        "totalCentavos": 41697
+      },
+      {
+        "despesa": 1614,
+        "mps": [
+          "1015346"
+        ],
+        "totalCentavos": 25034
+      },
+      {
+        "despesa": 1595,
+        "mps": [
+          "1015400"
+        ],
+        "totalCentavos": 36671
+      },
+      {
+        "despesa": 1561,
+        "mps": [
+          "1001500"
+        ],
+        "totalCentavos": 45428
+      },
+      {
+        "despesa": 11089,
+        "mps": [
+          "1012420",
+          "1012418",
+          "1012421",
+          "1012419"
+        ],
+        "totalCentavos": 244974
+      },
+      {
+        "despesa": 1523,
+        "mps": [
+          "5000157"
+        ],
+        "totalCentavos": 433954
+      },
+      {
+        "despesa": 1538,
+        "mps": [
+          "1015954",
+          "1015955",
+          "1015953",
+          "1015956"
+        ],
+        "totalCentavos": 242120
+      },
+      {
+        "despesa": 1576,
+        "mps": [
+          "1013061"
+        ],
+        "totalCentavos": 125274
+      },
+      {
+        "despesa": 1588,
+        "mps": [
+          "1016043"
+        ],
+        "totalCentavos": 44984
+      },
+      {
+        "despesa": 1591,
+        "mps": [
+          "1011447"
+        ],
+        "totalCentavos": 40246
+      },
+      {
+        "despesa": 1592,
+        "mps": [
+          "1015448"
+        ],
+        "totalCentavos": 39740
+      },
+      {
+        "despesa": 1605,
+        "mps": [
+          "1015124"
+        ],
+        "totalCentavos": 28026
+      },
+      {
+        "despesa": 1606,
+        "mps": [
+          "1015123"
+        ],
+        "totalCentavos": 28026
+      },
+      {
+        "despesa": 1582,
+        "mps": [
+          "1015249"
+        ],
+        "totalCentavos": 66520
+      },
+      {
+        "despesa": 1621,
+        "mps": [
+          "1002449"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1597,
+        "mps": [
+          "1015504"
+        ],
+        "totalCentavos": 35560
+      },
+      {
+        "despesa": 1599,
+        "mps": [
+          "1015505"
+        ],
+        "totalCentavos": 34240
+      },
+      {
+        "despesa": 11351,
+        "mps": [
+          "1005812"
+        ],
+        "totalCentavos": 76786
+      },
+      {
+        "despesa": 1600,
+        "mps": [
+          "1015507"
+        ],
+        "totalCentavos": 33308
+      },
+      {
+        "despesa": 1598,
+        "mps": [
+          "1015685"
+        ],
+        "totalCentavos": 34739
+      },
+      {
+        "despesa": 1535,
+        "mps": [
+          "1016981",
+          "1016983",
+          "1016980",
+          "1016982"
+        ],
+        "totalCentavos": 130400
+      },
+      {
+        "despesa": 1604,
+        "mps": [
+          "1014860"
+        ],
+        "totalCentavos": 28488
+      },
+      {
+        "despesa": 1528,
+        "mps": [
+          "1010031"
+        ],
+        "totalCentavos": 340036
+      },
+      {
+        "despesa": 1585,
+        "mps": [
+          "1013959"
+        ],
+        "totalCentavos": 61180
+      },
+      {
+        "despesa": 1601,
+        "mps": [
+          "1016227"
+        ],
+        "totalCentavos": 31355
+      },
+      {
+        "despesa": 1557,
+        "mps": [
+          "1001499"
+        ],
+        "totalCentavos": 27922
+      },
+      {
+        "despesa": 1578,
+        "mps": [
+          "1000607"
+        ],
+        "totalCentavos": 71665
+      },
+      {
+        "despesa": 1603,
+        "mps": [
+          "1013617"
+        ],
+        "totalCentavos": 29680
+      },
+      {
+        "despesa": 1586,
+        "mps": [
+          "1000610"
+        ],
+        "totalCentavos": 60258
+      },
+      {
+        "despesa": 1607,
+        "mps": [
+          "1011874"
+        ],
+        "totalCentavos": 27013
+      },
+      {
+        "despesa": 1577,
+        "mps": [
+          "1014198"
+        ],
+        "totalCentavos": 78164
+      },
+      {
+        "despesa": 1608,
+        "mps": [
+          "1015444"
+        ],
+        "totalCentavos": 26835
+      },
+      {
+        "despesa": 1580,
+        "mps": [
+          "1015562"
+        ],
+        "totalCentavos": 69853
+      },
+      {
+        "despesa": 1610,
+        "mps": [
+          "1015446"
+        ],
+        "totalCentavos": 25920
+      },
+      {
+        "despesa": 1611,
+        "mps": [
+          "1015878"
+        ],
+        "totalCentavos": 25920
+      },
+      {
+        "despesa": 1569,
+        "mps": [
+          "1009918"
+        ],
+        "totalCentavos": 111993
+      },
+      {
+        "despesa": 1593,
+        "mps": [
+          "1000991"
+        ],
+        "totalCentavos": 39518
+      },
+      {
+        "despesa": 1556,
+        "mps": [
+          "1011308"
+        ],
+        "totalCentavos": 154137
+      },
+      {
+        "despesa": 1554,
+        "mps": [
+          "1014203"
+        ],
+        "totalCentavos": 158693
+      },
+      {
+        "despesa": 1587,
+        "mps": [
+          "1014444"
+        ],
+        "totalCentavos": 53559
+      },
+      {
+        "despesa": 1575,
+        "mps": [
+          "1014515"
+        ],
+        "totalCentavos": 82357
+      },
+      {
+        "despesa": 1613,
+        "mps": [
+          "1014862"
+        ],
+        "totalCentavos": 25340
+      },
+      {
+        "despesa": 1609,
+        "mps": [
+          "1011208"
+        ],
+        "totalCentavos": 26666
+      },
+      {
+        "despesa": 1602,
+        "mps": [
+          "1000099"
+        ],
+        "totalCentavos": 30463
+      }
+    ],
+    "mpsSemPreco": [],
+    "competenciasDiferentes": 1085,
+    "lotes": [
+      {
+        "arquivo": "lote-pronto-fcpfm017-2026-10-15.json",
+        "entradas": 513,
+        "totalCentavos": 42767169
+      },
+      {
+        "arquivo": "lote-oito-fcpfm017-2026-10-16.json",
+        "entradas": 16,
+        "totalCentavos": 299338
+      },
+      {
+        "arquivo": "lote-42-fcpfm017-pronto-2026-10-16.json",
+        "entradas": 78,
+        "totalCentavos": 7545659
+      },
+      {
+        "arquivo": "lote-duas-duplicadas-fcpfm017-2026-10-19.json",
+        "entradas": 3,
+        "totalCentavos": 658165
+      },
+      {
+        "arquivo": "lote-embalagens-pino-fcpfm017-2026-10-19.json",
+        "entradas": 36,
+        "totalCentavos": 2038570
+      }
+    ]
+  },
+  "maioresDiferencas": [
+    {
+      "despesa": "11310",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 5153861,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 5153861
+    },
+    {
+      "despesa": "11310",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 4527169,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4527169
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 4462297,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4462297
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 3294461,
+      "lancadoCentavos": 7622,
+      "diferencaCentavos": 3286839
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1060480,
+      "lancadoCentavos": 3936122,
+      "diferencaCentavos": -2875642
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 2295018,
+      "diferencaCentavos": -2295018
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2165646,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2165646
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2024514,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2024514
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1651049,
+      "lancadoCentavos": 3668042,
+      "diferencaCentavos": -2016993
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1949601,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1949601
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1672677,
+      "diferencaCentavos": -1672677
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1624879,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1624879
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 848752,
+      "lancadoCentavos": 2455446,
+      "diferencaCentavos": -1606694
+    },
+    {
+      "despesa": "1485",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1574204,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1574204
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1554219,
+      "diferencaCentavos": -1554219
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1509684,
+      "lancadoCentavos": 4144,
+      "diferencaCentavos": 1505540
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1496411,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1496411
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1350200,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1350200
+    },
+    {
+      "despesa": "11144",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1310710,
+      "diferencaCentavos": -1310710
+    },
+    {
+      "despesa": "11306",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1263035,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1263035
+    },
+    {
+      "despesa": "11103",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1258506,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1258506
+    },
+    {
+      "despesa": "11135",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1246340,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1246340
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1114629,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1114629
+    },
+    {
+      "despesa": "11134",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1113165,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1113165
+    },
+    {
+      "despesa": "11663",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 951037,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 951037
+    }
+  ]
+}
+{
+  "resumo": {
+    "calculadoEm": "2026-11-26T00:09:16.909Z",
+    "meses": [
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+    ],
+    "mps": 1202,
+    "mpsComValor": 681,
+    "necessidadeCentavos": 91681193,
+    "lancadoHistoricoCentavos": 53308901,
+    "diferencaCentavos": 38372292,
+    "despesasComNecessidade": 299,
+    "mpsSemDespesa": [
+      {
+        "mp": "1014081",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1013981",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014079",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014078",
+        "totalCentavos": 25000
+      }
+    ],
+    "despesasForaPlano": [
+      {
+        "despesa": 1594,
+        "mps": [
+          "1002246"
+        ],
+        "totalCentavos": 37051
+      },
+      {
+        "despesa": 1596,
+        "mps": [
+          "1002169"
+        ],
+        "totalCentavos": 35892
+      },
+      {
+        "despesa": 1615,
+        "mps": [
+          "1002170"
+        ],
+        "totalCentavos": 25006
+      },
+      {
+        "despesa": 1612,
+        "mps": [
+          "1002756"
+        ],
+        "totalCentavos": 25743
+      },
+      {
+        "despesa": 1616,
+        "mps": [
+          "1002247"
+        ],
+        "totalCentavos": 25006
+      },
+      {
+        "despesa": 1617,
+        "mps": [
+          "1002245"
+        ],
+        "totalCentavos": 25005
+      },
+      {
+        "despesa": 1521,
+        "mps": [
+          "1001350"
+        ],
+        "totalCentavos": 237766
+      },
+      {
+        "despesa": 1618,
+        "mps": [
+          "1002168"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1619,
+        "mps": [
+          "1004041"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 11346,
+        "mps": [
+          "1006527"
+        ],
+        "totalCentavos": 356655
+      },
+      {
+        "despesa": 1517,
+        "mps": [
+          "1001634"
+        ],
+        "totalCentavos": 344912
+      },
+      {
+        "despesa": 1543,
+        "mps": [
+          "1002896"
+        ],
+        "totalCentavos": 191980
+      },
+      {
+        "despesa": 1546,
+        "mps": [
+          "1001373"
+        ],
+        "totalCentavos": 179004
+      },
+      {
+        "despesa": 1534,
+        "mps": [
+          "1016486"
+        ],
+        "totalCentavos": 278434
+      },
+      {
+        "despesa": 1570,
+        "mps": [
+          "1010814"
+        ],
+        "totalCentavos": 96790
+      },
+      {
+        "despesa": 1620,
+        "mps": [
+          "1002509"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1531,
+        "mps": [
+          "1016495"
+        ],
+        "totalCentavos": 289394
+      },
+      {
+        "despesa": 1553,
+        "mps": [
+          "1010816"
+        ],
+        "totalCentavos": 174020
+      },
+      {
+        "despesa": 11344,
+        "mps": [
+          "1006529"
+        ],
+        "totalCentavos": 172304
+      },
+      {
+        "despesa": 1555,
+        "mps": [
+          "1002831"
+        ],
+        "totalCentavos": 156406
+      },
+      {
+        "despesa": 1524,
+        "mps": [
+          "1006526"
+        ],
+        "totalCentavos": 143966
+      },
+      {
+        "despesa": 1558,
+        "mps": [
+          "1014232"
+        ],
+        "totalCentavos": 149564
+      },
+      {
+        "despesa": 1520,
+        "mps": [
+          "1001449"
+        ],
+        "totalCentavos": 145105
+      },
+      {
+        "despesa": 1559,
+        "mps": [
+          "1016487"
+        ],
+        "totalCentavos": 146748
+      },
+      {
+        "despesa": 1622,
+        "mps": [
+          "1002511"
+        ],
+        "totalCentavos": 25003
+      },
+      {
+        "despesa": 1563,
+        "mps": [
+          "1001462"
+        ],
+        "totalCentavos": 114704
+      },
+      {
+        "despesa": 1568,
+        "mps": [
+          "1016492"
+        ],
+        "totalCentavos": 98263
+      },
+      {
+        "despesa": 1566,
+        "mps": [
+          "1001287"
+        ],
+        "totalCentavos": 109630
+      },
+      {
+        "despesa": 1550,
+        "mps": [
+          "1001451"
+        ],
+        "totalCentavos": 84614
+      },
+      {
+        "despesa": 1571,
+        "mps": [
+          "1011139"
+        ],
+        "totalCentavos": 105836
+      },
+      {
+        "despesa": 1579,
+        "mps": [
+          "1011882"
+        ],
+        "totalCentavos": 70180
+      },
+      {
+        "despesa": 1552,
+        "mps": [
+          "1014576"
+        ],
+        "totalCentavos": 169456
+      },
+      {
+        "despesa": 1589,
+        "mps": [
+          "1015466"
+        ],
+        "totalCentavos": 41697
+      },
+      {
+        "despesa": 1614,
+        "mps": [
+          "1015346"
+        ],
+        "totalCentavos": 25034
+      },
+      {
+        "despesa": 1595,
+        "mps": [
+          "1015400"
+        ],
+        "totalCentavos": 36671
+      },
+      {
+        "despesa": 1561,
+        "mps": [
+          "1001500"
+        ],
+        "totalCentavos": 45428
+      },
+      {
+        "despesa": 11089,
+        "mps": [
+          "1012420",
+          "1012418",
+          "1012421",
+          "1012419"
+        ],
+        "totalCentavos": 244974
+      },
+      {
+        "despesa": 1523,
+        "mps": [
+          "5000157"
+        ],
+        "totalCentavos": 433954
+      },
+      {
+        "despesa": 1538,
+        "mps": [
+          "1015954",
+          "1015955",
+          "1015953",
+          "1015956"
+        ],
+        "totalCentavos": 242120
+      },
+      {
+        "despesa": 1576,
+        "mps": [
+          "1013061"
+        ],
+        "totalCentavos": 125274
+      },
+      {
+        "despesa": 1588,
+        "mps": [
+          "1016043"
+        ],
+        "totalCentavos": 44984
+      },
+      {
+        "despesa": 1591,
+        "mps": [
+          "1011447"
+        ],
+        "totalCentavos": 40246
+      },
+      {
+        "despesa": 1592,
+        "mps": [
+          "1015448"
+        ],
+        "totalCentavos": 39740
+      },
+      {
+        "despesa": 1605,
+        "mps": [
+          "1015124"
+        ],
+        "totalCentavos": 28026
+      },
+      {
+        "despesa": 1606,
+        "mps": [
+          "1015123"
+        ],
+        "totalCentavos": 28026
+      },
+      {
+        "despesa": 1582,
+        "mps": [
+          "1015249"
+        ],
+        "totalCentavos": 66520
+      },
+      {
+        "despesa": 1621,
+        "mps": [
+          "1002449"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1597,
+        "mps": [
+          "1015504"
+        ],
+        "totalCentavos": 35560
+      },
+      {
+        "despesa": 1599,
+        "mps": [
+          "1015505"
+        ],
+        "totalCentavos": 34240
+      },
+      {
+        "despesa": 11351,
+        "mps": [
+          "1005812"
+        ],
+        "totalCentavos": 76786
+      },
+      {
+        "despesa": 1600,
+        "mps": [
+          "1015507"
+        ],
+        "totalCentavos": 33308
+      },
+      {
+        "despesa": 1598,
+        "mps": [
+          "1015685"
+        ],
+        "totalCentavos": 34739
+      },
+      {
+        "despesa": 1535,
+        "mps": [
+          "1016981",
+          "1016983",
+          "1016980",
+          "1016982"
+        ],
+        "totalCentavos": 130400
+      },
+      {
+        "despesa": 1604,
+        "mps": [
+          "1014860"
+        ],
+        "totalCentavos": 28488
+      },
+      {
+        "despesa": 1528,
+        "mps": [
+          "1010031"
+        ],
+        "totalCentavos": 340036
+      },
+      {
+        "despesa": 1585,
+        "mps": [
+          "1013959"
+        ],
+        "totalCentavos": 61180
+      },
+      {
+        "despesa": 1601,
+        "mps": [
+          "1016227"
+        ],
+        "totalCentavos": 31355
+      },
+      {
+        "despesa": 1557,
+        "mps": [
+          "1001499"
+        ],
+        "totalCentavos": 27922
+      },
+      {
+        "despesa": 1578,
+        "mps": [
+          "1000607"
+        ],
+        "totalCentavos": 71665
+      },
+      {
+        "despesa": 1603,
+        "mps": [
+          "1013617"
+        ],
+        "totalCentavos": 29680
+      },
+      {
+        "despesa": 1586,
+        "mps": [
+          "1000610"
+        ],
+        "totalCentavos": 60258
+      },
+      {
+        "despesa": 1607,
+        "mps": [
+          "1011874"
+        ],
+        "totalCentavos": 27013
+      },
+      {
+        "despesa": 1577,
+        "mps": [
+          "1014198"
+        ],
+        "totalCentavos": 78164
+      },
+      {
+        "despesa": 1608,
+        "mps": [
+          "1015444"
+        ],
+        "totalCentavos": 26835
+      },
+      {
+        "despesa": 1580,
+        "mps": [
+          "1015562"
+        ],
+        "totalCentavos": 69853
+      },
+      {
+        "despesa": 1610,
+        "mps": [
+          "1015446"
+        ],
+        "totalCentavos": 25920
+      },
+      {
+        "despesa": 1611,
+        "mps": [
+          "1015878"
+        ],
+        "totalCentavos": 25920
+      },
+      {
+        "despesa": 1569,
+        "mps": [
+          "1009918"
+        ],
+        "totalCentavos": 111993
+      },
+      {
+        "despesa": 1593,
+        "mps": [
+          "1000991"
+        ],
+        "totalCentavos": 39518
+      },
+      {
+        "despesa": 1556,
+        "mps": [
+          "1011308"
+        ],
+        "totalCentavos": 154137
+      },
+      {
+        "despesa": 1554,
+        "mps": [
+          "1014203"
+        ],
+        "totalCentavos": 158693
+      },
+      {
+        "despesa": 1587,
+        "mps": [
+          "1014444"
+        ],
+        "totalCentavos": 53559
+      },
+      {
+        "despesa": 1575,
+        "mps": [
+          "1014515"
+        ],
+        "totalCentavos": 82357
+      },
+      {
+        "despesa": 1613,
+        "mps": [
+          "1014862"
+        ],
+        "totalCentavos": 25340
+      },
+      {
+        "despesa": 1609,
+        "mps": [
+          "1011208"
+        ],
+        "totalCentavos": 26666
+      },
+      {
+        "despesa": 1602,
+        "mps": [
+          "1000099"
+        ],
+        "totalCentavos": 30463
+      }
+    ],
+    "mpsSemPreco": [],
+    "competenciasDiferentes": 1085,
+    "lotes": [
+      {
+        "arquivo": "lote-pronto-fcpfm017-2026-10-15.json",
+        "entradas": 513,
+        "totalCentavos": 42767169
+      },
+      {
+        "arquivo": "lote-oito-fcpfm017-2026-10-16.json",
+        "entradas": 16,
+        "totalCentavos": 299338
+      },
+      {
+        "arquivo": "lote-42-fcpfm017-pronto-2026-10-16.json",
+        "entradas": 78,
+        "totalCentavos": 7545659
+      },
+      {
+        "arquivo": "lote-duas-duplicadas-fcpfm017-2026-10-19.json",
+        "entradas": 3,
+        "totalCentavos": 658165
+      },
+      {
+        "arquivo": "lote-embalagens-pino-fcpfm017-2026-10-19.json",
+        "entradas": 36,
+        "totalCentavos": 2038570
+      }
+    ]
+  },
+  "maioresDiferencas": [
+    {
+      "despesa": "11310",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 5153861,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 5153861
+    },
+    {
+      "despesa": "11310",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 4527169,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4527169
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 4462297,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4462297
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 3294461,
+      "lancadoCentavos": 7622,
+      "diferencaCentavos": 3286839
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1060480,
+      "lancadoCentavos": 3936122,
+      "diferencaCentavos": -2875642
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 2295018,
+      "diferencaCentavos": -2295018
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2165646,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2165646
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2024514,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2024514
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1651049,
+      "lancadoCentavos": 3668042,
+      "diferencaCentavos": -2016993
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1949601,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1949601
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1672677,
+      "diferencaCentavos": -1672677
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1624879,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1624879
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 848752,
+      "lancadoCentavos": 2455446,
+      "diferencaCentavos": -1606694
+    },
+    {
+      "despesa": "1485",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1574204,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1574204
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1554219,
+      "diferencaCentavos": -1554219
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1509684,
+      "lancadoCentavos": 4144,
+      "diferencaCentavos": 1505540
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1496411,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1496411
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1350200,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1350200
+    },
+    {
+      "despesa": "11144",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1310710,
+      "diferencaCentavos": -1310710
+    },
+    {
+      "despesa": "11306",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1263035,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1263035
+    },
+    {
+      "despesa": "11103",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1258506,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1258506
+    },
+    {
+      "despesa": "11135",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1246340,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1246340
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1114629,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1114629
+    },
+    {
+      "despesa": "11134",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1113165,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1113165
+    },
+    {
+      "despesa": "11663",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 951037,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 951037
+    }
+  ]
+}
+{
+  "resumo": {
+    "calculadoEm": "2026-11-26T00:14:52.981Z",
+    "meses": [
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+    ],
+    "mps": 1202,
+    "mpsComValor": 681,
+    "necessidadeCentavos": 91681193,
+    "lancadoHistoricoCentavos": 53308901,
+    "diferencaCentavos": 38372292,
+    "despesasComNecessidade": 299,
+    "mpsSemDespesa": [
+      {
+        "mp": "1014081",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1013981",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014079",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014078",
+        "totalCentavos": 25000
+      }
+    ],
+    "despesasForaPlano": [
+      {
+        "despesa": 1594,
+        "mps": [
+          "1002246"
+        ],
+        "totalCentavos": 37051
+      },
+      {
+        "despesa": 1596,
+        "mps": [
+          "1002169"
+        ],
+        "totalCentavos": 35892
+      },
+      {
+        "despesa": 1615,
+        "mps": [
+          "1002170"
+        ],
+        "totalCentavos": 25006
+      },
+      {
+        "despesa": 1612,
+        "mps": [
+          "1002756"
+        ],
+        "totalCentavos": 25743
+      },
+      {
+        "despesa": 1616,
+        "mps": [
+          "1002247"
+        ],
+        "totalCentavos": 25006
+      },
+      {
+        "despesa": 1617,
+        "mps": [
+          "1002245"
+        ],
+        "totalCentavos": 25005
+      },
+      {
+        "despesa": 1521,
+        "mps": [
+          "1001350"
+        ],
+        "totalCentavos": 237766
+      },
+      {
+        "despesa": 1618,
+        "mps": [
+          "1002168"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1619,
+        "mps": [
+          "1004041"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 11346,
+        "mps": [
+          "1006527"
+        ],
+        "totalCentavos": 356655
+      },
+      {
+        "despesa": 1517,
+        "mps": [
+          "1001634"
+        ],
+        "totalCentavos": 344912
+      },
+      {
+        "despesa": 1543,
+        "mps": [
+          "1002896"
+        ],
+        "totalCentavos": 191980
+      },
+      {
+        "despesa": 1546,
+        "mps": [
+          "1001373"
+        ],
+        "totalCentavos": 179004
+      },
+      {
+        "despesa": 1534,
+        "mps": [
+          "1016486"
+        ],
+        "totalCentavos": 278434
+      },
+      {
+        "despesa": 1570,
+        "mps": [
+          "1010814"
+        ],
+        "totalCentavos": 96790
+      },
+      {
+        "despesa": 1620,
+        "mps": [
+          "1002509"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1531,
+        "mps": [
+          "1016495"
+        ],
+        "totalCentavos": 289394
+      },
+      {
+        "despesa": 1553,
+        "mps": [
+          "1010816"
+        ],
+        "totalCentavos": 174020
+      },
+      {
+        "despesa": 11344,
+        "mps": [
+          "1006529"
+        ],
+        "totalCentavos": 172304
+      },
+      {
+        "despesa": 1555,
+        "mps": [
+          "1002831"
+        ],
+        "totalCentavos": 156406
+      },
+      {
+        "despesa": 1524,
+        "mps": [
+          "1006526"
+        ],
+        "totalCentavos": 143966
+      },
+      {
+        "despesa": 1558,
+        "mps": [
+          "1014232"
+        ],
+        "totalCentavos": 149564
+      },
+      {
+        "despesa": 1520,
+        "mps": [
+          "1001449"
+        ],
+        "totalCentavos": 145105
+      },
+      {
+        "despesa": 1559,
+        "mps": [
+          "1016487"
+        ],
+        "totalCentavos": 146748
+      },
+      {
+        "despesa": 1622,
+        "mps": [
+          "1002511"
+        ],
+        "totalCentavos": 25003
+      },
+      {
+        "despesa": 1563,
+        "mps": [
+          "1001462"
+        ],
+        "totalCentavos": 114704
+      },
+      {
+        "despesa": 1568,
+        "mps": [
+          "1016492"
+        ],
+        "totalCentavos": 98263
+      },
+      {
+        "despesa": 1566,
+        "mps": [
+          "1001287"
+        ],
+        "totalCentavos": 109630
+      },
+      {
+        "despesa": 1550,
+        "mps": [
+          "1001451"
+        ],
+        "totalCentavos": 84614
+      },
+      {
+        "despesa": 1571,
+        "mps": [
+          "1011139"
+        ],
+        "totalCentavos": 105836
+      },
+      {
+        "despesa": 1579,
+        "mps": [
+          "1011882"
+        ],
+        "totalCentavos": 70180
+      },
+      {
+        "despesa": 1552,
+        "mps": [
+          "1014576"
+        ],
+        "totalCentavos": 169456
+      },
+      {
+        "despesa": 1589,
+        "mps": [
+          "1015466"
+        ],
+        "totalCentavos": 41697
+      },
+      {
+        "despesa": 1614,
+        "mps": [
+          "1015346"
+        ],
+        "totalCentavos": 25034
+      },
+      {
+        "despesa": 1595,
+        "mps": [
+          "1015400"
+        ],
+        "totalCentavos": 36671
+      },
+      {
+        "despesa": 1561,
+        "mps": [
+          "1001500"
+        ],
+        "totalCentavos": 45428
+      },
+      {
+        "despesa": 11089,
+        "mps": [
+          "1012420",
+          "1012418",
+          "1012421",
+          "1012419"
+        ],
+        "totalCentavos": 244974
+      },
+      {
+        "despesa": 1523,
+        "mps": [
+          "5000157"
+        ],
+        "totalCentavos": 433954
+      },
+      {
+        "despesa": 1538,
+        "mps": [
+          "1015954",
+          "1015955",
+          "1015953",
+          "1015956"
+        ],
+        "totalCentavos": 242120
+      },
+      {
+        "despesa": 1576,
+        "mps": [
+          "1013061"
+        ],
+        "totalCentavos": 125274
+      },
+      {
+        "despesa": 1588,
+        "mps": [
+          "1016043"
+        ],
+        "totalCentavos": 44984
+      },
+      {
+        "despesa": 1591,
+        "mps": [
+          "1011447"
+        ],
+        "totalCentavos": 40246
+      },
+      {
+        "despesa": 1592,
+        "mps": [
+          "1015448"
+        ],
+        "totalCentavos": 39740
+      },
+      {
+        "despesa": 1605,
+        "mps": [
+          "1015124"
+        ],
+        "totalCentavos": 28026
+      },
+      {
+        "despesa": 1606,
+        "mps": [
+          "1015123"
+        ],
+        "totalCentavos": 28026
+      },
+      {
+        "despesa": 1582,
+        "mps": [
+          "1015249"
+        ],
+        "totalCentavos": 66520
+      },
+      {
+        "despesa": 1621,
+        "mps": [
+          "1002449"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1597,
+        "mps": [
+          "1015504"
+        ],
+        "totalCentavos": 35560
+      },
+      {
+        "despesa": 1599,
+        "mps": [
+          "1015505"
+        ],
+        "totalCentavos": 34240
+      },
+      {
+        "despesa": 11351,
+        "mps": [
+          "1005812"
+        ],
+        "totalCentavos": 76786
+      },
+      {
+        "despesa": 1600,
+        "mps": [
+          "1015507"
+        ],
+        "totalCentavos": 33308
+      },
+      {
+        "despesa": 1598,
+        "mps": [
+          "1015685"
+        ],
+        "totalCentavos": 34739
+      },
+      {
+        "despesa": 1535,
+        "mps": [
+          "1016981",
+          "1016983",
+          "1016980",
+          "1016982"
+        ],
+        "totalCentavos": 130400
+      },
+      {
+        "despesa": 1604,
+        "mps": [
+          "1014860"
+        ],
+        "totalCentavos": 28488
+      },
+      {
+        "despesa": 1528,
+        "mps": [
+          "1010031"
+        ],
+        "totalCentavos": 340036
+      },
+      {
+        "despesa": 1585,
+        "mps": [
+          "1013959"
+        ],
+        "totalCentavos": 61180
+      },
+      {
+        "despesa": 1601,
+        "mps": [
+          "1016227"
+        ],
+        "totalCentavos": 31355
+      },
+      {
+        "despesa": 1557,
+        "mps": [
+          "1001499"
+        ],
+        "totalCentavos": 27922
+      },
+      {
+        "despesa": 1578,
+        "mps": [
+          "1000607"
+        ],
+        "totalCentavos": 71665
+      },
+      {
+        "despesa": 1603,
+        "mps": [
+          "1013617"
+        ],
+        "totalCentavos": 29680
+      },
+      {
+        "despesa": 1586,
+        "mps": [
+          "1000610"
+        ],
+        "totalCentavos": 60258
+      },
+      {
+        "despesa": 1607,
+        "mps": [
+          "1011874"
+        ],
+        "totalCentavos": 27013
+      },
+      {
+        "despesa": 1577,
+        "mps": [
+          "1014198"
+        ],
+        "totalCentavos": 78164
+      },
+      {
+        "despesa": 1608,
+        "mps": [
+          "1015444"
+        ],
+        "totalCentavos": 26835
+      },
+      {
+        "despesa": 1580,
+        "mps": [
+          "1015562"
+        ],
+        "totalCentavos": 69853
+      },
+      {
+        "despesa": 1610,
+        "mps": [
+          "1015446"
+        ],
+        "totalCentavos": 25920
+      },
+      {
+        "despesa": 1611,
+        "mps": [
+          "1015878"
+        ],
+        "totalCentavos": 25920
+      },
+      {
+        "despesa": 1569,
+        "mps": [
+          "1009918"
+        ],
+        "totalCentavos": 111993
+      },
+      {
+        "despesa": 1593,
+        "mps": [
+          "1000991"
+        ],
+        "totalCentavos": 39518
+      },
+      {
+        "despesa": 1556,
+        "mps": [
+          "1011308"
+        ],
+        "totalCentavos": 154137
+      },
+      {
+        "despesa": 1554,
+        "mps": [
+          "1014203"
+        ],
+        "totalCentavos": 158693
+      },
+      {
+        "despesa": 1587,
+        "mps": [
+          "1014444"
+        ],
+        "totalCentavos": 53559
+      },
+      {
+        "despesa": 1575,
+        "mps": [
+          "1014515"
+        ],
+        "totalCentavos": 82357
+      },
+      {
+        "despesa": 1613,
+        "mps": [
+          "1014862"
+        ],
+        "totalCentavos": 25340
+      },
+      {
+        "despesa": 1609,
+        "mps": [
+          "1011208"
+        ],
+        "totalCentavos": 26666
+      },
+      {
+        "despesa": 1602,
+        "mps": [
+          "1000099"
+        ],
+        "totalCentavos": 30463
+      }
+    ],
+    "mpsSemPreco": [],
+    "competenciasDiferentes": 1085,
+    "lotes": [
+      {
+        "arquivo": "lote-pronto-fcpfm017-2026-10-15.json",
+        "entradas": 513,
+        "totalCentavos": 42767169
+      },
+      {
+        "arquivo": "lote-oito-fcpfm017-2026-10-16.json",
+        "entradas": 16,
+        "totalCentavos": 299338
+      },
+      {
+        "arquivo": "lote-42-fcpfm017-pronto-2026-10-16.json",
+        "entradas": 78,
+        "totalCentavos": 7545659
+      },
+      {
+        "arquivo": "lote-duas-duplicadas-fcpfm017-2026-10-19.json",
+        "entradas": 3,
+        "totalCentavos": 658165
+      },
+      {
+        "arquivo": "lote-embalagens-pino-fcpfm017-2026-10-19.json",
+        "entradas": 36,
+        "totalCentavos": 2038570
+      }
+    ]
+  },
+  "maioresDiferencas": [
+    {
+      "despesa": "11310",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 5153861,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 5153861
+    },
+    {
+      "despesa": "11310",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 4527169,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4527169
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 4462297,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4462297
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 3294461,
+      "lancadoCentavos": 7622,
+      "diferencaCentavos": 3286839
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1060480,
+      "lancadoCentavos": 3936122,
+      "diferencaCentavos": -2875642
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 2295018,
+      "diferencaCentavos": -2295018
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2165646,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2165646
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2024514,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2024514
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1651049,
+      "lancadoCentavos": 3668042,
+      "diferencaCentavos": -2016993
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1949601,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1949601
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1672677,
+      "diferencaCentavos": -1672677
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1624879,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1624879
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 848752,
+      "lancadoCentavos": 2455446,
+      "diferencaCentavos": -1606694
+    },
+    {
+      "despesa": "1485",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1574204,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1574204
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1554219,
+      "diferencaCentavos": -1554219
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1509684,
+      "lancadoCentavos": 4144,
+      "diferencaCentavos": 1505540
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1496411,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1496411
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1350200,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1350200
+    },
+    {
+      "despesa": "11144",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1310710,
+      "diferencaCentavos": -1310710
+    },
+    {
+      "despesa": "11306",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1263035,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1263035
+    },
+    {
+      "despesa": "11103",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1258506,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1258506
+    },
+    {
+      "despesa": "11135",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1246340,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1246340
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1114629,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1114629
+    },
+    {
+      "despesa": "11134",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1113165,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1113165
+    },
+    {
+      "despesa": "11663",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 951037,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 951037
+    }
+  ]
+}
+{
+  "resumo": {
+    "calculadoEm": "2026-11-26T00:22:45.198Z",
+    "meses": [
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+    ],
+    "mps": 1202,
+    "mpsComValor": 681,
+    "necessidadeCentavos": 91681193,
+    "lancadoHistoricoCentavos": 53308901,
+    "diferencaCentavos": 38372292,
+    "despesasComNecessidade": 299,
+    "mpsSemDespesa": [
+      {
+        "mp": "1014081",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1013981",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014079",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014078",
+        "totalCentavos": 25000
+      }
+    ],
+    "despesasForaPlano": [
+      {
+        "despesa": 1594,
+        "mps": [
+          "1002246"
+        ],
+        "totalCentavos": 37051
+      },
+      {
+        "despesa": 1596,
+        "mps": [
+          "1002169"
+        ],
+        "totalCentavos": 35892
+      },
+      {
+        "despesa": 1615,
+        "mps": [
+          "1002170"
+        ],
+        "totalCentavos": 25006
+      },
+      {
+        "despesa": 1612,
+        "mps": [
+          "1002756"
+        ],
+        "totalCentavos": 25743
+      },
+      {
+        "despesa": 1616,
+        "mps": [
+          "1002247"
+        ],
+        "totalCentavos": 25006
+      },
+      {
+        "despesa": 1617,
+        "mps": [
+          "1002245"
+        ],
+        "totalCentavos": 25005
+      },
+      {
+        "despesa": 1521,
+        "mps": [
+          "1001350"
+        ],
+        "totalCentavos": 237766
+      },
+      {
+        "despesa": 1618,
+        "mps": [
+          "1002168"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1619,
+        "mps": [
+          "1004041"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 11346,
+        "mps": [
+          "1006527"
+        ],
+        "totalCentavos": 356655
+      },
+      {
+        "despesa": 1517,
+        "mps": [
+          "1001634"
+        ],
+        "totalCentavos": 344912
+      },
+      {
+        "despesa": 1543,
+        "mps": [
+          "1002896"
+        ],
+        "totalCentavos": 191980
+      },
+      {
+        "despesa": 1546,
+        "mps": [
+          "1001373"
+        ],
+        "totalCentavos": 179004
+      },
+      {
+        "despesa": 1534,
+        "mps": [
+          "1016486"
+        ],
+        "totalCentavos": 278434
+      },
+      {
+        "despesa": 1570,
+        "mps": [
+          "1010814"
+        ],
+        "totalCentavos": 96790
+      },
+      {
+        "despesa": 1620,
+        "mps": [
+          "1002509"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1531,
+        "mps": [
+          "1016495"
+        ],
+        "totalCentavos": 289394
+      },
+      {
+        "despesa": 1553,
+        "mps": [
+          "1010816"
+        ],
+        "totalCentavos": 174020
+      },
+      {
+        "despesa": 11344,
+        "mps": [
+          "1006529"
+        ],
+        "totalCentavos": 172304
+      },
+      {
+        "despesa": 1555,
+        "mps": [
+          "1002831"
+        ],
+        "totalCentavos": 156406
+      },
+      {
+        "despesa": 1524,
+        "mps": [
+          "1006526"
+        ],
+        "totalCentavos": 143966
+      },
+      {
+        "despesa": 1558,
+        "mps": [
+          "1014232"
+        ],
+        "totalCentavos": 149564
+      },
+      {
+        "despesa": 1520,
+        "mps": [
+          "1001449"
+        ],
+        "totalCentavos": 145105
+      },
+      {
+        "despesa": 1559,
+        "mps": [
+          "1016487"
+        ],
+        "totalCentavos": 146748
+      },
+      {
+        "despesa": 1622,
+        "mps": [
+          "1002511"
+        ],
+        "totalCentavos": 25003
+      },
+      {
+        "despesa": 1563,
+        "mps": [
+          "1001462"
+        ],
+        "totalCentavos": 114704
+      },
+      {
+        "despesa": 1568,
+        "mps": [
+          "1016492"
+        ],
+        "totalCentavos": 98263
+      },
+      {
+        "despesa": 1566,
+        "mps": [
+          "1001287"
+        ],
+        "totalCentavos": 109630
+      },
+      {
+        "despesa": 1550,
+        "mps": [
+          "1001451"
+        ],
+        "totalCentavos": 84614
+      },
+      {
+        "despesa": 1571,
+        "mps": [
+          "1011139"
+        ],
+        "totalCentavos": 105836
+      },
+      {
+        "despesa": 1579,
+        "mps": [
+          "1011882"
+        ],
+        "totalCentavos": 70180
+      },
+      {
+        "despesa": 1552,
+        "mps": [
+          "1014576"
+        ],
+        "totalCentavos": 169456
+      },
+      {
+        "despesa": 1589,
+        "mps": [
+          "1015466"
+        ],
+        "totalCentavos": 41697
+      },
+      {
+        "despesa": 1614,
+        "mps": [
+          "1015346"
+        ],
+        "totalCentavos": 25034
+      },
+      {
+        "despesa": 1595,
+        "mps": [
+          "1015400"
+        ],
+        "totalCentavos": 36671
+      },
+      {
+        "despesa": 1561,
+        "mps": [
+          "1001500"
+        ],
+        "totalCentavos": 45428
+      },
+      {
+        "despesa": 11089,
+        "mps": [
+          "1012420",
+          "1012418",
+          "1012421",
+          "1012419"
+        ],
+        "totalCentavos": 244974
+      },
+      {
+        "despesa": 1523,
+        "mps": [
+          "5000157"
+        ],
+        "totalCentavos": 433954
+      },
+      {
+        "despesa": 1538,
+        "mps": [
+          "1015954",
+          "1015955",
+          "1015953",
+          "1015956"
+        ],
+        "totalCentavos": 242120
+      },
+      {
+        "despesa": 1576,
+        "mps": [
+          "1013061"
+        ],
+        "totalCentavos": 125274
+      },
+      {
+        "despesa": 1588,
+        "mps": [
+          "1016043"
+        ],
+        "totalCentavos": 44984
+      },
+      {
+        "despesa": 1591,
+        "mps": [
+          "1011447"
+        ],
+        "totalCentavos": 40246
+      },
+      {
+        "despesa": 1592,
+        "mps": [
+          "1015448"
+        ],
+        "totalCentavos": 39740
+      },
+      {
+        "despesa": 1605,
+        "mps": [
+          "1015124"
+        ],
+        "totalCentavos": 28026
+      },
+      {
+        "despesa": 1606,
+        "mps": [
+          "1015123"
+        ],
+        "totalCentavos": 28026
+      },
+      {
+        "despesa": 1582,
+        "mps": [
+          "1015249"
+        ],
+        "totalCentavos": 66520
+      },
+      {
+        "despesa": 1621,
+        "mps": [
+          "1002449"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1597,
+        "mps": [
+          "1015504"
+        ],
+        "totalCentavos": 35560
+      },
+      {
+        "despesa": 1599,
+        "mps": [
+          "1015505"
+        ],
+        "totalCentavos": 34240
+      },
+      {
+        "despesa": 11351,
+        "mps": [
+          "1005812"
+        ],
+        "totalCentavos": 76786
+      },
+      {
+        "despesa": 1600,
+        "mps": [
+          "1015507"
+        ],
+        "totalCentavos": 33308
+      },
+      {
+        "despesa": 1598,
+        "mps": [
+          "1015685"
+        ],
+        "totalCentavos": 34739
+      },
+      {
+        "despesa": 1535,
+        "mps": [
+          "1016981",
+          "1016983",
+          "1016980",
+          "1016982"
+        ],
+        "totalCentavos": 130400
+      },
+      {
+        "despesa": 1604,
+        "mps": [
+          "1014860"
+        ],
+        "totalCentavos": 28488
+      },
+      {
+        "despesa": 1528,
+        "mps": [
+          "1010031"
+        ],
+        "totalCentavos": 340036
+      },
+      {
+        "despesa": 1585,
+        "mps": [
+          "1013959"
+        ],
+        "totalCentavos": 61180
+      },
+      {
+        "despesa": 1601,
+        "mps": [
+          "1016227"
+        ],
+        "totalCentavos": 31355
+      },
+      {
+        "despesa": 1557,
+        "mps": [
+          "1001499"
+        ],
+        "totalCentavos": 27922
+      },
+      {
+        "despesa": 1578,
+        "mps": [
+          "1000607"
+        ],
+        "totalCentavos": 71665
+      },
+      {
+        "despesa": 1603,
+        "mps": [
+          "1013617"
+        ],
+        "totalCentavos": 29680
+      },
+      {
+        "despesa": 1586,
+        "mps": [
+          "1000610"
+        ],
+        "totalCentavos": 60258
+      },
+      {
+        "despesa": 1607,
+        "mps": [
+          "1011874"
+        ],
+        "totalCentavos": 27013
+      },
+      {
+        "despesa": 1577,
+        "mps": [
+          "1014198"
+        ],
+        "totalCentavos": 78164
+      },
+      {
+        "despesa": 1608,
+        "mps": [
+          "1015444"
+        ],
+        "totalCentavos": 26835
+      },
+      {
+        "despesa": 1580,
+        "mps": [
+          "1015562"
+        ],
+        "totalCentavos": 69853
+      },
+      {
+        "despesa": 1610,
+        "mps": [
+          "1015446"
+        ],
+        "totalCentavos": 25920
+      },
+      {
+        "despesa": 1611,
+        "mps": [
+          "1015878"
+        ],
+        "totalCentavos": 25920
+      },
+      {
+        "despesa": 1569,
+        "mps": [
+          "1009918"
+        ],
+        "totalCentavos": 111993
+      },
+      {
+        "despesa": 1593,
+        "mps": [
+          "1000991"
+        ],
+        "totalCentavos": 39518
+      },
+      {
+        "despesa": 1556,
+        "mps": [
+          "1011308"
+        ],
+        "totalCentavos": 154137
+      },
+      {
+        "despesa": 1554,
+        "mps": [
+          "1014203"
+        ],
+        "totalCentavos": 158693
+      },
+      {
+        "despesa": 1587,
+        "mps": [
+          "1014444"
+        ],
+        "totalCentavos": 53559
+      },
+      {
+        "despesa": 1575,
+        "mps": [
+          "1014515"
+        ],
+        "totalCentavos": 82357
+      },
+      {
+        "despesa": 1613,
+        "mps": [
+          "1014862"
+        ],
+        "totalCentavos": 25340
+      },
+      {
+        "despesa": 1609,
+        "mps": [
+          "1011208"
+        ],
+        "totalCentavos": 26666
+      },
+      {
+        "despesa": 1602,
+        "mps": [
+          "1000099"
+        ],
+        "totalCentavos": 30463
+      }
+    ],
+    "mpsSemPreco": [],
+    "competenciasDiferentes": 1085,
+    "lotes": [
+      {
+        "arquivo": "lote-pronto-fcpfm017-2026-10-15.json",
+        "entradas": 513,
+        "totalCentavos": 42767169
+      },
+      {
+        "arquivo": "lote-oito-fcpfm017-2026-10-16.json",
+        "entradas": 16,
+        "totalCentavos": 299338
+      },
+      {
+        "arquivo": "lote-42-fcpfm017-pronto-2026-10-16.json",
+        "entradas": 78,
+        "totalCentavos": 7545659
+      },
+      {
+        "arquivo": "lote-duas-duplicadas-fcpfm017-2026-10-19.json",
+        "entradas": 3,
+        "totalCentavos": 658165
+      },
+      {
+        "arquivo": "lote-embalagens-pino-fcpfm017-2026-10-19.json",
+        "entradas": 36,
+        "totalCentavos": 2038570
+      }
+    ]
+  },
+  "maioresDiferencas": [
+    {
+      "despesa": "11310",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 5153861,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 5153861
+    },
+    {
+      "despesa": "11310",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 4527169,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4527169
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 4462297,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4462297
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 3294461,
+      "lancadoCentavos": 7622,
+      "diferencaCentavos": 3286839
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1060480,
+      "lancadoCentavos": 3936122,
+      "diferencaCentavos": -2875642
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 2295018,
+      "diferencaCentavos": -2295018
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2165646,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2165646
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2024514,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2024514
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1651049,
+      "lancadoCentavos": 3668042,
+      "diferencaCentavos": -2016993
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1949601,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1949601
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1672677,
+      "diferencaCentavos": -1672677
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1624879,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1624879
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 848752,
+      "lancadoCentavos": 2455446,
+      "diferencaCentavos": -1606694
+    },
+    {
+      "despesa": "1485",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1574204,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1574204
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1554219,
+      "diferencaCentavos": -1554219
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1509684,
+      "lancadoCentavos": 4144,
+      "diferencaCentavos": 1505540
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1496411,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1496411
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1350200,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1350200
+    },
+    {
+      "despesa": "11144",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1310710,
+      "diferencaCentavos": -1310710
+    },
+    {
+      "despesa": "11306",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1263035,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1263035
+    },
+    {
+      "despesa": "11103",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1258506,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1258506
+    },
+    {
+      "despesa": "11135",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1246340,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1246340
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1114629,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1114629
+    },
+    {
+      "despesa": "11134",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1113165,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1113165
+    },
+    {
+      "despesa": "11663",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 951037,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 951037
+    }
+  ]
+}
+{
+  "resumo": {
+    "calculadoEm": "2026-11-26T00:31:04.931Z",
+    "meses": [
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+    ],
+    "mps": 1202,
+    "mpsComValor": 681,
+    "necessidadeCentavos": 91681193,
+    "lancadoHistoricoCentavos": 53308901,
+    "diferencaCentavos": 38372292,
+    "despesasComNecessidade": 299,
+    "mpsSemDespesa": [
+      {
+        "mp": "1014081",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1013981",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014079",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014078",
+        "totalCentavos": 25000
+      }
+    ],
+    "despesasForaPlano": [
+      {
+        "despesa": 1594,
+        "mps": [
+          "1002246"
+        ],
+        "totalCentavos": 37051
+      },
+      {
+        "despesa": 1596,
+        "mps": [
+          "1002169"
+        ],
+        "totalCentavos": 35892
+      },
+      {
+        "despesa": 1615,
+        "mps": [
+          "1002170"
+        ],
+        "totalCentavos": 25006
+      },
+      {
+        "despesa": 1612,
+        "mps": [
+          "1002756"
+        ],
+        "totalCentavos": 25743
+      },
+      {
+        "despesa": 1616,
+        "mps": [
+          "1002247"
+        ],
+        "totalCentavos": 25006
+      },
+      {
+        "despesa": 1617,
+        "mps": [
+          "1002245"
+        ],
+        "totalCentavos": 25005
+      },
+      {
+        "despesa": 1521,
+        "mps": [
+          "1001350"
+        ],
+        "totalCentavos": 237766
+      },
+      {
+        "despesa": 1618,
+        "mps": [
+          "1002168"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1619,
+        "mps": [
+          "1004041"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 11346,
+        "mps": [
+          "1006527"
+        ],
+        "totalCentavos": 356655
+      },
+      {
+        "despesa": 1517,
+        "mps": [
+          "1001634"
+        ],
+        "totalCentavos": 344912
+      },
+      {
+        "despesa": 1543,
+        "mps": [
+          "1002896"
+        ],
+        "totalCentavos": 191980
+      },
+      {
+        "despesa": 1546,
+        "mps": [
+          "1001373"
+        ],
+        "totalCentavos": 179004
+      },
+      {
+        "despesa": 1534,
+        "mps": [
+          "1016486"
+        ],
+        "totalCentavos": 278434
+      },
+      {
+        "despesa": 1570,
+        "mps": [
+          "1010814"
+        ],
+        "totalCentavos": 96790
+      },
+      {
+        "despesa": 1620,
+        "mps": [
+          "1002509"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1531,
+        "mps": [
+          "1016495"
+        ],
+        "totalCentavos": 289394
+      },
+      {
+        "despesa": 1553,
+        "mps": [
+          "1010816"
+        ],
+        "totalCentavos": 174020
+      },
+      {
+        "despesa": 11344,
+        "mps": [
+          "1006529"
+        ],
+        "totalCentavos": 172304
+      },
+      {
+        "despesa": 1555,
+        "mps": [
+          "1002831"
+        ],
+        "totalCentavos": 156406
+      },
+      {
+        "despesa": 1524,
+        "mps": [
+          "1006526"
+        ],
+        "totalCentavos": 143966
+      },
+      {
+        "despesa": 1558,
+        "mps": [
+          "1014232"
+        ],
+        "totalCentavos": 149564
+      },
+      {
+        "despesa": 1520,
+        "mps": [
+          "1001449"
+        ],
+        "totalCentavos": 145105
+      },
+      {
+        "despesa": 1559,
+        "mps": [
+          "1016487"
+        ],
+        "totalCentavos": 146748
+      },
+      {
+        "despesa": 1622,
+        "mps": [
+          "1002511"
+        ],
+        "totalCentavos": 25003
+      },
+      {
+        "despesa": 1563,
+        "mps": [
+          "1001462"
+        ],
+        "totalCentavos": 114704
+      },
+      {
+        "despesa": 1568,
+        "mps": [
+          "1016492"
+        ],
+        "totalCentavos": 98263
+      },
+      {
+        "despesa": 1566,
+        "mps": [
+          "1001287"
+        ],
+        "totalCentavos": 109630
+      },
+      {
+        "despesa": 1550,
+        "mps": [
+          "1001451"
+        ],
+        "totalCentavos": 84614
+      },
+      {
+        "despesa": 1571,
+        "mps": [
+          "1011139"
+        ],
+        "totalCentavos": 105836
+      },
+      {
+        "despesa": 1579,
+        "mps": [
+          "1011882"
+        ],
+        "totalCentavos": 70180
+      },
+      {
+        "despesa": 1552,
+        "mps": [
+          "1014576"
+        ],
+        "totalCentavos": 169456
+      },
+      {
+        "despesa": 1589,
+        "mps": [
+          "1015466"
+        ],
+        "totalCentavos": 41697
+      },
+      {
+        "despesa": 1614,
+        "mps": [
+          "1015346"
+        ],
+        "totalCentavos": 25034
+      },
+      {
+        "despesa": 1595,
+        "mps": [
+          "1015400"
+        ],
+        "totalCentavos": 36671
+      },
+      {
+        "despesa": 1561,
+        "mps": [
+          "1001500"
+        ],
+        "totalCentavos": 45428
+      },
+      {
+        "despesa": 11089,
+        "mps": [
+          "1012420",
+          "1012418",
+          "1012421",
+          "1012419"
+        ],
+        "totalCentavos": 244974
+      },
+      {
+        "despesa": 1523,
+        "mps": [
+          "5000157"
+        ],
+        "totalCentavos": 433954
+      },
+      {
+        "despesa": 1538,
+        "mps": [
+          "1015954",
+          "1015955",
+          "1015953",
+          "1015956"
+        ],
+        "totalCentavos": 242120
+      },
+      {
+        "despesa": 1576,
+        "mps": [
+          "1013061"
+        ],
+        "totalCentavos": 125274
+      },
+      {
+        "despesa": 1588,
+        "mps": [
+          "1016043"
+        ],
+        "totalCentavos": 44984
+      },
+      {
+        "despesa": 1591,
+        "mps": [
+          "1011447"
+        ],
+        "totalCentavos": 40246
+      },
+      {
+        "despesa": 1592,
+        "mps": [
+          "1015448"
+        ],
+        "totalCentavos": 39740
+      },
+      {
+        "despesa": 1605,
+        "mps": [
+          "1015124"
+        ],
+        "totalCentavos": 28026
+      },
+      {
+        "despesa": 1606,
+        "mps": [
+          "1015123"
+        ],
+        "totalCentavos": 28026
+      },
+      {
+        "despesa": 1582,
+        "mps": [
+          "1015249"
+        ],
+        "totalCentavos": 66520
+      },
+      {
+        "despesa": 1621,
+        "mps": [
+          "1002449"
+        ],
+        "totalCentavos": 25004
+      },
+      {
+        "despesa": 1597,
+        "mps": [
+          "1015504"
+        ],
+        "totalCentavos": 35560
+      },
+      {
+        "despesa": 1599,
+        "mps": [
+          "1015505"
+        ],
+        "totalCentavos": 34240
+      },
+      {
+        "despesa": 11351,
+        "mps": [
+          "1005812"
+        ],
+        "totalCentavos": 76786
+      },
+      {
+        "despesa": 1600,
+        "mps": [
+          "1015507"
+        ],
+        "totalCentavos": 33308
+      },
+      {
+        "despesa": 1598,
+        "mps": [
+          "1015685"
+        ],
+        "totalCentavos": 34739
+      },
+      {
+        "despesa": 1535,
+        "mps": [
+          "1016981",
+          "1016983",
+          "1016980",
+          "1016982"
+        ],
+        "totalCentavos": 130400
+      },
+      {
+        "despesa": 1604,
+        "mps": [
+          "1014860"
+        ],
+        "totalCentavos": 28488
+      },
+      {
+        "despesa": 1528,
+        "mps": [
+          "1010031"
+        ],
+        "totalCentavos": 340036
+      },
+      {
+        "despesa": 1585,
+        "mps": [
+          "1013959"
+        ],
+        "totalCentavos": 61180
+      },
+      {
+        "despesa": 1601,
+        "mps": [
+          "1016227"
+        ],
+        "totalCentavos": 31355
+      },
+      {
+        "despesa": 1557,
+        "mps": [
+          "1001499"
+        ],
+        "totalCentavos": 27922
+      },
+      {
+        "despesa": 1578,
+        "mps": [
+          "1000607"
+        ],
+        "totalCentavos": 71665
+      },
+      {
+        "despesa": 1603,
+        "mps": [
+          "1013617"
+        ],
+        "totalCentavos": 29680
+      },
+      {
+        "despesa": 1586,
+        "mps": [
+          "1000610"
+        ],
+        "totalCentavos": 60258
+      },
+      {
+        "despesa": 1607,
+        "mps": [
+          "1011874"
+        ],
+        "totalCentavos": 27013
+      },
+      {
+        "despesa": 1577,
+        "mps": [
+          "1014198"
+        ],
+        "totalCentavos": 78164
+      },
+      {
+        "despesa": 1608,
+        "mps": [
+          "1015444"
+        ],
+        "totalCentavos": 26835
+      },
+      {
+        "despesa": 1580,
+        "mps": [
+          "1015562"
+        ],
+        "totalCentavos": 69853
+      },
+      {
+        "despesa": 1610,
+        "mps": [
+          "1015446"
+        ],
+        "totalCentavos": 25920
+      },
+      {
+        "despesa": 1611,
+        "mps": [
+          "1015878"
+        ],
+        "totalCentavos": 25920
+      },
+      {
+        "despesa": 1569,
+        "mps": [
+          "1009918"
+        ],
+        "totalCentavos": 111993
+      },
+      {
+        "despesa": 1593,
+        "mps": [
+          "1000991"
+        ],
+        "totalCentavos": 39518
+      },
+      {
+        "despesa": 1556,
+        "mps": [
+          "1011308"
+        ],
+        "totalCentavos": 154137
+      },
+      {
+        "despesa": 1554,
+        "mps": [
+          "1014203"
+        ],
+        "totalCentavos": 158693
+      },
+      {
+        "despesa": 1587,
+        "mps": [
+          "1014444"
+        ],
+        "totalCentavos": 53559
+      },
+      {
+        "despesa": 1575,
+        "mps": [
+          "1014515"
+        ],
+        "totalCentavos": 82357
+      },
+      {
+        "despesa": 1613,
+        "mps": [
+          "1014862"
+        ],
+        "totalCentavos": 25340
+      },
+      {
+        "despesa": 1609,
+        "mps": [
+          "1011208"
+        ],
+        "totalCentavos": 26666
+      },
+      {
+        "despesa": 1602,
+        "mps": [
+          "1000099"
+        ],
+        "totalCentavos": 30463
+      }
+    ],
+    "mpsSemPreco": [],
+    "competenciasDiferentes": 1085,
+    "lotes": [
+      {
+        "arquivo": "lote-pronto-fcpfm017-2026-10-15.json",
+        "entradas": 513,
+        "totalCentavos": 42767169
+      },
+      {
+        "arquivo": "lote-oito-fcpfm017-2026-10-16.json",
+        "entradas": 16,
+        "totalCentavos": 299338
+      },
+      {
+        "arquivo": "lote-42-fcpfm017-pronto-2026-10-16.json",
+        "entradas": 78,
+        "totalCentavos": 7545659
+      },
+      {
+        "arquivo": "lote-duas-duplicadas-fcpfm017-2026-10-19.json",
+        "entradas": 3,
+        "totalCentavos": 658165
+      },
+      {
+        "arquivo": "lote-embalagens-pino-fcpfm017-2026-10-19.json",
+        "entradas": 36,
+        "totalCentavos": 2038570
+      }
+    ]
+  },
+  "maioresDiferencas": [
+    {
+      "despesa": "11310",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 5153861,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 5153861
+    },
+    {
+      "despesa": "11310",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 4527169,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4527169
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 4462297,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4462297
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 3294461,
+      "lancadoCentavos": 7622,
+      "diferencaCentavos": 3286839
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1060480,
+      "lancadoCentavos": 3936122,
+      "diferencaCentavos": -2875642
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 2295018,
+      "diferencaCentavos": -2295018
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2165646,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2165646
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2024514,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2024514
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1651049,
+      "lancadoCentavos": 3668042,
+      "diferencaCentavos": -2016993
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1949601,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1949601
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1672677,
+      "diferencaCentavos": -1672677
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1624879,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1624879
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 848752,
+      "lancadoCentavos": 2455446,
+      "diferencaCentavos": -1606694
+    },
+    {
+      "despesa": "1485",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1574204,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1574204
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1554219,
+      "diferencaCentavos": -1554219
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1509684,
+      "lancadoCentavos": 4144,
+      "diferencaCentavos": 1505540
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1496411,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1496411
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1350200,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1350200
+    },
+    {
+      "despesa": "11144",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1310710,
+      "diferencaCentavos": -1310710
+    },
+    {
+      "despesa": "11306",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1263035,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1263035
+    },
+    {
+      "despesa": "11103",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1258506,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1258506
+    },
+    {
+      "despesa": "11135",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1246340,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1246340
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1114629,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1114629
+    },
+    {
+      "despesa": "11134",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1113165,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1113165
+    },
+    {
+      "despesa": "11663",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 951037,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 951037
+    }
+  ]
+}
+{
+  "resumo": {
+    "calculadoEm": "2026-11-26T20:58:36.498Z",
+    "meses": [
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+    ],
+    "mps": 1197,
+    "mpsComValor": 716,
+    "necessidadeCentavos": 85837320,
+    "lancadoHistoricoCentavos": 53308901,
+    "diferencaCentavos": 32528419,
+    "despesasComNecessidade": 259,
+    "mpsSemDespesa": [
+      {
+        "mp": "1014081",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1013981",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014079",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014078",
+        "totalCentavos": 25000
+      },
+      {
+        "mp": "1003310",
+        "totalCentavos": 143941
+      }
+    ],
+    "despesasForaPlano": [
+      {
+        "despesa": 11346,
+        "mps": [
+          "1006527"
+        ],
+        "totalCentavos": 248439
+      },
+      {
+        "despesa": 11089,
+        "mps": [
+          "1012420",
+          "1012418",
+          "1012421",
+          "1012419"
+        ],
+        "totalCentavos": 244974
+      },
+      {
+        "despesa": 1553,
+        "mps": [
+          "1010816"
+        ],
+        "totalCentavos": 36820
+      },
+      {
+        "despesa": 11344,
+        "mps": [
+          "1006529"
+        ],
+        "totalCentavos": 35105
+      },
+      {
+        "despesa": 11351,
+        "mps": [
+          "1005812"
+        ],
+        "totalCentavos": 76786
+      },
+      {
+        "despesa": 1608,
+        "mps": [
+          "1015444"
+        ],
+        "totalCentavos": 26835
+      }
+    ],
+    "mpsSemPreco": [],
+    "competenciasDiferentes": 1024,
+    "lotes": [
+      {
+        "arquivo": "lote-pronto-fcpfm017-2026-10-15.json",
+        "entradas": 513,
+        "totalCentavos": 42767169
+      },
+      {
+        "arquivo": "lote-oito-fcpfm017-2026-10-16.json",
+        "entradas": 16,
+        "totalCentavos": 299338
+      },
+      {
+        "arquivo": "lote-42-fcpfm017-pronto-2026-10-16.json",
+        "entradas": 78,
+        "totalCentavos": 7545659
+      },
+      {
+        "arquivo": "lote-duas-duplicadas-fcpfm017-2026-10-19.json",
+        "entradas": 3,
+        "totalCentavos": 658165
+      },
+      {
+        "arquivo": "lote-embalagens-pino-fcpfm017-2026-10-19.json",
+        "entradas": 36,
+        "totalCentavos": 2038570
+      }
+    ]
+  },
+  "maioresDiferencas": [
+    {
+      "despesa": "11310",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 5153861,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 5153861
+    },
+    {
+      "despesa": "11310",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 4527169,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4527169
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 4462297,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4462297
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 3294461,
+      "lancadoCentavos": 7622,
+      "diferencaCentavos": 3286839
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1060480,
+      "lancadoCentavos": 3936122,
+      "diferencaCentavos": -2875642
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 2295018,
+      "diferencaCentavos": -2295018
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2165646,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2165646
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2024514,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2024514
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1949601,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1949601
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1672677,
+      "diferencaCentavos": -1672677
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1624879,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1624879
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 833624,
+      "lancadoCentavos": 2455446,
+      "diferencaCentavos": -1621822
+    },
+    {
+      "despesa": "1485",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1574183,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1574183
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1554219,
+      "diferencaCentavos": -1554219
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1509684,
+      "lancadoCentavos": 4144,
+      "diferencaCentavos": 1505540
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1496411,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1496411
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1350200,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1350200
+    },
+    {
+      "despesa": "11144",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1310710,
+      "diferencaCentavos": -1310710
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 2360182,
+      "lancadoCentavos": 3668042,
+      "diferencaCentavos": -1307860
+    },
+    {
+      "despesa": "11103",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1267136,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1267136
+    },
+    {
+      "despesa": "11135",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1265997,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1265997
+    },
+    {
+      "despesa": "11306",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1263035,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1263035
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1114629,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1114629
+    },
+    {
+      "despesa": "11134",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1112125,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1112125
+    },
+    {
+      "despesa": "11663",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 951037,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 951037
+    }
+  ]
+}
+{
+  "resumo": {
+    "calculadoEm": "2026-11-27T10:49:41.493Z",
+    "meses": [
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+    ],
+    "mps": 1196,
+    "mpsComValor": 716,
+    "necessidadeCentavos": 85788464,
+    "lancadoHistoricoCentavos": 53308901,
+    "diferencaCentavos": 32479563,
+    "despesasComNecessidade": 258,
+    "mpsSemDespesa": [
+      {
+        "mp": "1014081",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1013981",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014079",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014078",
+        "totalCentavos": 25000
+      },
+      {
+        "mp": "1003310",
+        "totalCentavos": 143941
+      }
+    ],
+    "despesasForaPlano": [
+      {
+        "despesa": 11346,
+        "mps": [
+          "1006527"
+        ],
+        "totalCentavos": 248439
+      },
+      {
+        "despesa": 11089,
+        "mps": [
+          "1012420",
+          "1012418",
+          "1012421",
+          "1012419"
+        ],
+        "totalCentavos": 244974
+      },
+      {
+        "despesa": 1553,
+        "mps": [
+          "1010816"
+        ],
+        "totalCentavos": 36820
+      },
+      {
+        "despesa": 11344,
+        "mps": [
+          "1006529"
+        ],
+        "totalCentavos": 35105
+      },
+      {
+        "despesa": 11351,
+        "mps": [
+          "1005812"
+        ],
+        "totalCentavos": 76786
+      },
+      {
+        "despesa": 1608,
+        "mps": [
+          "1015444"
+        ],
+        "totalCentavos": 26835
+      }
+    ],
+    "mpsSemPreco": [],
+    "competenciasDiferentes": 1023,
+    "lotes": [
+      {
+        "arquivo": "lote-pronto-fcpfm017-2026-10-15.json",
+        "entradas": 513,
+        "totalCentavos": 42767169
+      },
+      {
+        "arquivo": "lote-oito-fcpfm017-2026-10-16.json",
+        "entradas": 16,
+        "totalCentavos": 299338
+      },
+      {
+        "arquivo": "lote-42-fcpfm017-pronto-2026-10-16.json",
+        "entradas": 78,
+        "totalCentavos": 7545659
+      },
+      {
+        "arquivo": "lote-duas-duplicadas-fcpfm017-2026-10-19.json",
+        "entradas": 3,
+        "totalCentavos": 658165
+      },
+      {
+        "arquivo": "lote-embalagens-pino-fcpfm017-2026-10-19.json",
+        "entradas": 36,
+        "totalCentavos": 2038570
+      }
+    ]
+  },
+  "maioresDiferencas": [
+    {
+      "despesa": "11310",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 5153861,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 5153861
+    },
+    {
+      "despesa": "11310",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 4527169,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4527169
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 4462297,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4462297
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 3294461,
+      "lancadoCentavos": 7622,
+      "diferencaCentavos": 3286839
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1060480,
+      "lancadoCentavos": 3936122,
+      "diferencaCentavos": -2875642
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 2295018,
+      "diferencaCentavos": -2295018
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2165646,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2165646
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2024514,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2024514
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1949601,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1949601
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1672677,
+      "diferencaCentavos": -1672677
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1624879,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1624879
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 833624,
+      "lancadoCentavos": 2455446,
+      "diferencaCentavos": -1621822
+    },
+    {
+      "despesa": "1485",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1574183,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1574183
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1554219,
+      "diferencaCentavos": -1554219
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1509684,
+      "lancadoCentavos": 4144,
+      "diferencaCentavos": 1505540
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1496411,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1496411
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1350200,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1350200
+    },
+    {
+      "despesa": "11144",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1310710,
+      "diferencaCentavos": -1310710
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 2360182,
+      "lancadoCentavos": 3668042,
+      "diferencaCentavos": -1307860
+    },
+    {
+      "despesa": "11103",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1267136,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1267136
+    },
+    {
+      "despesa": "11135",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1265997,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1265997
+    },
+    {
+      "despesa": "11306",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1263035,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1263035
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1114629,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1114629
+    },
+    {
+      "despesa": "11134",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1112125,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1112125
+    },
+    {
+      "despesa": "11663",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 951037,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 951037
+    }
+  ]
+}
+{
+  "resumo": {
+    "calculadoEm": "2026-11-27T10:54:04.940Z",
+    "meses": [
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+    ],
+    "mps": 1197,
+    "mpsComValor": 715,
+    "necessidadeCentavos": 88543012,
+    "lancadoHistoricoCentavos": 53308901,
+    "diferencaCentavos": 35234111,
+    "despesasComNecessidade": 256,
+    "mpsSemDespesa": [
+      {
+        "mp": "1014081",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1013981",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014079",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014078",
+        "totalCentavos": 25000
+      },
+      {
+        "mp": "1003310",
+        "totalCentavos": 143941
+      }
+    ],
+    "despesasForaPlano": [
+      {
+        "despesa": 11346,
+        "mps": [
+          "1006527"
+        ],
+        "totalCentavos": 299806
+      },
+      {
+        "despesa": 11348,
+        "mps": [
+          "1000474"
+        ],
+        "totalCentavos": 730283
+      },
+      {
+        "despesa": 11089,
+        "mps": [
+          "1012420",
+          "1012418",
+          "1012421",
+          "1012419"
+        ],
+        "totalCentavos": 244974
+      },
+      {
+        "despesa": 1553,
+        "mps": [
+          "1010816"
+        ],
+        "totalCentavos": 36820
+      },
+      {
+        "despesa": 11344,
+        "mps": [
+          "1006529"
+        ],
+        "totalCentavos": 35105
+      },
+      {
+        "despesa": 11351,
+        "mps": [
+          "1005812"
+        ],
+        "totalCentavos": 76786
+      },
+      {
+        "despesa": 1608,
+        "mps": [
+          "1015444"
+        ],
+        "totalCentavos": 26835
+      }
+    ],
+    "mpsSemPreco": [
+      {
+        "mp": "1016365",
+        "descricao": "ARCO MF 2000 AA412",
+        "artigo": "ARCO",
+        "preco": 0,
+        "origemPreco": "SEM_PRECO",
+        "necessidade": 378,
+        "valorFuturo": 0,
+        "valorComprado": 0,
+        "valorOrcamento": 0,
+        "porPeriodo": {
+          "MA": {
+            "comprado": 0,
+            "futuro": 0
+          },
+          "PX": {
+            "comprado": 0,
+            "futuro": 0
+          },
+          "UL": {
+            "comprado": 0,
+            "futuro": 0
+          },
+          "QT": {
+            "comprado": 0,
+            "futuro": 0
+          },
+          "QU": {
+            "comprado": 0,
+            "futuro": 0
+          }
+        }
+      }
+    ],
+    "competenciasDiferentes": 1027,
+    "lotes": [
+      {
+        "arquivo": "lote-pronto-fcpfm017-2026-10-15.json",
+        "entradas": 513,
+        "totalCentavos": 42767169
+      },
+      {
+        "arquivo": "lote-oito-fcpfm017-2026-10-16.json",
+        "entradas": 16,
+        "totalCentavos": 299338
+      },
+      {
+        "arquivo": "lote-42-fcpfm017-pronto-2026-10-16.json",
+        "entradas": 78,
+        "totalCentavos": 7545659
+      },
+      {
+        "arquivo": "lote-duas-duplicadas-fcpfm017-2026-10-19.json",
+        "entradas": 3,
+        "totalCentavos": 658165
+      },
+      {
+        "arquivo": "lote-embalagens-pino-fcpfm017-2026-10-19.json",
+        "entradas": 36,
+        "totalCentavos": 2038570
+      }
+    ]
+  },
+  "maioresDiferencas": [
+    {
+      "despesa": "11310",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 5244279,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 5244279
+    },
+    {
+      "despesa": "11310",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 4594982,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4594982
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 4462297,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4462297
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 3294461,
+      "lancadoCentavos": 7622,
+      "diferencaCentavos": 3286839
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1060480,
+      "lancadoCentavos": 3936122,
+      "diferencaCentavos": -2875642
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 2295018,
+      "diferencaCentavos": -2295018
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2165646,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2165646
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2024514,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2024514
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1949601,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1949601
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1672677,
+      "diferencaCentavos": -1672677
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1624879,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1624879
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 833624,
+      "lancadoCentavos": 2455446,
+      "diferencaCentavos": -1621822
+    },
+    {
+      "despesa": "1485",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1574183,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1574183
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1554219,
+      "diferencaCentavos": -1554219
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1509684,
+      "lancadoCentavos": 4144,
+      "diferencaCentavos": 1505540
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1496411,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1496411
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1350200,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1350200
+    },
+    {
+      "despesa": "11144",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1310710,
+      "diferencaCentavos": -1310710
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 2360182,
+      "lancadoCentavos": 3668042,
+      "diferencaCentavos": -1307860
+    },
+    {
+      "despesa": "11103",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1267136,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1267136
+    },
+    {
+      "despesa": "11135",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1265997,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1265997
+    },
+    {
+      "despesa": "11306",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1263035,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1263035
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1114629,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1114629
+    },
+    {
+      "despesa": "11134",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1112125,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1112125
+    },
+    {
+      "despesa": "11663",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 951037,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 951037
+    }
+  ]
+}
+{
+  "resumo": {
+    "calculadoEm": "2026-11-27T11:05:52.822Z",
+    "meses": [
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+    ],
+    "mps": 1197,
+    "mpsComValor": 715,
+    "necessidadeCentavos": 88543012,
+    "lancadoHistoricoCentavos": 53308901,
+    "diferencaCentavos": 35234111,
+    "despesasComNecessidade": 256,
+    "mpsSemDespesa": [
+      {
+        "mp": "1014081",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1013981",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014079",
+        "totalCentavos": 25001
+      },
+      {
+        "mp": "1014078",
+        "totalCentavos": 25000
+      },
+      {
+        "mp": "1003310",
+        "totalCentavos": 143941
+      }
+    ],
+    "despesasForaPlano": [
+      {
+        "despesa": 11346,
+        "mps": [
+          "1006527"
+        ],
+        "totalCentavos": 299806
+      },
+      {
+        "despesa": 11348,
+        "mps": [
+          "1000474"
+        ],
+        "totalCentavos": 730283
+      },
+      {
+        "despesa": 11089,
+        "mps": [
+          "1012420",
+          "1012418",
+          "1012421",
+          "1012419"
+        ],
+        "totalCentavos": 244974
+      },
+      {
+        "despesa": 1553,
+        "mps": [
+          "1010816"
+        ],
+        "totalCentavos": 36820
+      },
+      {
+        "despesa": 11344,
+        "mps": [
+          "1006529"
+        ],
+        "totalCentavos": 35105
+      },
+      {
+        "despesa": 11351,
+        "mps": [
+          "1005812"
+        ],
+        "totalCentavos": 76786
+      },
+      {
+        "despesa": 1608,
+        "mps": [
+          "1015444"
+        ],
+        "totalCentavos": 26835
+      }
+    ],
+    "mpsSemPreco": [
+      {
+        "mp": "1016365",
+        "descricao": "ARCO MF 2000 AA412",
+        "artigo": "ARCO",
+        "preco": 0,
+        "origemPreco": "SEM_PRECO",
+        "necessidade": 378,
+        "valorFuturo": 0,
+        "valorComprado": 0,
+        "valorOrcamento": 0,
+        "porPeriodo": {
+          "MA": {
+            "comprado": 0,
+            "futuro": 0
+          },
+          "PX": {
+            "comprado": 0,
+            "futuro": 0
+          },
+          "UL": {
+            "comprado": 0,
+            "futuro": 0
+          },
+          "QT": {
+            "comprado": 0,
+            "futuro": 0
+          },
+          "QU": {
+            "comprado": 0,
+            "futuro": 0
+          }
+        }
+      }
+    ],
+    "competenciasDiferentes": 1027,
+    "lotes": [
+      {
+        "arquivo": "lote-pronto-fcpfm017-2026-10-15.json",
+        "entradas": 513,
+        "totalCentavos": 42767169
+      },
+      {
+        "arquivo": "lote-oito-fcpfm017-2026-10-16.json",
+        "entradas": 16,
+        "totalCentavos": 299338
+      },
+      {
+        "arquivo": "lote-42-fcpfm017-pronto-2026-10-16.json",
+        "entradas": 78,
+        "totalCentavos": 7545659
+      },
+      {
+        "arquivo": "lote-duas-duplicadas-fcpfm017-2026-10-19.json",
+        "entradas": 3,
+        "totalCentavos": 658165
+      },
+      {
+        "arquivo": "lote-embalagens-pino-fcpfm017-2026-10-19.json",
+        "entradas": 36,
+        "totalCentavos": 2038570
+      }
+    ]
+  },
+  "maioresDiferencas": [
+    {
+      "despesa": "11310",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 5244279,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 5244279
+    },
+    {
+      "despesa": "11310",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 4594982,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4594982
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 4462297,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4462297
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 3294461,
+      "lancadoCentavos": 7622,
+      "diferencaCentavos": 3286839
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1060480,
+      "lancadoCentavos": 3936122,
+      "diferencaCentavos": -2875642
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 2295018,
+      "diferencaCentavos": -2295018
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2165646,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2165646
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2024514,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2024514
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1949601,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1949601
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1672677,
+      "diferencaCentavos": -1672677
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1624879,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1624879
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 833624,
+      "lancadoCentavos": 2455446,
+      "diferencaCentavos": -1621822
+    },
+    {
+      "despesa": "1485",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1574183,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1574183
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1554219,
+      "diferencaCentavos": -1554219
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1509684,
+      "lancadoCentavos": 4144,
+      "diferencaCentavos": 1505540
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1496411,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1496411
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1350200,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1350200
+    },
+    {
+      "despesa": "11144",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1310710,
+      "diferencaCentavos": -1310710
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 2360182,
+      "lancadoCentavos": 3668042,
+      "diferencaCentavos": -1307860
+    },
+    {
+      "despesa": "11103",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1267136,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1267136
+    },
+    {
+      "despesa": "11135",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1265997,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1265997
+    },
+    {
+      "despesa": "11306",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1263035,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1263035
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1114629,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1114629
+    },
+    {
+      "despesa": "11134",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1112125,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1112125
+    },
+    {
+      "despesa": "11663",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 951037,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 951037
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+[17:55:32] AVISO: começando o roteiro da noite (etapa 5).
+[17:55:33] preparo: node scripts/preparar-valores-fcpfm017.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json
+[17:58:37] preparo: saída 0
+[17:58:37] conferencia: node scripts/conferir-orcamento-necessidade-atual.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\conferencia.json
+[17:58:37] conferencia: saída 0
+[17:58:37] montar_lote_017: node scripts/montar-lote-fcpfm017.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\conferencia.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25
+[17:58:38] montar_lote_017: saída 0
+[17:59:05] tela FCPFM017 aberta
+[17:59:15] fcpfm017: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\lote-fcpfm017-2026-11-26.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\resultado-fcpfm017.jsonl --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\noite_20261125\fcpfm017
+[18:00:07] fcpfm017: saída 1
+[18:00:07] FCPFM017 parou (tentativa 1); retomando: ror(f"Valor digitado não confere em {ano}/{despesa}/{mes}: {lido!r} != {esperado!r}")
+RuntimeError: Valor digitado não confere em 2026/1538/12: '' != '1.038,56'
+[18:00:12] fcpfm017: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\lote-fcpfm017-2026-11-26.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\resultado-fcpfm017.jsonl --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\noite_20261125\fcpfm017
+[18:01:01] fcpfm017: saída 1
+[18:01:01] FCPFM017 parou (tentativa 2); retomando: r
+    raise RuntimeError(f"Captura ou resolução inesperada: {getattr(img, 'size', None)}; {metodo}")
+RuntimeError: Captura ou resolução inesperada: None; falhou
+[18:01:06] fcpfm017: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\lote-fcpfm017-2026-11-26.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\resultado-fcpfm017.jsonl --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\noite_20261125\fcpfm017
+[18:01:06] fcpfm017: saída 1
+[18:01:06] AVISO: FCPFM017 parou: _lote_fcpfm017.py", line 311, in <module>
+    executar(parser.parse_args())
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 231, in executar
+    raise RuntimeError("TOTVS fechado")
+RuntimeError: TOTVS fechado
+Resultado: {'VERIFICADO': 68}
+[18:01:07] AVISO: roteiro terminou COM FALHA em FCPFM017 ⚠️
+{
+ "CMPFM045 tarde": {
+  "CONFIRMADO": 2,
+  "JA_CORRETO": 2,
+  "PULADO": 12,
+  "DIVERGENTE": 1
+ },
+ "FCPFM043": {
+  "CONFIRMADO": 143
+ },
+ "FCPFM017": {
+  "VERIFICADO": 68
+ },
+ "CMPFM045 noite": {}
+}

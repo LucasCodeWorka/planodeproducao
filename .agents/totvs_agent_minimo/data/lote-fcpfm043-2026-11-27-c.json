@@ -1,0 +1,36 @@
+{
+  "fonte": "despesas criadas em 27/11 (FCPFM003 1641-1642, códigos lidos na tela)",
+  "plano": 500,
+  "centroCusto": 506,
+  "pai": 26081,
+  "despesas": 2,
+  "valorCentavos": 0,
+  "semFiltro": [],
+  "jaVinculadas": [],
+  "itens": [
+    {
+      "codigo": 1641,
+      "descricao": "FIO HELANSTAR 100% POLIAMIDA C/300G MALBEC U",
+      "mps": [
+        "1017106"
+      ],
+      "filtro": {
+        "texto": "300G MALBEC",
+        "resultados": 1
+      },
+      "totalCentavos": 0
+    },
+    {
+      "codigo": 1642,
+      "descricao": "TAG LUXE UNICA U",
+      "mps": [
+        "1005984"
+      ],
+      "filtro": {
+        "texto": "LUXE UNICA U",
+        "resultados": 1
+      },
+      "totalCentavos": 0
+    }
+  ]
+}

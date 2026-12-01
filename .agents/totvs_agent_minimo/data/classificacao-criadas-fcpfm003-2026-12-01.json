@@ -1,0 +1,85 @@
+{
+  "fonte": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\lote-criacao-fcpfm003-2026-12-01.json",
+  "itens": [
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1643,
+      "mp": "1015339",
+      "futuroCentavos": 90233,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. TATTO 13MM CALLAS U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1644,
+      "mp": "1001501",
+      "futuroCentavos": 63940,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. PAJAU 12 MM CHOCOLATE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1645,
+      "mp": "1015335",
+      "futuroCentavos": 32020,
+      "compradoCentavos": 0,
+      "descricao": "ABOTOADOR 60MM X 04 REGULAGEM - 2752483 TRUFA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1646,
+      "mp": "1004043",
+      "futuroCentavos": 29975,
+      "compradoCentavos": 0,
+      "descricao": "REGULADOR APR 016 POM  18 MM PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1647,
+      "mp": "1005831",
+      "futuroCentavos": 29811,
+      "compradoCentavos": 0,
+      "descricao": "MANTA ALGODAO D26MC 3MM ESTLIEBE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1648,
+      "mp": "1002376",
+      "futuroCentavos": 29707,
+      "compradoCentavos": 0,
+      "descricao": "ARGOLA DE 18MM APA 005 PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1649,
+      "mp": "1012182",
+      "futuroCentavos": 28850,
+      "compradoCentavos": 0,
+      "descricao": "ABOTOADOR 100MM X 05 REGULAGEM - 8758485 PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1650,
+      "mp": "1004558",
+      "futuroCentavos": 27230,
+      "compradoCentavos": 0,
+      "descricao": "MANTA CACHARREL D26MC 3MM 60% POLIURETAN NUDE(ESSENCE) U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1651,
+      "mp": "1017012",
+      "futuroCentavos": 27138,
+      "compradoCentavos": 0,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G MALBEC U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1652,
+      "mp": "1002510",
+      "futuroCentavos": 25010,
+      "compradoCentavos": 0,
+      "descricao": "GANCHO APG 005 10MM PRETO U"
+    }
+  ]
+}

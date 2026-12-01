@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Factory, ChevronLeft, ChevronRight, ChevronDown, LogOut, Settings, TrendingDown, CheckSquare, SlidersHorizontal, CalendarClock, Gauge, Boxes, PackagePlus, BarChart3, WalletCards, GitCompareArrows, AlertTriangle, MinusCircle, CalendarRange, LineChart, Shuffle, Search } from 'lucide-react';
+import { Factory, ChevronLeft, ChevronRight, ChevronDown, LogOut, Settings, TrendingDown, CheckSquare, SlidersHorizontal, CalendarClock, Gauge, Boxes, PackagePlus, BarChart3, WalletCards, ListChecks, GitCompareArrows, AlertTriangle, MinusCircle, CalendarRange, LineChart, Shuffle, Search } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import { clearToken } from '../lib/auth';
 
@@ -254,6 +254,10 @@ export default function Sidebar({ onCollapse }: SidebarProps) {
             <button onClick={() => router.push('/orcamento-mp')} className={`${navItemBase} ${pathname === '/orcamento-mp' ? navActive : navInactive}`}>
               <WalletCards size={20} className="shrink-0" />
               {!collapsed && <span>Orcamento MP</span>}
+            </button>
+            <button onClick={() => router.push('/orcamento-totvs')} className={`${navItemBase} ${pathname === '/orcamento-totvs' ? navActive : navInactive}`}>
+              <ListChecks size={20} className="shrink-0" />
+              {!collapsed && <span>Orçamento no TOTVS</span>}
             </button>
           </div>
         </div>

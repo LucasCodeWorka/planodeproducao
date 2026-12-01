@@ -33,7 +33,11 @@ function distribuir(valores, alvo) {
 }
 
 const grupos = new Map();
-for (const linha of atual.linhas.filter((item) => item.valorFuturo > 0)) {
+// Critério (PCP, 27/11/2026): o FCPFM017 bate com o painel em "Orçamento + comprado", mês a
+// mês: futuro (necessidade + folga) + comprado com entrada prevista no mês. Compra com entrada
+// depois do horizonte (fora_horizonte) não cai em nenhum mês da janela.
+const mesDoPainel = (linha, p) => linha.porPeriodo[p].futuro + linha.porPeriodo[p].comprado;
+for (const linha of atual.linhas.filter((item) => periodos.some((p) => mesDoPainel(item, p) > 0))) {
   const id = linha.despesa ? String(linha.despesa) : `MP_${linha.mp}`;
   if (!grupos.has(id)) grupos.set(id, []);
   grupos.get(id).push(linha);
@@ -43,10 +47,10 @@ const propostas = [...grupos].map(([id, linhas]) => ({
   despesa: id.startsWith('MP_') ? null : Number(id),
   mps: linhas.map((linha) => linha.mp),
   noPlano: linhas.every((linha) => linha.noPlano500Cc506),
-  totalBruto: linhas.reduce((s, linha) => s + linha.valorFuturo, 0),
-  mesesBrutos: periodos.map((p) => linhas.reduce((s, linha) => s + linha.porPeriodo[p].futuro, 0)),
+  totalBruto: linhas.reduce((s, linha) => s + periodos.reduce((t, p) => t + mesDoPainel(linha, p), 0), 0),
+  mesesBrutos: periodos.map((p) => linhas.reduce((s, linha) => s + mesDoPainel(linha, p), 0)),
 }));
-const totais = distribuir(propostas.map((p) => p.totalBruto), centavos(atual.resumo.valorFuturo));
+const totais = distribuir(propostas.map((p) => p.totalBruto), centavos(propostas.reduce((s, p) => s + p.totalBruto, 0)));
 const esperado = new Map();
 propostas.forEach((proposta, i) => {
   proposta.totalCentavos = totais[i];

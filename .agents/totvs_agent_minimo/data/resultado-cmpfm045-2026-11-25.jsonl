@@ -1,0 +1,19 @@
+{"pedido": "19608", "produto": "1016669", "despesaAtual": "106", "despesaNova": "11641", "status": "INICIADO", "momento": "2026-11-25T15:02:17.249561"}
+{"pedido": "19608", "produto": "1016669", "despesaAtual": "106", "despesaNova": "11641", "status": "CONFIRMADO", "antes": "shots\\cmpfm045_20261125\\150212_19608_1016669_antes.png", "depois": "shots\\cmpfm045_20261125\\150223_19608_1016669_depois.png", "momento": "2026-11-25T15:02:25.271530"}
+{"pedido": "19608", "produto": "1016670", "despesaAtual": "106", "despesaNova": "11641", "status": "JA_CORRETO", "antes": "shots\\cmpfm045_20261125\\150236_19608_1016670_antes.png"}
+{"pedido": "19608", "produto": "1016691", "despesaAtual": "106", "despesaNova": "11641", "status": "JA_CORRETO", "antes": "shots\\cmpfm045_20261125\\150251_19608_1016691_antes.png"}
+{"pedido": "19509", "produto": "1014432", "status": "PULADO", "motivo": "cor 1885 não encontrada na grade"}
+{"pedido": "19509", "produto": "1015449", "status": "PULADO", "motivo": "cor 1901 não encontrada na grade"}
+{"pedido": "19509", "produto": "1014431", "status": "PULADO", "motivo": "cor 2379 não encontrada na grade"}
+{"pedido": "19509", "produto": "1014656", "status": "PULADO", "motivo": "cor 2380 não encontrada na grade"}
+{"pedido": "19509", "produto": "1014199", "despesaAtual": "107", "despesaNova": "11031", "status": "INICIADO", "momento": "2026-11-25T18:08:48.851331"}
+{"pedido": "19509", "produto": "1014199", "despesaAtual": "107", "despesaNova": "11031", "status": "CONFIRMADO", "antes": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\shots\\noite_20261125\\cmpfm045_tarde\\180844_19509_1014199_antes.png", "depois": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\shots\\noite_20261125\\cmpfm045_tarde\\180855_19509_1014199_depois.png", "momento": "2026-11-25T18:08:56.947210"}
+{"pedido": "19509", "produto": "1015401", "despesaAtual": "107", "despesaNova": "11364", "status": "DIVERGENTE", "lido": "11031", "antes": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\shots\\noite_20261125\\cmpfm045_tarde\\180910_19509_1015401_antes.png"}
+{"pedido": "19509", "produto": "1015577", "status": "PULADO", "motivo": "cabeçalho do CMPFM045 não confere"}
+{"pedido": "19509", "produto": "1014472", "status": "PULADO", "motivo": "grupo 0337 não visível"}
+{"pedido": "19509", "produto": "1014492", "status": "PULADO", "motivo": "cor 2380 não encontrada na grade"}
+{"pedido": "19509", "produto": "1014362", "status": "PULADO", "motivo": "cor 1885 não encontrada na grade"}
+{"pedido": "19509", "produto": "1014652", "status": "PULADO", "motivo": "cor 1885 não encontrada na grade"}
+{"pedido": "19509", "produto": "1016041", "status": "PULADO", "motivo": "cor 1901 não encontrada na grade"}
+{"pedido": "19509", "produto": "1016042", "status": "PULADO", "motivo": "cor 1903 não encontrada na grade"}
+{"pedido": "19509", "produto": "1014650", "status": "PULADO", "motivo": "cor 2379 não encontrada na grade"}

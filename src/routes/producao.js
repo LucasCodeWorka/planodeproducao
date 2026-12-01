@@ -1624,6 +1624,34 @@ router.get("/consumo-mp-lotes", async (req, res) => {
   }
 });
 
+router.get("/orcamento-mp-rotina", async (req, res) => {
+  try {
+    const pool = req.app.get("pool");
+    const solicitado = Number(req.query.limite);
+    const limite = Number.isFinite(solicitado) && solicitado > 0
+      ? Math.min(52, Math.max(1, Math.trunc(solicitado))) : 12;
+    const resultado = await pool.query(`
+      SELECT id, executado_em, status, pasta, resumo, erro
+      FROM public.app_orcamento_rotina ORDER BY id DESC LIMIT $1
+    `, [limite]);
+    const historico = resultado.rows;
+    let itens = [];
+    try {
+      const ultima = await pool.query(`
+        SELECT itens FROM public.app_orcamento_rotina
+        WHERE status = 'OK' ORDER BY id DESC LIMIT 1
+      `);
+      itens = Array.isArray(ultima.rows[0]?.itens) ? ultima.rows[0].itens : [];
+    } catch (error) {
+      if (error.code !== "42703") throw error;
+    }
+    return res.json({ success: true, historico, ultima: historico.find((h) => h.status === "OK") || null, itens });
+  } catch (error) {
+    if (error.code === "42P01") return res.json({ success: true, historico: [], itens: [] });
+    return res.status(500).json({ success: false, error: "Erro ao consultar rotina do orçamento MP", details: error.message });
+  }
+});
+
 router.get("/orcamento-mp-cache", async (req, res) => {
   try {
     const pool = req.app.get("pool");

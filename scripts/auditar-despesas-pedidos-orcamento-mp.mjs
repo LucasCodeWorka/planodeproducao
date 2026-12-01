@@ -10,7 +10,8 @@ import 'dotenv/config';
 import fs from 'node:fs';
 import pg from 'pg';
 
-const [arqPreparo, arqCriacao] = process.argv.slice(2);
+const [arqPreparo, segundoArgumento] = process.argv.slice(2);
+const arqCriacao = segundoArgumento?.startsWith('--') ? null : segundoArgumento;
 if (!arqPreparo) throw new Error('Uso: node scripts/auditar-despesas-pedidos-orcamento-mp.mjs PREPARO.json [LOTE_CRIACAO.json]');
 const preparo = JSON.parse(fs.readFileSync(arqPreparo, 'utf8'));
 const criacao = arqCriacao ? JSON.parse(fs.readFileSync(arqCriacao, 'utf8')) : { itens: [] };

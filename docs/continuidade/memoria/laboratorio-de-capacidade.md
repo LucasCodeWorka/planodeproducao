@@ -1,0 +1,62 @@
+---
+name: laboratorio-de-capacidade
+description: Investigação capacidade x plano com o PCP — aba /laboratorio-capacidade e registro em docs/analise-capacidade/conclusoes.md
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 5c31d147-41aa-4f89-9c6f-2c708c4a58d1
+  modified: 2026-11-18T13:29:48.123Z
+---
+
+Desde 17/11/2026 há uma investigação conjunta com o PCP sobre "bate volume, falha o período".
+Aba própria `/laboratorio-capacidade` (grupo "Investigação" no menu), rota
+`/api/analise-capacidade/*`, e o registro das conclusões em
+`docs/analise-capacidade/conclusoes.md` — no git, porque o disco do Render é efêmero e o banco
+pede aprovação ([[disco-do-render-e-efemero]], [[sem-escrita-no-banco-sem-aprovacao]]).
+
+Desde 17/11 o PCP conduz por perguntas, uma por vez: responder só o que foi perguntado, curto,
+e registrar cada resposta na seção "Perguntas e respostas" do conclusoes.md. Não propor
+simulação nem próximos passos antes de ele pedir. P1: 16 grupos ativos. P2: 8 fazem sutiã como principal. P3: 6 calcinha (+OBJETIVO dividida). P4: anatomic só LIDERANÇA (23% dela). P5: noite ALEGRIA e FUTURO. P6: config atual 6 calcinha/7 sutiã/2 noite/1 anatomic; equivalentes 5,9/5,4/1,0/0,2 e 3,2 em fora da matriz. P7: desalinhada (sutiã 89% da média). P8: ideal nivelado 6,6 calcinha/7,5 sutiã/1,4 noite/0,2 anatomic = 15,7.
+REGRA DO PCP: grupo não para, fábrica é fixa — nunca dimensionar grupos mês a mês (pico/média);
+a decisão é o que cada grupo costura e o que se antecipa. P9: 16 fixos dão 192 grupos-mês contra
+151 do plano; o 1º trimestre dimensiona (15,2); abr–jun sobra ~6 grupos. P10: execução ideal 2027 por custo mínimo
+(scripts/analise_capacidade_execucao_ideal.py → docs/analise-capacidade/execucao-ideal-2027.json,
+foto exibida na aba abaixo da matriz do histórico)
+OBJETIVO FINAL: 3 tabelas — finalizado real · setup imaginário que atende o plano · setup real
+pelo relacionamento → "falta X grupo de sutiã luxe, sobra Y calcinha". Eixo = MIX do ERP
+(classificação 29: SO/CA/SC/BO × BÁSICO/FASHION/LUXE/ANATOMIC/NOITE), não família. P11: o "fora da
+matriz" era luxe/fashion de linha antiga; plano abr–dez/27 não tem edição limitada → só jan–mar é
+comparável. Rota /api/analise-capacidade/por-mix.
+PCP mandou dimensionar só com os SKUs de fato no plano emitido + tempo de cada um (sem EL/Move).
+P12 (tabelas 2 e 3 na aba, rota /setup-mix, minutos, grupo médio 3.154 min/dia): faltam sutiã
+fashion 0,6, calcinha luxe 0,4, body luxe 0,3, sutiã básico 0,3; sobra calcinha básico 0,5.
+REGRAS DO PCP: anatomic é perfil próprio (SO+CA anatomic), grupo LIDERANÇA; cada grupo conta
+INTEIRO no perfil principal (o resto é sobra, não vocação). P13: sutiã falta 0,8 (básico −0,7),
+calcinha fecha, anatomic sobra 0,45, noite −0,3, body −0,4.
+P14: P13 errou o anatomic — o mix do ERP etiqueta errado (103802, 703015 = SO BÁSICO; 701308 = CA
+FASHION, mas são da LIDERANÇA). Perfil tem que vir do RELACIONAMENTO ref→grupo A, não do mix.
+LIDERANÇA pelo relacionamento: 75% no ano (só plano emitido), picos jan/set >100%.
+O PCP pensa em PEÇAS e em "quantos grupos iguais a este o mês pede" — não em grupo médio/minuto
+nem em mix do ERP. Tabelas por mix e execução ideal antiga saíram da tela. P15: tabela "Execução
+ideal 2027" = matriz grupo × mês com peças do plano (rota /plano-por-grupo); 1º tri pede 17 grupos.
+DEPOIS o PCP redefiniu: "Execução ideal" = esquecer os grupos de hoje e montar a fábrica do zero,
+realista (ritmos provados, grupos fixos e inteiros). P17 na tela (rota /setup-ideal, propostas em
+BLOCOS_SETUP): sutiã básico 5, calcinha 6, anatomic 1, diferenciado flexível 4 = 16; 1º tri deve.
+PADRÃO: o plano do laboratório é SEMPRE o do gráfico da Visão Geral 2 com Liebe Move, montado em
+planoVisaoGeral.ts (lançado ERP + Move; ou simulado + Move + EL projetada). Bateu os 12 meses de
+2027 em 17/11. O PCP não quer depender de link nem de passo manual.
+18/11 — UNIFICADO (P23): cadastro/mix aposentados, vale a LISTA referência→grupo. Capacidade
+única em /api/capacidade/capacidade-mensal (nível×sazonalidade×dias, fatia por grupo) usada
+pelo gráfico, distribuição, ocupação por grupo e aba. Aba "Capacidade x Plano" = laboratório +
+distribuição (6 capítulos); /distribuicao-sugerida redireciona. Liebe Move vai para a LIDERANÇA
+(mix anatomic), via extra_grupo. Backup: tag backup-antes-unificacao-lista-2026-11-18.: plano atendido, 1º tri atrasa ~21 mil pç para abril; livre 32
+grupos-mês (LIDERANÇA, FUTURO, ALEGRIA). Rascunho a validar.
+
+**Why:** o usuário quer construir o modelo por etapas, discutindo cada premissa; pediu para
+"ir salvando nossas conclusões". Ele ainda discorda de parte do raciocínio.
+
+**How to apply:** toda conclusão nova vai para o conclusoes.md com data e separação
+fato/hipótese/pendente; não avançar etapa sem ele validar. Princípio acordado: capacidade é fato
+(demonstrado, sem olhar o plano), plano é necessidade, o gap é decisão explícita; unidade é
+minuto padrão. A tela de ocupação por grupo da Visão Geral deriva a capacidade das famílias do
+plano — é o vício que a investigação quer corrigir. Ver [[capacidade-em-pecas-vem-do-medido]].

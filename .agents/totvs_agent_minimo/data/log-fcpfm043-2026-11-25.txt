@@ -1,0 +1,190 @@
+[1/71] código 11663, filtro {'texto': '65 BRANC', 'resultados': 1}
+CONFIRMADO 11663
+[2/71] código 11306, filtro {'texto': '65 CALLA', 'resultados': 1}
+CONFIRMADO 11306
+[3/71] código 11035, filtro {'texto': '4516 PRETO U', 'resultados': 1}
+CONFIRMADO 11035
+[4/71] código 11158, filtro {'texto': 'IONAL ROSE U', 'resultados': 1}
+CONFIRMADO 11158
+[5/71] código 11292, filtro {'texto': '00MT PRETO U', 'resultados': 1}
+CONFIRMADO 11292
+[6/71] código 11102, filtro {'texto': '004 PRETO 50', 'resultados': 1}
+CONFIRMADO 11102
+[7/71] código 11293, filtro {'texto': 'MT CHOCOLATE', 'resultados': 1}
+CONFIRMADO 11293
+[8/71] código 11371, filtro {'texto': 'NTR CALLAS U', 'resultados': 1}
+CONFIRMADO 11371
+[9/71] código 11336, filtro {'texto': '8483 PRETO U', 'resultados': 1}
+CONFIRMADO 11336
+[10/71] código 11322, filtro {'texto': 'TA CHOCOLATE', 'resultados': 1}
+CONFIRMADO 11322
+[11/71] código 11704, filtro {'texto': 'TAM 42 CHOCO', 'resultados': 1}
+CONFIRMADO 11704
+[12/71] código 11040, filtro {'texto': '14MM BRANCO', 'resultados': 1}
+CONFIRMADO 11040
+[13/71] código 11312, filtro {'texto': '1011 PRETO U', 'resultados': 1}
+CONFIRMADO 11312
+[14/71] código 11337, filtro {'texto': '483 CHOCOLAT', 'resultados': 1}
+CONFIRMADO 11337
+[15/71] código 11101, filtro {'texto': '7004 NUDE 50', 'resultados': 1}
+CONFIRMADO 11101
+[16/71] código 11289, filtro {'texto': '100MT NUDE U', 'resultados': 1}
+CONFIRMADO 11289
+[17/71] código 11355, filtro {'texto': '48 NUDE U', 'resultados': 1}
+CONFIRMADO 11355
+[18/71] código 11667, filtro {'texto': 'DA CHOCOLATE', 'resultados': 1}
+CONFIRMADO 11667
+[19/71] código 11043, filtro {'texto': '17MM NUDE U', 'resultados': 1}
+CONFIRMADO 11043
+[20/71] código 11118, filtro {'texto': 'ADO BRANCO U', 'resultados': 1}
+CONFIRMADO 11118
+[21/71] código 11330, filtro {'texto': '8352 PRETO U', 'resultados': 1}
+CONFIRMADO 11330
+[22/71] código 11349, filtro {'texto': '42 CHOCOLATE', 'resultados': 1}
+CONFIRMADO 11349
+[23/71] código 11088, filtro {'texto': 'RANCO 40', 'resultados': 1}
+CONFIRMADO 11088
+[24/71] código 11283, filtro {'texto': '46 CHOCO', 'resultados': 1}
+CONFIRMADO 11283
+[25/71] código 11543, filtro {'texto': '13MM TRUFA U', 'resultados': 1}
+CONFIRMADO 11543
+[26/71] código 11677, filtro {'texto': 'ELAST OLIVE', 'resultados': 1}
+CONFIRMADO 11677
+[27/71] código 11356, filtro {'texto': '4 MM SUEDE U', 'resultados': 1}
+CONFIRMADO 11356
+[28/71] código 11350, filtro {'texto': '44 CHOCOLATE', 'resultados': 1}
+CONFIRMADO 11350
+[29/71] código 11060, filtro {'texto': '172 CHOCOLAT', 'resultados': 1}
+CONFIRMADO 11060
+[30/71] código 11002, filtro {'texto': '25MM CHOCOLA', 'resultados': 1}
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 170, in <module>
+    registro = executar(item, modelo)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 103, in executar
+    popup_x, popup_y = _posicao_fcpfl020(hwnd)
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\main.py", line 164, in _posicao_fcpfl020
+    raise RuntimeError("botao fechar da janela FCPFL020 nao localizado")
+RuntimeError: botao fechar da janela FCPFL020 nao localizado
+exit=1
+[1/42] código 11002, filtro {'texto': '25MM CHOCOLA', 'resultados': 1}
+CONFIRMADO 11002
+[2/42] código 11686, filtro {'texto': '82 VANILLA U', 'resultados': 1}
+CONFIRMADO 11686
+[3/42] código 11090, filtro {'texto': 'ALLAS 48', 'resultados': 1}
+CONFIRMADO 11090
+[4/42] código 11111, filtro {'texto': 'I 10MM CALLA', 'resultados': 1}
+CONFIRMADO 11111
+[5/42] código 11115, filtro {'texto': 'CHOCOLATE 50', 'resultados': 1}
+CONFIRMADO 11115
+[6/42] código 11333, filtro {'texto': '8482 PRETO U', 'resultados': 1}
+CONFIRMADO 11333
+[7/42] código 11072, filtro {'texto': '4 RED VELVET', 'resultados': 1}
+CONFIRMADO 11072
+[8/42] código 11331, filtro {'texto': '52 CHOCOLATE', 'resultados': 1}
+CONFIRMADO 11331
+[9/42] código 11033, filtro {'texto': 'I 5MM CHOCOL', 'resultados': 1}
+CONFIRMADO 11033
+[10/42] código 11263, filtro {'texto': '50 NUDE U', 'resultados': 1}
+CONFIRMADO 11263
+[11/42] código 11125, filtro {'texto': '11 CALLAS 46', 'resultados': 1}
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 179, in <module>
+    registro = executar(item, modelo)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 130, in executar
+    raise RuntimeError(f"Busca divergente: alvo={codigo}, encontrados={encontrados}, filtro={filtro}, imagem={caminho_busca}")
+RuntimeError: Busca divergente: alvo=11125, encontrados=[89, 109, 111, 112], filtro={'texto': '11 CALLAS 46', 'resultados': 1}, imagem=shots\lote_fcpfm043_20261125\123103_11125_busca.png
+exit=1
+[1/32] código 11125, filtro {'texto': '11 CALLAS 46', 'resultados': 1}
+CONFIRMADO 11125
+[2/32] código 11334, filtro {'texto': '8483 SUEDE U', 'resultados': 1}
+CONFIRMADO 11334
+[3/32] código 11001, filtro {'texto': '25MM BRANCO', 'resultados': 1}
+CONFIRMADO 11001
+[4/32] código 11030, filtro {'texto': '5MM CALLAS U', 'resultados': 1}
+CONFIRMADO 11030
+[5/32] código 11684, filtro {'texto': '8482 SUEDE U', 'resultados': 1}
+CONFIRMADO 11684
+[6/32] código 11311, filtro {'texto': '11 CONHAQUE', 'resultados': 1}
+CONFIRMADO 11311
+[7/32] código 11126, filtro {'texto': '011 PRETO 48', 'resultados': 1}
+CONFIRMADO 11126
+[8/32] código 11029, filtro {'texto': 'I 5MM NUDE U', 'resultados': 1}
+CONFIRMADO 11029
+[9/32] código 11205, filtro {'texto': 'MIDI NUDE U', 'resultados': 1}
+CONFIRMADO 11205
+[10/32] código 11304, filtro {'texto': '3  5MM CHOCO', 'resultados': 1}
+CONFIRMADO 11304
+[11/32] código 11360, filtro {'texto': 'O 7MM NUDE U', 'resultados': 1}
+CONFIRMADO 11360
+[12/32] código 11123, filtro {'texto': 'A AZUL AURA', 'resultados': 1}
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 188, in <module>
+    registro = executar(item, modelo)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 127, in executar
+    raise RuntimeError("Filtro retornou alerta antes da seleção")
+RuntimeError: Filtro retornou alerta antes da seleção
+exit=1
+[1/21] código 11123, filtro {'texto': 'A AZUL AURA', 'resultados': 1}
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 188, in <module>
+    registro = executar(item, modelo)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 127, in executar
+    raise RuntimeError("Filtro retornou alerta antes da seleção")
+RuntimeError: Filtro retornou alerta antes da seleção
+exit=1
+[1/20] código 11335, filtro {'texto': '58483 NUDE U', 'resultados': 1}
+CONFIRMADO 11335
+[2/20] código 11354, filtro {'texto': '46 PRETO', 'resultados': 1}
+CONFIRMADO 11354
+[3/20] código 11163, filtro {'texto': '27068 NUDE U', 'resultados': 1}
+CONFIRMADO 11163
+[4/20] código 11083, filtro {'texto': '019 PRETO 44', 'resultados': 1}
+CONFIRMADO 11083
+[5/20] código 11021, filtro {'texto': 'N 30MM CRU U', 'resultados': 1}
+CONFIRMADO 11021
+[6/20] código 11169, filtro {'texto': '070 BRANCO U', 'resultados': 1}
+CONFIRMADO 11169
+[7/20] código 11175, filtro {'texto': '20041 NUDE U', 'resultados': 1}
+CONFIRMADO 11175
+[8/20] código 11020, filtro {'texto': '168 BRANCO U', 'resultados': 1}
+CONFIRMADO 11020
+[9/20] código 11127, filtro {'texto': '27168 NUDE U', 'resultados': 1}
+CONFIRMADO 11127
+[10/20] código 11176, filtro {'texto': '20041 NAVY U', 'resultados': 1}
+CONFIRMADO 11176
+[11/20] código 11164, filtro {'texto': '27068 NAVY U', 'resultados': 1}
+CONFIRMADO 11164
+[12/20] código 11271, filtro {'texto': 'NHAS UNICA C', 'resultados': 1}
+CONFIRMADO 11271
+[13/20] código 11048, filtro {'texto': 'XT PRETO 48', 'resultados': 1}
+CONFIRMADO 11048
+[14/20] código 11049, filtro {'texto': 'XT CHOCOLATE', 'resultados': 1}
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 188, in <module>
+    registro = executar(item, modelo)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 127, in executar
+    raise RuntimeError("Filtro retornou alerta antes da seleção")
+RuntimeError: Filtro retornou alerta antes da seleção
+exit=1
+[1/7] código 11049, filtro {'texto': 'XT CHOCOLATE', 'resultados': 1}
+CONFIRMADO 11049
+[2/7] código 11323, filtro {'texto': 'POLIAMIDA 26', 'resultados': 2}
+CONFIRMADO 11323
+[3/7] código 11282, filtro {'texto': '44 CHOCO', 'resultados': 2}
+CONFIRMADO 11282
+[4/7] código 11094, filtro {'texto': 'CHOCOLATE 48', 'resultados': 4}
+CONFIRMADO 11094
+[5/7] código 11070, filtro {'texto': 'IES DE 2', 'resultados': 4}
+CONFIRMADO 11070
+[6/7] código 11093, filtro {'texto': 'PRETO 44', 'resultados': 5}
+CONFIRMADO 11093
+[7/7] código 11052, filtro {'texto': 'INHA MISTA 2', 'resultados': 5}
+CONFIRMADO 11052
+Concluídos nesta execução: 7
+exit=0

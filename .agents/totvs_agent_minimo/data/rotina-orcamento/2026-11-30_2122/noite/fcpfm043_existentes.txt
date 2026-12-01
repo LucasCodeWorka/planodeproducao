@@ -1,0 +1,11 @@
+[1/5] código 11186, filtro {'texto': 'TO 13MM PRET', 'resultados': 1}
+CONFIRMADO 11186
+[2/5] código 11699, filtro {'texto': '2045 TRUFA U', 'resultados': 1}
+CONFIRMADO 11699
+[3/5] código 11262, filtro {'texto': '15MM CHOCOLA', 'resultados': 1}
+NAO_ENCONTRADO 11262
+[4/5] código 11288, filtro {'texto': '00MT SUEDE U', 'resultados': 1}
+CONFIRMADO 11288
+[5/5] código 11352, filtro {'texto': '6 ESTLIEBE U', 'resultados': 3}
+CONFIRMADO 11352
+Concluídos nesta execução: 5

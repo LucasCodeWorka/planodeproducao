@@ -1,0 +1,21 @@
+{
+  "fonte": ".agents/totvs_agent_minimo/data/lote-criacao-fcpfm003-2026-11-27-c.json",
+  "itens": [
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1641,
+      "mp": "1017106",
+      "futuroCentavos": 59760,
+      "compradoCentavos": 0,
+      "descricao": "FIO HELANSTAR 100% POLIAMIDA C/300G MALBEC U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1642,
+      "mp": "1005984",
+      "futuroCentavos": 35348,
+      "compradoCentavos": 0,
+      "descricao": "TAG LUXE UNICA U"
+    }
+  ]
+}

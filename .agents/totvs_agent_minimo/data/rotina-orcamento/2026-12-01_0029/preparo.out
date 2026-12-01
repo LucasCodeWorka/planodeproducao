@@ -1,0 +1,74 @@
+[matrizCache] Tabela app_cache pronta
+Lotes NAO virados no ERP (MA do ERP = 2026-11, do app = 2026-12): simulando a virada.
+Lotes fora do padrao de rotulo: 36441 MA 2026-10 OUTUBRO MA PERMANENTE
+Buscando matriz atual no banco...
+Matriz: 3203 SKUs, 2078 com plano.
+Calculando consumo atual de MP...
+[consumo-mp/analise] Queries paralelas concluídas em 91.0s
+Consumo: 1166 MPs.
+Consultando custo TOTVS em lotes de 500...
+[TOTVS] Buscando custos para lote 1 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 2 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 3 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 4 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 5 de 5 - MPs: 166
+[TOTVS] Custos processados: 1166 MPs com custo
+{
+  "resumo": {
+    "criadoEm": "2026-12-01T03:31:41.299Z",
+    "periodos": {
+      "MA": "2026-12",
+      "PX": "2027-01",
+      "UL": "2027-02",
+      "QT": "2027-03",
+      "QU": "2027-04"
+    },
+    "referenciaCompras": "2026-12-01",
+    "virada": {
+      "simulada": true,
+      "deslocamento": 1,
+      "mesMaErp": "2026-11",
+      "mesMaApp": "2026-12",
+      "votos": {
+        "2026-11": 29,
+        "2026-10": 1
+      },
+      "foraDoPadrao": [
+        {
+          "lote": "36441",
+          "rotulo": "MA",
+          "descricao": "2026-10 OUTUBRO MA PERMANENTE",
+          "mes": "2026-10"
+        }
+      ]
+    },
+    "skus": 3203,
+    "mps": 1166,
+    "mpsComValor": 719,
+    "valorFuturo": 1176120.6,
+    "valorComprado": 1539016.35,
+    "semDespesa": 0,
+    "comDespesaForaPlano": 11,
+    "semPrecoComNecessidade": 1
+  },
+  "arquivo": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\rotina-orcamento\\2026-12-01_0029\\preparo.json"
+}
+SEM_DESPESA []
+FORA_PLANO_TOP_30 [
+  { mp: '1015339', despesa: 1643, valor: 902.33 },
+  { mp: '1001501', despesa: 1644, valor: 639.4 },
+  { mp: '1015335', despesa: 1645, valor: 320.2 },
+  { mp: '1002550', despesa: 11262, valor: 318.69 },
+  { mp: '1004043', despesa: 1646, valor: 299.75 },
+  { mp: '1005831', despesa: 1647, valor: 298.11 },
+  { mp: '1002376', despesa: 1648, valor: 297.07 },
+  { mp: '1012182', despesa: 1649, valor: 288.5 },
+  { mp: '1004558', despesa: 1650, valor: 272.3 },
+  { mp: '1017012', despesa: 1651, valor: 271.38 },
+  { mp: '1002510', despesa: 1652, valor: 250.1 }
+]
+
+(node:25592) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ce_lu/OneDrive/Documentos/Nova%20pasta%20(4)/planodeproducao/frontend/app/lib/orcamentoMp.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

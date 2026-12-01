@@ -1,0 +1,41 @@
+[21:12:20] AVISO: começando o roteiro da noite (etapa 5).
+[21:12:21] preparo: node scripts/preparar-valores-fcpfm017.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json
+[21:14:53] preparo: saída 0
+[21:14:53] conferencia: node scripts/conferir-orcamento-necessidade-atual.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\conferencia.json
+[21:14:53] conferencia: saída 0
+[21:14:53] montar_lote_017: node scripts/montar-lote-fcpfm017.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\conferencia.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25 --vinculadas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\resultado-fcpfm043-2026-11-25.jsonl,C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\resultado-fcpfm043.jsonl
+[21:14:53] montar_lote_017: saída 0
+[21:15:16] tela FCPFM017 aberta
+[21:15:26] fcpfm017: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\lote-fcpfm017-2026-11-26.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\resultado-fcpfm017.jsonl --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\noite_20261125\fcpfm017
+[21:16:16] fcpfm017: saída 1
+[21:16:16] FCPFM017 parou (tentativa 1); retomando: , line 95, in consultar
+    raise RuntimeError(f"Consulta nao carregou ano={ano}, despesa={despesa}")
+RuntimeError: Consulta nao carregou ano=2026, despesa=1523
+[21:16:21] fcpfm017: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\lote-fcpfm017-2026-11-26.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\resultado-fcpfm017.jsonl --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\noite_20261125\fcpfm017
+[21:17:11] fcpfm017: saída 1
+[21:17:11] FCPFM017 parou (tentativa 2); retomando: , line 95, in consultar
+    raise RuntimeError(f"Consulta nao carregou ano={ano}, despesa={despesa}")
+RuntimeError: Consulta nao carregou ano=2026, despesa=1523
+[21:17:16] fcpfm017: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\lote-fcpfm017-2026-11-26.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\resultado-fcpfm017.jsonl --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\noite_20261125\fcpfm017
+[21:18:05] fcpfm017: saída 1
+[21:18:06] AVISO: FCPFM017 parou: ^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 95, in consultar
+    raise RuntimeError(f"Consulta nao carregou ano={ano}, despesa={despesa}")
+RuntimeError: Consulta nao carregou ano=2026, despesa=1523
+Resultado: {'VERIFICADO': 1}
+[21:18:07] AVISO: roteiro terminou COM FALHA em FCPFM017 ⚠️
+{
+ "CMPFM045 tarde": {
+  "CONFIRMADO": 2,
+  "JA_CORRETO": 2,
+  "PULADO": 12,
+  "DIVERGENTE": 1
+ },
+ "FCPFM043": {
+  "CONFIRMADO": 143
+ },
+ "FCPFM017": {
+  "VERIFICADO": 1
+ },
+ "CMPFM045 noite": {}
+}

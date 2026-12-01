@@ -99,6 +99,17 @@ function classifyCompraPeriodo(dtDisponivel, now = new Date()) {
   return null;
 }
 
+// `referencia` (AAAA-MM-DD) troca o "hoje" da classificacao das compras por periodo. O
+// orcamento de MP passa o 1o dia do MA do plano: no ultimo dia do mes o MA ja e o mes
+// seguinte, e as compras precisam andar junto com o plano (30/11/2026). Sem referencia,
+// nada muda para as telas.
+function dataReferencia(valor) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(valor || '').trim());
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
 function getCompraDeadlines(now = new Date()) {
   const mesAtual = startOfMonth(now);
   return {
@@ -271,7 +282,10 @@ router.post("/analise", async (req, res) => {
     const maxDepth = Math.max(1, Math.min(Number(req.body?.max_depth || process.env.CONSUMO_MP_MAX_DEPTH || 6), 12));
     const diasConsumo = Math.max(1, Math.min(Number(req.body?.dias_consumo || req.query.dias_consumo || 30), 365));
     const diasCobertura = Math.max(0, Math.min(Number(req.body?.dias_cobertura || req.query.dias_cobertura || 5), 365));
-    const cacheKey = buildCacheKey(planos, { usarMultinivel, maxDepth, diasConsumo, diasCobertura });
+    const referencia = dataReferencia(req.body?.referencia);
+    const agora = () => (referencia ? new Date(referencia) : new Date());
+    const cacheKey = buildCacheKey(planos, { usarMultinivel, maxDepth, diasConsumo, diasCobertura,
+      ...(referencia ? { referencia: String(req.body.referencia) } : {}) });
     const noCache = req.query.no_cache === "true";
 
     if (!noCache) {
@@ -481,7 +495,7 @@ router.post("/analise", async (req, res) => {
     if (!idsMp.length) return res.json({ success: true, total: 0, data: [] });
 
     // Calcular datas para query de finalizados
-    const mesAtualFinalizados = startOfMonth(new Date());
+    const mesAtualFinalizados = startOfMonth(agora());
     const inicioFinalizados = addMonths(mesAtualFinalizados, -2);
     const fimFinalizados = addMonths(mesAtualFinalizados, 1);
 
@@ -675,7 +689,7 @@ router.post("/analise", async (req, res) => {
     }
 
     const entradasMap = new Map();
-    const deadlinesCompra = getCompraDeadlines(new Date());
+    const deadlinesCompra = getCompraDeadlines(agora());
     for (const row of [...comprasRows.rows, ...opInternaRows.rows]) {
       const idMp = String(row.idmateriaprima || "").trim();
       if (!idMp) continue;
@@ -699,7 +713,7 @@ router.post("/analise", async (req, res) => {
       if (!Number.isNaN(dataDisponivel.getTime()) && dataDisponivel > deadlinesCompra.ma) {
         acc.entrada_fora_prazo_ma += qtEntrada;
       }
-      const periodo = classifyCompraPeriodo(row.dt_disponivel, new Date());
+      const periodo = classifyCompraPeriodo(row.dt_disponivel, agora());
       if (Array.isArray(row.pedidos_detalhe)) {
         for (const pedido of row.pedidos_detalhe) {
           acc.pedidos_detalhe.push({
@@ -735,7 +749,7 @@ router.post("/analise", async (req, res) => {
           pedidos_detalhe: [],
         });
       }
-      const periodo = classifyFinalizadoPeriodo(row.dt_finalizado, new Date());
+      const periodo = classifyFinalizadoPeriodo(row.dt_finalizado, agora());
       if (!periodo) continue;
       const acc = entradasMap.get(idMp);
       const qtFinalizada = Number(row.qt_finalizada || 0);

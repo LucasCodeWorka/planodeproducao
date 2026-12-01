@@ -162,6 +162,20 @@ def abrir_plano_500(h):
     """Abre o FCPFM043 do zero e carrega o plano 500 (o roteiro precisa da tela limpa:
     digitar num painel vazio prende o formulário em "Campo de preenchimento obrigatório")."""
     import subprocess
+    # Com o FCPFM043 já aberto, o abrir-fluxo digita "FCPFM043" na Descrição e prende o
+    # formulário (26/11/2026, 16:45). Fechar primeiro; a validação do plano leva uns segundos.
+    def fcpfm043_aberto():
+        r_, g_, b_ = img(h).getpixel((300, 67))    # barra de título azul da janela interna
+        return b_ > 180 and b_ - r_ > 25
+    if fcpfm043_aberto():
+        inp.click(h, 1007, 67)
+        for _ in range(40):
+            time.sleep(1)
+            if not fcpfm043_aberto():
+                break
+        else:
+            raise Parar(f"FCPFM043 não fechou ({guardar(img(h), 'nao_fechou')})")
+        time.sleep(2)
     r = subprocess.run([sys.executable, str(RAIZ / "main.py"), "abrir-fluxo", "FCPFM043"], cwd=RAIZ,
                        capture_output=True, text=True, timeout=300)
     time.sleep(8)

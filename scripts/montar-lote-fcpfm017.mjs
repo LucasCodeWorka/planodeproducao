@@ -4,6 +4,10 @@
 //               .agents/totvs_agent_minimo/scripts/lancar_lote_fcpfm017.py lê;
 //   - ajustar:  célula já preenchida com valor diferente (o lançador NÃO altera; decisão humana);
 //   - bloqueado: necessidade de MP sem despesa ou com despesa fora do plano 500/CC 506.
+// Gera tambem o LOTE DE PARIDADE (30/11/2026): lancar + ajustar (inclusive zerar o que o
+// painel nao pede mais), cada celula com o valor que o espelho mostrava (`totvsCentavos`).
+// E o que o lancador roda com --ajustar: ele so sobrescreve se a tela ainda mostrar esse
+// valor, entao uma celula mexida por alguem depois da leitura para o lote em vez de ser pisada.
 // Não grava no banco nem no TOTVS. Uso:
 //   node scripts/montar-lote-fcpfm017.mjs PREPARO.json CONFERENCIA.json [PASTA_SAIDA]
 import 'dotenv/config';
@@ -17,11 +21,12 @@ if (!arqPreparo || !arqConferencia) throw new Error('Uso: node scripts/montar-lo
 const preparo = JSON.parse(fs.readFileSync(arqPreparo, 'utf8'));
 const conferencia = JSON.parse(fs.readFileSync(arqConferencia, 'utf8'));
 const meses = new Set(conferencia.resumo.meses);
-const hoje = new Date().toISOString().slice(0, 10);
+// Dia LOCAL: em UTC, depois das 21h o lote saia com a data de amanha (25/11 e 30/11/2026).
+const hoje = new Date().toLocaleDateString('sv-SE');
 
 // Despesa -> MPs e se TODAS as MPs dela estão com a despesa no plano 500/CC 506.
 const porDespesa = new Map();
-for (const l of preparo.linhas.filter((x) => x.valorFuturo > 0)) {
+for (const l of preparo.linhas.filter((x) => Object.values(x.porPeriodo || {}).some((v) => v.futuro + v.comprado > 0))) {
   const id = l.despesa ? String(l.despesa) : `MP_${l.mp}`;
   const g = porDespesa.get(id) || { mps: [], noPlano: true, descricoes: new Set() };
   g.mps.push(l.mp); g.noPlano = g.noPlano && Boolean(l.noPlano500Cc506); g.descricoes.add(l.descricao);
@@ -90,7 +95,7 @@ const soma = (xs, k) => xs.reduce((s, x) => s + x[k], 0);
 const porCompetencia = (xs, k) => Object.fromEntries([...meses].map((m) => [m, soma(xs.filter((x) => x.competencia === m || x.id?.endsWith(`|${m}`)), k)]));
 const lote = {
   fonte: path.basename(arqPreparo),
-  criterio: 'NECESSIDADE_FUTURA_COM_FOLGA_SEM_COMPRAS_EM_ANDAMENTO__SO_CELULA_VAZIA',
+  criterio: 'ORCAMENTO_MAIS_COMPRADO_POR_MES__SO_CELULA_VAZIA',
   status: 'PREPARADO_NAO_LANCADO',
   plano: 500,
   centroCusto: 506,
@@ -111,10 +116,32 @@ fs.mkdirSync(pastaSaida, { recursive: true });
 const arqLote = path.join(pastaSaida, `lote-fcpfm017-${hoje}.json`);
 const arqRel = path.join(pastaSaida, `lote-fcpfm017-${hoje}-relatorio.json`);
 fs.writeFileSync(arqLote, JSON.stringify(lote, null, 2) + '\n', 'utf8');
+const arqParidade = path.join(pastaSaida, `lote-fcpfm017-${hoje}-paridade.json`);
+const paridade = [
+  ...lancar.map((x) => ({ ...x, totvsCentavos: 0 })),
+  ...ajustar.map((x) => {
+    const [ano, mes] = x.competencia.split('-').map(Number);
+    return { ano, mes, competencia: x.competencia, plano: 500, centroCusto: 506, despesa: x.despesa,
+      sequenciaPlano: null, mps: x.mps, valorCentavos: x.propostoCentavos, totvsCentavos: x.totvsCentavos };
+  }),
+].sort((a, b) => a.ano - b.ano || a.despesa - b.despesa || a.mes - b.mes);
+fs.writeFileSync(arqParidade, JSON.stringify({
+  fonte: path.basename(arqPreparo),
+  criterio: 'ORCAMENTO_MAIS_COMPRADO_POR_MES__PARIDADE',
+  status: 'PREPARADO_NAO_LANCADO',
+  espelhoLidoEm: relatorio.espelhoLidoEm,
+  virada: preparo.resumo.virada || null,
+  plano: 500, centroCusto: 506,
+  despesas: new Set(paridade.map((x) => x.despesa)).size,
+  entradas: paridade.length,
+  zerar: paridade.filter((x) => x.valorCentavos === 0).length,
+  totalCentavos: soma(paridade, 'valorCentavos'),
+  lancamentos: paridade,
+}, null, 2) + '\n', 'utf8');
 fs.writeFileSync(arqRel, JSON.stringify(relatorio, null, 2) + '\n', 'utf8');
 const brl = (c) => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 console.log(JSON.stringify({
-  arquivos: [arqLote, arqRel],
+  arquivos: [arqLote, arqRel, arqParidade],
   jaCorretoNoTotvs: jaCorreto,
   lancar: { entradas: lancar.length, despesas: lote.despesas, total: brl(lote.totalCentavos), porCompetencia: Object.fromEntries(Object.entries(lote.totaisPorCompetencia).map(([k, v]) => [k, brl(v)])) },
   ajustar: { entradas: ajustar.length, subir: brl(relatorio.ajustar.subirCentavos), descer: brl(relatorio.ajustar.descerCentavos) },

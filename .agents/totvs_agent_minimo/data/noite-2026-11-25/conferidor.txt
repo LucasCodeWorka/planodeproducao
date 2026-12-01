@@ -1,0 +1,114 @@
+{
+  "gravar": false,
+  "conferidas": 149,
+  "ok": 146,
+  "naoGravadoNoTotvs": 0,
+  "naoSincronizado": [
+    "RENDA ZG05914 CHOCOLATE U",
+    "ELAST MANACA BRILHOSO 7MM BERINGELA U",
+    "FECHO GIRATORIO 18 MM C/ LOGO PRETO U"
+  ],
+  "duplicado": [],
+  "foraDoPerfil": []
+}
+{
+  "gravar": false,
+  "conferidas": 149,
+  "ok": 146,
+  "naoGravadoNoTotvs": 0,
+  "naoSincronizado": [
+    "RENDA ZG05914 CHOCOLATE U",
+    "ELAST MANACA BRILHOSO 7MM BERINGELA U",
+    "FECHO GIRATORIO 18 MM C/ LOGO PRETO U"
+  ],
+  "duplicado": [],
+  "foraDoPerfil": []
+}
+{
+  "gravar": false,
+  "conferidas": 149,
+  "ok": 146,
+  "naoGravadoNoTotvs": 0,
+  "naoSincronizado": [
+    "RENDA ZG05914 CHOCOLATE U",
+    "ELAST MANACA BRILHOSO 7MM BERINGELA U",
+    "FECHO GIRATORIO 18 MM C/ LOGO PRETO U"
+  ],
+  "duplicado": [],
+  "foraDoPerfil": []
+}
+{
+  "gravar": false,
+  "conferidas": 149,
+  "ok": 146,
+  "naoGravadoNoTotvs": 0,
+  "naoSincronizado": [
+    "RENDA ZG05914 CHOCOLATE U",
+    "ELAST MANACA BRILHOSO 7MM BERINGELA U",
+    "FECHO GIRATORIO 18 MM C/ LOGO PRETO U"
+  ],
+  "duplicado": [],
+  "foraDoPerfil": []
+}
+{
+  "gravar": false,
+  "conferidas": 149,
+  "ok": 146,
+  "naoGravadoNoTotvs": 0,
+  "naoSincronizado": [
+    "RENDA ZG05914 CHOCOLATE U",
+    "ELAST MANACA BRILHOSO 7MM BERINGELA U",
+    "FECHO GIRATORIO 18 MM C/ LOGO PRETO U"
+  ],
+  "duplicado": [],
+  "foraDoPerfil": []
+}
+{
+  "gravar": false,
+  "conferidas": 149,
+  "ok": 146,
+  "naoGravadoNoTotvs": 0,
+  "naoSincronizado": [
+    "RENDA ZG05914 CHOCOLATE U",
+    "ELAST MANACA BRILHOSO 7MM BERINGELA U",
+    "FECHO GIRATORIO 18 MM C/ LOGO PRETO U"
+  ],
+  "duplicado": [],
+  "foraDoPerfil": []
+}
+{
+  "gravar": false,
+  "conferidas": 149,
+  "ok": 146,
+  "naoGravadoNoTotvs": 0,
+  "naoSincronizado": [
+    "RENDA ZG05914 CHOCOLATE U",
+    "ELAST MANACA BRILHOSO 7MM BERINGELA U",
+    "FECHO GIRATORIO 18 MM C/ LOGO PRETO U"
+  ],
+  "duplicado": [],
+  "foraDoPerfil": []
+}
+{
+  "gravar": false,
+  "conferidas": 149,
+  "ok": 148,
+  "naoGravadoNoTotvs": 0,
+  "naoSincronizado": [
+    "RENDA ZG05914 CHOCOLATE U"
+  ],
+  "duplicado": [],
+  "foraDoPerfil": []
+}
+app_mp_despesa: 148 grupo+cor ligados. Classificação para o FCPFM043: .agents/totvs_agent_minimo/data/classificacao-criadas-fcpfm003-2026-11-25.json
+{
+  "gravar": true,
+  "conferidas": 149,
+  "ok": 148,
+  "naoGravadoNoTotvs": 0,
+  "naoSincronizado": [
+    "RENDA ZG05914 CHOCOLATE U"
+  ],
+  "duplicado": [],
+  "foraDoPerfil": []
+}

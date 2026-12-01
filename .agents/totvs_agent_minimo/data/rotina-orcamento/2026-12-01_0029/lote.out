@@ -1,0 +1,32 @@
+{
+  "arquivos": [
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\rotina-orcamento\\2026-12-01_0029\\lote-fcpfm017-2026-12-01.json",
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\rotina-orcamento\\2026-12-01_0029\\lote-fcpfm017-2026-12-01-relatorio.json",
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\rotina-orcamento\\2026-12-01_0029\\lote-fcpfm017-2026-12-01-paridade.json"
+  ],
+  "jaCorretoNoTotvs": 590,
+  "lancar": {
+    "entradas": 167,
+    "despesas": 160,
+    "total": "R$ 375.645,36",
+    "porCompetencia": {
+      "2026-12": "R$ 0,00",
+      "2027-01": "R$ 233,09",
+      "2027-02": "R$ 1.082,24",
+      "2027-03": "R$ 2.353,39",
+      "2027-04": "R$ 371.976,64"
+    }
+  },
+  "ajustar": {
+    "entradas": 274,
+    "subir": "R$ 25.304,74",
+    "descer": "R$ 108.737,89"
+  },
+  "bloqueado": {
+    "entradas": 14,
+    "total": "R$ 4.157,83",
+    "semDespesa": "R$ 0,00",
+    "foraDoPlano": "R$ 4.157,83"
+  }
+}
+

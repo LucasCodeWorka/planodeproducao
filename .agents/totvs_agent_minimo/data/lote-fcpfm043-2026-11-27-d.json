@@ -1,0 +1,24 @@
+{
+  "fonte": "C:/Users/ce_lu/AppData/Local/Temp/claude/78f7ac92d8b1c97b/5c31d147-41aa-4f89-9c6f-2c708c4a58d1/scratchpad/conf-1900/classificacao-despesas-orcamento-mp-2026-11-27.json",
+  "plano": 500,
+  "centroCusto": 506,
+  "pai": 26081,
+  "despesas": 1,
+  "valorCentavos": 43084,
+  "semFiltro": [],
+  "jaVinculadas": [],
+  "itens": [
+    {
+      "codigo": 11047,
+      "descricao": "BJ 115.750 TQC C/BOLHA ESTLIEBE 42",
+      "filtro": {
+        "texto": "ESTLIEBE 42",
+        "resultados": 1
+      },
+      "totalCentavos": 43084,
+      "mps": [
+        "1009792"
+      ]
+    }
+  ]
+}

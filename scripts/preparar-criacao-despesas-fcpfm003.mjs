@@ -43,7 +43,12 @@ try {
   }
   itens.sort((a, b) => b.valorCentavos - a.valorCentavos);
   const hoje = new Date().toISOString().slice(0, 10);
-  const destino = `.agents/totvs_agent_minimo/data/lote-criacao-fcpfm003-${hoje}.json`;
+  // Nunca sobrescrever um lote do dia: o resultado do criador e a conferência apontam para ele
+  // (27/11/2026: o 2º preparo do dia apagou o lote da manhã). Lote novo ganha -b, -c, ...
+  let destino = `.agents/totvs_agent_minimo/data/lote-criacao-fcpfm003-${hoje}.json`;
+  for (let i = 0; fs.existsSync(destino); i++) {
+    destino = `.agents/totvs_agent_minimo/data/lote-criacao-fcpfm003-${hoje}-${String.fromCharCode(98 + i)}.json`;
+  }
   // Perfil das despesas de MP já validadas (vr_fcp_despesaitem): o conferidor pós-sincronização
   // exige exatamente estes campos.
   const perfil = { pr_rateio: 100, tp_custodespesa: '2', tp_fixovariavel: '1', tp_diretoindireto: '3', in_padrao: 'T', tp_ccusto: '1' };

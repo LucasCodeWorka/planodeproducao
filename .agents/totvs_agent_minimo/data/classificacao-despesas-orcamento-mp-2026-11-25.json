@@ -1,0 +1,4857 @@
+{
+  "calculadoEm": "2026-11-25T13:08:45.990Z",
+  "totalDespesasErp": 1476,
+  "resumo": {
+    "LIGAR_LOCAL": {
+      "mps": 0,
+      "despesasDistintas": 0,
+      "futuroCentavos": 0,
+      "compradoCentavos": 0
+    },
+    "LIGAR_E_VINCULAR": {
+      "mps": 0,
+      "despesasDistintas": 0,
+      "futuroCentavos": 0,
+      "compradoCentavos": 0
+    },
+    "VINCULAR_PLANO": {
+      "mps": 102,
+      "despesasDistintas": 75,
+      "futuroCentavos": 15079878,
+      "compradoCentavos": 9554739
+    },
+    "REVISAR": {
+      "mps": 4,
+      "despesasDistintas": 0,
+      "futuroCentavos": 100003,
+      "compradoCentavos": 0
+    },
+    "CRIAR": {
+      "mps": 163,
+      "despesasDistintas": 0,
+      "futuroCentavos": 11021708,
+      "compradoCentavos": 69173659
+    }
+  },
+  "itens": [
+    {
+      "mp": "1002246",
+      "grupo": "1409",
+      "cor": "300",
+      "descricao": "REGULADOR PLAST 10MM  APR 001 20041 PRETO U",
+      "futuroCentavos": 37051,
+      "compradoCentavos": 3,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11174,
+          "nome": "REGULADOR PLAST 10MM  APR 001 20041 SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11175,
+          "nome": "REGULADOR PLAST 10MM  APR 001 20041 NUDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11176,
+          "nome": "REGULADOR PLAST 10MM  APR 001 20041 NAVY U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11177,
+          "nome": "REGULADOR PLAST 10MM  APR 001 20041 CALLAS U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1002169",
+      "grupo": "1406",
+      "cor": "300",
+      "descricao": "ARGOLA PLAST 10MM  APA 001- 27068 PRETO U",
+      "futuroCentavos": 35892,
+      "compradoCentavos": 3,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11162,
+          "nome": "ARGOLA PLAST 10MM  APA 001- 27068 LOVE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11161,
+          "nome": "ARGOLA PLAST 10MM  APA 001- 27068 RED VELVET U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11163,
+          "nome": "ARGOLA PLAST 10MM  APA 001- 27068 NUDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11164,
+          "nome": "ARGOLA PLAST 10MM  APA 001- 27068 NAVY U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1001352",
+      "grupo": "999",
+      "cor": "500",
+      "descricao": "ELAST. NILLO 16MM C/100MT CHOCOLATE U",
+      "futuroCentavos": 477223,
+      "compradoCentavos": 183540,
+      "despesaLocal": 11293,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11293
+    },
+    {
+      "mp": "1002170",
+      "grupo": "1406",
+      "cor": "500",
+      "descricao": "ARGOLA PLAST 10MM  APA 001- 27068 CHOCOLATE U",
+      "futuroCentavos": 25006,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11162,
+          "nome": "ARGOLA PLAST 10MM  APA 001- 27068 LOVE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11161,
+          "nome": "ARGOLA PLAST 10MM  APA 001- 27068 RED VELVET U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11163,
+          "nome": "ARGOLA PLAST 10MM  APA 001- 27068 NUDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11164,
+          "nome": "ARGOLA PLAST 10MM  APA 001- 27068 NAVY U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1002756",
+      "grupo": "1484",
+      "cor": "100",
+      "descricao": "LACO MIDI BRANCO U",
+      "futuroCentavos": 25743,
+      "compradoCentavos": 2,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11560,
+          "nome": "LACO MIDI AMENDOA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11206,
+          "nome": "LACO MIDI VANILLA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11562,
+          "nome": "LACO MIDI OLIVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11563,
+          "nome": "LACO MIDI MALAGUETA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1002247",
+      "grupo": "1409",
+      "cor": "500",
+      "descricao": "REGULADOR PLAST 10MM  APR 001 20041 CHOCOLATE U",
+      "futuroCentavos": 25005,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11174,
+          "nome": "REGULADOR PLAST 10MM  APR 001 20041 SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11175,
+          "nome": "REGULADOR PLAST 10MM  APR 001 20041 NUDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11176,
+          "nome": "REGULADOR PLAST 10MM  APR 001 20041 NAVY U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11177,
+          "nome": "REGULADOR PLAST 10MM  APR 001 20041 CALLAS U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1002245",
+      "grupo": "1409",
+      "cor": "100",
+      "descricao": "REGULADOR PLAST 10MM  APR 001 20041 BRANCO U",
+      "futuroCentavos": 25005,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11174,
+          "nome": "REGULADOR PLAST 10MM  APR 001 20041 SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11175,
+          "nome": "REGULADOR PLAST 10MM  APR 001 20041 NUDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11176,
+          "nome": "REGULADOR PLAST 10MM  APR 001 20041 NAVY U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11177,
+          "nome": "REGULADOR PLAST 10MM  APR 001 20041 CALLAS U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1002282",
+      "grupo": "1409",
+      "cor": "1697",
+      "descricao": "REGULADOR PLAST 10MM  APR 001 20041 NUDE U",
+      "futuroCentavos": 25004,
+      "compradoCentavos": 0,
+      "despesaLocal": 11175,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11175
+    },
+    {
+      "mp": "1001350",
+      "grupo": "999",
+      "cor": "100",
+      "descricao": "ELAST. NILLO 16MM C/100MT BRANCO U",
+      "futuroCentavos": 234707,
+      "compradoCentavos": 244720,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11288,
+          "nome": "ELAST. NILLO 16MM C/100MT SUEDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11289,
+          "nome": "ELAST. NILLO 16MM C/100MT NUDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11290,
+          "nome": "ELAST. NILLO 16MM C/100MT TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11291,
+          "nome": "ELAST. NILLO 16MM C/100MT MAUVE U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1002168",
+      "grupo": "1406",
+      "cor": "100",
+      "descricao": "ARGOLA PLAST 10MM  APA 001- 27068 BRANCO U",
+      "futuroCentavos": 25004,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11162,
+          "nome": "ARGOLA PLAST 10MM  APA 001- 27068 LOVE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11161,
+          "nome": "ARGOLA PLAST 10MM  APA 001- 27068 RED VELVET U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11163,
+          "nome": "ARGOLA PLAST 10MM  APA 001- 27068 NUDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11164,
+          "nome": "ARGOLA PLAST 10MM  APA 001- 27068 NAVY U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1002209",
+      "grupo": "1407",
+      "cor": "100",
+      "descricao": "ARGOLA PLAST 13 MM APA 003 - 27070 BRANCO U",
+      "futuroCentavos": 25006,
+      "compradoCentavos": 0,
+      "despesaLocal": 11169,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11169
+    },
+    {
+      "mp": "1002206",
+      "grupo": "1406",
+      "cor": "1697",
+      "descricao": "ARGOLA PLAST 10MM  APA 001- 27068 NUDE U",
+      "futuroCentavos": 28433,
+      "compradoCentavos": 0,
+      "despesaLocal": 11163,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11163
+    },
+    {
+      "mp": "1001289",
+      "grupo": "615",
+      "cor": "300",
+      "descricao": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 PRETO U",
+      "futuroCentavos": 499765,
+      "compradoCentavos": 0,
+      "despesaLocal": 11336,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11336
+    },
+    {
+      "mp": "1004041",
+      "grupo": "3342",
+      "cor": "500",
+      "descricao": "REGULADOR APR 002 POM  12 MM 27168 CHOCOLATE U",
+      "futuroCentavos": 25004,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11652,
+          "nome": "REGULADOR APR 002 POM  12 MM 27168 CALLAS U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11653,
+          "nome": "REGULADOR APR 002 POM  12 MM 27168 AMENDOA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11654,
+          "nome": "REGULADOR APR 002 POM  12 MM 27168 TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11655,
+          "nome": "REGULADOR APR 002 POM  12 MM 27168 DUNA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1003301",
+      "grupo": "609",
+      "cor": "300",
+      "descricao": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 PRETO U",
+      "futuroCentavos": 252332,
+      "compradoCentavos": 0,
+      "despesaLocal": 11330,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11330
+    },
+    {
+      "mp": "1006527",
+      "grupo": "7044",
+      "cor": "500",
+      "descricao": "CADARCO JO 11MM REF. CHOCOLATE U",
+      "futuroCentavos": 315495,
+      "compradoCentavos": 0,
+      "despesaLocal": 11346,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11346
+    },
+    {
+      "mp": "1001634",
+      "grupo": "1067",
+      "cor": "500",
+      "descricao": "ELAST. DONNA 10MM CHOCOLATE U",
+      "futuroCentavos": 344912,
+      "compradoCentavos": 237900,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11375,
+          "nome": "ELAST. DONNA 10MM AMEIXA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11376,
+          "nome": "ELAST. DONNA 10MM OLIVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11377,
+          "nome": "ELAST. DONNA 10MM MAUVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11378,
+          "nome": "ELAST. DONNA 10MM VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1002772",
+      "grupo": "1484",
+      "cor": "1697",
+      "descricao": "LACO MIDI NUDE U",
+      "futuroCentavos": 58822,
+      "compradoCentavos": 102,
+      "despesaLocal": 11205,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11205
+    },
+    {
+      "mp": "1001387",
+      "grupo": "1016",
+      "cor": "1035",
+      "descricao": "ELAST. MOLETON 30MM CRU U",
+      "futuroCentavos": 25244,
+      "compradoCentavos": 0,
+      "despesaLocal": 11021,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11021
+    },
+    {
+      "mp": "1002896",
+      "grupo": "609",
+      "cor": "100",
+      "descricao": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 BRANCO U",
+      "futuroCentavos": 191980,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11679,
+          "nome": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 SUEDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11680,
+          "nome": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 AMEIXA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11681,
+          "nome": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 MILKSHAKE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11682,
+          "nome": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 MALAGUETA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1001288",
+      "grupo": "615",
+      "cor": "500",
+      "descricao": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 CHOCOLATE U",
+      "futuroCentavos": 349663,
+      "compradoCentavos": 0,
+      "despesaLocal": 11337,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11337
+    },
+    {
+      "mp": "1001373",
+      "grupo": "1011",
+      "cor": "300",
+      "descricao": "ELAST. NILLO 25MM PRETO U",
+      "futuroCentavos": 179004,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11002,
+          "nome": "ELAST. NILLO 25MM CHOCOLATE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11001,
+          "nome": "ELAST. NILLO 25MM BRANCO U",
+          "noPlano": false
+        },
+        {
+          "codigo": 1454,
+          "nome": "ELAST. NILLO 25MM AMEIXA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1016486",
+      "grupo": "13723",
+      "cor": "500",
+      "descricao": "ELAST MANACA BRILHOSO 10MM CHOCOLATE U",
+      "futuroCentavos": 271282,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11534,
+          "nome": "ELAST MANACA BRILHOSO 10MM MILKSHAKE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11535,
+          "nome": "ELAST MANACA BRILHOSO 10MM MALAGUETA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1001483",
+      "grupo": "1036",
+      "cor": "500",
+      "descricao": "ELAST. TUI 5MM CHOCOLATE U",
+      "futuroCentavos": 131485,
+      "compradoCentavos": 0,
+      "despesaLocal": 11033,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11033
+    },
+    {
+      "mp": "1004039",
+      "grupo": "3342",
+      "cor": "100",
+      "descricao": "REGULADOR APR 002 POM  12 MM 27168 BRANCO U",
+      "futuroCentavos": 25002,
+      "compradoCentavos": 0,
+      "despesaLocal": 11020,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11020
+    },
+    {
+      "mp": "1004054",
+      "grupo": "3342",
+      "cor": "1697",
+      "descricao": "REGULADOR APR 002 POM  12 MM 27168 NUDE U",
+      "futuroCentavos": 25002,
+      "compradoCentavos": 0,
+      "despesaLocal": 11127,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11127
+    },
+    {
+      "mp": "1012368",
+      "grupo": "12615",
+      "cor": "1694",
+      "descricao": "BJ 17-026 COPA CASCA TRIANG ESTLIEBE 44",
+      "futuroCentavos": 735882,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1012367",
+      "grupo": "12615",
+      "cor": "1694",
+      "descricao": "BJ 17-026 COPA CASCA TRIANG ESTLIEBE 42",
+      "futuroCentavos": 729708,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1010814",
+      "grupo": "999",
+      "cor": "1785",
+      "descricao": "ELAST. NILLO 16MM C/100MT CALLAS U",
+      "futuroCentavos": 96790,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11288,
+          "nome": "ELAST. NILLO 16MM C/100MT SUEDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11289,
+          "nome": "ELAST. NILLO 16MM C/100MT NUDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11290,
+          "nome": "ELAST. NILLO 16MM C/100MT TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11291,
+          "nome": "ELAST. NILLO 16MM C/100MT MAUVE U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1003254",
+      "grupo": "609",
+      "cor": "500",
+      "descricao": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 CHOCOLATE U",
+      "futuroCentavos": 131812,
+      "compradoCentavos": 0,
+      "despesaLocal": 11331,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11331
+    },
+    {
+      "mp": "1002509",
+      "grupo": "1600",
+      "cor": "100",
+      "descricao": "GANCHO APG 005 10MM BRANCO U",
+      "futuroCentavos": 25004,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11257,
+          "nome": "GANCHO APG 005 10MM SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11258,
+          "nome": "GANCHO APG 005 10MM LADY U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11259,
+          "nome": "GANCHO APG 005 10MM NUDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11260,
+          "nome": "GANCHO APG 005 10MM VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1016495",
+      "grupo": "14752",
+      "cor": "500",
+      "descricao": "ELAST MANACA BRILHOSO 13MM CHOCOLATE U",
+      "futuroCentavos": 289394,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11543,
+          "nome": "ELAST MANACA BRILHOSO 13MM TRUFA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11544,
+          "nome": "ELAST MANACA BRILHOSO 13MM VANILLA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11545,
+          "nome": "ELAST MANACA BRILHOSO 13MM PRETO U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1006529",
+      "grupo": "7044",
+      "cor": "1697",
+      "descricao": "CADARCO JO 11MM REF. NUDE U",
+      "futuroCentavos": 172304,
+      "compradoCentavos": 205799,
+      "despesaLocal": 11344,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11344
+    },
+    {
+      "mp": "1015246",
+      "grupo": "613",
+      "cor": "2380",
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 VANILLA U",
+      "futuroCentavos": 166042,
+      "compradoCentavos": 0,
+      "despesaLocal": 11686,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11686
+    },
+    {
+      "mp": "1002831",
+      "grupo": "613",
+      "cor": "100",
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 BRANCO U",
+      "futuroCentavos": 156406,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11684,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 SUEDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11685,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 AMEIXA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11332,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11333,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 PRETO U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1010816",
+      "grupo": "7044",
+      "cor": "1785",
+      "descricao": "CADARCO JO 11MM REF. CALLAS U",
+      "futuroCentavos": 160300,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11345,
+          "nome": "CADARCO JO 11MM REF. TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11694,
+          "nome": "CADARCO JO 11MM REF. MALAGUETA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11346,
+          "nome": "CADARCO JO 11MM REF. CHOCOLATE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11693,
+          "nome": "CADARCO JO 11MM REF. AMEIXA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1002832",
+      "grupo": "613",
+      "cor": "300",
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 PRETO U",
+      "futuroCentavos": 144592,
+      "compradoCentavos": 0,
+      "despesaLocal": 11333,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11333
+    },
+    {
+      "mp": "1006526",
+      "grupo": "7044",
+      "cor": "100",
+      "descricao": "CADARCO JO 11MM REF. BRANCO U",
+      "futuroCentavos": 143966,
+      "compradoCentavos": 274400,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11345,
+          "nome": "CADARCO JO 11MM REF. TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11694,
+          "nome": "CADARCO JO 11MM REF. MALAGUETA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11346,
+          "nome": "CADARCO JO 11MM REF. CHOCOLATE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11693,
+          "nome": "CADARCO JO 11MM REF. AMEIXA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1012369",
+      "grupo": "12615",
+      "cor": "1694",
+      "descricao": "BJ 17-026 COPA CASCA TRIANG ESTLIEBE 46",
+      "futuroCentavos": 506880,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1014232",
+      "grupo": "13723",
+      "cor": "300",
+      "descricao": "ELAST MANACA BRILHOSO 10MM PRETO U",
+      "futuroCentavos": 148372,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11534,
+          "nome": "ELAST MANACA BRILHOSO 10MM MILKSHAKE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11535,
+          "nome": "ELAST MANACA BRILHOSO 10MM MALAGUETA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1001449",
+      "grupo": "1029",
+      "cor": "100",
+      "descricao": "ELAST. PAJAU 14 MM BRANCO U",
+      "futuroCentavos": 145105,
+      "compradoCentavos": 364000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11023,
+          "nome": "ELAST. PAJAU 14 MM TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11024,
+          "nome": "ELAST. PAJAU 14 MM MAUVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11025,
+          "nome": "ELAST. PAJAU 14 MM VANILLA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1455,
+          "nome": "ELAST. PAJAU 14 MM PRETO U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1016487",
+      "grupo": "13723",
+      "cor": "1697",
+      "descricao": "ELAST MANACA BRILHOSO 10MM NUDE U",
+      "futuroCentavos": 146748,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11534,
+          "nome": "ELAST MANACA BRILHOSO 10MM MILKSHAKE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11535,
+          "nome": "ELAST MANACA BRILHOSO 10MM MALAGUETA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1011124",
+      "grupo": "1036",
+      "cor": "1785",
+      "descricao": "ELAST. TUI 5MM CALLAS U",
+      "futuroCentavos": 80573,
+      "compradoCentavos": 0,
+      "despesaLocal": 11030,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11030
+    },
+    {
+      "mp": "1002511",
+      "grupo": "1600",
+      "cor": "500",
+      "descricao": "GANCHO APG 005 10MM CHOCOLATE U",
+      "futuroCentavos": 25003,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11257,
+          "nome": "GANCHO APG 005 10MM SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11258,
+          "nome": "GANCHO APG 005 10MM LADY U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11259,
+          "nome": "GANCHO APG 005 10MM NUDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11260,
+          "nome": "GANCHO APG 005 10MM VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1014081",
+      "grupo": "11380",
+      "cor": "1785",
+      "descricao": "REGULADOR APR 000/B - 8MM PLAST CALLAS U",
+      "futuroCentavos": 25001,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "REVISAR",
+      "motivo": "existe despesa generica sem cor",
+      "candidatos": [
+        {
+          "codigo": 520,
+          "score": 1,
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1012366",
+      "grupo": "12615",
+      "cor": "1694",
+      "descricao": "BJ 17-026 COPA CASCA TRIANG ESTLIEBE 40",
+      "futuroCentavos": 375560,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1001372",
+      "grupo": "1011",
+      "cor": "100",
+      "descricao": "ELAST. NILLO 25MM BRANCO U",
+      "futuroCentavos": 81076,
+      "compradoCentavos": 0,
+      "despesaLocal": 11001,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11001
+    },
+    {
+      "mp": "1001462",
+      "grupo": "1029",
+      "cor": "1697",
+      "descricao": "ELAST. PAJAU 14 MM NUDE U",
+      "futuroCentavos": 114704,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11023,
+          "nome": "ELAST. PAJAU 14 MM TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11024,
+          "nome": "ELAST. PAJAU 14 MM MAUVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11025,
+          "nome": "ELAST. PAJAU 14 MM VANILLA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1455,
+          "nome": "ELAST. PAJAU 14 MM PRETO U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1013506",
+      "grupo": "13411",
+      "cor": "100",
+      "descricao": "VIES DE CETIM DE 2,5CM - ENVIESADO BRANCO U",
+      "futuroCentavos": 254712,
+      "compradoCentavos": 0,
+      "despesaLocal": 11118,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11118
+    },
+    {
+      "mp": "1017200",
+      "grupo": "18659",
+      "cor": "1694",
+      "descricao": "BJ 21-030 CASCA C/ ALCA ESTLIEBE 48",
+      "futuroCentavos": 491336,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1017198",
+      "grupo": "18659",
+      "cor": "1694",
+      "descricao": "BJ 21-030 CASCA C/ ALCA ESTLIEBE 44",
+      "futuroCentavos": 391319,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1001492",
+      "grupo": "1036",
+      "cor": "1697",
+      "descricao": "ELAST. TUI 5MM NUDE U",
+      "futuroCentavos": 60787,
+      "compradoCentavos": 0,
+      "despesaLocal": 11029,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11029
+    },
+    {
+      "mp": "1017199",
+      "grupo": "18659",
+      "cor": "1694",
+      "descricao": "BJ 21-030 CASCA C/ ALCA ESTLIEBE 46",
+      "futuroCentavos": 359978,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1016492",
+      "grupo": "13723",
+      "cor": "1885",
+      "descricao": "ELAST MANACA BRILHOSO 10MM TRUFA U",
+      "futuroCentavos": 98263,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11534,
+          "nome": "ELAST MANACA BRILHOSO 10MM MILKSHAKE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11535,
+          "nome": "ELAST MANACA BRILHOSO 10MM MALAGUETA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1007402",
+      "grupo": "1409",
+      "cor": "1755",
+      "descricao": "REGULADOR PLAST 10MM  APR 001 20041 NAVY U",
+      "futuroCentavos": 25001,
+      "compradoCentavos": 0,
+      "despesaLocal": 11176,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11176
+    },
+    {
+      "mp": "1014194",
+      "grupo": "13308",
+      "cor": "1785",
+      "descricao": "ELASTICO TUSTI 10MM CALLAS U",
+      "futuroCentavos": 154230,
+      "compradoCentavos": 0,
+      "despesaLocal": 11111,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11111
+    },
+    {
+      "mp": "1001287",
+      "grupo": "615",
+      "cor": "100",
+      "descricao": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 BRANCO U",
+      "futuroCentavos": 109630,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 1462,
+          "nome": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 MAUVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1461,
+          "nome": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 MILKSHAKE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11688,
+          "nome": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 MALAGUETA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11689,
+          "nome": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1013981",
+      "grupo": "11376",
+      "cor": "1697",
+      "descricao": "ARGOLA APA 000/B - 8MM PLAST NUDE U",
+      "futuroCentavos": 25001,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "REVISAR",
+      "motivo": "existe despesa generica sem cor",
+      "candidatos": [
+        {
+          "codigo": 519,
+          "score": 1,
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1013503",
+      "grupo": "13394",
+      "cor": "100",
+      "descricao": "GLOSS SPAN BRANCO U",
+      "futuroCentavos": 1297179,
+      "compradoCentavos": 1523950,
+      "despesaLocal": 11116,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11116
+    },
+    {
+      "mp": "1007400",
+      "grupo": "1406",
+      "cor": "1755",
+      "descricao": "ARGOLA PLAST 10MM  APA 001- 27068 NAVY U",
+      "futuroCentavos": 25000,
+      "compradoCentavos": 0,
+      "despesaLocal": 11164,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11164
+    },
+    {
+      "mp": "1012393",
+      "grupo": "12617",
+      "cor": "500",
+      "descricao": "BJ 13-023 REMOVIVEL CHOCOLATE 42",
+      "futuroCentavos": 141736,
+      "compradoCentavos": 0,
+      "despesaLocal": 11094,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11094
+    },
+    {
+      "mp": "1014079",
+      "grupo": "11376",
+      "cor": "1785",
+      "descricao": "ARGOLA APA 000/B - 8MM PLAST CALLAS U",
+      "futuroCentavos": 25001,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "REVISAR",
+      "motivo": "existe despesa generica sem cor",
+      "candidatos": [
+        {
+          "codigo": 519,
+          "score": 1,
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1001360",
+      "grupo": "999",
+      "cor": "1697",
+      "descricao": "ELAST. NILLO 16MM C/100MT NUDE U",
+      "futuroCentavos": 47484,
+      "compradoCentavos": 232484,
+      "despesaLocal": 11289,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11289
+    },
+    {
+      "mp": "1011139",
+      "grupo": "1068",
+      "cor": "1785",
+      "descricao": "AVIAMENTO ELAST. DONNA 14MM CALLAS U",
+      "futuroCentavos": 95665,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11040,
+          "nome": "ELAST. DONNA 14MM BRANCO U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11041,
+          "nome": "ELAST. DONNA 14MM CHOCOLATE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1456,
+          "nome": "ELAST. DONNA 14MM NUDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11380,
+          "nome": "ELAST. DONNA 14MM TRUFA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1011882",
+      "grupo": "1029",
+      "cor": "1785",
+      "descricao": "ELAST. PAJAU 14 MM CALLAS U",
+      "futuroCentavos": 70180,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11023,
+          "nome": "ELAST. PAJAU 14 MM TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11024,
+          "nome": "ELAST. PAJAU 14 MM MAUVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11025,
+          "nome": "ELAST. PAJAU 14 MM VANILLA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1455,
+          "nome": "ELAST. PAJAU 14 MM PRETO U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1014576",
+      "grupo": "12664",
+      "cor": "1885",
+      "descricao": "ELASTICO MYCORE 13MM TRUFA U",
+      "futuroCentavos": 169456,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1017196",
+      "grupo": "18659",
+      "cor": "1694",
+      "descricao": "BJ 21-030 CASCA C/ ALCA ESTLIEBE 40",
+      "futuroCentavos": 213046,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1012354",
+      "grupo": "12617",
+      "cor": "300",
+      "descricao": "BJ 13-023 REMOVIVEL PRETO 46",
+      "futuroCentavos": 114430,
+      "compradoCentavos": 0,
+      "despesaLocal": 11093,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11093
+    },
+    {
+      "mp": "1015824",
+      "grupo": "13394",
+      "cor": "2382",
+      "descricao": "GLOSS SPAN MALBEC U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 1096200,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11116,
+          "nome": "GLOSS SPAN BRANCO U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11117,
+          "nome": "GLOSS SPAN ERVA DOCE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1015466",
+      "grupo": "1036",
+      "cor": "1903",
+      "descricao": "ELAST. TUI 5MM OLIVE U",
+      "futuroCentavos": 41697,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11029,
+          "nome": "ELAST. TUI 5MM NUDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11030,
+          "nome": "ELAST. TUI 5MM CALLAS U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11031,
+          "nome": "ELAST. TUI 5MM TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11032,
+          "nome": "ELAST. TUI 5MM MAUVE U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1012353",
+      "grupo": "12617",
+      "cor": "300",
+      "descricao": "BJ 13-023 REMOVIVEL PRETO 44",
+      "futuroCentavos": 86608,
+      "compradoCentavos": 0,
+      "despesaLocal": 11093,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11093
+    },
+    {
+      "mp": "1012394",
+      "grupo": "12617",
+      "cor": "500",
+      "descricao": "BJ 13-023 REMOVIVEL CHOCOLATE 44",
+      "futuroCentavos": 94960,
+      "compradoCentavos": 0,
+      "despesaLocal": 11094,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11094
+    },
+    {
+      "mp": "1012355",
+      "grupo": "12617",
+      "cor": "300",
+      "descricao": "BJ 13-023 REMOVIVEL PRETO 48",
+      "futuroCentavos": 99340,
+      "compradoCentavos": 0,
+      "despesaLocal": 11093,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11093
+    },
+    {
+      "mp": "1012399",
+      "grupo": "12617",
+      "cor": "100",
+      "descricao": "BJ 13-023 REMOVIVEL BRANCO 44",
+      "futuroCentavos": 79536,
+      "compradoCentavos": 0,
+      "despesaLocal": 11088,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11088
+    },
+    {
+      "mp": "1015346",
+      "grupo": "1484",
+      "cor": "TF",
+      "descricao": "LACO MIDI TRUFA U",
+      "futuroCentavos": 25033,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11560,
+          "nome": "LACO MIDI AMENDOA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11206,
+          "nome": "LACO MIDI VANILLA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11562,
+          "nome": "LACO MIDI OLIVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11563,
+          "nome": "LACO MIDI MALAGUETA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1012395",
+      "grupo": "12617",
+      "cor": "500",
+      "descricao": "BJ 13-023 REMOVIVEL CHOCOLATE 46",
+      "futuroCentavos": 87700,
+      "compradoCentavos": 0,
+      "despesaLocal": 11094,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11094
+    },
+    {
+      "mp": "1014078",
+      "grupo": "11376",
+      "cor": "500",
+      "descricao": "ARGOLA APA 000/B - 8MM PLAST CHOCOLATE U",
+      "futuroCentavos": 25000,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "REVISAR",
+      "motivo": "existe despesa generica sem cor",
+      "candidatos": [
+        {
+          "codigo": 519,
+          "score": 1,
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1015400",
+      "grupo": "1036",
+      "cor": "1900",
+      "descricao": "ELAST. TUI 5MM DUNA U",
+      "futuroCentavos": 36671,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11029,
+          "nome": "ELAST. TUI 5MM NUDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11030,
+          "nome": "ELAST. TUI 5MM CALLAS U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11031,
+          "nome": "ELAST. TUI 5MM TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11032,
+          "nome": "ELAST. TUI 5MM MAUVE U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1017197",
+      "grupo": "18659",
+      "cor": "1694",
+      "descricao": "BJ 21-030 CASCA C/ ALCA ESTLIEBE 42",
+      "futuroCentavos": 146994,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1002876",
+      "grupo": "447",
+      "cor": "100",
+      "descricao": "MALHA SIELLA 1.65 BRANCO U",
+      "futuroCentavos": 2591920,
+      "compradoCentavos": 0,
+      "despesaLocal": 11663,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11663
+    },
+    {
+      "mp": "1012352",
+      "grupo": "12617",
+      "cor": "300",
+      "descricao": "BJ 13-023 REMOVIVEL PRETO 42",
+      "futuroCentavos": 70600,
+      "compradoCentavos": 0,
+      "despesaLocal": 11093,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11093
+    },
+    {
+      "mp": "1012420",
+      "grupo": "12617",
+      "cor": "1697",
+      "descricao": "BJ 13-023 REMOVIVEL NUDE 46",
+      "futuroCentavos": 74170,
+      "compradoCentavos": 0,
+      "despesaLocal": 11089,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11089
+    },
+    {
+      "mp": "5000157",
+      "grupo": "353",
+      "cor": "900",
+      "descricao": "FITA ADESIVA 70MM P/FECHAR CXS RLO C/1,5",
+      "futuroCentavos": 433954,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1015954",
+      "grupo": "12617",
+      "cor": "1906",
+      "descricao": "BJ 13-023 REMOVIVEL MALAGUETA 44",
+      "futuroCentavos": 74560,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11093,
+          "nome": "BJ 13-023 (REMOVIVEL) PRETO 44",
+          "noPlano": false
+        },
+        {
+          "codigo": 11094,
+          "nome": "BJ 13-023 (REMOVIVEL) CHOCOLATE 48",
+          "noPlano": false
+        },
+        {
+          "codigo": 11087,
+          "nome": "BJ 13-023 (REMOVIVEL) RED VELVET 44",
+          "noPlano": false
+        },
+        {
+          "codigo": 11088,
+          "nome": "BJ 13-023 (REMOVIVEL) BRANCO 40",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1013040",
+      "grupo": "13097",
+      "cor": "300",
+      "descricao": "BJ 7004 TQC CASCA PRETO 48",
+      "futuroCentavos": 123826,
+      "compradoCentavos": 126700,
+      "despesaLocal": 11102,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11102
+    },
+    {
+      "mp": "1012398",
+      "grupo": "12617",
+      "cor": "100",
+      "descricao": "BJ 13-023 REMOVIVEL BRANCO 42",
+      "futuroCentavos": 66344,
+      "compradoCentavos": 0,
+      "despesaLocal": 11088,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11088
+    },
+    {
+      "mp": "1016043",
+      "grupo": "1067",
+      "cor": "1906",
+      "descricao": "ELAST. DONNA 10MM MALAGUETA U",
+      "futuroCentavos": 44984,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11375,
+          "nome": "ELAST. DONNA 10MM AMEIXA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11376,
+          "nome": "ELAST. DONNA 10MM OLIVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11377,
+          "nome": "ELAST. DONNA 10MM MAUVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11378,
+          "nome": "ELAST. DONNA 10MM VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1012418",
+      "grupo": "12617",
+      "cor": "1697",
+      "descricao": "BJ 13-023 REMOVIVEL NUDE 42",
+      "futuroCentavos": 62544,
+      "compradoCentavos": 0,
+      "despesaLocal": 11089,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11089
+    },
+    {
+      "mp": "1011447",
+      "grupo": "613",
+      "cor": "1785",
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 CALLAS U",
+      "futuroCentavos": 40246,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11684,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 SUEDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11685,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 AMEIXA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11332,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11333,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 PRETO U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1015955",
+      "grupo": "12617",
+      "cor": "1906",
+      "descricao": "BJ 13-023 REMOVIVEL MALAGUETA 46",
+      "futuroCentavos": 63940,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11093,
+          "nome": "BJ 13-023 (REMOVIVEL) PRETO 44",
+          "noPlano": false
+        },
+        {
+          "codigo": 11094,
+          "nome": "BJ 13-023 (REMOVIVEL) CHOCOLATE 48",
+          "noPlano": false
+        },
+        {
+          "codigo": 11087,
+          "nome": "BJ 13-023 (REMOVIVEL) RED VELVET 44",
+          "noPlano": false
+        },
+        {
+          "codigo": 11088,
+          "nome": "BJ 13-023 (REMOVIVEL) BRANCO 40",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1015448",
+      "grupo": "1029",
+      "cor": "1900",
+      "descricao": "ELAST. PAJAU 14 MM DUNA U",
+      "futuroCentavos": 39740,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11023,
+          "nome": "ELAST. PAJAU 14 MM TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11024,
+          "nome": "ELAST. PAJAU 14 MM MAUVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11025,
+          "nome": "ELAST. PAJAU 14 MM VANILLA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1455,
+          "nome": "ELAST. PAJAU 14 MM PRETO U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1013500",
+      "grupo": "13394",
+      "cor": "300",
+      "descricao": "GLOSS SPAN PRETO U",
+      "futuroCentavos": 336162,
+      "compradoCentavos": 1687800,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11116,
+          "nome": "GLOSS SPAN BRANCO U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11117,
+          "nome": "GLOSS SPAN ERVA DOCE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1012400",
+      "grupo": "12617",
+      "cor": "100",
+      "descricao": "BJ 13-023 REMOVIVEL BRANCO 46",
+      "futuroCentavos": 57010,
+      "compradoCentavos": 0,
+      "despesaLocal": 11088,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11088
+    },
+    {
+      "mp": "1000088",
+      "grupo": "595",
+      "cor": "500",
+      "descricao": "LYCRA 5381- ATLETIKA 73,75%POLIAMIDA 26, CHOCOLATE U",
+      "futuroCentavos": 1872977,
+      "compradoCentavos": 0,
+      "despesaLocal": 11323,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11323
+    },
+    {
+      "mp": "1008472",
+      "grupo": "10435",
+      "cor": "1755",
+      "descricao": "MICROFIBRA LUXURIUS 94516 NAVY U",
+      "futuroCentavos": 150063,
+      "compradoCentavos": 1198499,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11035,
+          "nome": "MICROFIBRA LUXURIUS 94516 PRETO U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11370,
+          "nome": "MICROFIBRA LUXURIUS 94516 OLIVE U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1012421",
+      "grupo": "12617",
+      "cor": "1697",
+      "descricao": "BJ 13-023 REMOVIVEL NUDE 48",
+      "futuroCentavos": 56860,
+      "compradoCentavos": 0,
+      "despesaLocal": 11089,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11089
+    },
+    {
+      "mp": "1015124",
+      "grupo": "14072",
+      "cor": "1061",
+      "descricao": "REGULADOR METAL AMR 000 7MM DOURADO U",
+      "futuroCentavos": 28026,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11326,
+          "nome": "REGULADOR METAL AMR 000 7MM ROSE GOLD U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1015123",
+      "grupo": "14070",
+      "cor": "1061",
+      "descricao": "ARGOLA METAL AMA 07MM DOURADO DOURADO U",
+      "futuroCentavos": 28026,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1015953",
+      "grupo": "12617",
+      "cor": "1906",
+      "descricao": "BJ 13-023 REMOVIVEL MALAGUETA 42",
+      "futuroCentavos": 56860,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11093,
+          "nome": "BJ 13-023 (REMOVIVEL) PRETO 44",
+          "noPlano": false
+        },
+        {
+          "codigo": 11094,
+          "nome": "BJ 13-023 (REMOVIVEL) CHOCOLATE 48",
+          "noPlano": false
+        },
+        {
+          "codigo": 11087,
+          "nome": "BJ 13-023 (REMOVIVEL) RED VELVET 44",
+          "noPlano": false
+        },
+        {
+          "codigo": 11088,
+          "nome": "BJ 13-023 (REMOVIVEL) BRANCO 40",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1010885",
+      "grupo": "447",
+      "cor": "1785",
+      "descricao": "MALHA SIELLA 1.65 CALLAS U",
+      "futuroCentavos": 1263035,
+      "compradoCentavos": 0,
+      "despesaLocal": 11306,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11306
+    },
+    {
+      "mp": "1015249",
+      "grupo": "12664",
+      "cor": "2380",
+      "descricao": "ELASTICO MYCORE 13MM VANILLA U",
+      "futuroCentavos": 66520,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1013039",
+      "grupo": "13097",
+      "cor": "300",
+      "descricao": "BJ 7004 TQC CASCA PRETO 46",
+      "futuroCentavos": 72816,
+      "compradoCentavos": 55600,
+      "despesaLocal": 11102,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11102
+    },
+    {
+      "mp": "1012396",
+      "grupo": "12617",
+      "cor": "500",
+      "descricao": "BJ 13-023 REMOVIVEL CHOCOLATE 48",
+      "futuroCentavos": 47440,
+      "compradoCentavos": 0,
+      "despesaLocal": 11094,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11094
+    },
+    {
+      "mp": "1013042",
+      "grupo": "13097",
+      "cor": "300",
+      "descricao": "BJ 7004 TQC CASCA PRETO 52",
+      "futuroCentavos": 89548,
+      "compradoCentavos": 19800,
+      "despesaLocal": 11102,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11102
+    },
+    {
+      "mp": "1002449",
+      "grupo": "1443",
+      "cor": "500",
+      "descricao": "FECHO GIRATORIO 18 MM C/ LOGO CHOCOLATE U",
+      "futuroCentavos": 25004,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11199,
+          "nome": "FECHO GIRATORIO 18 MM C/ LOGO SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11487,
+          "nome": "FECHO GIRATORIO 18 MM C/ LOGO CALLAS U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1012419",
+      "grupo": "12617",
+      "cor": "1697",
+      "descricao": "BJ 13-023 REMOVIVEL NUDE 44",
+      "futuroCentavos": 51400,
+      "compradoCentavos": 0,
+      "despesaLocal": 11089,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11089
+    },
+    {
+      "mp": "1015504",
+      "grupo": "613",
+      "cor": "1903",
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 OLIVE U",
+      "futuroCentavos": 35560,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11684,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 SUEDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11685,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 AMEIXA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11332,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11333,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 PRETO U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1015956",
+      "grupo": "12617",
+      "cor": "1906",
+      "descricao": "BJ 13-023 REMOVIVEL MALAGUETA 48",
+      "futuroCentavos": 46760,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11093,
+          "nome": "BJ 13-023 (REMOVIVEL) PRETO 44",
+          "noPlano": false
+        },
+        {
+          "codigo": 11094,
+          "nome": "BJ 13-023 (REMOVIVEL) CHOCOLATE 48",
+          "noPlano": false
+        },
+        {
+          "codigo": 11087,
+          "nome": "BJ 13-023 (REMOVIVEL) RED VELVET 44",
+          "noPlano": false
+        },
+        {
+          "codigo": 11088,
+          "nome": "BJ 13-023 (REMOVIVEL) BRANCO 40",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1013061",
+      "grupo": "13097",
+      "cor": "1785",
+      "descricao": "BJ 7004 TQC CASCA CALLAS 48",
+      "futuroCentavos": 81834,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 1457,
+          "nome": "BJ 7004 TQC CASCA BRANCO 50",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1000994",
+      "grupo": "938",
+      "cor": "1707",
+      "descricao": "BJ 207.605 MAOZINHA TAM 42 CHOCO/ESTLIEBE U",
+      "futuroCentavos": 231700,
+      "compradoCentavos": 212000,
+      "despesaLocal": 11704,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11704
+    },
+    {
+      "mp": "1000475",
+      "grupo": "731",
+      "cor": "500",
+      "descricao": "BJ 214.254 AUMENTAX TAM 42 CHOCOLATE U",
+      "futuroCentavos": 248608,
+      "compradoCentavos": 0,
+      "despesaLocal": 11349,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11349
+    },
+    {
+      "mp": "1012436",
+      "grupo": "12617",
+      "cor": "1785",
+      "descricao": "BJ 13-023 REMOVIVEL CALLAS 46",
+      "futuroCentavos": 45128,
+      "compradoCentavos": 0,
+      "despesaLocal": 11090,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11090
+    },
+    {
+      "mp": "1013041",
+      "grupo": "13097",
+      "cor": "300",
+      "descricao": "BJ 7004 TQC CASCA PRETO 50",
+      "futuroCentavos": 77490,
+      "compradoCentavos": 90500,
+      "despesaLocal": 11102,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11102
+    },
+    {
+      "mp": "1012435",
+      "grupo": "12617",
+      "cor": "1785",
+      "descricao": "BJ 13-023 REMOVIVEL CALLAS 44",
+      "futuroCentavos": 48100,
+      "compradoCentavos": 0,
+      "despesaLocal": 11090,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11090
+    },
+    {
+      "mp": "1015505",
+      "grupo": "613",
+      "cor": "1900",
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 DUNA U",
+      "futuroCentavos": 34240,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11684,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 SUEDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11685,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 AMEIXA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11332,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11333,
+          "nome": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 PRETO U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1013068",
+      "grupo": "13097",
+      "cor": "1697",
+      "descricao": "BJ 7004 TQC CASCA NUDE 48",
+      "futuroCentavos": 74594,
+      "compradoCentavos": 36200,
+      "despesaLocal": 11101,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11101
+    },
+    {
+      "mp": "1015507",
+      "grupo": "1029",
+      "cor": "1903",
+      "descricao": "ELAST. PAJAU 14 MM OLIVE U",
+      "futuroCentavos": 33308,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11023,
+          "nome": "ELAST. PAJAU 14 MM TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11024,
+          "nome": "ELAST. PAJAU 14 MM MAUVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11025,
+          "nome": "ELAST. PAJAU 14 MM VANILLA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1455,
+          "nome": "ELAST. PAJAU 14 MM PRETO U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1000476",
+      "grupo": "732",
+      "cor": "500",
+      "descricao": "BJ 214.254 AUMENTAX TAM 44 CHOCOLATE U",
+      "futuroCentavos": 189076,
+      "compradoCentavos": 0,
+      "despesaLocal": 11350,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11350
+    },
+    {
+      "mp": "1015239",
+      "grupo": "13431",
+      "cor": "1892",
+      "descricao": "VIES DE CETIM DE 2,5CM DE LARGURA AZUL AURA U",
+      "futuroCentavos": 30600,
+      "compradoCentavos": 0,
+      "despesaLocal": 11123,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11123
+    },
+    {
+      "mp": "1015685",
+      "grupo": "1068",
+      "cor": "1906",
+      "descricao": "ELAST. DONNA 14MM MALAGUETA U",
+      "futuroCentavos": 34739,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11040,
+          "nome": "ELAST. DONNA 14MM BRANCO U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11041,
+          "nome": "ELAST. DONNA 14MM CHOCOLATE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1456,
+          "nome": "ELAST. DONNA 14MM NUDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11380,
+          "nome": "ELAST. DONNA 14MM TRUFA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1012401",
+      "grupo": "12617",
+      "cor": "100",
+      "descricao": "BJ 13-023 REMOVIVEL BRANCO 48",
+      "futuroCentavos": 41461,
+      "compradoCentavos": 0,
+      "despesaLocal": 11088,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11088
+    },
+    {
+      "mp": "1013069",
+      "grupo": "13097",
+      "cor": "1697",
+      "descricao": "BJ 7004 TQC CASCA NUDE 50",
+      "futuroCentavos": 58666,
+      "compradoCentavos": 36200,
+      "despesaLocal": 11101,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11101
+    },
+    {
+      "mp": "1003685",
+      "grupo": "805",
+      "cor": "1697",
+      "descricao": "BJ 213.385 EXT CONFORT TAM 50 NUDE U",
+      "futuroCentavos": 120404,
+      "compradoCentavos": 0,
+      "despesaLocal": 11263,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11263
+    },
+    {
+      "mp": "1000995",
+      "grupo": "939",
+      "cor": "1707",
+      "descricao": "BJ 207.605 MAOZINHA TAM 44 CHOCO/ESTLIEBE U",
+      "futuroCentavos": 156468,
+      "compradoCentavos": 0,
+      "despesaLocal": 11282,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11282
+    },
+    {
+      "mp": "1015524",
+      "grupo": "12099",
+      "cor": "1901",
+      "descricao": "RENDA ZG05914 AMEIXA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 3577300,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11072,
+          "nome": "RENDA ZG05914 RED VELVET U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11401,
+          "nome": "RENDA ZG05914 NAVY U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11402,
+          "nome": "RENDA ZG05914 ROSEWOOD U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1003684",
+      "grupo": "803",
+      "cor": "1697",
+      "descricao": "BJ 213.385 EXT CONFORT TAM 48 NUDE U",
+      "futuroCentavos": 107960,
+      "compradoCentavos": 165920,
+      "despesaLocal": 11355,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11355
+    },
+    {
+      "mp": "1016981",
+      "grupo": "18083",
+      "cor": "1901",
+      "descricao": "BJ 904.731 REMOVIVEL AMEIXA 10",
+      "futuroCentavos": 40200,
+      "compradoCentavos": 38000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11642,
+          "nome": "BJ 904.731 REMOVIVEL MALAGUETA 44",
+          "noPlano": true
+        },
+        {
+          "codigo": 11643,
+          "nome": "BJ 904.731 REMOVIVEL VANILLA 44",
+          "noPlano": false
+        },
+        {
+          "codigo": 11644,
+          "nome": "BJ 904.731 REMOVIVEL PRETO 46",
+          "noPlano": true
+        },
+        {
+          "codigo": 11645,
+          "nome": "BJ 904.731 REMOVIVEL CHOCOLATE 42",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1014860",
+      "grupo": "1011",
+      "cor": "TF",
+      "descricao": "ELAST. NILLO 25MM TRUFA U",
+      "futuroCentavos": 28488,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11002,
+          "nome": "ELAST. NILLO 25MM CHOCOLATE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11001,
+          "nome": "ELAST. NILLO 25MM BRANCO U",
+          "noPlano": false
+        },
+        {
+          "codigo": 1454,
+          "nome": "ELAST. NILLO 25MM AMEIXA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1017201",
+      "grupo": "18659",
+      "cor": "1694",
+      "descricao": "BJ 21-030 CASCA C/ ALCA ESTLIEBE 50",
+      "futuroCentavos": 54536,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1013959",
+      "grupo": "13553",
+      "cor": "1697",
+      "descricao": "BJ 311.922 TQC INTEIRO NUDE 46",
+      "futuroCentavos": 61180,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1013067",
+      "grupo": "13097",
+      "cor": "1697",
+      "descricao": "BJ 7004 TQC CASCA NUDE 46",
+      "futuroCentavos": 42225,
+      "compradoCentavos": 26500,
+      "despesaLocal": 11101,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11101
+    },
+    {
+      "mp": "1013038",
+      "grupo": "13097",
+      "cor": "300",
+      "descricao": "BJ 7004 TQC CASCA PRETO 44",
+      "futuroCentavos": 42792,
+      "compradoCentavos": 27800,
+      "despesaLocal": 11102,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11102
+    },
+    {
+      "mp": "1010031",
+      "grupo": "7461",
+      "cor": "500",
+      "descricao": "MEIA MALHA CARDADA BACTERICIDA 2045 CHOCOLATE U",
+      "futuroCentavos": 320886,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11701,
+          "nome": "MEIA MALHA CARDADA BACTERICIDA 2045 PRETO U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1453,
+          "nome": "MEIA MALHA CARDADA BACTERICIDA 2045 AMEIXA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11698,
+          "nome": "MEIA MALHA CARDADA BACTERICIDA 2045 SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11699,
+          "nome": "MEIA MALHA CARDADA BACTERICIDA 2045 TRUFA U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1000996",
+      "grupo": "941",
+      "cor": "1707",
+      "descricao": "BJ 207.605 MAOZINHA TAM 46 CHOCO/ESTLIEBE U",
+      "futuroCentavos": 117720,
+      "compradoCentavos": 121600,
+      "despesaLocal": 11283,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11283
+    },
+    {
+      "mp": "1012434",
+      "grupo": "12617",
+      "cor": "1785",
+      "descricao": "BJ 13-023 REMOVIVEL CALLAS 42",
+      "futuroCentavos": 33512,
+      "compradoCentavos": 0,
+      "despesaLocal": 11090,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11090
+    },
+    {
+      "mp": "1015818",
+      "grupo": "12099",
+      "cor": "1903",
+      "descricao": "RENDA ZG05914 OLIVE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 2805400,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11072,
+          "nome": "RENDA ZG05914 RED VELVET U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11401,
+          "nome": "RENDA ZG05914 NAVY U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11402,
+          "nome": "RENDA ZG05914 ROSEWOOD U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1016227",
+      "grupo": "14752",
+      "cor": "1899",
+      "descricao": "ELAST MANACA BRILHOSO 13MM ROSEWOOD U",
+      "futuroCentavos": 31355,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11543,
+          "nome": "ELAST MANACA BRILHOSO 13MM TRUFA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11544,
+          "nome": "ELAST MANACA BRILHOSO 13MM VANILLA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11545,
+          "nome": "ELAST MANACA BRILHOSO 13MM PRETO U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1015714",
+      "grupo": "14613",
+      "cor": "PT",
+      "descricao": "RENDAO TULLE 5541 PRETO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 1144000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1013372",
+      "grupo": "13362",
+      "cor": "500",
+      "descricao": "BJ 207.883 INTEIRO CHOCOLATE 46",
+      "futuroCentavos": 55672,
+      "compradoCentavos": 0,
+      "despesaLocal": 11115,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11115
+    },
+    {
+      "mp": "1001499",
+      "grupo": "1039",
+      "cor": "100",
+      "descricao": "ELAST. PAJAU 12 MM BRANCO U",
+      "futuroCentavos": 27922,
+      "compradoCentavos": 123800,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11034,
+          "nome": "ELAST. PAJAU 12 MM TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11368,
+          "nome": "ELAST. PAJAU 12 MM SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11369,
+          "nome": "ELAST. PAJAU 12 MM VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1003071",
+      "grupo": "615",
+      "cor": "1697",
+      "descricao": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 NUDE U",
+      "futuroCentavos": 29185,
+      "compradoCentavos": 0,
+      "despesaLocal": 11335,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11335
+    },
+    {
+      "mp": "1000607",
+      "grupo": "803",
+      "cor": "300",
+      "descricao": "BJ 213.385 EXT CONFORT TAM 48 PRETO U",
+      "futuroCentavos": 71665,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11702,
+          "nome": "BJ 213.385 EXT CONFORT TAM 48 AMEIXA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1004782",
+      "grupo": "4855",
+      "cor": "300",
+      "descricao": "TEC DE MALHA PLUME ACABADO 158746001011 PRETO U",
+      "futuroCentavos": 374768,
+      "compradoCentavos": 0,
+      "despesaLocal": 11312,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11312
+    },
+    {
+      "mp": "1013553",
+      "grupo": "13440",
+      "cor": "1785",
+      "descricao": "BJ 02-0011 CASCA S/ ALCA CALLAS 46",
+      "futuroCentavos": 36256,
+      "compradoCentavos": 0,
+      "despesaLocal": 11125,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11125
+    },
+    {
+      "mp": "1013617",
+      "grupo": "13471",
+      "cor": "300",
+      "descricao": "ABOTOADOR 60MM X 04 REGULAGEM - 2752483 PRETO U",
+      "futuroCentavos": 29680,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11419,
+          "nome": "ABOTOADOR 60MM X 04 REGULAGEM - 2752483 MALAGUETA U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1016983",
+      "grupo": "18083",
+      "cor": "1901",
+      "descricao": "BJ 904.731 REMOVIVEL AMEIXA 14",
+      "futuroCentavos": 32600,
+      "compradoCentavos": 22800,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11642,
+          "nome": "BJ 904.731 REMOVIVEL MALAGUETA 44",
+          "noPlano": true
+        },
+        {
+          "codigo": 11643,
+          "nome": "BJ 904.731 REMOVIVEL VANILLA 44",
+          "noPlano": false
+        },
+        {
+          "codigo": 11644,
+          "nome": "BJ 904.731 REMOVIVEL PRETO 46",
+          "noPlano": true
+        },
+        {
+          "codigo": 11645,
+          "nome": "BJ 904.731 REMOVIVEL CHOCOLATE 42",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1000610",
+      "grupo": "805",
+      "cor": "300",
+      "descricao": "BJ 213.385 EXT CONFORT TAM 50 PRETO U",
+      "futuroCentavos": 60258,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 1463,
+          "nome": "BJ 213.385 EXT CONFORT TAM 50 AMEIXA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1012437",
+      "grupo": "12617",
+      "cor": "1785",
+      "descricao": "BJ 13-023 REMOVIVEL CALLAS 48",
+      "futuroCentavos": 31018,
+      "compradoCentavos": 0,
+      "despesaLocal": 11090,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11090
+    },
+    {
+      "mp": "1013545",
+      "grupo": "13440",
+      "cor": "300",
+      "descricao": "BJ 02-0011 CASCA S/ ALCA PRETO 46",
+      "futuroCentavos": 34112,
+      "compradoCentavos": 0,
+      "despesaLocal": 11126,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11126
+    },
+    {
+      "mp": "1011874",
+      "grupo": "1039",
+      "cor": "1785",
+      "descricao": "AVIAMENTO ELAST. PAJAU 12 MM CALLAS U",
+      "futuroCentavos": 27013,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11034,
+          "nome": "ELAST. PAJAU 12 MM TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11368,
+          "nome": "ELAST. PAJAU 12 MM SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11369,
+          "nome": "ELAST. PAJAU 12 MM VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1011733",
+      "grupo": "12013",
+      "cor": "300",
+      "descricao": "VIES DE 2,5CM - VISCOSE M.V.S PRETO U",
+      "futuroCentavos": 28018,
+      "compradoCentavos": 0,
+      "despesaLocal": 11070,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11070
+    },
+    {
+      "mp": "1013373",
+      "grupo": "13362",
+      "cor": "500",
+      "descricao": "BJ 207.883 INTEIRO CHOCOLATE 48",
+      "futuroCentavos": 52347,
+      "compradoCentavos": 37720,
+      "despesaLocal": 11115,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11115
+    },
+    {
+      "mp": "1010506",
+      "grupo": "11248",
+      "cor": "500",
+      "descricao": "COTTON 30/1 - 3172 CHOCOLATE U",
+      "futuroCentavos": 181532,
+      "compradoCentavos": 0,
+      "despesaLocal": 11060,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11060
+    },
+    {
+      "mp": "1014198",
+      "grupo": "1114",
+      "cor": "1885",
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G TRUFA U",
+      "futuroCentavos": 78164,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11055,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CANELA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11056,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G ROUGE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1015444",
+      "grupo": "7044",
+      "cor": "1900",
+      "descricao": "CADARCO JO 11MM REF. DUNA U",
+      "futuroCentavos": 26835,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11345,
+          "nome": "CADARCO JO 11MM REF. TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11694,
+          "nome": "CADARCO JO 11MM REF. MALAGUETA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11346,
+          "nome": "CADARCO JO 11MM REF. CHOCOLATE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11693,
+          "nome": "CADARCO JO 11MM REF. AMEIXA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1015716",
+      "grupo": "12099",
+      "cor": "1906",
+      "descricao": "RENDA ZG05914 MALAGUETA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 2963100,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11072,
+          "nome": "RENDA ZG05914 RED VELVET U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11401,
+          "nome": "RENDA ZG05914 NAVY U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11402,
+          "nome": "RENDA ZG05914 ROSEWOOD U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1015715",
+      "grupo": "14613",
+      "cor": "BR",
+      "descricao": "RENDAO TULLE 5541 BRANCO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 1144000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1015562",
+      "grupo": "1114",
+      "cor": "1906",
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G MALAGUETA U",
+      "futuroCentavos": 69853,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11055,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CANELA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11056,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G ROUGE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1013554",
+      "grupo": "13440",
+      "cor": "1785",
+      "descricao": "BJ 02-0011 CASCA S/ ALCA CALLAS 48",
+      "futuroCentavos": 33118,
+      "compradoCentavos": 0,
+      "despesaLocal": 11125,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11125
+    },
+    {
+      "mp": "1013551",
+      "grupo": "13440",
+      "cor": "1785",
+      "descricao": "BJ 02-0011 CASCA S/ ALCA CALLAS 42",
+      "futuroCentavos": 30360,
+      "compradoCentavos": 0,
+      "despesaLocal": 11125,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11125
+    },
+    {
+      "mp": "1015446",
+      "grupo": "609",
+      "cor": "1900",
+      "descricao": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 DUNA U",
+      "futuroCentavos": 25920,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11679,
+          "nome": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 SUEDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11680,
+          "nome": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 AMEIXA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11681,
+          "nome": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 MILKSHAKE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11682,
+          "nome": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 MALAGUETA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1015878",
+      "grupo": "609",
+      "cor": "1903",
+      "descricao": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 OLIVE U",
+      "futuroCentavos": 25920,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11679,
+          "nome": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 SUEDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11680,
+          "nome": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 AMEIXA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11681,
+          "nome": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 MILKSHAKE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11682,
+          "nome": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 MALAGUETA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1016980",
+      "grupo": "18083",
+      "cor": "1901",
+      "descricao": "BJ 904.731 REMOVIVEL AMEIXA 8",
+      "futuroCentavos": 28800,
+      "compradoCentavos": 30400,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11642,
+          "nome": "BJ 904.731 REMOVIVEL MALAGUETA 44",
+          "noPlano": true
+        },
+        {
+          "codigo": 11643,
+          "nome": "BJ 904.731 REMOVIVEL VANILLA 44",
+          "noPlano": false
+        },
+        {
+          "codigo": 11644,
+          "nome": "BJ 904.731 REMOVIVEL PRETO 46",
+          "noPlano": true
+        },
+        {
+          "codigo": 11645,
+          "nome": "BJ 904.731 REMOVIVEL CHOCOLATE 42",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1016982",
+      "grupo": "18083",
+      "cor": "1901",
+      "descricao": "BJ 904.731 REMOVIVEL AMEIXA 12",
+      "futuroCentavos": 28800,
+      "compradoCentavos": 38000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11642,
+          "nome": "BJ 904.731 REMOVIVEL MALAGUETA 44",
+          "noPlano": true
+        },
+        {
+          "codigo": 11643,
+          "nome": "BJ 904.731 REMOVIVEL VANILLA 44",
+          "noPlano": false
+        },
+        {
+          "codigo": 11644,
+          "nome": "BJ 904.731 REMOVIVEL PRETO 46",
+          "noPlano": true
+        },
+        {
+          "codigo": 11645,
+          "nome": "BJ 904.731 REMOVIVEL CHOCOLATE 42",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1015619",
+      "grupo": "14505",
+      "cor": "1906",
+      "descricao": "RENDA SEL 12528 MALAGUETA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 1133000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1001451",
+      "grupo": "1029",
+      "cor": "500",
+      "descricao": "ELAST. PAJAU 14 MM CHOCOLATE U",
+      "futuroCentavos": 26374,
+      "compradoCentavos": 145600,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11023,
+          "nome": "ELAST. PAJAU 14 MM TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11024,
+          "nome": "ELAST. PAJAU 14 MM MAUVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11025,
+          "nome": "ELAST. PAJAU 14 MM VANILLA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1455,
+          "nome": "ELAST. PAJAU 14 MM PRETO U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1015620",
+      "grupo": "14505",
+      "cor": "100",
+      "descricao": "RENDA SEL 12528 BRANCO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 2200000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1009918",
+      "grupo": "7461",
+      "cor": "1697",
+      "descricao": "MEIA MALHA CARDADA BACTERICIDA 2045 NUDE U",
+      "futuroCentavos": 98145,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11701,
+          "nome": "MEIA MALHA CARDADA BACTERICIDA 2045 PRETO U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1453,
+          "nome": "MEIA MALHA CARDADA BACTERICIDA 2045 AMEIXA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11698,
+          "nome": "MEIA MALHA CARDADA BACTERICIDA 2045 SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11699,
+          "nome": "MEIA MALHA CARDADA BACTERICIDA 2045 TRUFA U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1013521",
+      "grupo": "12099",
+      "cor": "0003",
+      "descricao": "RENDA ZG05914 RED VELVET U",
+      "futuroCentavos": 142528,
+      "compradoCentavos": 0,
+      "despesaLocal": 11072,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11072
+    },
+    {
+      "mp": "1000991",
+      "grupo": "935",
+      "cor": "300",
+      "descricao": "BJ 213.385 EXT CONFORT TAM 52 PRETO U",
+      "futuroCentavos": 39518,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1015626",
+      "grupo": "14517",
+      "cor": "2380",
+      "descricao": "RENDA 12624K VANILLA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 990000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1015645",
+      "grupo": "14517",
+      "cor": "AN",
+      "descricao": "RENDA 12624K AMENDOA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 990000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1015628",
+      "grupo": "14517",
+      "cor": "300",
+      "descricao": "RENDA 12624K PRETO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 803000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1011308",
+      "grupo": "2580",
+      "cor": "1785",
+      "descricao": "PELLE 5330 79% POLIAMIDA 21% ELASTANO CALLAS U",
+      "futuroCentavos": 154137,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11646,
+          "nome": "PELLE 5330 79% POLIAMIDA 21% ELASTANO TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11647,
+          "nome": "PELLE 5330 79% POLIAMIDA 21% ELASTANO VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1013543",
+      "grupo": "13440",
+      "cor": "300",
+      "descricao": "BJ 02-0011 CASCA S/ ALCA PRETO 42",
+      "futuroCentavos": 28216,
+      "compradoCentavos": 0,
+      "despesaLocal": 11126,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11126
+    },
+    {
+      "mp": "1015821",
+      "grupo": "13669",
+      "cor": "1906",
+      "descricao": "RENDA FM 313 MALAGUETA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 2254000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1012300",
+      "grupo": "12493",
+      "cor": "300",
+      "descricao": "BJ 10-019 TQC INTEIRO PRETO 48",
+      "futuroCentavos": 27799,
+      "compradoCentavos": 0,
+      "despesaLocal": 11083,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11083
+    },
+    {
+      "mp": "1014203",
+      "grupo": "603",
+      "cor": "1885",
+      "descricao": "TULE PELLE 88,80% POLIAMIDA 11,20% ELAST TRUFA U",
+      "futuroCentavos": 158693,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11677,
+          "nome": "TULE PELLE 88,80% POLIAMIDA 11,20% ELAST OLIVE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11678,
+          "nome": "TULE PELLE 88,80% POLIAMIDA 11,20% ELAST VANILLA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11674,
+          "nome": "TULE PELLE 88,80% POLIAMIDA 11,20% ELAST ROSEWOOD U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11675,
+          "nome": "TULE PELLE 88,80% POLIAMIDA 11,20% ELAST DUNA U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1000026",
+      "grupo": "444",
+      "cor": "500",
+      "descricao": "MANTA CACHARREL D33  5MM CHOCOLATE U",
+      "futuroCentavos": 47084,
+      "compradoCentavos": 0,
+      "despesaLocal": 11304,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11304
+    },
+    {
+      "mp": "1015820",
+      "grupo": "13669",
+      "cor": "1901",
+      "descricao": "RENDA FM 313 AMEIXA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 529000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1014444",
+      "grupo": "7461",
+      "cor": "2379",
+      "descricao": "MEIA MALHA CARDADA BACTERICIDA 2045 MAUVE U",
+      "futuroCentavos": 53559,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11701,
+          "nome": "MEIA MALHA CARDADA BACTERICIDA 2045 PRETO U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1453,
+          "nome": "MEIA MALHA CARDADA BACTERICIDA 2045 AMEIXA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11698,
+          "nome": "MEIA MALHA CARDADA BACTERICIDA 2045 SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11699,
+          "nome": "MEIA MALHA CARDADA BACTERICIDA 2045 TRUFA U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1014515",
+      "grupo": "2580",
+      "cor": "2379",
+      "descricao": "PELLE 5330 79% POLIAMIDA 21% ELASTANO MAUVE U",
+      "futuroCentavos": 82357,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11646,
+          "nome": "PELLE 5330 79% POLIAMIDA 21% ELASTANO TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11647,
+          "nome": "PELLE 5330 79% POLIAMIDA 21% ELASTANO VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1015624",
+      "grupo": "14513",
+      "cor": "1900",
+      "descricao": "RENDA JL12527 DUNA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 1000000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1013476",
+      "grupo": "4855",
+      "cor": "1847",
+      "descricao": "TEC DE MALHA PLUME ACABADO 158746001011 CONHAQUE U",
+      "futuroCentavos": 64460,
+      "compradoCentavos": 0,
+      "despesaLocal": 11311,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11311
+    },
+    {
+      "mp": "1000603",
+      "grupo": "801",
+      "cor": "300",
+      "descricao": "BJ 213.385 EXT CONFORT TAM 46 PRETO U",
+      "futuroCentavos": 28975,
+      "compradoCentavos": 0,
+      "despesaLocal": 11354,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11354
+    },
+    {
+      "mp": "1000087",
+      "grupo": "595",
+      "cor": "300",
+      "descricao": "LYCRA 5381- ATLETIKA 73,75%POLIAMIDA 26, PRETO U",
+      "futuroCentavos": 63709,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11323,
+          "nome": "LYCRA 5381- ATLETIKA 73,75%POLIAMIDA 26, CHOCOLATE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1015625",
+      "grupo": "14513",
+      "cor": "1901",
+      "descricao": "RENDA JL12527 AMEIXA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 1000000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1000101",
+      "grupo": "459",
+      "cor": "500",
+      "descricao": "TULE (TELINHA) 100%POLIAMIDA CHOCOLATE U",
+      "futuroCentavos": 103858,
+      "compradoCentavos": 169541,
+      "despesaLocal": 11667,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11667
+    },
+    {
+      "mp": "1015621",
+      "grupo": "14509",
+      "cor": "300",
+      "descricao": "RENDA 12524KD PRETO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 1094800,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1015622",
+      "grupo": "14509",
+      "cor": "1906",
+      "descricao": "RENDA 12524KD MALAGUETA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 1094800,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1014862",
+      "grupo": "1069",
+      "cor": "TF",
+      "descricao": "ELAST. DONNA 17MM TRUFA U",
+      "futuroCentavos": 25340,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11042,
+          "nome": "ELAST. DONNA 17MM BRANCO U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11043,
+          "nome": "ELAST. DONNA 17MM NUDE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1016332",
+      "grupo": "4855",
+      "cor": "1899",
+      "descricao": "TEC DE MALHA PLUME ACABADO 158746001011 ROSEWOOD U",
+      "futuroCentavos": 43461,
+      "compradoCentavos": 1120752,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11311,
+          "nome": "TEC DE MALHA PLUME ACABADO 158746001011 CONHAQUE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11312,
+          "nome": "TEC DE MALHA PLUME ACABADO 158746001011 PRETO U",
+          "noPlano": false
+        },
+        {
+          "codigo": 1460,
+          "nome": "TEC DE MALHA PLUME ACABADO 158746001011 AMEIXA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1011208",
+      "grupo": "10979",
+      "cor": "0071",
+      "descricao": "AVIAMENTO LINHA MISTA 2.500 METROS (CA02) LOVE U",
+      "futuroCentavos": 26666,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 1469,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) CONHAQUE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11050,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) CANELA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11051,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) ROUGE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11052,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) VANILLA U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1014170",
+      "grupo": "13669",
+      "cor": "100",
+      "descricao": "RENDA FM 313 BRANCO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 2990000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1000099",
+      "grupo": "459",
+      "cor": "100",
+      "descricao": "TULE (TELINHA) 100%POLIAMIDA BRANCO U",
+      "futuroCentavos": 30463,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11667,
+          "nome": "TULE (TELINHA) 100%POLIAMIDA CHOCOLATE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1015713",
+      "grupo": "13669",
+      "cor": "1903",
+      "descricao": "RENDA FM 313 OLIVE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 1004870,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1015604",
+      "grupo": "14488",
+      "cor": "1900",
+      "descricao": "RENDA SJL 12541 DUNA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 1225400,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1000100",
+      "grupo": "459",
+      "cor": "300",
+      "descricao": "TULE (TELINHA) 100%POLIAMIDA PRETO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 169541,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11667,
+          "nome": "TULE (TELINHA) 100%POLIAMIDA CHOCOLATE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1015605",
+      "grupo": "14488",
+      "cor": "1903",
+      "descricao": "RENDA SJL 12541 OLIVE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 980100,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1015609",
+      "grupo": "603",
+      "cor": "1903",
+      "descricao": "TULE PELLE 88,80% POLIAMIDA 11,20% ELAST OLIVE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 205829,
+      "despesaLocal": 11677,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11677
+    },
+    {
+      "mp": "1015623",
+      "grupo": "14509",
+      "cor": "1902",
+      "descricao": "RENDA 12524KD MILKSHAKE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 2160000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1015819",
+      "grupo": "12099",
+      "cor": "2381",
+      "descricao": "RENDA ZG05914 BERINGELA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 464800,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11072,
+          "nome": "RENDA ZG05914 RED VELVET U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11401,
+          "nome": "RENDA ZG05914 NAVY U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11402,
+          "nome": "RENDA ZG05914 ROSEWOOD U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1015615",
+      "grupo": "14491",
+      "cor": "1899",
+      "descricao": "RENDA JL 312525 ROSEWOOD U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 649000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1000064",
+      "grupo": "587",
+      "cor": "500",
+      "descricao": "POWER JERSEY 5486 79%POLIAMIDA 21%ELASTA CHOCOLATE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 474000,
+      "despesaLocal": 11322,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11322
+    },
+    {
+      "mp": "1008466",
+      "grupo": "10435",
+      "cor": "300",
+      "descricao": "MICROFIBRA LUXURIUS 94516 PRETO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 1198500,
+      "despesaLocal": 11035,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11035
+    },
+    {
+      "mp": "1016254",
+      "grupo": "935",
+      "cor": "1901",
+      "descricao": "BJ 213.385 EXT CONFORT TAM 52 AMEIXA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 41480,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1015616",
+      "grupo": "14491",
+      "cor": "300",
+      "descricao": "RENDA JL 312525 PRETO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 649000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1013129",
+      "grupo": "13242",
+      "cor": "300",
+      "descricao": "LAISE TELADA ZG10718 PRETO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 180000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1010418",
+      "grupo": "10949",
+      "cor": "300",
+      "descricao": "BJ 113.153 TQC CASCA PRETO 50",
+      "futuroCentavos": 0,
+      "compradoCentavos": 21680,
+      "despesaLocal": 11048,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11048
+    },
+    {
+      "mp": "1010415",
+      "grupo": "10949",
+      "cor": "500",
+      "descricao": "BJ 113.153 TQC CASCA CHOCOLATE 52",
+      "futuroCentavos": 0,
+      "compradoCentavos": 21680,
+      "despesaLocal": 11049,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11049
+    },
+    {
+      "mp": "1012860",
+      "grupo": "12863",
+      "cor": "1812",
+      "descricao": "RENDA 110715 PEROLA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 575000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1003670",
+      "grupo": "1114",
+      "cor": "0003",
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G RED VELVET U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 114354,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11055,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CANELA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11056,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G ROUGE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1013066",
+      "grupo": "13097",
+      "cor": "1697",
+      "descricao": "BJ 7004 TQC CASCA NUDE 44",
+      "futuroCentavos": 0,
+      "compradoCentavos": 27800,
+      "despesaLocal": 11101,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11101
+    },
+    {
+      "mp": "1014171",
+      "grupo": "13669",
+      "cor": "1697",
+      "descricao": "RENDA FM 313 NUDE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 2415000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1016502",
+      "grupo": "1034",
+      "cor": "2381",
+      "descricao": "ELAST MANACA BRILHOSO 7MM BERINGELA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 14600,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11547,
+          "nome": "ELAST MANACA BRILHOSO 7MM MILKSHAKE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11548,
+          "nome": "ELAST MANACA BRILHOSO 7MM OLIVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11549,
+          "nome": "ELAST MANACA BRILHOSO 7MM MALAGUETA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11546,
+          "nome": "ELAST MANACA BRILHOSO 7MM ROSEWOOD U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1014491",
+      "grupo": "10979",
+      "cor": "2380",
+      "descricao": "LINHA MISTA 2.500 METROS (CA02) VANILLA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 104124,
+      "despesaLocal": 11052,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11052
+    },
+    {
+      "mp": "1014169",
+      "grupo": "13669",
+      "cor": "300",
+      "descricao": "RENDA FM 313 PRETO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 1182200,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1011790",
+      "grupo": "12099",
+      "cor": "500",
+      "descricao": "RENDA ZG05914 CHOCOLATE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 1245000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11072,
+          "nome": "RENDA ZG05914 RED VELVET U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11401,
+          "nome": "RENDA ZG05914 NAVY U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11402,
+          "nome": "RENDA ZG05914 ROSEWOOD U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1015823",
+      "grupo": "5852",
+      "cor": "2382",
+      "descricao": "RENDA 171145 100%POLIAMIDA MALBEC U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 277200,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1015817",
+      "grupo": "17638",
+      "cor": "1855",
+      "descricao": "TULE INVISIBLE M11TL0139CTLG BREAD 00019 U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 65670,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1002448",
+      "grupo": "1443",
+      "cor": "300",
+      "descricao": "FECHO GIRATORIO 18 MM C/ LOGO PRETO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11199,
+          "nome": "FECHO GIRATORIO 18 MM C/ LOGO SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11487,
+          "nome": "FECHO GIRATORIO 18 MM C/ LOGO CALLAS U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1015204",
+      "grupo": "10979",
+      "cor": "1755",
+      "descricao": "LINHA MISTA 2.500 METROS (CA02) NAVY U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 104124,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 1469,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) CONHAQUE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11050,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) CANELA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11051,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) ROUGE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11052,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) VANILLA U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1016498",
+      "grupo": "14752",
+      "cor": "1885",
+      "descricao": "ELAST MANACA BRILHOSO 13MM TRUFA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 238000,
+      "despesaLocal": 11543,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11543
+    },
+    {
+      "mp": "1011795",
+      "grupo": "12099",
+      "cor": "1697",
+      "descricao": "RENDA ZG05914 NUDE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 3735000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11072,
+          "nome": "RENDA ZG05914 RED VELVET U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11401,
+          "nome": "RENDA ZG05914 NAVY U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11402,
+          "nome": "RENDA ZG05914 ROSEWOOD U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1007386",
+      "grupo": "1114",
+      "cor": "1755",
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G NAVY U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 285885,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11055,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CANELA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11056,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G ROUGE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1010800",
+      "grupo": "1114",
+      "cor": "1785",
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CALLAS U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 607500,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11055,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CANELA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11056,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G ROUGE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1001500",
+      "grupo": "1039",
+      "cor": "300",
+      "descricao": "ELAST. PAJAU 12 MM PRETO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 123800,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11034,
+          "nome": "ELAST. PAJAU 12 MM TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11368,
+          "nome": "ELAST. PAJAU 12 MM SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11369,
+          "nome": "ELAST. PAJAU 12 MM VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1014386",
+      "grupo": "1114",
+      "cor": "2379",
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G MAUVE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 228708,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11055,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CANELA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11056,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G ROUGE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1001379",
+      "grupo": "1011",
+      "cor": "1697",
+      "descricao": "ELAST. NILLO 25MM NUDE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 90140,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11002,
+          "nome": "ELAST. NILLO 25MM CHOCOLATE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11001,
+          "nome": "ELAST. NILLO 25MM BRANCO U",
+          "noPlano": false
+        },
+        {
+          "codigo": 1454,
+          "nome": "ELAST. NILLO 25MM AMEIXA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1016201",
+      "grupo": "14752",
+      "cor": "100",
+      "descricao": "ELAST MANACA BRILHOSO 13MM BRANCO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 238000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11543,
+          "nome": "ELAST MANACA BRILHOSO 13MM TRUFA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11544,
+          "nome": "ELAST MANACA BRILHOSO 13MM VANILLA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11545,
+          "nome": "ELAST MANACA BRILHOSO 13MM PRETO U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1016466",
+      "grupo": "14752",
+      "cor": "1827",
+      "descricao": "ELAST MANACA BRILHOSO 13MM AMENDOA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 95319,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11543,
+          "nome": "ELAST MANACA BRILHOSO 13MM TRUFA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11544,
+          "nome": "ELAST MANACA BRILHOSO 13MM VANILLA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11545,
+          "nome": "ELAST MANACA BRILHOSO 13MM PRETO U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1011793",
+      "grupo": "12099",
+      "cor": "100",
+      "descricao": "RENDA ZG05914 BRANCO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 7600000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11072,
+          "nome": "RENDA ZG05914 RED VELVET U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11401,
+          "nome": "RENDA ZG05914 NAVY U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11402,
+          "nome": "RENDA ZG05914 ROSEWOOD U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1014470",
+      "grupo": "10979",
+      "cor": "2379",
+      "descricao": "LINHA MISTA 2.500 METROS (CA02) MAUVE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 173540,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 1469,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) CONHAQUE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11050,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) CANELA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11051,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) ROUGE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11052,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) VANILLA U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1014690",
+      "grupo": "1600",
+      "cor": "2379",
+      "descricao": "GANCHO APG 005 10MM MAUVE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11257,
+          "nome": "GANCHO APG 005 10MM SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11258,
+          "nome": "GANCHO APG 005 10MM LADY U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11259,
+          "nome": "GANCHO APG 005 10MM NUDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11260,
+          "nome": "GANCHO APG 005 10MM VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1001728",
+      "grupo": "1114",
+      "cor": "1697",
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G NUDE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 381180,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11055,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CANELA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11056,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G ROUGE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1015723",
+      "grupo": "1025",
+      "cor": "1827",
+      "descricao": "ELAST. JATAI 14MM AMENDOA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 118085,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1015566",
+      "grupo": "17197",
+      "cor": "1906",
+      "descricao": "ELAST LOTUS 4MM MALAGUETA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 89000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11598,
+          "nome": "ELAST LOTUS 4MM BRANCO U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1001755",
+      "grupo": "1118",
+      "cor": "1697",
+      "descricao": "LINHA BONFIO CLASSE  A NUDE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 313400,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11059,
+          "nome": "LINHA BONFIO CLASSE  A SUEDE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1010812",
+      "grupo": "10979",
+      "cor": "1785",
+      "descricao": "AVIAMENTO LINHA MISTA 2.500 METROS (CA02) CALLAS U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 216925,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 1469,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) CONHAQUE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11050,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) CANELA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11051,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) ROUGE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11052,
+          "nome": "LINHA MISTA 2.500 METROS (CA02) VANILLA U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1001510",
+      "grupo": "1039",
+      "cor": "1697",
+      "descricao": "ELAST. PAJAU 12 MM NUDE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 126000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11034,
+          "nome": "ELAST. PAJAU 12 MM TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11368,
+          "nome": "ELAST. PAJAU 12 MM SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11369,
+          "nome": "ELAST. PAJAU 12 MM VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1001735",
+      "grupo": "1118",
+      "cor": "100",
+      "descricao": "LINHA BONFIO CLASSE  A BRANCO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 313400,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11059,
+          "nome": "LINHA BONFIO CLASSE  A SUEDE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1015344",
+      "grupo": "14219",
+      "cor": "0045",
+      "descricao": "ELAST. TATTO 18MM SUEDE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 113095,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1001704",
+      "grupo": "1114",
+      "cor": "100",
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G BRANCO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 381180,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11055,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CANELA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11056,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G ROUGE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1015830",
+      "grupo": "14217",
+      "cor": "1827",
+      "descricao": "ELAST. TATTO 13MM AMENDOA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 67545,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11185,
+          "nome": "ELAST. TATTO 13MM SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11186,
+          "nome": "ELAST. TATTO 13MM PRETO U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1015870",
+      "grupo": "12483",
+      "cor": "0045",
+      "descricao": "ABOTOADOR 100MM X 05 REGULAGEM - 8758485 SUEDE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 175000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1001528",
+      "grupo": "1045",
+      "cor": "500",
+      "descricao": "ELAST. JATAI 10MM CHOCOLATE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 176200,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1014518",
+      "grupo": "1062",
+      "cor": "1785",
+      "descricao": "ELAST. GEBA DE 30MM B-07 2 FILETES CENTR CALLAS U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 574390,
+      "despesaLocal": 11371,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11371
+    },
+    {
+      "mp": "1005840",
+      "grupo": "5852",
+      "cor": "300",
+      "descricao": "RENDA 171145 100%POLIAMIDA PRETO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 254087,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1015237",
+      "grupo": "5852",
+      "cor": "1892",
+      "descricao": "RENDA 171145 100%POLIAMIDA AZUL AURA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 203332,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1001736",
+      "grupo": "1118",
+      "cor": "300",
+      "descricao": "LINHA BONFIO CLASSE  A PRETO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 626800,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11059,
+          "nome": "LINHA BONFIO CLASSE  A SUEDE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1001737",
+      "grupo": "1118",
+      "cor": "500",
+      "descricao": "LINHA BONFIO CLASSE  A CHOCOLATE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 804000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11059,
+          "nome": "LINHA BONFIO CLASSE  A SUEDE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1001705",
+      "grupo": "1114",
+      "cor": "300",
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G PRETO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 762360,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11055,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CANELA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11056,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G ROUGE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1001706",
+      "grupo": "1114",
+      "cor": "500",
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CHOCOLATE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 762360,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11055,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CANELA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11056,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G ROUGE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1011518",
+      "grupo": "613",
+      "cor": "0045",
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 SUEDE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 66000,
+      "despesaLocal": 11684,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11684
+    },
+    {
+      "mp": "1001655",
+      "grupo": "1069",
+      "cor": "1697",
+      "descricao": "ELAST. DONNA 17MM NUDE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 261800,
+      "despesaLocal": 11043,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11043
+    },
+    {
+      "mp": "1011520",
+      "grupo": "615",
+      "cor": "0045",
+      "descricao": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 SUEDE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 93000,
+      "despesaLocal": 11334,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11334
+    },
+    {
+      "mp": "1011453",
+      "grupo": "615",
+      "cor": "1785",
+      "descricao": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 CALLAS U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 186000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 1462,
+          "nome": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 MAUVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1461,
+          "nome": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 MILKSHAKE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11688,
+          "nome": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 MALAGUETA U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11689,
+          "nome": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1001642",
+      "grupo": "1068",
+      "cor": "100",
+      "descricao": "ELAST. DONNA 14MM BRANCO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 432800,
+      "despesaLocal": 11040,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11040
+    },
+    {
+      "mp": "1001632",
+      "grupo": "1067",
+      "cor": "100",
+      "descricao": "ELAST. DONNA 10MM BRANCO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 684799,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11375,
+          "nome": "ELAST. DONNA 10MM AMEIXA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11376,
+          "nome": "ELAST. DONNA 10MM OLIVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11377,
+          "nome": "ELAST. DONNA 10MM MAUVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11378,
+          "nome": "ELAST. DONNA 10MM VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1005839",
+      "grupo": "5852",
+      "cor": "100",
+      "descricao": "RENDA 171145 100%POLIAMIDA BRANCO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 792002,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1007389",
+      "grupo": "1067",
+      "cor": "1755",
+      "descricao": "ELAST. DONNA 10MM NAVY U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 342399,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11375,
+          "nome": "ELAST. DONNA 10MM AMEIXA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11376,
+          "nome": "ELAST. DONNA 10MM OLIVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11377,
+          "nome": "ELAST. DONNA 10MM MAUVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11378,
+          "nome": "ELAST. DONNA 10MM VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1006100",
+      "grupo": "1029",
+      "cor": "0045",
+      "descricao": "ELAST. PAJAU 14 MM SUEDE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 202200,
+      "despesaLocal": 11356,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11356
+    },
+    {
+      "mp": "1001374",
+      "grupo": "1011",
+      "cor": "500",
+      "descricao": "ELAST. NILLO 25MM CHOCOLATE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 180280,
+      "despesaLocal": 11002,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11002
+    },
+    {
+      "mp": "1003421",
+      "grupo": "1743",
+      "cor": "904",
+      "descricao": "TAG BOLINHAS UNICA B",
+      "futuroCentavos": 0,
+      "compradoCentavos": 12700,
+      "despesaLocal": 11271,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11271
+    },
+    {
+      "mp": "1016510",
+      "grupo": "1034",
+      "cor": "1697",
+      "descricao": "ELAST MANACA BRILHOSO 7MM NUDE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 36525,
+      "despesaLocal": 11360,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11360
+    },
+    {
+      "mp": "1003423",
+      "grupo": "1743",
+      "cor": "904",
+      "descricao": "TAG BOLINHAS UNICA D",
+      "futuroCentavos": 0,
+      "compradoCentavos": 12300,
+      "despesaLocal": 11271,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11271
+    },
+    {
+      "mp": "1001351",
+      "grupo": "999",
+      "cor": "300",
+      "descricao": "ELAST. NILLO 16MM C/100MT PRETO U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 994175,
+      "despesaLocal": 11292,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11292
+    },
+    {
+      "mp": "1005867",
+      "grupo": "1370",
+      "cor": "0001",
+      "descricao": "TAG INSTITUCIONAL ROSE U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 1125000,
+      "despesaLocal": 11158,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11158
+    },
+    {
+      "mp": "1004745",
+      "grupo": "4723",
+      "cor": "904",
+      "descricao": "TAG BOLINHA FORRO ANTIBACTERIANO UNICA U",
+      "futuroCentavos": 0,
+      "compradoCentavos": 254000,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    }
+  ]
+}

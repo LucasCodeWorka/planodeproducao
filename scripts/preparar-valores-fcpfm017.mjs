@@ -12,6 +12,7 @@ const require = createRequire(import.meta.url);
 const { calcularPeriodosPlano } = require('../src/services/periodoPlanoService');
 const { initCache } = require('../src/cache/matrizCache');
 const { buscarMatrizPlanejamentoRapida } = require('../src/services/producaoService');
+const { detectarViradaLotes, aplicarVirada } = require('../src/services/viradaLotesService');
 const pool = new pg.Pool({
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT),
@@ -26,6 +27,8 @@ const pool = new pg.Pool({
 const periodos = [...PERIODOS_ORCAMENTO];
 const hoje = new Date();
 const mesesPlano = calcularPeriodosPlano(hoje).datas;
+// 1o dia do MA do plano, local: e o "hoje" das compras na analise de consumo (ver consumoMp.js).
+const referenciaCompras = `${mesesPlano.MA.getFullYear()}-${String(mesesPlano.MA.getMonth() + 1).padStart(2, '0')}-01`;
 const numero = (v) => Number(v || 0);
 const arredondar = (v) => Math.round((v + Number.EPSILON) * 100) / 100;
 
@@ -72,6 +75,17 @@ const server = await new Promise((resolve) => {
 
 try {
   const base = `http://127.0.0.1:${server.address().port}`;
+  // Virada mensal: se o ERP ainda nao virou os lotes, simula a virada sobre o plano lido
+  // (sem tocar nos lotes). Virada feita = deslocamento 0 = dados reais, sem simulacao.
+  const virada = await detectarViradaLotes(pool, hoje);
+  if (virada.deslocamento < 0 || virada.deslocamento > 1) {
+    throw new Error(`Virada inesperada: app MA ${virada.mesMaApp}, ERP MA ${virada.mesMaErp} (${virada.deslocamento} meses). Conferir os lotes antes de orcar.`);
+  }
+  console.log(virada.virou
+    ? `Lotes ja virados no ERP (MA = ${virada.mesMaErp}).`
+    : `Lotes NAO virados no ERP (MA do ERP = ${virada.mesMaErp}, do app = ${virada.mesMaApp}): simulando a virada.`);
+  if (virada.foraDoPadrao.length) console.log('Lotes fora do padrao de rotulo:', virada.foraDoPadrao.map((l) => `${l.lote} ${l.rotulo} ${l.descricao}`).join(' | '));
+
   console.log('Buscando matriz atual no banco...');
   const matrizSemCache = process.argv.includes('--matriz-fresca');
   const matriz = matrizSemCache
@@ -82,18 +96,21 @@ try {
     : (await requisitar(base,
         '/api/producao/matriz?limit=5000&marca=LIEBE&status=EM%20LINHA%2CNOVA%20COLECAO&prefer_cache=true',
         {}, 600000)).data || [];
-  const planos = matriz.map((item) => ({
-    idproduto: String(item.produto?.idproduto || ''),
-    idreferencia: String(item.produto?.cd_seqgrupo || ''),
-    ma: numero(item.plano?.ma), px: numero(item.plano?.px),
-    ul: numero(item.plano?.ul), qt: numero(item.plano?.qt), qu: numero(item.plano?.qu),
-  })).filter((p) => p.idproduto && p.ma + p.px + p.ul + p.qt + p.qu > 0);
+  const planos = matriz.map((item) => {
+    const plano = aplicarVirada(item.plano || {}, virada.deslocamento);
+    return {
+      idproduto: String(item.produto?.idproduto || ''),
+      idreferencia: String(item.produto?.cd_seqgrupo || ''),
+      ma: numero(plano.ma), px: numero(plano.px),
+      ul: numero(plano.ul), qt: numero(plano.qt), qu: numero(plano.qu),
+    };
+  }).filter((p) => p.idproduto && p.ma + p.px + p.ul + p.qt + p.qu > 0);
   console.log(`Matriz: ${matriz.length} SKUs, ${planos.length} com plano.`);
 
   console.log('Calculando consumo atual de MP...');
   const analise = await requisitar(base, '/api/consumo-mp/analise?no_cache=true', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ planos, multinivel: true }),
+    body: JSON.stringify({ planos, multinivel: true, referencia: referenciaCompras }),
   });
   const mps = analise.data || [];
   console.log(`Consumo: ${mps.length} MPs.`);
@@ -136,7 +153,10 @@ try {
   });
   const resumo = {
     criadoEm: new Date().toISOString(),
-    periodos: Object.fromEntries(periodos.map((p) => [p, mesesPlano[p].toISOString().slice(0, 7)])),
+    periodos: Object.fromEntries(periodos.map((p) => [p, `${mesesPlano[p].getFullYear()}-${String(mesesPlano[p].getMonth() + 1).padStart(2, '0')}`])),
+    referenciaCompras,
+    virada: { simulada: !virada.virou, deslocamento: virada.deslocamento, mesMaErp: virada.mesMaErp,
+      mesMaApp: virada.mesMaApp, votos: virada.votos, foraDoPadrao: virada.foraDoPadrao },
     skus: matriz.length,
     mps: mps.length,
     mpsComValor: linhas.length,

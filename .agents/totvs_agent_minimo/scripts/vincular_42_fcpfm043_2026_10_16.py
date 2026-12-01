@@ -176,8 +176,8 @@ def executar(item, modelo):
                "busca": caminho_busca, "momento": datetime.now().isoformat()})
     inp.click(hwnd, popup_x + 373, popup_y + 471)
     # O aviso de sucesso pode demorar (25/11/2026, noite: veio depois de ~2 s e o bot parou
-    # achando que não tinha gravado). Espera até 12 s antes de concluir.
-    for _ in range(24):
+    # achando que não tinha gravado; 01/12/2026 00:36: passou de 12 s). Espera até 40 s.
+    for _ in range(80):
         time.sleep(0.5)
         depois = imagem(hwnd)
         if alerta_sucesso(depois):

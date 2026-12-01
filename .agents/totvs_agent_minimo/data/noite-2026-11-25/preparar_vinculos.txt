@@ -1,0 +1,112 @@
+{
+  "destino": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm043.json",
+  "despesas": 143,
+  "porResultadosNaBusca": {
+    "1": 131,
+    "2": 9,
+    "3": 3
+  },
+  "semFiltro": 5,
+  "jaVinculadas": 0,
+  "exemplo": [
+    "1478 \"914 BRANCO U\" (1) RENDA ZG05914 BRANCO U",
+    "1479 \"05914 NUDE U\" (1) RENDA ZG05914 NUDE U",
+    "1480 \"914 AMEIXA U\" (1) RENDA ZG05914 AMEIXA U"
+  ]
+}
+{
+  "destino": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm043.json",
+  "despesas": 143,
+  "porResultadosNaBusca": {
+    "1": 131,
+    "2": 9,
+    "3": 3
+  },
+  "semFiltro": 5,
+  "jaVinculadas": 0,
+  "exemplo": [
+    "1478 \"914 BRANCO U\" (1) RENDA ZG05914 BRANCO U",
+    "1479 \"05914 NUDE U\" (1) RENDA ZG05914 NUDE U",
+    "1480 \"914 AMEIXA U\" (1) RENDA ZG05914 AMEIXA U"
+  ]
+}
+{
+  "destino": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm043.json",
+  "despesas": 143,
+  "porResultadosNaBusca": {
+    "1": 131,
+    "2": 9,
+    "3": 3
+  },
+  "semFiltro": 5,
+  "jaVinculadas": 0,
+  "exemplo": [
+    "1478 \"914 BRANCO U\" (1) RENDA ZG05914 BRANCO U",
+    "1479 \"05914 NUDE U\" (1) RENDA ZG05914 NUDE U",
+    "1480 \"914 AMEIXA U\" (1) RENDA ZG05914 AMEIXA U"
+  ]
+}
+{
+  "destino": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm043.json",
+  "despesas": 143,
+  "porResultadosNaBusca": {
+    "1": 131,
+    "2": 9,
+    "3": 3
+  },
+  "semFiltro": 5,
+  "jaVinculadas": 0,
+  "exemplo": [
+    "1478 \"914 BRANCO U\" (1) RENDA ZG05914 BRANCO U",
+    "1479 \"05914 NUDE U\" (1) RENDA ZG05914 NUDE U",
+    "1480 \"914 AMEIXA U\" (1) RENDA ZG05914 AMEIXA U"
+  ]
+}
+{
+  "destino": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm043.json",
+  "despesas": 143,
+  "porResultadosNaBusca": {
+    "1": 131,
+    "2": 9,
+    "3": 3
+  },
+  "semFiltro": 5,
+  "jaVinculadas": 0,
+  "exemplo": [
+    "1478 \"914 BRANCO U\" (1) RENDA ZG05914 BRANCO U",
+    "1479 \"05914 NUDE U\" (1) RENDA ZG05914 NUDE U",
+    "1480 \"914 AMEIXA U\" (1) RENDA ZG05914 AMEIXA U"
+  ]
+}
+{
+  "destino": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm043.json",
+  "despesas": 143,
+  "porResultadosNaBusca": {
+    "1": 131,
+    "2": 9,
+    "3": 3
+  },
+  "semFiltro": 5,
+  "jaVinculadas": 0,
+  "exemplo": [
+    "1478 \"914 BRANCO U\" (1) RENDA ZG05914 BRANCO U",
+    "1479 \"05914 NUDE U\" (1) RENDA ZG05914 NUDE U",
+    "1480 \"914 AMEIXA U\" (1) RENDA ZG05914 AMEIXA U"
+  ]
+}
+{
+  "destino": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm043.json",
+  "despesas": 143,
+  "porResultadosNaBusca": {
+    "1": 131,
+    "2": 9,
+    "3": 3
+  },
+  "semFiltro": 5,
+  "jaVinculadas": 0,
+  "exemplo": [
+    "1478 \"914 BRANCO U\" (1) RENDA ZG05914 BRANCO U",
+    "1479 \"05914 NUDE U\" (1) RENDA ZG05914 NUDE U",
+    "1480 \"914 AMEIXA U\" (1) RENDA ZG05914 AMEIXA U"
+  ]
+}

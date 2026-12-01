@@ -1,0 +1,127 @@
+{
+  "fonte": ".agents/totvs_agent_minimo/data/rotina-orcamento/2026-11-30_2122/classificacao-despesas-orcamento-mp-2026-12-01.json",
+  "status": "PREPARADO_NAO_CRIADO",
+  "perfil": {
+    "pr_rateio": 100,
+    "tp_custodespesa": "2",
+    "tp_fixovariavel": "1",
+    "tp_diretoindireto": "3",
+    "in_padrao": "T",
+    "tp_ccusto": "1"
+  },
+  "despesas": 10,
+  "valorCentavos": 383914,
+  "recusados": [],
+  "itens": [
+    {
+      "seqgrupo": "14217",
+      "cor": "1785",
+      "descricao": "ELAST. TATTO 13MM CALLAS U",
+      "origemNome": "mp",
+      "linhaLocal": false,
+      "mps": [
+        "1015339"
+      ],
+      "valorCentavos": 90233
+    },
+    {
+      "seqgrupo": "1039",
+      "cor": "500",
+      "descricao": "ELAST. PAJAU 12 MM CHOCOLATE U",
+      "origemNome": "mp",
+      "linhaLocal": false,
+      "mps": [
+        "1001501"
+      ],
+      "valorCentavos": 63940
+    },
+    {
+      "seqgrupo": "13471",
+      "cor": "1885",
+      "descricao": "ABOTOADOR 60MM X 04 REGULAGEM - 2752483 TRUFA U",
+      "origemNome": "mp",
+      "linhaLocal": false,
+      "mps": [
+        "1015335"
+      ],
+      "valorCentavos": 32020
+    },
+    {
+      "seqgrupo": "3344",
+      "cor": "300",
+      "descricao": "REGULADOR APR 016 POM  18 MM PRETO U",
+      "origemNome": "mp",
+      "linhaLocal": false,
+      "mps": [
+        "1004043"
+      ],
+      "valorCentavos": 29975
+    },
+    {
+      "seqgrupo": "5818",
+      "cor": "1694",
+      "descricao": "MANTA ALGODAO D26MC 3MM ESTLIEBE U",
+      "origemNome": "mp",
+      "linhaLocal": false,
+      "mps": [
+        "1005831"
+      ],
+      "valorCentavos": 29811
+    },
+    {
+      "seqgrupo": "1424",
+      "cor": "300",
+      "descricao": "ARGOLA DE 18MM APA 005 PRETO U",
+      "origemNome": "mp",
+      "linhaLocal": false,
+      "mps": [
+        "1002376"
+      ],
+      "valorCentavos": 29707
+    },
+    {
+      "seqgrupo": "12483",
+      "cor": "300",
+      "descricao": "ABOTOADOR 100MM X 05 REGULAGEM - 8758485 PRETO U",
+      "origemNome": "mp",
+      "linhaLocal": false,
+      "mps": [
+        "1012182"
+      ],
+      "valorCentavos": 28850
+    },
+    {
+      "seqgrupo": "585",
+      "cor": "1711",
+      "descricao": "MANTA CACHARREL D26MC 3MM 60% POLIURETAN NUDE(ESSENCE) U",
+      "origemNome": "mp",
+      "linhaLocal": false,
+      "mps": [
+        "1004558"
+      ],
+      "valorCentavos": 27230
+    },
+    {
+      "seqgrupo": "1114",
+      "cor": "2382",
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G MALBEC U",
+      "origemNome": "mp",
+      "linhaLocal": false,
+      "mps": [
+        "1017012"
+      ],
+      "valorCentavos": 27138
+    },
+    {
+      "seqgrupo": "1600",
+      "cor": "300",
+      "descricao": "GANCHO APG 005 10MM PRETO U",
+      "origemNome": "mp",
+      "linhaLocal": false,
+      "mps": [
+        "1002510"
+      ],
+      "valorCentavos": 25010
+    }
+  ]
+}
