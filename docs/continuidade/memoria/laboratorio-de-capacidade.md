@@ -68,7 +68,7 @@ oferecer divisão percentual manual entre Anatomic e Noite. Eficiência +2% é m
 capacidade futura; sábados são escolhidos mês a mês e cada um vale 0,5 dia. Detalhe e medição
 em docs/analise-capacidade/conclusoes.md.
 
-**01/12/2026 — sábados por família:** quatro por mês vêm aplicados, mas cada mês pode ficar
+**01/12/2026 — sábados por família:** quatro por mês ficam pré-configurados, mas cada mês pode ficar
 em zero. O PCP pode restringir os sábados aos grupos de Sutiã ou de Calcinha, pelo perfil
 principal do grupo na configuração atual. A capacidade global só ganha a fatia medida dos
 grupos escolhidos; a distribuição dá os minutos extras apenas a eles. Noite e Anatomic ficam
@@ -81,3 +81,7 @@ O gráfico e a tabela ficam livres de faixas de configuração. **Fora do modal 
 fábrica, Meta +2% de eficiência e Férias fev**, além do botão Ajustes. A Tendência de venda
 fica à direita numa linha própria imediatamente acima da faixa Venda do gráfico, sem cobrir a curva;
 ficam visíveis apenas o percentual e os botões de meses.
+
+**02/12/2026 — padrão de abertura:** "Aplicar sábados planejados" começa desligado;
+os quatro sábados por mês permanecem preparados para quando o PCP ligar. "Férias fev"
+começa ligado e já entra nas contas de capacidade, dias, gap e distribuição.

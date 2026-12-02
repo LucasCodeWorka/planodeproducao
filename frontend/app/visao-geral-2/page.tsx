@@ -245,9 +245,8 @@ export default function VisaoGeral2Page() {
   // que nao existe mais. E o `nivel` daqui que define a capacidade em pecas — a capacidade
   // diaria do dias-resumo se cancela na conta da tabela.
   const [indiceMensalAtual, setIndiceMensalAtual] = useState<{ nivel: number; data: Record<string, number> } | null>(null);
-  // PARADA DE FABRICA como cenario. Nasce DESLIGADO: ferias coletivas sao decisao, e a
-  // tela tem que abrir no mundo como ele esta, nao num mundo que alguem talvez escolha.
-  const [comFerias, setComFerias] = useState(false);
+  // Férias de fevereiro entram no cenário inicial; o PCP pode desligá-las no cabeçalho.
+  const [comFerias, setComFerias] = useState(true);
   const [aplicarJornada42, setAplicarJornada42] = useState(true);
   // Metas de capacidade para o futuro: o nivel medido no ERP continua intacto.
   const [ganhoEficiencia, setGanhoEficiencia] = useState(false);
@@ -259,7 +258,9 @@ export default function VisaoGeral2Page() {
   );
   const [sabadosPadrao, setSabadosPadrao] = useState(4);
   const [ajustarSabadosMes, setAjustarSabadosMes] = useState(false);
-  const [aplicarSabados, setAplicarSabados] = useState(true);
+  // Os meses continuam pré-configurados com 4 sábados para facilitar a escolha,
+  // mas nenhum sábado entra na capacidade antes de o PCP ativar a opção.
+  const [aplicarSabados, setAplicarSabados] = useState(false);
   const [sabadosFamilia, setSabadosFamilia] = useState<'TODOS' | 'SUTIA' | 'CALCINHA'>('TODOS');
   const [mostrarSabados, setMostrarSabados] = useState(false);
   const sabadosParam = useMemo(() => aplicarSabados ? Object.entries(sabadosPorPeriodo)
