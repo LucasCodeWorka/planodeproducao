@@ -60,3 +60,24 @@ fato/hipótese/pendente; não avançar etapa sem ele validar. Princípio acordad
 (demonstrado, sem olhar o plano), plano é necessidade, o gap é decisão explícita; unidade é
 minuto padrão. A tela de ocupação por grupo da Visão Geral deriva a capacidade das famílias do
 plano — é o vício que a investigação quer corrigir. Ver [[capacidade-em-pecas-vem-do-medido]].
+
+**01/12/2026 — nova regra da Move:** a LIDERANÇA atende primeiro as referências próprias; a
+Move usa o que restar. Se não couber, usa a folga da linha Noite depois do plano próprio da
+Noite, antes de puxar produção futura. Só o restante transborda para o mês seguinte. Não
+oferecer divisão percentual manual entre Anatomic e Noite. Eficiência +2% é meta só para a
+capacidade futura; sábados são escolhidos mês a mês e cada um vale 0,5 dia. Detalhe e medição
+em docs/analise-capacidade/conclusoes.md.
+
+**01/12/2026 — sábados por família:** quatro por mês vêm aplicados, mas cada mês pode ficar
+em zero. O PCP pode restringir os sábados aos grupos de Sutiã ou de Calcinha, pelo perfil
+principal do grupo na configuração atual. A capacidade global só ganha a fatia medida dos
+grupos escolhidos; a distribuição dá os minutos extras apenas a eles. Noite e Anatomic ficam
+fora quando se escolhe só Sutiã ou Calcinha.
+
+**02/12/2026 — organização da tela:** em /visao-geral-2, o PCP pediu um único botão
+"Ajustes" ao lado do título Capacidade produtiva x projeção de venda. Ele abre um modal com
+análise, capacidade medida, jornada, sábados, Move, fotos de cenário e leitura do relatório.
+O gráfico e a tabela ficam livres de faixas de configuração. **Fora do modal ficam Cenário
+fábrica, Meta +2% de eficiência e Férias fev**, além do botão Ajustes. A Tendência de venda
+fica à direita numa linha própria imediatamente acima da faixa Venda do gráfico, sem cobrir a curva;
+ficam visíveis apenas o percentual e os botões de meses.

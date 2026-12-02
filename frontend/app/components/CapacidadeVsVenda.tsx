@@ -1,9 +1,14 @@
 ﻿'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Factory, Search, SlidersHorizontal, TrendingUp } from 'lucide-react';
 import { DIAS_FIXOS_POR_MES } from '../lib/feriados';
 import AnaliseProjecaoModal from './AnaliseProjecaoModal';
+
+// PCP, 02/12/2026: ocultar a faixa de totais do horizonte por enquanto.
+// O cálculo e a apresentação ficam aqui para reativar quando ele pedir.
+const MOSTRAR_RESUMO_HORIZONTE = false;
 
 // Capacidade produtiva x projecao de venda, mes a mes, do plano REAL ate o projetado.
 //
@@ -164,10 +169,13 @@ type Props = {
   /** Crescimento da fabrica ao ano (0-1). A pagina recompoe a projecao; aqui so o seletor. */
   cenarioFabrica?: number;
   onCenarioFabrica?: (c: number) => void;
-  /** Controles da página, renderizados ENTRE o gráfico e a tabela. */
+  /** Controles da página, reunidos no modal de configurações. */
   controles?: ReactNode;
-  /** Controle que entra na LINHA do cabeçalho, junto de "Capacidade atual" e "Ajustes".
-   *  Diferente de `controles`, que desenha numa faixa abaixo do título. */
+  /** Tendência aplicada à projeção de venda, exibida na faixa Venda do gráfico. */
+  tendenciaVenda?: ReactNode;
+  /** Meta de eficiência e férias, mantidas à vista no cabeçalho. */
+  controlesRapidos?: ReactNode;
+  /** Ações de cenário e calendário, reunidas no mesmo modal. */
   controleCabecalho?: ReactNode;
   /** Leitura de OUTRO dia, para marcar o que mudou. Casa pelo rótulo do mês, nunca pela
    *  posição: o horizonte rola e comparar por índice poria dezembro contra novembro. */
@@ -246,6 +254,8 @@ export default function CapacidadeVsVenda({
   cenarioFabrica,
   onCenarioFabrica,
   controles,
+  tendenciaVenda,
+  controlesRapidos,
   controleCabecalho,
   mesesComparacao,
   cargaExtraMin,
@@ -314,6 +324,27 @@ export default function CapacidadeVsVenda({
   // A faixa de ajustes nasce fechada: o relatorio abre na leitura, nao na configuracao.
   const [mostrarAjustes, setMostrarAjustes] = useState(false);
   const [analiseAberta, setAnaliseAberta] = useState(false);
+  const botaoAjustesRef = useRef<HTMLButtonElement>(null);
+  const botaoFecharRef = useRef<HTMLButtonElement>(null);
+  const dialogoAjustesRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!mostrarAjustes) return;
+    botaoFecharRef.current?.focus();
+    const navegarDialogo = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setMostrarAjustes(false); return; }
+      if (e.key !== 'Tab') return;
+      const elementos = dialogoAjustesRef.current?.querySelectorAll<HTMLElement>(
+        'button:not(:disabled), input:not(:disabled), select:not(:disabled), [href], [tabindex]:not([tabindex="-1"])'
+      );
+      if (!elementos?.length) return;
+      const primeiro = elementos[0];
+      const ultimo = elementos[elementos.length - 1];
+      if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+    };
+    document.addEventListener('keydown', navegarDialogo);
+    return () => { document.removeEventListener('keydown', navegarDialogo); botaoAjustesRef.current?.focus(); };
+  }, [mostrarAjustes]);
   // Abre em 'isolado' (cada faixa com sua escala), a leitura pedida pela operacao. A
   // altura entre faixas nao compara quantidades — a legenda do botao avisa isso.
   const [modoGrafico, setModoGrafico] = useState<'isolado' | 'comparado'>('isolado');
@@ -958,7 +989,7 @@ export default function CapacidadeVsVenda({
 
   return (
     <div className="bg-white border border-gray-200 rounded-lg mb-6 overflow-hidden">
-      <div className="px-5 py-4 border-b flex items-center justify-between gap-2">
+      <div className="px-5 py-4 border-b flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <TrendingUp size={18} className="text-slate-600" />
           <div>
@@ -975,56 +1006,24 @@ export default function CapacidadeVsVenda({
             */}
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setAnaliseAberta(true)}
-            title="De onde sai a projeção de cada mês"
-            className="inline-flex items-center gap-1.5 rounded border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-600 transition-colors hover:bg-gray-50"
-          >
-            <Search size={14} />
-            Analisar projeção
-          </button>
+        <div className="flex flex-wrap items-center justify-end gap-2">
           {onCenarioFabrica && cenarioFabrica !== undefined && (
-            <div className="flex shrink-0 items-center gap-1.5 rounded border border-gray-200 bg-gray-50 px-3 py-1.5">
-              <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">Cenário fábrica</span>
-              {/* QUEDA TAMBEM E CENARIO. O seletor so oferecia crescimento, e a casa nao
-                  esta crescendo: jan-out de 2026 vendeu 1.655.736 contra 1.883.306 em 2025,
-                  -12,1%. Projetar 2027 so com 0%, +5% ou +10% obrigava a fingir estabilidade
-                  num ano de retracao. -10% cobre a tendencia medida. */}
-              {([-0.10, -0.05, 0, 0.05, 0.10] as const).map((c, i) => (
-                <button
-                  key={c}
-                  onClick={() => onCenarioFabrica(c)}
-                  title={`${c === 0 ? 'Padrão: ' : ''}fábrica ${c > 0 ? '+' : ''}${Math.round(c * 100)}% sobre o mesmo mês do ano anterior. Abril e maio ficam sempre em +20% (sinistro).${c < 0 ? ' Medido em 2026: a casa caiu 12,1% contra 2025 (jan-out).' : ''}`}
-                  className={`rounded px-2 py-1 text-xs font-semibold transition ${
-                    cenarioFabrica === c
-                      ? c < 0 ? 'bg-rose-700 text-white' : 'bg-slate-800 text-white'
-                      : `${c < 0 ? 'text-rose-700' : 'text-gray-600'} hover:bg-gray-200`
-                  }`}
-                >
-                  {i + 1} · {c > 0 ? '+' : ''}{Math.round(c * 100)}%
+            <div className="flex flex-wrap items-center gap-1 rounded border border-gray-200 bg-gray-50 px-2 py-1">
+              <span className="mr-1 text-[10px] font-semibold uppercase tracking-wide text-gray-500">Cenário fábrica</span>
+              {([-0.10, -0.05, 0, 0.05, 0.10] as const).map((c) => (
+                <button key={c} type="button" onClick={() => onCenarioFabrica(c)}
+                  title={`Fábrica ${c > 0 ? '+' : ''}${Math.round(c * 100)}% sobre o mesmo mês do ano anterior. Abril e maio ficam em +20% (sinistro).`}
+                  className={`rounded px-2 py-1 text-xs font-semibold ${cenarioFabrica === c ? 'bg-slate-800 text-white' : 'text-gray-600 hover:bg-gray-200'}`}>
+                  {c > 0 ? '+' : ''}{Math.round(c * 100)}%
                 </button>
               ))}
             </div>
           )}
-          {/* Capacidade da fabrica, so leitura. Aqui existia um botao que alternava para a
-              "capacidade anterior" — a de antes de desativar Progresso e Oficina Atila —
-              e que vinha LIGADO por padrao. Aquele cenario nao existe mais: a fabrica de
-              hoje e a fabrica, e a tela mostra so ela. */}
-          {Number(capacidadeDiariaAtual) > 0 && (
-            <span
-              title="Capacidade diária medida da fábrica, dos grupos ativos. É a base da capacidade em peças de cada mês."
-              className="inline-flex items-center gap-1.5 rounded border border-gray-200 bg-gray-50 px-3 py-2 text-xs font-semibold text-gray-600"
-            >
-              <Factory size={14} />
-              Capacidade atual
-              <span className="font-normal text-[11px] opacity-75">({fmt(capacidadeDiariaAtual!)}/dia)</span>
-            </span>
-          )}
-          {controleCabecalho}
+          {controlesRapidos}
           <button
+            ref={botaoAjustesRef}
             onClick={() => setMostrarAjustes((v) => !v)}
-            title="Ajustes do relatório: leitura do plano e cobertura da carteira"
+            title="Abrir configurações da projeção e da capacidade"
             className={`inline-flex items-center gap-1.5 rounded border px-3 py-2 text-xs font-semibold transition-colors ${
               mostrarAjustes
                 ? 'border-rose-300 bg-rose-50 text-rose-800'
@@ -1037,6 +1036,51 @@ export default function CapacidadeVsVenda({
         </div>
       </div>
 
+      {mostrarAjustes && typeof document !== 'undefined' && createPortal(
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/50 p-3 sm:p-6"
+          onMouseDown={(e) => { if (e.target === e.currentTarget) setMostrarAjustes(false); }}>
+          <div ref={dialogoAjustesRef} role="dialog" aria-modal="true" aria-labelledby="titulo-ajustes-capacidade"
+            className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl">
+            <div className="flex items-center justify-between gap-3 border-b px-5 py-4">
+              <div>
+                <h3 id="titulo-ajustes-capacidade" className="text-lg font-bold text-gray-900">Configurações da projeção e capacidade</h3>
+                <p className="text-xs text-gray-500">As escolhas são aplicadas ao cenário da tela.</p>
+              </div>
+              <button ref={botaoFecharRef} type="button" onClick={() => setMostrarAjustes(false)}
+                className="rounded border border-gray-300 px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">Fechar</button>
+            </div>
+            <div className="space-y-5 overflow-y-auto px-5 py-4">
+              <section className="space-y-2">
+                <h4 className="text-xs font-bold uppercase tracking-wide text-gray-500">Projeção de venda</h4>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button type="button" onClick={() => { setMostrarAjustes(false); setAnaliseAberta(true); }}
+                    className="inline-flex items-center gap-1.5 rounded border border-gray-300 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50">
+                    <Search size={14} /> Analisar projeção
+                  </button>
+                  {Number(capacidadeDiariaAtual) > 0 && (
+                    <span title="Capacidade diária medida dos grupos ativos"
+                      className="inline-flex items-center gap-1.5 rounded border border-gray-200 bg-gray-50 px-3 py-2 text-xs font-semibold text-gray-600">
+                      <Factory size={14} /> Capacidade atual: {fmt(capacidadeDiariaAtual!)}/dia
+                    </span>
+                  )}
+                </div>
+              </section>
+              {controleCabecalho && (
+                <section className="space-y-2">
+                  <h4 className="text-xs font-bold uppercase tracking-wide text-gray-500">Fotos de cenário</h4>
+                  <div onClickCapture={(e) => {
+                    if ((e.target as HTMLElement).closest('[data-fechar-ajustes]')) setMostrarAjustes(false);
+                  }} className="flex flex-wrap items-center gap-2">{controleCabecalho}</div>
+                </section>
+              )}
+              {controles && (
+                <section className="space-y-2">
+                  <h4 className="text-xs font-bold uppercase tracking-wide text-gray-500">Produção e capacidade</h4>
+                  {controles}
+                </section>
+              )}
+              <section className="space-y-2">
+                <h4 className="text-xs font-bold uppercase tracking-wide text-gray-500">Leitura do relatório</h4>
       {/* Cobertura da carteira. Em dias porque e o prazo que a operacao enxerga; o medido
           na carteira de hoje fica ao lado, como ancora. */}
       {/* A regua do teto so faz sentido no modo que a usa. */}
@@ -1076,7 +1120,6 @@ export default function CapacidadeVsVenda({
       </div>
       )}
 
-      {mostrarAjustes && (
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b bg-rose-50/60 px-5 py-2 text-xs text-rose-900">
         <span className="font-semibold">Carteira pendente</span>
         <label className="flex items-center gap-2">
@@ -1132,6 +1175,10 @@ export default function CapacidadeVsVenda({
             </div>
         </span>
       </div>
+              </section>
+            </div>
+          </div>
+        </div>, document.body
       )}
 
       {!indiceCarregado && (
@@ -1142,7 +1189,7 @@ export default function CapacidadeVsVenda({
           antes de ler estes números.
         </div>
       )}
-      {nivelar && (
+      {MOSTRAR_RESUMO_HORIZONTE && nivelar && (
         <div className="px-5 py-2 bg-indigo-50 border-b border-indigo-200 text-xs text-indigo-900 flex flex-wrap gap-x-6 gap-y-1">
           {/* "Produção no horizonte" e "Carga extra enviada" saíram a pedido do PCP (25/11/2026). */}
           {/* PLANO DO HORIZONTE: o que ja foi emitido mais o que ainda falta emitir. E o
@@ -1206,7 +1253,7 @@ export default function CapacidadeVsVenda({
           </span>
           <span className="inline-flex items-center gap-2">
             <span className="w-6 border-t-2 border-dashed border-slate-400" aria-hidden="true" />
-            Capacidade do mês em peças (já descontados 3% de faltas)
+            Capacidade do mês em peças (faltas já refletidas no realizado; reserva de 2% no plano projetado)
           </span>
           {/* O Plano nunca esteve na legenda, e com o traço mais claro ele precisava
               entrar. O físico previsto é novo. */}
@@ -1239,6 +1286,13 @@ export default function CapacidadeVsVenda({
           </div>
           {modoGrafico === 'isolado' && <span>Cada faixa usa sua própria escala; altura entre faixas não compara quantidades.</span>}
         </div>
+        {tendenciaVenda && (
+          <div className="mb-2 flex flex-wrap items-center justify-end gap-2 border-b border-amber-200 pb-2"
+            aria-label="Tendência da projeção de venda">
+            <span className="mr-auto text-xs font-semibold text-amber-800">Projeção de venda</span>
+            {tendenciaVenda}
+          </div>
+        )}
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={modoGrafico === 'isolado' ? 'Tendência separada de venda, capacidade e disponível por mês' : 'Venda, capacidade e disponível na mesma escala por mês'}>
           {modoGrafico === 'comparado' && marcas.map((v) => (
             <g key={v}>
@@ -1619,10 +1673,6 @@ export default function CapacidadeVsVenda({
           ))}
         </svg>
       </div>
-
-      {/* Controles que a PAGINA injeta, entre o grafico e a tabela. E onde o PCP pediu: em
-          cima do grafico eles ficavam longe demais dos numeros que mudam. */}
-      {controles && <div className="px-5 pb-3">{controles}</div>}
 
       {/* Transposta: mes vira coluna e indicador vira linha, no mesmo formato da Visao
           Geral. Com 15 meses a leitura horizontal e a que importa — da para seguir uma

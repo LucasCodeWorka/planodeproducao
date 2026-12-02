@@ -933,7 +933,9 @@ function FaixaFamilias({ dados, familias, blocos, familiasOcupacao, meses, anoAl
           `${meses[i]} · ocupação ${pct(o)} = (alocado + extra) ÷ capacidade dos grupos`,
           x.atrasoPc >= 0.5 ? `↪ ${num(x.atrasoPc)} peças empurradas para o mês seguinte (${fmtD(dAtraso)} dias de capacidade da família)` : 'nada empurrado',
           x.adiantPc >= 0.5 ? `+ ${num(x.adiantPc)} peças adiantadas no fim do mês (feitas antes, para os meses seguintes)` : '',
-          dOcioso >= 0.05 ? `ociosa ${fmtD(dOcioso)} dias: ${[...x.ociosos].sort((a, b) => b.min - a.min).map((g) => `${curto(g.grupo)} ${num(g.min / 1000)} mil min`).join(', ')}` : 'sem capacidade parada',
+          dOcioso >= 0.05 ? `ociosa ${fmtD(dOcioso)} dias: ${[...x.ociosos].sort((a, b) => b.min - a.min).map((g) => `${curto(g.grupo)} ${num(g.min / 1000)} mil min`).join(', ')}`
+            : x.adiantPc >= 0.5 ? 'ociosidade zerada: a capacidade que sobraria foi usada adiantando peças dos meses seguintes'
+            : 'sem capacidade parada',
           x.atrasoPc >= 0.5 && dOcioso >= 0.05 ? 'Atraso e ociosidade ao mesmo tempo: os grupos parados não estão na lista das referências que atrasam.' : '',
         ].filter(Boolean).join('\n')}>
         {/* Célula em FAIXAS FIXAS, sem rótulo (PCP, 25/11/2026): a ocupação em destaque e,
@@ -951,7 +953,9 @@ function FaixaFamilias({ dados, familias, blocos, familiasOcupacao, meses, anoAl
             )}
           </div>
           <div className="mt-2 h-4 font-semibold text-violet-700">{x.adiantPc >= 0.5 ? `+ ${num(x.adiantPc)} adiant.` : ''}</div>
-          <div className="mt-2 h-4 font-semibold text-emerald-700">{dOcioso >= 0.05 ? `ociosa ${fmtD(dOcioso)} d` : ''}</div>
+          {/* Adiantou e não sobrou capacidade parada: mostrar "ociosa 0 d" em vez de branco, para a
+              leitura dizer que o adiantamento consumiu a ociosidade (PCP, 02/12/2026). */}
+          <div className="mt-2 h-4 font-semibold text-emerald-700">{dOcioso >= 0.05 ? `ociosa ${fmtD(dOcioso)} d` : x.adiantPc >= 0.5 ? 'ociosa 0 d' : ''}</div>
         </div>
       </td>
     );

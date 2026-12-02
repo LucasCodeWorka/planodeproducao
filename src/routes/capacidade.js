@@ -4,7 +4,7 @@ const path = require("path");
 const { calcularPeriodosPlano, PERIODOS_PLANO } = require("../services/periodoPlanoService");
 const { entradaSimulada, planoEfetivo, lancadosDe } = require("../lib/planoEfetivo");
 const { montarOpcoesCostura } = require('../services/preferenciasCostura');
-const { diasDeFabricaRestantes, diasDisponiveisDoPeriodo, diasDisponiveisDaData, jornadaMediaNoMes, fatorJornadaNoMes, JORNADA_BASE } = require("../lib/diasUteis");
+const { diasDeFabricaRestantes, diasDisponiveisDoPeriodo, diasDisponiveisDaData, jornadaMediaNoMes, fatorJornadaNoMes, feriadosDoAno, JORNADA_BASE } = require("../lib/diasUteis");
 
 const router = express.Router();
 
@@ -1769,7 +1769,12 @@ router.get("/dias-resumo", async (req, res) => {
     // em PARADAS dos dias disponiveis. O cache e por cenario — sem a chave, ligar o botao
     // devolvia a resposta sem ferias que ja estava guardada.
     const comParada = req.query.ferias === '1' || req.query.ferias === 'true';
+    const simulacao = cenarioCapacidade(req.query);
     if (!forceRefresh && diasResumoCache.data && diasResumoCache.comParada === comParada
+        && diasResumoCache.eficiencia === simulacao.eficiencia
+        && diasResumoCache.jornada42 === simulacao.jornada42
+        && diasResumoCache.sabados === JSON.stringify(simulacao.sabados)
+        && diasResumoCache.sabadosFamilia === simulacao.sabadosFamilia
         && (Date.now() - diasResumoCache.timestamp) < DIAS_RESUMO_CACHE_TTL) {
       return res.json({ ...diasResumoCache.data, fromCache: true });
     }
@@ -1889,6 +1894,8 @@ router.get("/dias-resumo", async (req, res) => {
     const ateCap = hojeCap.toISOString().slice(0, 10);
     const { porGrupo: capacidadeRealGrupos } = await consultarCapacidadeRealPorGrupo(pool, deCap, ateCap, 'ultimo_mes');
     const capacidadeDiariaTotal = somarCapacidadeDiaria(grupos, capacidadeRealGrupos);
+    const fatiaFamiliaSabados = simulacao.sabadosFamilia === 'TODOS' ? 1
+      : fatiaSabados((await capacidadeMensal(pool, { comParada, ...simulacao })).capDiaria, simulacao.sabadosFamilia);
     // Cenario anterior: os grupos descontinuados de volta na soma. O nivel/sazonalidade
     // correspondente sai do indice-mensal com ?cenario=anterior.
     const capacidadeDiariaTotalAnterior = somarCapacidadeDiaria([...grupos, ...GRUPOS_DESATIVADOS], capacidadeRealGrupos);
@@ -1946,10 +1953,10 @@ router.get("/dias-resumo", async (req, res) => {
         const dt = datasPer[p];
         if (!dt) return 1;
         const corrente = dt.getFullYear() === agora.getFullYear() && dt.getMonth() === agora.getMonth();
-        return fatorJornadaNoMes(dt.getFullYear(), dt.getMonth() + 1, corrente ? agora.getDate() : 1);
+        return simulacao.jornada42 ? fatorJornadaNoMes(dt.getFullYear(), dt.getMonth() + 1, corrente ? agora.getDate() : 1) : 1;
       };
       for (const p of PERIODOS_PLANO) {
-        const capDia = capacidadeDiaria * fatorDoPer(p);
+        const capDia = capacidadeDiaria * fatorDoPer(p) * (1 + simulacao.eficiencia);
         const d = capDia > 0 ? ((proc[p] || 0) + (cargaTotal[p] || 0)) / capDia : 0;
         diasNecessarios[p] = d;
         acum += d;
@@ -1977,7 +1984,8 @@ router.get("/dias-resumo", async (req, res) => {
     // duas vezes (MA = nov/26, DT = nov/27) e a deducao pelo mes dava 2026 para os dois.
     const datasPeriodo = calcularPeriodosPlano(hojeDias).datas;
     const diasDisponiveis = Object.fromEntries(
-      PERIODOS_PLANO.map((p) => [p, p === 'MA' ? maCalculado : diasDisponiveisDaData(datasPeriodo[p], hojeDias, comParada)])
+      PERIODOS_PLANO.map((p) => [p, (p === 'MA' ? maCalculado : diasDisponiveisDaData(datasPeriodo[p], hojeDias, comParada))
+        + diasSabadoEquivalentes(datasPeriodo[p], hojeDias, sabadosDoPeriodo(simulacao, p)) * fatiaFamiliaSabados])
     );
 
     // Preparar resposta e salvar no cache
@@ -2002,6 +2010,10 @@ router.get("/dias-resumo", async (req, res) => {
     // Salvar no cache
     diasResumoCache.data = responseData;
     diasResumoCache.comParada = comParada;
+    diasResumoCache.eficiencia = simulacao.eficiencia;
+    diasResumoCache.jornada42 = simulacao.jornada42;
+    diasResumoCache.sabados = JSON.stringify(simulacao.sabados);
+    diasResumoCache.sabadosFamilia = simulacao.sabadosFamilia;
     diasResumoCache.timestamp = Date.now();
 
     return res.json(responseData);
@@ -2120,7 +2132,8 @@ router.get('/gap-mensal', auth, async (req, res) => {
     const comParada = req.query.ferias === '1' || req.query.ferias === 'true';
     const cargaExtra = parseCargaExtra(req.query.extra);
     const chaveExtra = Object.entries(cargaExtra).map(([k, v]) => `${k}:${Math.round(v)}`).sort().join(',');
-    const chaveCache = `${de}|${ate}|${aplicarAprovadas}|${loteId}|${comParada}|${chaveExtra}`;
+    const simulacao = cenarioCapacidade(req.query);
+    const chaveCache = `${de}|${ate}|${aplicarAprovadas}|${loteId}|${comParada}|${chaveExtra}|${simulacao.jornada42}|${simulacao.eficiencia}|${JSON.stringify(simulacao.sabados)}|${simulacao.sabadosFamilia}`;
 
     if (gapMensalCache.data && gapMensalCache.chave === chaveCache && (Date.now() - gapMensalCache.timestamp) < GAP_CACHE_TTL) {
       return res.json({ ...gapMensalCache.data, fromCache: true });
@@ -2271,6 +2284,8 @@ router.get('/gap-mensal', auth, async (req, res) => {
     const capacidadeDiariaTotal = grupos.reduce((total, g) => total + (capacidadeRealPorGrupo.size > 0
       ? (capacidadeRealPorGrupo.get(g.grupo) || 0)
       : Number(g.capacidade_diaria || 0)), 0);
+    const fatiaFamiliaSabados = simulacao.sabadosFamilia === 'TODOS' ? 1
+      : fatiaSabados((await capacidadeMensal(pool, { comParada, ...simulacao })).capDiaria, simulacao.sabadosFamilia);
 
 
     // Cada periodo leva a carga do SEU em-processo, em vez de tudo cair no inicio.
@@ -2284,10 +2299,12 @@ router.get('/gap-mensal', auth, async (req, res) => {
       // Dias do calendario, nao da config: o mes em curso entra so com o que falta, e os
       // feriados de cada mes sao descontados no ano certo.
       const dataPer = calcularPeriodosPlano(hoje).datas[chave];
-      diasAcumulados += diasDisponiveisDaData(dataPer, hoje, comParada);
+      diasAcumulados += diasDisponiveisDaData(dataPer, hoje, comParada)
+        + diasSabadoEquivalentes(dataPer, hoje, sabadosDoPeriodo(simulacao, chave)) * fatiaFamiliaSabados;
       // Jornada: depois de 16/12/2026 o dia rende 42/44, a carga do mes pede mais dias.
       const correntePer = dataPer.getFullYear() === hoje.getFullYear() && dataPer.getMonth() === hoje.getMonth();
-      const capDiaPer = capacidadeDiariaTotal * fatorJornadaNoMes(dataPer.getFullYear(), dataPer.getMonth() + 1, correntePer ? hoje.getDate() : 1);
+      const capDiaPer = capacidadeDiariaTotal * (simulacao.jornada42 ? fatorJornadaNoMes(dataPer.getFullYear(), dataPer.getMonth() + 1, correntePer ? hoje.getDate() : 1) : 1)
+        * (1 + simulacao.eficiencia);
       diasNecessariosAcum += capDiaPer > 0 ? cargaPer / capDiaPer : 0;
       const diasNecessarios = diasNecessariosAcum;
       // PERIODO SEM PLANO EMITIDO, marcado na FONTE.
@@ -3074,12 +3091,76 @@ router.get('/indice-mensal', auth, async (req, res) => {
  */
 const AMORTECIMENTO_INDICE = 0.5;
 const capacidadeMensalCache = new Map(); // comParada -> { data, timestamp }
+const capacidadeMensalEmAndamento = new Map();
 
-async function capacidadeMensal(pool, { comParada = false, refresh = false } = {}) {
-  const chave = comParada ? 'parada' : 'normal';
+function cenarioCapacidade(query) {
+  const sabados = {};
+  const bruto = String(query.sabados || '').trim();
+  if (/^[0-5]$/.test(bruto)) {
+    // Compatibilidade com chamadas antigas de um unico numero.
+    for (const per of PERIODOS_PLANO) sabados[per] = Number(bruto);
+  } else {
+    for (const parte of bruto.split(',')) {
+      const match = /^([A-Z]{2}):([0-5])$/i.exec(parte.trim());
+      if (match && PERIODOS_PLANO.includes(match[1].toUpperCase()))
+        sabados[match[1].toUpperCase()] = Number(match[2]);
+    }
+  }
+  return {
+    jornada42: query.jornada !== '44',
+    eficiencia: query.eficiencia === '2' ? 0.02 : 0,
+    sabados,
+    sabadosFamilia: ['SUTIA', 'CALCINHA'].includes(String(query.sabados_familia || '').toUpperCase())
+      ? String(query.sabados_familia).toUpperCase() : 'TODOS',
+  };
+}
+const sabadosDoPeriodo = (cenario, per) => Number(cenario.sabados[per] || 0);
+
+// Perfil principal da célula na configuração atual. ALEGRIA e FUTURO são Noite
+// apesar do nome SU; LIDERANCA é Anatomic. Grupo sem perfil conhecido não recebe
+// sábado quando o PCP seleciona somente uma família.
+function familiaDoGrupoCapacidade(grupo) {
+  const nome = String(grupo || '').toUpperCase();
+  if (nome.includes('LIDERANCA ANATOMIC')) return 'ANATOMIC';
+  if (nome.includes('ALEGRIA') || nome.includes('FUTURO')) return 'NOITE';
+  // ESPERANCA ainda aparece em Calcinha pelo perfil medido na distribuicao;
+  // o nome do local foi trocado para SO antes da mudanca do relacionamento.
+  if (nome.includes('ESPERANCA')) return 'CALCINHA';
+  if (nome.includes(' SO ') || nome.includes(' SU ')) return 'SUTIA';
+  if (nome.includes(' CA ') || nome.includes('GLEDSON')) return 'CALCINHA';
+  return 'OUTROS';
+}
+const grupoRecebeSabado = (grupo, familia) => familia === 'TODOS' || familiaDoGrupoCapacidade(grupo) === familia;
+function fatiaSabados(porGrupo, familia) {
+  if (familia === 'TODOS') return 1;
+  const valores = [...porGrupo.entries()].filter(([, v]) => Number(v) > 0);
+  const total = valores.reduce((s, [, v]) => s + Number(v), 0);
+  return total > 0 ? valores.reduce((s, [g, v]) => s + (grupoRecebeSabado(g, familia) ? Number(v) : 0), 0) / total : 0;
+}
+
+// Sabado trabalhado rende metade de um dia padrao. No mes corrente, so conta
+// sabados que ainda virao; nunca acrescenta capacidade ao realizado.
+function diasSabadoEquivalentes(data, hoje, quantidade) {
+  if (!quantidade) return 0;
+  const ano = data.getFullYear();
+  const mes = data.getMonth();
+  const feriados = new Set(feriadosDoAno(ano).filter((f) => f.getUTCMonth() === mes).map((f) => f.getUTCDate()));
+  let disponiveis = 0;
+  for (let dia = 1; dia <= new Date(ano, mes + 1, 0).getDate(); dia += 1) {
+    if (new Date(ano, mes, dia).getDay() !== 6 || feriados.has(dia)) continue;
+    if (ano === hoje.getFullYear() && mes === hoje.getMonth() && dia < hoje.getDate()) continue;
+    disponiveis += 1;
+  }
+  return Math.min(quantidade, disponiveis) * 0.5;
+}
+
+async function capacidadeMensal(pool, { comParada = false, refresh = false, jornada42 = true, eficiencia = 0, sabados = {}, sabadosFamilia = 'TODOS' } = {}) {
+  const chave = `${comParada ? 'parada' : 'normal'}|${jornada42}|${eficiencia}|${JSON.stringify(sabados)}|${sabadosFamilia}`;
   const cacheado = capacidadeMensalCache.get(chave);
   if (!refresh && cacheado && Date.now() - cacheado.timestamp < 15 * 60 * 1000) return cacheado.data;
+  if (!refresh && capacidadeMensalEmAndamento.has(chave)) return capacidadeMensalEmAndamento.get(chave);
 
+  const calculo = (async () => {
   const hoje = new Date();
   const grupos = await readGrupos(pool);
   const de = new Date(hoje.getFullYear(), hoje.getMonth() - 3, 1).toISOString().slice(0, 10);
@@ -3096,6 +3177,7 @@ async function capacidadeMensal(pool, { comParada = false, refresh = false } = {
     if (v > 0) capDiaria.set(g.grupo, v);
   }
   const somaGrupos = [...capDiaria.values()].reduce((a, b) => a + b, 0);
+  const fatiaFamiliaSabados = fatiaSabados(capDiaria, sabadosFamilia);
   const nivel = Number(indice.nivel || 0) > 0 ? Number(indice.nivel) : somaGrupos;
   const minPeca = Number(medido?.minPeca || 0);
   const periodos = calcularPeriodosPlano(hoje);
@@ -3103,43 +3185,58 @@ async function capacidadeMensal(pool, { comParada = false, refresh = false } = {
   const listaPeriodos = PERIODOS_PLANO.map((per) => {
     const data = periodos.datas[per];
     const mes = data.getMonth() + 1;
-    const dias = diasDisponiveisDaData(data, hoje, comParada);
+    const diasBase = diasDisponiveisDaData(data, hoje, comParada);
+    const sabadosEquivalentes = diasSabadoEquivalentes(data, hoje, Number(sabados[per] || 0)) * fatiaFamiliaSabados;
+    const dias = diasBase + sabadosEquivalentes;
     const bruto = Number(indice.data?.[String(mes)] ?? 1) || 1;
     const idx = 1 + (bruto - 1) * AMORTECIMENTO_INDICE;
     // Jornada: o nivel e de 44 h; dias depois de 16/12/2026 rendem 42/44. No mes corrente
     // conta so o que falta dele, como os dias.
     const ehCorrente = data.getFullYear() === hoje.getFullYear() && mes === hoje.getMonth() + 1;
-    const fatorJornada = fatorJornadaNoMes(data.getFullYear(), mes, ehCorrente ? hoje.getDate() : 1);
-    const minDia = nivel * idx * fatorJornada;
+    const fatorLegal = fatorJornadaNoMes(data.getFullYear(), mes, ehCorrente ? hoje.getDate() : 1);
+    const fatorJornada = jornada42 ? fatorLegal : 1;
+    const minDia = nivel * idx * fatorJornada * (1 + eficiencia);
     const minutos = minDia * dias;
     return {
       periodo: per,
       mes: `${data.getFullYear()}-${String(mes).padStart(2, '0')}`,
       dias,
+      sabadosEquivalentes,
       indice: Number(idx.toFixed(4)),
       jornadaHoras: Number((fatorJornada * JORNADA_BASE).toFixed(2)),
       fatorJornada: Number(fatorJornada.toFixed(4)),
       minDia: Math.round(minDia),
       minutos: Math.round(minutos),
       pecas: minPeca > 0 ? Math.round(minutos / minPeca) : null,
+      pecasBase: minPeca > 0 ? Math.round(nivel * idx * fatorJornada * diasBase / minPeca) : null,
+      perdaJornadaPecas: minPeca > 0 ? Math.round(nivel * idx * (1 - fatorLegal) * diasBase / minPeca) : null,
     };
   });
   // Minutos de cada grupo por periodo: a fatia dele na fabrica.
   const porGrupo = new Map();
   for (const [grupo, v] of capDiaria) {
     const fatia = somaGrupos > 0 ? v / somaGrupos : 0;
-    porGrupo.set(grupo, Object.fromEntries(listaPeriodos.map((p) => [p.periodo, p.minutos * fatia])));
+    porGrupo.set(grupo, Object.fromEntries(listaPeriodos.map((p) => [p.periodo,
+      (p.dias > 0 ? p.minutos / p.dias : 0) * (diasDisponiveisDaData(periodos.datas[p.periodo], hoje, comParada)
+        + (grupoRecebeSabado(grupo, sabadosFamilia)
+          ? diasSabadoEquivalentes(periodos.datas[p.periodo], hoje, Number(sabados[p.periodo] || 0)) : 0)) * fatia])));
   }
   const data = {
     nivel,
     somaGruposMedidos: Math.round(somaGrupos),
     minPeca,
+    sabadosFamilia,
+    gruposComSabados: [...capDiaria.keys()].filter((g) => grupoRecebeSabado(g, sabadosFamilia)),
     capDiaria,
     periodos: listaPeriodos,
     porGrupo,
   };
   capacidadeMensalCache.set(chave, { data, timestamp: Date.now() });
   return data;
+  })();
+  capacidadeMensalEmAndamento.set(chave, calculo);
+  try { return await calculo; }
+  finally { if (capacidadeMensalEmAndamento.get(chave) === calculo) capacidadeMensalEmAndamento.delete(chave); }
 }
 
 router.get('/capacidade-mensal', auth, async (req, res) => {
@@ -3147,12 +3244,15 @@ router.get('/capacidade-mensal', auth, async (req, res) => {
     const pool = req.app.get('pool');
     if (!pool) return res.status(500).json({ success: false, error: 'Pool de conexao nao disponivel' });
     const comParada = req.query.ferias === '1' || req.query.ferias === 'true';
-    const c = await capacidadeMensal(pool, { comParada, refresh: req.query.refresh === 'true' });
+    const simulacao = cenarioCapacidade(req.query);
+    const c = await capacidadeMensal(pool, { comParada, refresh: req.query.refresh === 'true', ...simulacao });
     res.json({
       success: true,
       nivel: c.nivel,
       somaGruposMedidos: c.somaGruposMedidos,
       minPeca: c.minPeca,
+      sabadosFamilia: c.sabadosFamilia,
+      gruposComSabados: c.gruposComSabados,
       periodos: c.periodos,
       grupos: [...c.porGrupo.entries()].map(([grupo, porPer]) => ({
         grupo,
@@ -3556,6 +3656,11 @@ const handlerDistribuicao = async (req, res) => {
       const mapa = parseCargaExtra(lista);
       if (Object.keys(mapa).length) extraDirecionado.set(grupo, mapa);
     }
+    // A Move ocupa primeiro a LIDERANCA. O que nao couber nela pode usar apenas a
+    // folga da linha Noite, depois que as referencias da propria linha forem atendidas.
+    const moveNoite = req.query.move_noite === '1';
+    const grupoAnatomicMove = '09 - LIDERANCA ANATOMIC';
+    const simulacaoCapacidade = cenarioCapacidade(req.query);
     // REFORCO DE EQUIPE: `reforco=GRUPO>FATOR@PER;...` multiplica a capacidade medida do grupo
     // a partir do periodo. A ESPERANCA tem 6 pessoas e passa a 10 quando vira sutia (PCP,
     // 19/11/2026): fator 10/6 desde PX. A capacidade medida reflete a equipe de hoje.
@@ -3574,7 +3679,7 @@ const handlerDistribuicao = async (req, res) => {
     // sobrou parada puxa o plano dos N meses seguintes, so de referencias que estao na lista
     // daquele grupo. A peca puxada fica ADIANTADA: o mes dela ja a recebe pronta. 0 = desligado.
     const anteciparMeses = Math.max(0, Math.min(13, Math.floor(Number(req.query.antecipar) || 0)));
-    const chave = `v3|${anteciparMeses}|${meses}|${comParada}|${req.query.extra || ''}|${loteId}|${coringas.map((c) => `${c.grupo}>${c.modelo}`).join(';')}|${coringaTopo ? 'topo' : ''}|${coringaDesdeIdx}|${req.query.coringa_refs || ''}|${req.query.extra_grupo || ''}|${req.query.reforco || ''}|${req.query.apontar || ''}`;
+    const chave = `v6|${anteciparMeses}|${meses}|${comParada}|${req.query.extra || ''}|${loteId}|${coringas.map((c) => `${c.grupo}>${c.modelo}`).join(';')}|${coringaTopo ? 'topo' : ''}|${coringaDesdeIdx}|${req.query.coringa_refs || ''}|${req.query.extra_grupo || ''}|${moveNoite}|${simulacaoCapacidade.jornada42}|${simulacaoCapacidade.eficiencia}|${JSON.stringify(simulacaoCapacidade.sabados)}|${simulacaoCapacidade.sabadosFamilia}|${req.query.reforco || ''}|${req.query.apontar || ''}`;
     const cache = distribuicaoCache;
     if (req.query.refresh !== "true" && cache.data && cache.chave === chave
         && Date.now() - cache.timestamp < DISTRIBUICAO_TTL) {
@@ -3609,13 +3714,18 @@ const handlerDistribuicao = async (req, res) => {
     // CAPACIDADE UNICA (nivel x sazonalidade x dias, repartida pela fatia de cada grupo): a
     // mesma do grafico da Visao Geral. Sem ela a distribuicao media ~10% mais capacidade que o
     // grafico e as duas telas nunca batiam.
-    const capUnica = await lerBase(`capunica|${comParada}|${dia}`, 30 * MIN_BASE, () => capacidadeMensal(pool, { comParada }));
+    const capUnica = await lerBase(`capunica|${comParada}|${dia}|${simulacaoCapacidade.jornada42}|${simulacaoCapacidade.eficiencia}|${JSON.stringify(simulacaoCapacidade.sabados)}|${simulacaoCapacidade.sabadosFamilia}`, 30 * MIN_BASE,
+      () => capacidadeMensal(pool, { comParada, ...simulacaoCapacidade }));
     marca('capacidade');
+    const diasPorPeriodoCapacidade = new Map(capUnica.periodos.map((p) => [p.periodo, p.dias]));
+    const diasEfetivosPeriodo = (per) => Number(diasPorPeriodoCapacidade.get(per) || 0);
     const capMes = (celula, per) => {
       const v = capUnica.porGrupo.get(celula)?.[per];
       const dataPer = calcularPeriodosPlano(hoje).datas[per];
-      const base = v !== undefined ? v : Number(capDiaria.get(celula) || 0) * diasDisponiveisDaData(dataPer, hoje, comParada)
-        * fatorJornadaNoMes(dataPer.getFullYear(), dataPer.getMonth() + 1);
+      const base = v !== undefined ? v : Number(capDiaria.get(celula) || 0)
+        * (diasDisponiveisDaData(dataPer, hoje, comParada) + (grupoRecebeSabado(celula, simulacaoCapacidade.sabadosFamilia)
+          ? diasSabadoEquivalentes(dataPer, hoje, sabadosDoPeriodo(simulacaoCapacidade, per)) : 0))
+        * (simulacaoCapacidade.jornada42 ? fatorJornadaNoMes(dataPer.getFullYear(), dataPer.getMonth() + 1) : 1) * (1 + simulacaoCapacidade.eficiencia);
       const ref = reforcos.get(celula);
       return ref && PERIODOS_PLANO.indexOf(per) >= ref.desdeIdx ? base * ref.fator : base;
     };
@@ -3624,7 +3734,7 @@ const handlerDistribuicao = async (req, res) => {
     const periodos = calcularPeriodosPlano(hoje);
     let diasHorizonte = 0;
     for (const per of PERIODOS_PLANO) {
-      diasHorizonte += diasDisponiveisDaData(periodos.datas[per], hoje, comParada);
+      diasHorizonte += diasEfetivosPeriodo(per);
     }
 
     // ── 3. Quem produziu o que, nos meses FECHADOS ─────────────────────────────
@@ -3824,6 +3934,18 @@ const handlerDistribuicao = async (req, res) => {
       const alvo = pecasPorMixCelula.get(mix);
       porCelula.forEach((pecas, celula) => alvo.set(celula, (alvo.get(celula) || 0) + pecas));
     }
+    const perfilHistorico = new Map();
+    for (const [mix, porCelula] of pecasPorMixCelula) {
+      const perfil = String(mix).includes('ANATOMIC') ? 'ANATOMIC' : String(mix);
+      for (const [celula, pecas] of porCelula) {
+        if (!perfilHistorico.has(celula)) perfilHistorico.set(celula, new Map());
+        const perfis = perfilHistorico.get(celula);
+        perfis.set(perfil, (perfis.get(perfil) || 0) + pecas);
+      }
+    }
+    const gruposNoite = [...perfilHistorico].filter(([celula, perfis]) =>
+      capDiaria.has(celula) && String([...perfis].sort((a, b) => b[1] - a[1])[0]?.[0] || '').includes('NOITE')
+    ).map(([celula]) => celula);
 
     // ── 7. Candidatas por referencia: historico primeiro, mix depois ───────────
     const opcoesDaRef = (ref) => {
@@ -3889,8 +4011,11 @@ const handlerDistribuicao = async (req, res) => {
     capDiaria.forEach((v, celula) => capacidadeCelula.set(celula, PERIODOS_PLANO.reduce((acc, per) => acc + capMes(celula, per), 0)));
     const diasDoPeriodo = {};
     PERIODOS_PLANO.forEach((per) => {
-      diasDoPeriodo[per] = diasDisponiveisDaData(periodos.datas[per], hoje, comParada);
+      diasDoPeriodo[per] = diasEfetivosPeriodo(per);
     });
+    const diasDoGrupo = (grupo, per) => diasDisponiveisDaData(periodos.datas[per], hoje, comParada)
+      + (grupoRecebeSabado(grupo, simulacaoCapacidade.sabadosFamilia)
+        ? diasSabadoEquivalentes(periodos.datas[per], hoje, sabadosDoPeriodo(simulacaoCapacidade, per)) : 0);
 
     const alocadoPorCelula = new Map();
     const refsPorCelula = new Map();
@@ -3937,7 +4062,7 @@ const handlerDistribuicao = async (req, res) => {
     // de minutos) e 2,4x a carga (5,7 milhoes): tudo caberia no Grupo A e o rateio nunca
     // aconteceria. O aperto e mensal — a tela de ocupacao mostra SUTIA a 234% em novembro.
     for (const per of PERIODOS_PLANO) {
-      const diasDoMes = diasDisponiveisDaData(periodos.datas[per], hoje, comParada);
+      const diasDoMes = diasEfetivosPeriodo(per);
       const extraDoPeriodo = Math.max(0, Number(cargaExtra[per] || 0));
       const livre = new Map();
       capDiaria.forEach((v, celula) => {
@@ -3949,7 +4074,7 @@ const handlerDistribuicao = async (req, res) => {
         // Extra DIRECIONADA vem antes de qualquer referencia: a do mes mais o que nao coube
         // no mes anterior. O que passar da capacidade vai para o mes seguinte do grupo.
         const dir = extraDirecionado.get(celula);
-        if (dir || (extraDirPendente.get(celula) || 0) > 0) {
+        if ((dir || (extraDirPendente.get(celula) || 0) > 0) && !(moveNoite && celula === grupoAnatomicMove)) {
           const doMes = Math.max(0, Number(dir?.[per] || 0));
           const herdado = extraDirPendente.get(celula) || 0;
           const pedido = doMes + herdado;
@@ -4068,6 +4193,46 @@ const handlerDistribuicao = async (req, res) => {
         }
         alocadoPorRef.set(r.ref, (alocadoPorRef.get(r.ref) || 0) + alocadoAgora);
         atrasado.set(r.ref, resta);
+      }
+
+      // A Move entra depois das referencias do mes: primeiro usa a sobra da
+      // LIDERANCA, depois a sobra dos grupos de Noite. So entao ocioso antecipa
+      // meses futuros. A carga que nao coube continua para o mes seguinte.
+      if (moveNoite && extraDirecionado.has(grupoAnatomicMove)) {
+        const doMes = Math.max(0, Number(extraDirecionado.get(grupoAnatomicMove)?.[per] || 0));
+        const herdado = Number(extraDirPendente.get(grupoAnatomicMove) || 0);
+        const disponivel = Math.max(0, Number(livre.get(grupoAnatomicMove) || 0));
+        const coube = Math.min(disponivel, doMes + herdado);
+        livre.set(grupoAnatomicMove, disponivel - coube);
+        let pendente = doMes + herdado - coube;
+        if (!extraDirPorCelula.has(grupoAnatomicMove)) extraDirPorCelula.set(grupoAnatomicMove, {});
+        const origem = { doMes, herdado, coube, pendente };
+        extraDirPorCelula.get(grupoAnatomicMove)[per] = origem;
+        for (const grupo of gruposNoite) {
+          if (pendente <= 0.0001) break;
+          const livreNoite = Math.max(0, Number(livre.get(grupo) || 0));
+          const feitoNoite = Math.min(pendente, livreNoite);
+          if (feitoNoite <= 0) continue;
+          livre.set(grupo, livreNoite - feitoNoite);
+          pendente -= feitoNoite;
+          // Transfere primeiro o atraso e depois o pedido do mes. Assim a
+          // soma das linhas dos grupos continua igual ao total da Move.
+          const atrasoRestante = Math.max(0, origem.herdado - Math.min(herdado, coube));
+          const atrasoTransferido = Math.min(atrasoRestante, feitoNoite);
+          const mesTransferido = feitoNoite - atrasoTransferido;
+          origem.herdado -= atrasoTransferido;
+          origem.doMes -= mesTransferido;
+          if (!extraDirPorCelula.has(grupo)) extraDirPorCelula.set(grupo, {});
+          const anterior = extraDirPorCelula.get(grupo)[per];
+          extraDirPorCelula.get(grupo)[per] = {
+            doMes: Number(anterior?.doMes || 0) + mesTransferido,
+            herdado: Number(anterior?.herdado || 0) + atrasoTransferido,
+            coube: Number(anterior?.coube || 0) + feitoNoite,
+            pendente: Number(anterior?.pendente || 0),
+          };
+        }
+        extraDirPendente.set(grupoAnatomicMove, pendente);
+        origem.pendente = pendente;
       }
 
       // ── PUXAR DA FRENTE: so com o que sobrou depois do mes resolvido ──────────
@@ -4318,7 +4483,7 @@ const handlerDistribuicao = async (req, res) => {
     const familiasOcupacao = (() => {
       const mapa = new Map();
       const familiaDe = (nome) => {
-        if (!mapa.has(nome)) mapa.set(nome, { grupos: [], meses: PERIODOS_PLANO.map(() => ({ cap: 0, carga: 0, pecas: 0, dias: 0 })) });
+        if (!mapa.has(nome)) mapa.set(nome, { grupos: [], meses: PERIODOS_PLANO.map(() => ({ cap: 0, carga: 0, pecas: 0, dias: 0, diasPeso: 0 })) });
         return mapa.get(nome);
       };
       for (const g of gruposSaida) {
@@ -4333,13 +4498,18 @@ const handlerDistribuicao = async (req, res) => {
           const fCap = nova && i >= coringaDesdeIdx ? familiaDe(nova) : f;
           fCap.meses[i].cap += m.capacidadeMin;
           fCap.meses[i].carga += extraRateada;
-          fCap.meses[i].dias = diasDoPeriodo[PERIODOS_PLANO[i]];
+          const pesoDias = Number(capDiaria.get(g.grupo) || 0);
+          const diasGrupo = diasDoGrupo(g.grupo, PERIODOS_PLANO[i]);
+          const totalPesoDias = fCap.meses[i].diasPeso + pesoDias;
+          fCap.meses[i].dias = totalPesoDias > 0
+            ? (fCap.meses[i].dias * fCap.meses[i].diasPeso + diasGrupo * pesoDias) / totalPesoDias : diasGrupo;
+          fCap.meses[i].diasPeso = totalPesoDias;
           f.meses[i].carga += m.pedidoPreferencialMin + Number(dir?.doMesMin || 0);
           f.meses[i].pecas += (m.referenciasPreferenciais || []).reduce((acc, r) => {
             const t = tempoDaRefSaida.get(r.referencia) || 0;
             return acc + (t > 0 ? r.pedidoMin / t : 0);
           }, 0);
-          f.meses[i].dias = diasDoPeriodo[PERIODOS_PLANO[i]];
+          if (f !== fCap && f.meses[i].diasPeso === 0) f.meses[i].dias = diasGrupo;
         });
       }
       return [...mapa.entries()].map(([familia, f]) => {
@@ -4390,6 +4560,16 @@ const handlerDistribuicao = async (req, res) => {
       temMedida,
       referencias,
       grupos: gruposSaida,
+      moveNoite: moveNoite ? {
+        grupos: gruposNoite,
+        porPeriodo: PERIODOS_PLANO.map((per) => ({
+          periodo: per,
+          anatomicMin: Math.round(Number(extraDirPorCelula.get(grupoAnatomicMove)?.[per]?.coube || 0)),
+          noiteMin: Math.round(gruposNoite.reduce((s, grupo) =>
+            s + Number(extraDirPorCelula.get(grupo)?.[per]?.coube || 0), 0)),
+          pendenteMin: Math.round(Number(extraDirPorCelula.get(grupoAnatomicMove)?.[per]?.pendente || 0)),
+        })),
+      } : null,
       familias: familiasOcupacao,
       periodos: porPeriodo,
       // Referencias sem roteiro de costura (ou sem tempo) que entraram com o min/peca medido.

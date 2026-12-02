@@ -65,6 +65,33 @@ export default function ResumoMudancas({ foto, hoje, parametrosFoto, parametrosH
   if (fFerias !== hFerias) {
     difParam.push(`Férias coletivas: ${fFerias ? 'ligadas' : 'desligadas'} na foto, ${hFerias ? 'ligadas' : 'desligadas'} hoje`);
   }
+  const fJornada42 = parametrosFoto.aplicarJornada42 !== false;
+  const hJornada42 = parametrosHoje.aplicarJornada42 !== false;
+  if (fJornada42 !== hJornada42) {
+    difParam.push(`Jornada: ${fJornada42 ? 42 : 44} h/semana na foto, ${hJornada42 ? 42 : 44} h/semana hoje`);
+  }
+  const fEficiencia = Boolean(parametrosFoto.ganhoEficiencia);
+  const hEficiencia = Boolean(parametrosHoje.ganhoEficiencia);
+  if (fEficiencia !== hEficiencia) {
+    difParam.push(`Meta de eficiência +2%: ${fEficiencia ? 'ligada' : 'desligada'} na foto, ${hEficiencia ? 'ligada' : 'desligada'} hoje`);
+  }
+  const sabadosFoto = (parametrosFoto.sabadosPorPeriodo || {}) as Record<string, number>;
+  const sabadosHoje = (parametrosHoje.sabadosPorPeriodo || {}) as Record<string, number>;
+  const fAplicarSabados = Boolean(parametrosFoto.aplicarSabados ?? Object.values(sabadosFoto).some((n) => Number(n) > 0));
+  const hAplicarSabados = Boolean(parametrosHoje.aplicarSabados);
+  if (fAplicarSabados !== hAplicarSabados) {
+    difParam.push(`Sábados: ${fAplicarSabados ? 'aplicados' : 'fora da conta'} na foto, ${hAplicarSabados ? 'aplicados' : 'fora da conta'} hoje`);
+  }
+  const fFamiliaSabados = String(parametrosFoto.sabadosFamilia || 'TODOS');
+  const hFamiliaSabados = String(parametrosHoje.sabadosFamilia || 'TODOS');
+  if (fAplicarSabados && hAplicarSabados && fFamiliaSabados !== hFamiliaSabados) {
+    difParam.push(`Grupos dos sábados: ${fFamiliaSabados} na foto, ${hFamiliaSabados} hoje`);
+  }
+  const mesesSabados = Array.from(new Set([...Object.keys(sabadosFoto), ...Object.keys(sabadosHoje)]))
+    .filter((per) => Number(fAplicarSabados ? sabadosFoto[per] || 0 : 0) !== Number(hAplicarSabados ? sabadosHoje[per] || 0 : 0));
+  if (mesesSabados.length) {
+    difParam.push(`Sábados planejados mudaram em ${mesesSabados.join(', ')}`);
+  }
   const fCap = Number(parametrosFoto.capacidadeDiaria || 0);
   const hCap = Number(parametrosHoje.capacidadeDiaria || 0);
   if (fCap > 0 && hCap > 0 && Math.abs(fCap - hCap) >= 1) {

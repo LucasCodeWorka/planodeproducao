@@ -173,6 +173,20 @@
     - **Na tela:** faixa âmbar "Jornada 42 h/semana" na Projeção x Capacidade com as peças que a jornada tira do horizonte.
   - **Lista antiga (antes da correção do tempo — superada):** SUPERAÇÃO — 103102, 103006, 123101, 203601, 411001, 123020, 123022, 123121; PERSEVERANÇA (rateio, a partir de mai) — 341001, 103101, 103602, 703604. Pendente: o PCP validar a lista; o cadastro do roteiro da linha KISS ME no ERP; simular a lista na distribuição.
 
+## Cenários de eficiência, sábados e Liebe Move (01/12/2026)
+
+- **Reserva do plano projetado (02/12/2026):** a pedido do PCP, de 3% para 2% nos dias necessários dos meses projetados. A capacidade principal em peças vem do produzido medido, que já incorpora as faltas reais; não descontar uma segunda vez da capacidade única. A legenda antiga dizia incorretamente que a capacidade já tinha 3% descontados.
+
+- **Regra do PCP:** o realizado do ERP continua medido. A meta de eficiência de +2% multiplica somente a capacidade futura, depois do ajuste da jornada de 42 h; desligar a meta volta à capacidade medida.
+- **Escolha da jornada (01/12):** a tela abre com 42 h a partir de 16/12/2026. O PCP pode desligar o ajuste e comparar com 44 h; gráfico, dias necessários, gap e distribuição recebem a mesma escolha. O impacto exibido da jornada é calculado sem a meta de eficiência e sem sábados extras.
+- **Sábados:** a Projeção x Capacidade abre com quatro sábados planejados e aplicados em cada mês. O PCP pode ajustar cada mês. Cada sábado futuro e disponível vale meio dia padrão do próprio mês; a conta limita a quantidade às datas válidas do mês. A capacidade mensal, os dias disponíveis, o gap e a distribuição pela lista recebem os mesmos valores.
+- **Aplicação dos sábados (01/12):** a escolha dos meses é preservada quando o PCP desliga a opção "Aplicar sábados planejados"; desligada, a quantidade escolhida não entra em nenhuma conta.
+- **Família dos sábados (01/12):** o PCP pode aplicar os sábados a todos os grupos, só aos de Sutiã ou só aos de Calcinha. A seleção usa a família principal medida do grupo de costura: ALEGRIA/FUTURO ficam em Noite, LIDERANÇA em Anatomic e ESPERANÇA ainda em Calcinha, apesar do nome do local já ter mudado para SO antes da conversão do relacionamento. Grupo sem perfil conhecido não recebe sábado na seleção específica. A capacidade total soma apenas a fatia medida dos grupos selecionados; na distribuição, só esses grupos ganham minutos.
+- **Escolha dos meses (01/12):** os meses são botões de marcar/desmarcar, agrupados por ano; o painel mostra quantos estão marcados. O padrão é 4 sábados para cada mês marcado. Há atalhos para marcar/limpar todos, um ano ou um semestre, e ajuste individual só quando necessário. A seleção é um rascunho local: a capacidade recalcula uma vez ao clicar "Aplicar meses".
+- **Liebe Move:** atender primeiro as referências próprias da LIDERANÇA; a Move usa a capacidade que sobrou nela. O excedente da Move usa a folga dos grupos cujo perfil medido é Noite, depois das referências próprias desses grupos e antes de antecipar plano futuro. O que ainda não couber passa para o mês seguinte. Não há divisão manual.
+- **Abertura da tela (01/12):** a Liebe Move já vem aplicada; o PCP ainda pode desligá-la no próprio controle.
+- **Conferência de cenário, só leitura:** com 300.000 min de Move em dez/27, sem eficiência/sábados extras, 41.544 min couberam na LIDERANÇA, 90.800 min na Noite e 167.656 min ficaram pendentes no fim do horizonte. A soma fecha em 300.000 min. A carga de teste não foi gravada.
+
 ## Análises suspensas
 
 - **Análise 1 (especialização em minutos, 17/11/2026)** foi recolhida a pedido do PCP: antes de comparar com plano, os fatos de produção precisam ser validados.

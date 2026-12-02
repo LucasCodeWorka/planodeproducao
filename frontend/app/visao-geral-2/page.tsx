@@ -175,7 +175,7 @@ export default function VisaoGeral2Page() {
   // Liebe Move: nasce DESLIGADA. A marca ainda nao tem plano nem lote no ERP, entao a
   // leitura padrao da tela tem que continuar sendo a da Liebe — a Move e uma pergunta que
   // o PCP liga quando quer fazer, nao um numero que muda a tela sozinho.
-  const [incluirMove, setIncluirMove] = useState(false);
+  const [incluirMove, setIncluirMove] = useState(true);
   // Tendência de queda na venda: quantos meses à frente ela vale (0 = sem queda).
   const [quedaMeses, setQuedaMesesEstado] = useState<number>(QUEDA_MESES_PADRAO);
   useEffect(() => {
@@ -248,6 +248,26 @@ export default function VisaoGeral2Page() {
   // PARADA DE FABRICA como cenario. Nasce DESLIGADO: ferias coletivas sao decisao, e a
   // tela tem que abrir no mundo como ele esta, nao num mundo que alguem talvez escolha.
   const [comFerias, setComFerias] = useState(false);
+  const [aplicarJornada42, setAplicarJornada42] = useState(true);
+  // Metas de capacidade para o futuro: o nivel medido no ERP continua intacto.
+  const [ganhoEficiencia, setGanhoEficiencia] = useState(false);
+  const [sabadosPorPeriodo, setSabadosPorPeriodo] = useState<Record<string, number>>(
+    () => Object.fromEntries(PERIODOS_PLANO.map((per) => [per, 4]))
+  );
+  const [sabadosRascunho, setSabadosRascunho] = useState<Record<string, number>>(
+    () => Object.fromEntries(PERIODOS_PLANO.map((per) => [per, 4]))
+  );
+  const [sabadosPadrao, setSabadosPadrao] = useState(4);
+  const [ajustarSabadosMes, setAjustarSabadosMes] = useState(false);
+  const [aplicarSabados, setAplicarSabados] = useState(true);
+  const [sabadosFamilia, setSabadosFamilia] = useState<'TODOS' | 'SUTIA' | 'CALCINHA'>('TODOS');
+  const [mostrarSabados, setMostrarSabados] = useState(false);
+  const sabadosParam = useMemo(() => aplicarSabados ? Object.entries(sabadosPorPeriodo)
+    .filter(([, n]) => n > 0).map(([per, n]) => `${per}:${n}`).join(',') : '', [aplicarSabados, sabadosPorPeriodo]);
+  const sabadosFamiliaParam = aplicarSabados && sabadosParam ? sabadosFamilia : 'TODOS';
+  const sequenciaDias = useRef(0);
+  const sequenciaGap = useRef(0);
+  const sequenciaCapacidade = useRef(0);
   // FOTO DO CENARIO. Guarda o que a tela mostra HOJE, para comparar depois — o horizonte
   // rola, lote e baixado, capacidade e remedida, e a mesma tela conta outra historia na
   // semana seguinte. Sem foto, "estava 75%" vira discussao sem prova.
@@ -1081,10 +1101,11 @@ export default function VisaoGeral2Page() {
     Promise.all([
       carregarCapacidade(comFerias),
       carregarGapParada(comFerias),
+      carregarCapacidadeUnica(comFerias),
     ])
       .finally(() => { if (vivo) setRecalculandoParada(false); });
     return () => { vivo = false; };
-  }, [comFerias]);
+  }, [comFerias, aplicarJornada42, ganhoEficiencia, sabadosParam, sabadosFamiliaParam]);
 
   // INDICE MENSAL. Ele carrega o nivel de capacidade e a sazonalidade, e o modo como ele
   // falhava era perigoso: sem indice, `fatorNivel` vira 1 e `idx` vira 1 em todo mes — a
@@ -1158,6 +1179,11 @@ export default function VisaoGeral2Page() {
         minPecaMedido,
         cenarioFabrica,
         comFerias,
+        aplicarJornada42,
+        ganhoEficiencia,
+        aplicarSabados,
+        sabadosPorPeriodo,
+        sabadosFamilia,
         // Tendência de queda na venda: a % aplicada e em quais meses.
         quedaVenda: relatorioCapacidade.quedaVenda ? { ...relatorioCapacidade.quedaVenda, horizonteMeses: quedaMeses } : null,
         modoCobertura,
@@ -1206,13 +1232,18 @@ export default function VisaoGeral2Page() {
   // Rebusca so este pedaco e costura em `rawData`. Recarregar a tela inteira custaria o
   // minuto da `carregar()` para trocar uma caixinha.
   async function carregarGapParada(ferias: boolean, extra = cargaExtraRef.current) {
+    const pedido = ++sequenciaGap.current;
     try {
       const q = new URLSearchParams();
       if (ferias) q.set('ferias', '1');
+      if (!aplicarJornada42) q.set('jornada', '44');
+      if (ganhoEficiencia) q.set('eficiencia', '2');
+      if (sabadosParam) q.set('sabados', sabadosParam);
+      if (sabadosFamiliaParam !== 'TODOS') q.set('sabados_familia', sabadosFamiliaParam);
       if (extra) q.set('extra', extra);
       const r = await fetchNoCache(`${API_URL}/api/capacidade/gap-mensal${q.toString() ? `?${q}` : ''}`, { headers: authHeaders() }, 300000);
       const p = await r.json();
-      if (!r.ok || !Array.isArray(p?.meses)) return;
+      if (pedido !== sequenciaGap.current || !r.ok || !Array.isArray(p?.meses)) return;
       const cobertura: Record<string, { nec: number; disp: number; gap: number; ocup: number | null }> = {};
       for (const m of p.meses) {
         const per = String(m?.periodo || '').trim().toUpperCase();
@@ -1288,11 +1319,19 @@ export default function VisaoGeral2Page() {
   }
 
   async function carregarCapacidade(ferias = comFerias) {
+    const pedido = ++sequenciaDias.current;
     try {
       // `ferias=1` desconta a parada dos dias disponiveis. O backend cacheia por cenario,
       // entao ligar e desligar o botao nao devolve a resposta do outro.
-      const r = await fetchNoCache(`${API_URL}/api/capacidade/dias-resumo${ferias ? '?ferias=1' : ''}`, { headers: authHeaders() }, 300000);
+      const q = new URLSearchParams();
+      if (ferias) q.set('ferias', '1');
+      if (!aplicarJornada42) q.set('jornada', '44');
+      if (ganhoEficiencia) q.set('eficiencia', '2');
+      if (sabadosParam) q.set('sabados', sabadosParam);
+      if (sabadosFamiliaParam !== 'TODOS') q.set('sabados_familia', sabadosFamiliaParam);
+      const r = await fetchNoCache(`${API_URL}/api/capacidade/dias-resumo?${q}`, { headers: authHeaders() }, 300000);
       const p = await r.json();
+      if (pedido !== sequenciaDias.current) return;
       if (!r.ok || !p?.success) throw new Error(p?.error || `HTTP ${r.status}`);
       setResumoDias({
         capacidadeDiaria: Number(p.capacidadeDiaria || 0),
@@ -1301,6 +1340,7 @@ export default function VisaoGeral2Page() {
         periodos: p.periodos || {},
       });
     } catch (e) {
+      if (pedido !== sequenciaDias.current) return;
       setResumoDias(null);
       setError(`Capacidade não carregou (${e instanceof Error ? e.message : 'erro'}): a tabela Capacidade x Venda fica oculta. Clique em Atualizar.`);
     }
@@ -1324,17 +1364,24 @@ export default function VisaoGeral2Page() {
   // min/peça medido (`/api/capacidade/capacidade-mensal`). Antes o gráfico tinha conta
   // própria (peças pelo mix do plano nos meses reais, simulação × 0,97 nos projetados) e
   // ficava ~10% abaixo do que a distribuição usava — por isso as telas não batiam.
-  const [capacidadeUnica, setCapacidadeUnica] = useState<{ periodo: string; mes: string; dias: number; minutos: number; pecas: number | null; fatorJornada?: number; jornadaHoras?: number }[] | null>(null);
+  const [capacidadeUnica, setCapacidadeUnica] = useState<{ periodo: string; mes: string; dias: number; minutos: number; pecas: number | null; pecasBase?: number | null; perdaJornadaPecas?: number | null; sabadosEquivalentes?: number; fatorJornada?: number; jornadaHoras?: number }[] | null>(null);
   async function carregarCapacidadeUnica(ferias = comFerias) {
+    const pedido = ++sequenciaCapacidade.current;
     try {
-      const r = await fetchNoCache(`${API_URL}/api/capacidade/capacidade-mensal${ferias ? '?ferias=1' : ''}`, { headers: authHeaders() }, 300000);
+      const q = new URLSearchParams();
+      if (ferias) q.set('ferias', '1');
+      if (!aplicarJornada42) q.set('jornada', '44');
+      if (ganhoEficiencia) q.set('eficiencia', '2');
+      if (sabadosParam) q.set('sabados', sabadosParam);
+      if (sabadosFamiliaParam !== 'TODOS') q.set('sabados_familia', sabadosFamiliaParam);
+      const r = await fetchNoCache(`${API_URL}/api/capacidade/capacidade-mensal?${q}`, { headers: authHeaders() }, 300000);
       const p = await r.json();
-      if (r.ok && p?.success && Array.isArray(p.periodos)) setCapacidadeUnica(p.periodos);
+      if (pedido === sequenciaCapacidade.current && r.ok && p?.success && Array.isArray(p.periodos)) setCapacidadeUnica(p.periodos);
     } catch {
-      setCapacidadeUnica(null);
+      if (pedido === sequenciaCapacidade.current) setCapacidadeUnica(null);
     }
   }
-  useEffect(() => { carregarCapacidadeUnica(comFerias); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [comFerias]);
+  useEffect(() => { carregarCapacidadeUnica(comFerias); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
 
   // Ocupacao aberta por grupo de produto. Carrega por fora do `Promise.all` principal e
   // falha em silencio: e abertura da tabela de cima, nao base dela — se nao vier, a Visao
@@ -1703,12 +1750,13 @@ export default function VisaoGeral2Page() {
     //    vez de `tempo_produzido_min`, aqui volta a precisar de desconto — e o numero
     //    certo seria os 7,36% medidos, nao 3%.
     const PERDA_FALTAS = 0;
-    //    Nos meses PROJETADOS a reserva continua. Nao e falta: e margem para a incerteza
+    //    Nos meses PROJETADOS a reserva agora é 2% (PCP, 02/12/2026).
+    //    Nao e falta adicional: e margem para a incerteza
     //    da simulacao. Ali a carga nao e medida — o mix sai do modelo de reposicao, que
     //    escolhe o que repor e tende a puxar peca leve, inflando as unidades. Nos meses
     //    com plano lancado a carga e o lote de verdade, com os tempos de verdade, e nao
     //    ha o que reservar.
-    const PERDA_FALTAS_PROJETADO = 0.03;
+    const RESERVA_PLANO_PROJETADO = 0.02;
     const AMORTECIMENTO_INDICE = 0.5;
     const capDiariaAtual = Number(resumoDiasEfetivo.capacidadeDiaria || 0);
     const nivelNovo = Number(indiceMensal?.nivel || 0);
@@ -1720,7 +1768,7 @@ export default function VisaoGeral2Page() {
     // MAIS dias. Se so as pecas caissem, a ocupacao leria "sobrou dia" quando o que houve
     // foi a fabrica render menos nos dias que teve.
     const fatorFalta = 1 - PERDA_FALTAS;
-    const fatorFaltaProjetado = 1 - PERDA_FALTAS_PROJETADO;
+    const fatorFaltaProjetado = 1 - RESERVA_PLANO_PROJETADO;
     // Fator de capacidade SEM a falta: nivel corrigido x sazonalidade amortecida.
     const idx = (mes: number) => {
       const bruto = Number(indiceMensal?.data?.[String(mes)] ?? 1) || 1;
@@ -2216,8 +2264,9 @@ export default function VisaoGeral2Page() {
   // LIDERANÇA e a parada de fevereiro. Só calcula depois que o relatório e o min/peça
   // medido chegaram — antes disso a carga extra ainda está incompleta.
   const parametrosLista = useMemo(() => (relatorioCapacidade && Number(minPecaMedido || 0) > 0
-    ? { lote: data?.loteId || '', extra: cargaExtraSemMove, extraMove: cargaMoveParam, ferias: comFerias }
-    : null), [relatorioCapacidade, minPecaMedido, data?.loteId, cargaExtraSemMove, cargaMoveParam, comFerias]);
+    ? { lote: data?.loteId || '', extra: cargaExtraSemMove, extraMove: cargaMoveParam, ferias: comFerias,
+      jornada42: aplicarJornada42, eficiencia: ganhoEficiencia ? 2 : 0, sabados: sabadosParam, sabadosFamilia: sabadosFamiliaParam }
+    : null), [relatorioCapacidade, minPecaMedido, data?.loteId, cargaExtraSemMove, cargaMoveParam, comFerias, aplicarJornada42, ganhoEficiencia, sabadosParam, sabadosFamiliaParam]);
   // Plano do gráfico por 'YYYY-MM', para a linha "Plano da Visão Geral" da matriz.
   const planoTelaLista = useMemo(() => {
     if (!planoDaTela.length) return null;
@@ -2234,7 +2283,7 @@ export default function VisaoGeral2Page() {
     if (!relatorioCapacidade) return;
     carregarGapParada(comFerias, cargaExtraParam);
     /* eslint-disable-next-line react-hooks/exhaustive-deps */
-  }, [cargaExtraParam]);
+  }, [cargaExtraParam, aplicarJornada42, ganhoEficiencia, sabadosParam, sabadosFamiliaParam]);
 
   const ultimo = data?.meses[data.meses.length - 1];
   const primeiroNegativo = data?.meses.find((m) => m.estoque < 0);
@@ -2658,6 +2707,11 @@ export default function VisaoGeral2Page() {
             minPecaMedido,
             cenarioFabrica,
             comFerias,
+            aplicarJornada42,
+            ganhoEficiencia,
+            aplicarSabados,
+            sabadosPorPeriodo,
+            sabadosFamilia,
           }}
           nomeFoto={cenarioAberto.nome}
         />
@@ -2701,17 +2755,42 @@ export default function VisaoGeral2Page() {
           capacidadeDiariaAtual={resumoDias?.capacidadeDiaria}
           cenarioFabrica={cenarioFabrica}
           onCenarioFabrica={setCenarioFabrica}
-          /* Entre o grafico e a tabela: e onde o controle fica junto dos numeros que ele
-             muda. Em cima do grafico o PCP marcava a caixa e nao via nada acontecer. */
+          controlesRapidos={(
+            <>
+              {!modoFoto && (
+                <label className="inline-flex items-center gap-2 rounded border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-900">
+                  <input type="checkbox" checked={ganhoEficiencia} onChange={(e) => setGanhoEficiencia(e.target.checked)}
+                    className="h-4 w-4 accent-emerald-700" />
+                  Meta +2% eficiência
+                </label>
+              )}
+              {(() => {
+                const ano = new Date().getFullYear() + 1;
+                const custo = diasDeParadaNoMes(ano, 2);
+                const p0 = paradasDoMes(ano, 2)[0];
+                if (!p0 || custo <= 0) return null;
+                const dd = (x: readonly [number, number]) => `${String(x[1]).padStart(2, '0')}/${String(x[0]).padStart(2, '0')}`;
+                return (
+                  <button type="button" onClick={() => setComFerias((v) => !v)} disabled={recalculandoParada}
+                    title={`${p0.nome}: ${dd(p0.inicio)} a ${dd(p0.fim)}/${ano}. Custa ${custo} dias de fábrica.`}
+                    className={`inline-flex items-center gap-1.5 rounded border px-3 py-2 text-xs font-semibold ${comFerias ? 'border-amber-300 bg-amber-50 text-amber-800' : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'}`}>
+                    {recalculandoParada ? <Loader2 size={14} className="animate-spin" /> : <CalendarOff size={14} />}
+                    Férias fev <span className="font-mono text-[11px] font-normal">{recalculandoParada ? 'recalculando…' : `−${custo}d`}</span>
+                  </button>
+                );
+              })()}
+            </>
+          )}
+          /* Os demais controles ficam no modal Ajustes. */
           /* PARADA DE FABRICA. O rotulo traz os dias que ela custa DE VERDADE, nao os
              corridos: 05 a 14/02 sao dez dias de calendario e QUATRO de producao, porque o
              fim de semana e o Carnaval ja estavam fora da conta. Mostrar "10 dias" faria o
              PCP descontar seis dias que nunca existiram. */
           controleCabecalho={(
             <>
-            {/* FOTO DO CENARIO, ao lado dos controles que a produzem — e deles que a foto
-                depende, entao o botao mora junto. */}
+            {/* Foto e cenários ficam no mesmo modal das premissas que produziram a leitura. */}
             <button
+              data-fechar-ajustes
               onClick={salvarCenario}
               disabled={salvandoCenario}
               title={avisoCenario || 'Guarda o que esta tela mostra HOJE — as linhas mes a mes, a ocupação por grupo e os parâmetros que produziram a leitura — para comparar depois. O horizonte rola e a mesma tela conta outra história na semana seguinte.'}
@@ -2727,6 +2806,7 @@ export default function VisaoGeral2Page() {
               {salvandoCenario ? 'Salvando…' : 'Salvar cenário'}
             </button>
             <button
+              data-fechar-ajustes
               onClick={() => setPainelCenarios((v) => !v)}
               title="Abre as fotos já salvas e põe a escolhida ao lado da leitura de hoje, mês a mês."
               className={`inline-flex items-center gap-1.5 rounded border px-3 py-2 text-xs font-semibold transition-colors ${
@@ -2743,38 +2823,11 @@ export default function VisaoGeral2Page() {
                 </span>
               )}
             </button>
-            {(() => {
-            const ano = new Date().getFullYear() + 1;
-            const custo = diasDeParadaNoMes(ano, 2);
-            const p0 = paradasDoMes(ano, 2)[0];
-            if (!p0 || custo <= 0) return null;
-            const dd = (x: readonly [number, number]) => `${String(x[1]).padStart(2, '0')}/${String(x[0]).padStart(2, '0')}`;
-            return (
-              <button
-                onClick={() => setComFerias((v) => !v)}
-                disabled={recalculandoParada}
-                title={`${p0.nome}: ${dd(p0.inicio)} a ${dd(p0.fim)}/${ano}. São 10 dias corridos, mas custam ${custo} dias de fábrica — 06, 07, 13 e 14 caem em fim de semana e 08 e 09 são Carnaval, que a conta já descontava. Fevereiro vai de 18 para ${18 - custo} dias.`}
-                className={`inline-flex items-center gap-1.5 rounded border px-3 py-2 text-xs font-semibold transition-colors ${
-                  comFerias
-                    ? 'border-amber-300 bg-amber-50 text-amber-800'
-                    : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
-                }`}
-              >
-                {recalculandoParada
-                  ? <Loader2 size={14} className="animate-spin" />
-                  : <CalendarOff size={14} />}
-                Férias fev
-                <span className={`font-mono text-[11px] font-normal ${comFerias ? 'text-amber-700' : 'text-gray-400'}`}>
-                  {recalculandoParada ? 'recalculando…' : `−${custo}d`}
-                </span>
-              </button>
-            );
-            })()}
             </>
           )}
-          controles={(
+          tendenciaVenda={(
             <>
-            {/* TENDÊNCIA DE QUEDA NA VENDA — padrão da tela; só o horizonte se escolhe. */}
+            {/* A tendência altera a projeção de venda desenhada no gráfico. */}
             {!modoFoto && relatorioCapacidade?.quedaVenda && (() => {
               const q = relatorioCapacidade.quedaVenda;
               const pctQ = (v: number | null) => (v === null ? '—' : `${v > 0 ? '+' : ''}${(v * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`);
@@ -2783,12 +2836,11 @@ export default function VisaoGeral2Page() {
                 q.desvioMes !== null ? `${pctQ(q.desvioMes)} em ${q.mesCorrente || 'mês corrente'} (fechando)` : null,
               ].filter(Boolean);
               return (
-                <div className="mb-2 flex w-full max-w-full flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm">
-                  <span className="font-semibold text-red-900">Tendência de venda</span>
+                <div className="flex max-w-3xl flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm">
+                  <span className="font-semibold text-amber-950">Tendência de venda <span aria-hidden="true">→</span> projeção</span>
                   {q.queda > 0 ? (
                     <>
                       <span className="font-mono font-bold text-red-700">−{(q.queda * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</span>
-                      <span className="text-xs text-red-900">nos próximos</span>
                       <span className="inline-flex overflow-hidden rounded border border-red-300">
                         {OPCOES_QUEDA_MESES.map((n) => (
                           <button
@@ -2801,10 +2853,6 @@ export default function VisaoGeral2Page() {
                           </button>
                         ))}
                       </span>
-                      <span className="text-xs text-red-800" title="A queda é a média dos desvios dos dois últimos meses: o último mês fechado (realizado × projetado) e o mês em curso (vendido + o que falta, contra o projetado). Quando o mês fecha, os dois andam juntos. Vale só para a venda da Liebe; o plano não muda.">
-                        média de {partes.join(' e ')}
-                        {q.meses.length > 0 && <> · em {q.meses[0]}–{q.meses[q.meses.length - 1]} a venda pode cair <strong>{Math.round(q.pecas).toLocaleString('pt-BR')} peças</strong> (setas no gráfico)</>}
-                      </span>
                     </>
                   ) : (
                     <span className="text-xs text-red-800">
@@ -2816,22 +2864,145 @@ export default function VisaoGeral2Page() {
                 </div>
               );
             })()}
-            {/* JORNADA 44 h -> 42 h (lei, a partir de 16/12/2026). Já está na capacidade do
-                gráfico (backend, `fatorJornadaNoMes`); a faixa só diz quanto ela custou. */}
+            </>
+          )}
+          controles={(
+            <>
+            {/* Jornada escolhida afeta o gráfico, os dias e a distribuição. */}
             {!modoFoto && capacidadeUnica && (() => {
-              const reduzidos = capacidadeUnica.filter((c) => Number(c.fatorJornada ?? 1) < 1 && Number(c.pecas) > 0);
-              if (!reduzidos.length) return null;
-              const perda = reduzidos.reduce((s, c) => s + Number(c.pecas) / Number(c.fatorJornada) - Number(c.pecas), 0);
-              const horas = Math.min(...reduzidos.map((c) => Number(c.jornadaHoras ?? 44)));
+              const perda = capacidadeUnica.reduce((s, c) => s + Number(c.perdaJornadaPecas || 0), 0);
               return (
                 <div className="mb-2 flex w-full max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm">
-                  <span className="font-semibold text-amber-900">Jornada {horas.toLocaleString('pt-BR')} h/semana</span>
-                  <span className="text-xs text-amber-900" title="A capacidade medida no ERP é de uma jornada de 44 h. Pela lei nova, a partir de 16/12/2026 a jornada passa a 42 h: cada dia de fábrica rende 42/44 do que rendia. Dezembro entra pela média (metade dos dias úteis antes, metade depois). Os dias necessários dos meses com plano lançado também sobem na mesma proporção.">
-                    a partir de 16/12/2026 (lei): cada dia rende 42/44 (−4,5%) · {reduzidos[0].mes.split('-').reverse().join('/')} em diante a capacidade perde <strong>{Math.round(perda).toLocaleString('pt-BR')} peças</strong> no horizonte (já no gráfico)
+                  <label className="flex items-center gap-2 font-semibold text-amber-900">
+                    <input type="checkbox" checked={aplicarJornada42} onChange={(e) => setAplicarJornada42(e.target.checked)}
+                      className="h-4 w-4 accent-amber-700" />
+                    Aplicar jornada 42 h/semana
+                  </label>
+                  <span className="text-xs text-amber-900" title="A capacidade medida no ERP é de uma jornada de 44 h. Com a jornada de 42 h a partir de 16/12/2026, cada dia rende 42/44 do que rendia. Dezembro entra pela média dos dias úteis antes e depois da mudança.">
+                    a partir de 16/12/2026: cada dia rende 42/44 (−4,5%) · impacto de <strong>{Math.round(perda).toLocaleString('pt-BR')} peças</strong> no horizonte ({aplicarJornada42 ? 'aplicado no gráfico' : 'fora do gráfico'})
                   </span>
                 </div>
               );
             })()}
+            {!modoFoto && (
+              <div className="mb-2 flex w-full max-w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm">
+                <label className="flex items-center gap-2 font-semibold text-emerald-900">
+                  <input type="checkbox" checked={aplicarSabados} onChange={(e) => setAplicarSabados(e.target.checked)}
+                    className="h-4 w-4 accent-emerald-700" />
+                  Aplicar sábados planejados
+                </label>
+                <label className="flex items-center gap-2 text-xs font-semibold text-emerald-900">
+                  Para
+                  <select value={sabadosFamilia} onChange={(e) => setSabadosFamilia(e.target.value as 'TODOS' | 'SUTIA' | 'CALCINHA')}
+                    aria-label="Grupos que trabalham aos sábados"
+                    className="rounded border border-emerald-300 bg-white px-2 py-1 text-xs text-gray-900">
+                    <option value="TODOS">todos os grupos</option>
+                    <option value="SUTIA">só grupos de sutiã</option>
+                    <option value="CALCINHA">só grupos de calcinha</option>
+                  </select>
+                </label>
+                <button type="button" onClick={() => {
+                  if (!mostrarSabados) setSabadosRascunho({ ...sabadosPorPeriodo });
+                  setMostrarSabados((v) => !v);
+                }}
+                  className="rounded border border-emerald-600 bg-white px-2 py-1 text-xs font-semibold text-emerald-900 hover:bg-emerald-100">
+                  {mostrarSabados ? 'Fechar seleção' : `Escolher meses (${capacidadeUnica?.filter((c) => Number(sabadosPorPeriodo[c.periodo] || 0) > 0).length || 0})`}
+                </button>
+                <span className="text-xs text-emerald-800">Cada sábado vale 0,5 dia no grupo escolhido. Mês com 0 fica sem sábado.</span>
+                {mostrarSabados && capacidadeUnica && (() => {
+                  const anos = Array.from(new Set(capacidadeUnica.map((c) => c.mes.slice(0, 4))));
+                  const marcados = capacidadeUnica.filter((c) => Number(sabadosRascunho[c.periodo] || 0) > 0).length;
+                  return (
+                    <div className="w-full space-y-3 border-t border-emerald-200 pt-3">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-emerald-900">
+                        <strong>1. Marque os meses</strong>
+                        <button type="button" onClick={() => setSabadosRascunho(Object.fromEntries(PERIODOS_PLANO.map((per) => [per, 0])))}
+                          className="rounded border border-emerald-300 bg-white px-2 py-1 font-semibold hover:bg-emerald-100">Limpar todos</button>
+                        <button type="button" onClick={() => setSabadosRascunho(Object.fromEntries(PERIODOS_PLANO.map((per) => [per, sabadosPadrao])))}
+                          className="rounded border border-emerald-300 bg-white px-2 py-1 font-semibold hover:bg-emerald-100">Marcar todos</button>
+                        <span className="font-semibold">{marcados} de {capacidadeUnica.length} meses marcados</span>
+                        <span className="text-emerald-700">Para escolher só alguns: limpe todos e clique nos meses desejados.</span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-emerald-900">
+                        <label className="flex items-center gap-2 font-semibold">
+                          2. Sábados por mês marcado
+                          <select value={sabadosPadrao} onChange={(e) => {
+                            const n = Number(e.target.value);
+                            setSabadosPadrao(n);
+                            setSabadosRascunho((atual) => Object.fromEntries(PERIODOS_PLANO.map((per) => [per, Number(atual[per] || 0) > 0 ? n : 0])));
+                          }} className="rounded border border-emerald-300 bg-white px-2 py-1 text-gray-900">
+                            {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
+                          </select>
+                        </label>
+                        <button type="button" onClick={() => setAjustarSabadosMes((v) => !v)}
+                          className="rounded border border-emerald-300 bg-white px-2 py-1 font-semibold hover:bg-emerald-100">
+                          {ajustarSabadosMes ? 'Ocultar ajustes individuais' : 'Ajustar um mês específico'}
+                        </button>
+                      </div>
+                      {anos.map((ano) => {
+                        const mesesAno = capacidadeUnica.filter((c) => c.mes.startsWith(ano));
+                        return (
+                          <div key={ano} className="rounded border border-emerald-200 bg-white/70 p-2">
+                            <div className="mb-2 flex items-center gap-2 text-xs text-emerald-900">
+                              <strong>{ano}</strong>
+                              <button type="button" onClick={() => setSabadosRascunho((atual) => ({ ...atual, ...Object.fromEntries(mesesAno.map((c) => [c.periodo, sabadosPadrao])) }))}
+                                className="font-semibold underline">Marcar ano</button>
+                              <button type="button" onClick={() => setSabadosRascunho((atual) => ({ ...atual, ...Object.fromEntries(mesesAno.map((c) => [c.periodo, 0])) }))}
+                                className="font-semibold underline">Limpar ano</button>
+                              {mesesAno.length > 6 && (
+                                <>
+                                  <button type="button" onClick={() => setSabadosRascunho((atual) => ({ ...atual, ...Object.fromEntries(mesesAno.filter((c) => Number(c.mes.slice(5)) <= 6).map((c) => [c.periodo, sabadosPadrao])) }))}
+                                    className="font-semibold underline">Marcar jan–jun</button>
+                                  <button type="button" onClick={() => setSabadosRascunho((atual) => ({ ...atual, ...Object.fromEntries(mesesAno.filter((c) => Number(c.mes.slice(5)) >= 7).map((c) => [c.periodo, sabadosPadrao])) }))}
+                                    className="font-semibold underline">Marcar jul–dez</button>
+                                </>
+                              )}
+                            </div>
+                            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+                              {mesesAno.map((c) => {
+                                const quantidade = Number(sabadosRascunho[c.periodo] || 0);
+                                return (
+                                  <div key={c.periodo} className="min-w-0">
+                                    <button type="button" aria-pressed={quantidade > 0}
+                                      onClick={() => setSabadosRascunho((atual) => ({ ...atual, [c.periodo]: Number(atual[c.periodo] || 0) > 0 ? 0 : sabadosPadrao }))}
+                                      className={`w-full rounded border px-2 py-2 text-left text-xs font-semibold transition-colors ${quantidade > 0 ? 'border-emerald-700 bg-emerald-600 text-white hover:bg-emerald-700' : 'border-gray-300 bg-white text-gray-600 hover:border-emerald-600'}`}>
+                                      <span className="block uppercase">{MES_ABREV[Number(c.mes.slice(5)) - 1]} {c.mes.slice(2, 4)}</span>
+                                      <span className="block text-[11px]">{quantidade > 0 ? `${quantidade} sábados` : 'sem sábado'}</span>
+                                    </button>
+                                    {ajustarSabadosMes && quantidade > 0 && (
+                                      <select value={quantidade} onChange={(e) => setSabadosRascunho((atual) => ({ ...atual, [c.periodo]: Number(e.target.value) }))}
+                                        aria-label={`Quantidade de sábados em ${c.mes}`}
+                                        className="mt-1 w-full rounded border border-emerald-300 bg-white px-1 py-1 text-xs text-gray-900">
+                                        {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n} sáb.</option>)}
+                                      </select>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        );
+                      })}
+                      <div className="flex flex-wrap items-center gap-3 border-t border-emerald-200 pt-2">
+                        <button type="button" onClick={() => {
+                          setSabadosPorPeriodo({ ...sabadosRascunho });
+                          setAplicarSabados(marcados > 0);
+                          setMostrarSabados(false);
+                        }} className="rounded bg-emerald-700 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-800">
+                          Aplicar {marcados} {marcados === 1 ? 'mês' : 'meses'}
+                        </button>
+                        <span className="text-xs text-emerald-800">A conta atualiza uma vez, ao aplicar.</span>
+                      </div>
+                    </div>
+                  );
+                })()}
+                {capacidadeUnica && (ganhoEficiencia || Boolean(sabadosParam)) && (
+                  <strong className="text-xs text-emerald-950">
+                    +{Math.round(capacidadeUnica.reduce((s, c) => s + Number(c.pecas || 0) - Number(c.pecasBase || 0), 0)).toLocaleString('pt-BR')} peças de capacidade no horizonte deste cenário
+                  </strong>
+                )}
+              </div>
+            )}
             <div className="flex w-full max-w-full flex-wrap items-center gap-x-3 gap-y-2 overflow-hidden rounded-lg border border-sky-200 bg-sky-50 px-4 py-2.5 text-sm">
               <label className="flex items-center gap-2 font-semibold text-sky-900">
                 <input
