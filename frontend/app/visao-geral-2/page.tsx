@@ -195,6 +195,7 @@ export default function VisaoGeral2Page() {
   const [temposPorGrupo, setTemposPorGrupo] = useState<TempoGrupo[]>([]);
   const [ocupacaoGrupo, setOcupacaoGrupo] = useState<{ dados: GrupoOcupacao[]; capacidadeDiariaTotal: number; temMedida: boolean } | null>(null);
   const [fechamento, setFechamento] = useState<{ ano: number; meses: MesFechado[] } | null>(null);
+  const [erroFechamento, setErroFechamento] = useState<string | null>(null);
   // Comeca CARREGANDO, nao vazio. O bloco tem busca propria e a rota e lenta; ate ela
   // responder a tela simplesmente nao desenhava nada ali, e isso se parece com deploy que
   // nao subiu — foi exatamente a leitura que o PCP fez no Render em 05/11/2026.
@@ -1434,16 +1435,23 @@ export default function VisaoGeral2Page() {
   // TENTA DE NOVO (25/11/2026): a tendência de venda depende dele. Uma busca que caiu (o
   // backend reiniciando) deixava a queda só com o mês corrente — −1,2% no lugar de ~−10%.
   async function carregarFechamento() {
+    setCarregandoFechamento(true);
+    setErroFechamento(null);
+    let ultimoErro = 'Não foi possível carregar os meses fechados.';
     try {
       const ano = new Date().getFullYear();
-      for (let tentativa = 0; tentativa < 3; tentativa += 1) {
+      for (let tentativa = 0; tentativa < 2; tentativa += 1) {
         try {
-          const r = await fetchNoCache(`${API_URL}/api/analises/projetado-vs-realizado?ano=${ano}`, { headers: authHeaders() }, 300000);
+          const r = await fetchNoCache(`${API_URL}/api/analises/projetado-vs-realizado?ano=${ano}`, { headers: authHeaders() }, 60000);
           const p = await r.json();
-          if (r.ok && p?.success && Array.isArray(p.meses)) { setFechamento({ ano: p.ano, meses: p.meses }); return; }
-        } catch { /* tenta de novo */ }
-        await new Promise((ok) => setTimeout(ok, 2000 * (tentativa + 1)));
+          if (r.ok && p?.success && Array.isArray(p.meses) && (p.meses.length > 0 || new Date().getMonth() === 0)) {
+            setFechamento({ ano: p.ano, meses: p.meses }); return;
+          }
+          ultimoErro = String(p?.error || p?.aviso || 'A consulta voltou sem meses fechados.');
+        } catch (e) { ultimoErro = e instanceof Error ? e.message : ultimoErro; }
+        if (tentativa === 0) await new Promise((ok) => setTimeout(ok, 2000));
       }
+      setErroFechamento(ultimoErro);
     } finally {
       setCarregandoFechamento(false);
     }
@@ -2657,6 +2665,14 @@ export default function VisaoGeral2Page() {
           </div>
           <div className="mt-3 text-[11px] text-gray-400">Carregando projetado × realizado dos meses fechados…</div>
         </div>
+      ) : erroFechamento ? (
+        <div className="mb-6 flex flex-wrap items-center gap-3 rounded-lg border border-amber-300 bg-amber-50 px-5 py-3 text-sm text-amber-900">
+          <span>Projetado × realizado não carregou: {erroFechamento}</span>
+          <button type="button" onClick={() => carregarFechamento()}
+            className="rounded border border-amber-500 bg-white px-3 py-1.5 text-xs font-semibold hover:bg-amber-100">
+            Tentar novamente
+          </button>
+        </div>
       ) : fechamento && fechamento.meses.length > 0 ? (
         <ProjetadoVsRealizado ano={fechamento.ano} meses={fechamento.meses} />
       ) : null}
@@ -2857,7 +2873,8 @@ export default function VisaoGeral2Page() {
                     </>
                   ) : (
                     <span className="text-xs text-red-800">
-                      {q.desvioFechado === null || q.desvioMes === null
+                      {erroFechamento ? 'mês fechado indisponível; tente novamente em Projetado × realizado'
+                        : q.desvioFechado === null || q.desvioMes === null
                         ? `aguardando ${q.desvioFechado === null ? 'o último mês fechado' : 'a venda do mês em curso'} — a queda usa sempre os dois últimos meses${partes.length ? ` (${partes.join(' e ')})` : ''}`
                         : `sem queda medida (${partes.join(' e ')})`}
                     </span>

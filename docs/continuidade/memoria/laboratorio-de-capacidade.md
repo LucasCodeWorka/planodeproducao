@@ -85,3 +85,13 @@ ficam visíveis apenas o percentual e os botões de meses.
 **02/12/2026 — padrão de abertura:** "Aplicar sábados planejados" começa desligado;
 os quatro sábados por mês permanecem preparados para quando o PCP ligar. "Férias fev"
 começa ligado e já entra nas contas de capacidade, dias, gap e distribuição.
+
+**02/12/2026 — fechamento lento no Render:** a Tendência de venda depende de
+`/api/analises/projetado-vs-realizado`. A rota lia o ano inteiro da view pesada
+`vr_vendas_qtd`; o `EXPLAIN` estimou custo 2,87 milhões para 3.203 SKUs da matriz.
+Passou a ler `mv_vendas_qtd` (atualizada até 02/12), com filtro por intervalo de datas;
+o custo estimado caiu para 1,07 milhão. A leitura do cache inteiro de 4 MB passou de 30 s
+sem resposta; projetar só ID e continuidade no banco levou 7 s, e a soma anual na MV
+levou mais 22 s (16.567 linhas por SKU × mês). Cache de matriz vazio agora retorna 503 para
+permitir tentativa nova, e a tela mostra erro e botão de nova tentativa após 2 buscas
+de até 60 s, em vez de ficar indefinidamente em "aguardando último mês fechado".

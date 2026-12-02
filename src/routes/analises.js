@@ -432,23 +432,37 @@ router.get("/projetado-vs-realizado", auth, async (req, res) => {
       return res.json({ ...projRealCache.data, fromCache: true });
     }
 
-    const cache = await readCacheByKey("matriz_planejamento");
-    const rows = Array.isArray(cache?.data?.rows) ? cache.data.rows : [];
+    // A matriz completa tem ~4 MB. Projetar só ID e continuidade no banco evita
+    // transferi-la e fazer JSON.parse a cada abertura fria no Render.
+    const matriz = await pool.query(`
+      SELECT item->'produto'->>'idproduto' AS id,
+             item->'produto'->>'continuidade' AS continuidade
+        FROM app_cache c
+        CROSS JOIN LATERAL jsonb_array_elements(
+          CASE WHEN jsonb_typeof(c.data::jsonb->'data'->'rows') = 'array'
+               THEN c.data::jsonb->'data'->'rows'
+               WHEN jsonb_typeof(c.data::jsonb->'data') = 'array'
+               THEN c.data::jsonb->'data'
+               ELSE '[]'::jsonb END
+        ) item
+       WHERE c.key = $1`, ['matriz_planejamento']);
     const continuidadePorId = new Map();
     const ids = [];
-    for (const item of rows) {
-      const id = Number(item?.produto?.idproduto);
-      if (!Number.isFinite(id)) continue;
+    for (const item of matriz.rows) {
+      const id = Number(item.id);
+      if (!Number.isFinite(id) || id <= 0) continue;
       ids.push(id);
-      continuidadePorId.set(String(id), String(item?.produto?.continuidade || "SEM CONTINUIDADE").trim().toUpperCase());
+      continuidadePorId.set(String(id), String(item.continuidade || "SEM CONTINUIDADE").trim().toUpperCase());
     }
-    if (!ids.length) return res.json({ success: true, ano, meses: [], aviso: "Matriz vazia no cache." });
+    if (!ids.length) return res.status(503).json({ success: false, error: "Matriz indisponível no cache; tente novamente após o carregamento." });
 
     const [realResult, projResult] = await Promise.all([
       pool.query(
         `SELECT idproduto::TEXT AS id, EXTRACT(MONTH FROM data)::INT AS mes, SUM(qt_liquida)::FLOAT AS q
-           FROM vr_vendas_qtd
-          WHERE idproduto = ANY($1::BIGINT[]) AND EXTRACT(YEAR FROM data)::INT = $2
+           FROM public.mv_vendas_qtd
+          WHERE idproduto = ANY($1::BIGINT[])
+            AND data >= make_date($2, 1, 1)
+            AND data < make_date($2 + 1, 1, 1)
           GROUP BY 1, 2`,
         [ids, ano]
       ),
