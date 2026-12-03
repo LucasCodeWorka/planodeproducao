@@ -456,6 +456,26 @@ router.get("/projetado-vs-realizado", auth, async (req, res) => {
     }
     if (!ids.length) return res.status(503).json({ success: false, error: "Matriz indisponível no cache; tente novamente após o carregamento." });
 
+    // MES FECHADO SE JULGA COM OS SKUS DA EPOCA, nao com a matriz de hoje (03/12/2026).
+    // Depois da virada de dezembro, 679 SKUs projetados para novembro sairam da matriz por
+    // mudanca de status (349 viraram "OPORTUNIDADE ATE 1 ANO", 108 "EM LINHA NAO COMPRAR MP"...)
+    // e a tela passou a mostrar nov/2026 com previsto 106.884 em vez de 122.188 — perdendo os
+    // dois lados (previsto e vendido) desses produtos. Entram tambem todos os SKUs que tem
+    // projecao gravada no ano pedido; a continuidade deles vem do cadastro.
+    const naMatriz = new Set(ids.map(String));
+    const projetadosAno = await pool.query(
+      `SELECT DISTINCT idproduto::BIGINT AS id FROM app_projecoes WHERE ano = $1`, [ano]);
+    const foraDaMatriz = projetadosAno.rows.map((r) => Number(r.id)).filter((id) => Number.isFinite(id) && !naMatriz.has(String(id)));
+    if (foraDaMatriz.length) {
+      const cont = await pool.query(
+        `SELECT x::TEXT AS id, f_dic_prd_classificacao(x, 'DS'::text, 802::bigint) AS continuidade
+           FROM unnest($1::BIGINT[]) x`, [foraDaMatriz]);
+      for (const r of cont.rows) {
+        ids.push(Number(r.id));
+        continuidadePorId.set(String(r.id), String(r.continuidade || "SEM CONTINUIDADE").trim().toUpperCase());
+      }
+    }
+
     const [realResult, projResult] = await Promise.all([
       pool.query(
         `SELECT idproduto::TEXT AS id, EXTRACT(MONTH FROM data)::INT AS mes, SUM(qt_liquida)::FLOAT AS q
@@ -495,9 +515,13 @@ router.get("/projetado-vs-realizado", auth, async (req, res) => {
       if (!(m >= 1 && m <= ultimoFechado)) continue;
       soma(doMes(m), continuidadePorId.get(r.id) || "SEM CONTINUIDADE", "projetado", Number(r.q) || 0);
     }
+    // SKU que saiu da matriz so conta no realizado do mes em que TINHA projecao: senao a venda
+    // de liquidacao de colecao antiga entrava como "realizado" sem previsto ao lado.
+    const projetadoNoMes = new Set((projResult.rows || []).map((r) => `${r.id}|${Number(r.mes)}`));
     for (const r of realResult.rows || []) {
       const m = Number(r.mes);
       if (!(m >= 1 && m <= ultimoFechado)) continue;
+      if (!naMatriz.has(String(r.id)) && !projetadoNoMes.has(`${r.id}|${m}`)) continue;
       soma(doMes(m), continuidadePorId.get(r.id) || "SEM CONTINUIDADE", "realizado", Number(r.q) || 0);
     }
 
