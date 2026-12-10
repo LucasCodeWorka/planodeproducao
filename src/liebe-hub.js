@@ -22,4 +22,9 @@ function protegerApi(app, env = process.env) {
   return true;
 }
 
-module.exports = { protegerApi };
+// Para os pedidos que a API faz a si mesma (aquecer o cache): eles também passam pela porta.
+function cabecalhoInterno(env = process.env) {
+  return String(env.LIEBE_HUB_OBRIGATORIO || "").trim() === "1" ? { "x-liebe-porteiro": String(env.LIEBE_PORTEIRO_CHAVE || "").trim() } : {};
+}
+
+module.exports = { protegerApi, cabecalhoInterno };

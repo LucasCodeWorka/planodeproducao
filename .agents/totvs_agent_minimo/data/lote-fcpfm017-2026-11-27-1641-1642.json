@@ -1,0 +1,71 @@
+{
+ "fonte": "conf-1900 bloqueados (1641/1642 ligadas em app_mp_despesa; 11047 vinculada 27/11 ~19h)",
+ "status": "PREPARADO_NAO_LANCADO",
+ "plano": 500,
+ "centroCusto": 506,
+ "despesas": 3,
+ "entradas": 6,
+ "totalCentavos": 138192,
+ "lancamentos": [
+  {
+   "ano": 2027,
+   "mes": 1,
+   "competencia": "2027-01",
+   "plano": 500,
+   "centroCusto": 506,
+   "despesa": 1641,
+   "valorCentavos": 59760,
+   "totvsCentavos": 0
+  },
+  {
+   "ano": 2026,
+   "mes": 12,
+   "competencia": "2026-12",
+   "plano": 500,
+   "centroCusto": 506,
+   "despesa": 1642,
+   "valorCentavos": 10346,
+   "totvsCentavos": 0
+  },
+  {
+   "ano": 2027,
+   "mes": 1,
+   "competencia": "2027-01",
+   "plano": 500,
+   "centroCusto": 506,
+   "despesa": 1642,
+   "valorCentavos": 16381,
+   "totvsCentavos": 0
+  },
+  {
+   "ano": 2027,
+   "mes": 2,
+   "competencia": "2027-02",
+   "plano": 500,
+   "centroCusto": 506,
+   "despesa": 1642,
+   "valorCentavos": 3879,
+   "totvsCentavos": 0
+  },
+  {
+   "ano": 2027,
+   "mes": 3,
+   "competencia": "2027-03",
+   "plano": 500,
+   "centroCusto": 506,
+   "despesa": 1642,
+   "valorCentavos": 4742,
+   "totvsCentavos": 0
+  },
+  {
+   "ano": 2027,
+   "mes": 3,
+   "competencia": "2027-03",
+   "plano": 500,
+   "centroCusto": 506,
+   "despesa": 11047,
+   "valorCentavos": 43084,
+   "totvsCentavos": 0
+  }
+ ]
+}

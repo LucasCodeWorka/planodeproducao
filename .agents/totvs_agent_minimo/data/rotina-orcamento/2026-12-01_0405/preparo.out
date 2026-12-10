@@ -1,0 +1,62 @@
+[matrizCache] Tabela app_cache pronta
+Lotes NAO virados no ERP (MA do ERP = 2026-11, do app = 2026-12): simulando a virada.
+Lotes fora do padrao de rotulo: 36441 MA 2026-10 OUTUBRO MA PERMANENTE
+Buscando matriz atual no banco...
+Matriz: 3203 SKUs, 2078 com plano.
+Calculando consumo atual de MP...
+[consumo-mp/analise] Queries paralelas concluídas em 266.9s
+Consumo: 1166 MPs.
+Consultando custo TOTVS em lotes de 500...
+[TOTVS] Buscando custos para lote 1 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 2 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 3 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 4 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 5 de 5 - MPs: 166
+[TOTVS] Custos processados: 1166 MPs com custo
+{
+  "resumo": {
+    "criadoEm": "2026-12-01T07:12:03.802Z",
+    "periodos": {
+      "MA": "2026-12",
+      "PX": "2027-01",
+      "UL": "2027-02",
+      "QT": "2027-03",
+      "QU": "2027-04"
+    },
+    "referenciaCompras": "2026-12-01",
+    "virada": {
+      "simulada": true,
+      "deslocamento": 1,
+      "mesMaErp": "2026-11",
+      "mesMaApp": "2026-12",
+      "votos": {
+        "2026-11": 29,
+        "2026-10": 1
+      },
+      "foraDoPadrao": [
+        {
+          "lote": "36441",
+          "rotulo": "MA",
+          "descricao": "2026-10 OUTUBRO MA PERMANENTE",
+          "mes": "2026-10"
+        }
+      ]
+    },
+    "skus": 3203,
+    "mps": 1166,
+    "mpsComValor": 719,
+    "valorFuturo": 1176120.6,
+    "valorComprado": 1539016.35,
+    "semDespesa": 0,
+    "comDespesaForaPlano": 1,
+    "semPrecoComNecessidade": 1
+  },
+  "arquivo": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\rotina-orcamento\\2026-12-01_0405\\preparo.json"
+}
+SEM_DESPESA []
+FORA_PLANO_TOP_30 [ { mp: '1002550', despesa: 11262, valor: 318.69 } ]
+
+(node:15504) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ce_lu/OneDrive/Documentos/Nova%20pasta%20(4)/planodeproducao/frontend/app/lib/orcamentoMp.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

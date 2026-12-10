@@ -1,0 +1,18 @@
+{
+  "fonte": "preparo.json",
+  "criterio": "ORCAMENTO_MAIS_COMPRADO_POR_MES__SO_CELULA_VAZIA",
+  "status": "PREPARADO_NAO_LANCADO",
+  "plano": 500,
+  "centroCusto": 506,
+  "despesas": 0,
+  "entradas": 0,
+  "totalCentavos": 0,
+  "totaisPorCompetencia": {
+    "2026-12": 0,
+    "2027-01": 0,
+    "2027-02": 0,
+    "2027-03": 0,
+    "2027-04": 0
+  },
+  "lancamentos": []
+}

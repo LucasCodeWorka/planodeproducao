@@ -1,0 +1,16 @@
+[12:04:08] AVISO: começando a paridade do orçamento (etapa 2); lote lote-fcpfm017-2026-12-01-paridade.json
+[12:04:10] FCPFM017 fechado (par não conferido descartado)
+[12:04:28] tela FCPFM017 aberta
+[12:04:38] fcpfm017_paridade: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-12-01_1144\lote-fcpfm017-2026-12-01-paridade.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-12-01_1144\noite\resultado-fcpfm017-paridade.jsonl --ajustar --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\paridade_20261201\fcpfm017_paridade
+[12:18:37] fcpfm017_paridade: saída 0
+[12:18:37] AVISO: FCPFM017 (paridade) concluído: 68 células
+Pares despesa×ano: {'VERIFICADO': 32}
+[12:18:45] esperando o espelho sincronizar (até 13:05)
+[13:05:15] rotina_conferencia: node scripts/rotina-orcamento-mp.mjs --sem-aviso
+[13:10:47] rotina_conferencia: saída 1
+[13:10:47] AVISO: rotina (conferencia) falhou: preparo falhou (saida 1); ver C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-12-01_1305\preparo.out
+[13:10:48] rotina_final: node scripts/rotina-orcamento-mp.mjs --sem-aviso
+[13:28:59] rotina_final: saída 0
+[13:28:59] AVISO: rotina (final): FCPFM003 0 · FCPFM043 1 · FCPFM017 917 iguais, 2 lançar, 76 ajustar, 0 zerar, 1 bloqueadas
+[13:29:00] AVISO: paridade concluída ✅
+Retrato final: C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-12-01_1310

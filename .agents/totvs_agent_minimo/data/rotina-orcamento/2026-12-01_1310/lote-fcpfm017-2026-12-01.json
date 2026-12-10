@@ -1,0 +1,45 @@
+{
+  "fonte": "preparo.json",
+  "criterio": "ORCAMENTO_MAIS_COMPRADO_POR_MES__SO_CELULA_VAZIA",
+  "status": "PREPARADO_NAO_LANCADO",
+  "plano": 500,
+  "centroCusto": 506,
+  "despesas": 2,
+  "entradas": 2,
+  "totalCentavos": 40031,
+  "totaisPorCompetencia": {
+    "2026-12": 18660,
+    "2027-01": 21371,
+    "2027-02": 0,
+    "2027-03": 0,
+    "2027-04": 0
+  },
+  "lancamentos": [
+    {
+      "ano": 2026,
+      "mes": 12,
+      "competencia": "2026-12",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1461,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015807"
+      ],
+      "valorCentavos": 18660
+    },
+    {
+      "ano": 2027,
+      "mes": 1,
+      "competencia": "2027-01",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11592,
+      "sequenciaPlano": null,
+      "mps": [
+        "1014584"
+      ],
+      "valorCentavos": 21371
+    }
+  ]
+}

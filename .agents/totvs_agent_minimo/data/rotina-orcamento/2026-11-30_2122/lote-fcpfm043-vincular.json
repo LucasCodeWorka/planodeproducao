@@ -1,0 +1,72 @@
+{
+  "fonte": ".agents/totvs_agent_minimo/data/rotina-orcamento/2026-11-30_2122/classificacao-despesas-orcamento-mp-2026-12-01.json",
+  "plano": 500,
+  "centroCusto": 506,
+  "pai": 26081,
+  "despesas": 5,
+  "valorCentavos": 233542,
+  "semFiltro": [],
+  "jaVinculadas": [],
+  "itens": [
+    {
+      "codigo": 11186,
+      "descricao": "ELAST. TATTO 13MM PRETO U",
+      "filtro": {
+        "texto": "TO 13MM PRET",
+        "resultados": 1
+      },
+      "totalCentavos": 68633,
+      "mps": [
+        "1015340"
+      ]
+    },
+    {
+      "codigo": 11699,
+      "descricao": "MEIA MALHA CARDADA BACTERICIDA 2045 TRUFA U",
+      "filtro": {
+        "texto": "2045 TRUFA U",
+        "resultados": 1
+      },
+      "totalCentavos": 47964,
+      "mps": [
+        "1014201"
+      ]
+    },
+    {
+      "codigo": 11262,
+      "descricao": "VIES INTIME 15MM CHOCOLATE U",
+      "filtro": {
+        "texto": "15MM CHOCOLA",
+        "resultados": 1
+      },
+      "totalCentavos": 31869,
+      "mps": [
+        "1002550"
+      ]
+    },
+    {
+      "codigo": 11288,
+      "descricao": "ELAST. NILLO 16MM C/100MT SUEDE U",
+      "filtro": {
+        "texto": "00MT SUEDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 25141,
+      "mps": [
+        "1005475"
+      ]
+    },
+    {
+      "codigo": 11352,
+      "descricao": "BJ TQC S/BOLHA 113.153 TAM:46 ESTLIEBE U",
+      "filtro": {
+        "texto": "6 ESTLIEBE U",
+        "resultados": 3
+      },
+      "totalCentavos": 59935,
+      "mps": [
+        "1005813"
+      ]
+    }
+  ]
+}

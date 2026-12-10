@@ -1,0 +1,45 @@
+[07:45:54] AVISO: começando o roteiro da noite (etapa 5).
+[07:45:55] preparo: node scripts/preparar-valores-fcpfm017.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json
+[07:49:41] preparo: saída 0
+[07:49:41] conferencia: node scripts/conferir-orcamento-necessidade-atual.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\conferencia.json
+[07:49:41] conferencia: saída 0
+[07:49:41] montar_lote_017: node scripts/montar-lote-fcpfm017.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\conferencia.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25
+[07:49:42] montar_lote_017: saída 0
+[07:49:42] TOTVS fechado; abrindo o sistema para ir a FCPFM017
+[07:51:05] AVISO: PAREI por segurança: Não consegui abrir o TOTVS em FCPFM017: janela aberta; login por teclado executado; 6 tabs enviados; estado confirmado: logado (menu=325px); campo de componente focado; componente FCPFM017 digitado; Tab enviado 
+[07:51:45] AVISO: começando o roteiro da noite (etapa 5).
+[07:51:46] preparo: node scripts/preparar-valores-fcpfm017.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json
+[07:54:05] preparo: saída 0
+[07:54:05] conferencia: node scripts/conferir-orcamento-necessidade-atual.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\conferencia.json
+[07:54:05] conferencia: saída 0
+[07:54:05] montar_lote_017: node scripts/montar-lote-fcpfm017.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\conferencia.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25
+[07:54:05] montar_lote_017: saída 0
+[07:54:22] AVISO: PAREI por segurança: FCPFM017 não abriu: sessao ja aberta e logada; campo de componente limpo; componente FCPFM017 digitado; Tab enviado 
+[08:02:46] AVISO: começando o roteiro da noite (etapa 5).
+[08:02:46] preparo: node scripts/preparar-valores-fcpfm017.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json
+[08:05:53] preparo: saída 0
+[08:05:53] conferencia: node scripts/conferir-orcamento-necessidade-atual.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\conferencia.json
+[08:05:53] conferencia: saída 0
+[08:05:53] montar_lote_017: node scripts/montar-lote-fcpfm017.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\preparo.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\conferencia.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25
+[08:05:54] montar_lote_017: saída 0
+[08:06:12] tela FCPFM017 aberta
+[08:06:23] fcpfm017: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\lote-fcpfm017-2026-11-27.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\noite-2026-11-25\resultado-fcpfm017.jsonl --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\noite_20261125\fcpfm017
+[08:24:55] fcpfm017: saída 0
+[08:24:55] AVISO: FCPFM017 concluído (73 valores)
+Resultado: {'VERIFICADO': 118}
+[08:24:56] AVISO: roteiro concluído ✅
+{
+ "CMPFM045 tarde": {
+  "CONFIRMADO": 2,
+  "JA_CORRETO": 2,
+  "PULADO": 12,
+  "DIVERGENTE": 1
+ },
+ "FCPFM043": {
+  "CONFIRMADO": 143
+ },
+ "FCPFM017": {
+  "VERIFICADO": 118
+ },
+ "CMPFM045 noite": {}
+}

@@ -1,0 +1,102 @@
+{
+  "meses": [
+    "2026-12",
+    "2027-01",
+    "2027-02",
+    "2027-03",
+    "2027-04"
+  ],
+  "virada": {
+    "simulada": true,
+    "deslocamento": 1,
+    "mesMaErp": "2026-11",
+    "mesMaApp": "2026-12",
+    "votos": {
+      "2026-11": 29,
+      "2026-10": 1
+    },
+    "foraDoPadrao": [
+      {
+        "lote": "36441",
+        "rotulo": "MA",
+        "descricao": "2026-10 OUTUBRO MA PERMANENTE",
+        "mes": "2026-10"
+      }
+    ]
+  },
+  "tempos": {
+    "preparo": 153,
+    "conferencia": 0,
+    "lote": 1
+  },
+  "painel": {
+    "futuro": 1176120.6,
+    "comprado": 1539016.35,
+    "mps": 719
+  },
+  "espelhoLidoEm": "2026-12-01T03:31:42.638Z",
+  "componentes": {
+    "FCPFM003": {
+      "operacao": "cadastrar despesa",
+      "pendentes": 0,
+      "bloqueadas": [
+        "11262 VIES INTIME 15MM CHOCOLATE U"
+      ],
+      "status": "IMPEDIDO"
+    },
+    "FCPFM043": {
+      "operacao": "vincular ao plano 500 / CC 506",
+      "pendentes": 11,
+      "status": "PENDENTE"
+    },
+    "FCPFM017": {
+      "operacao": "valor mensal (orcamento + comprado)",
+      "iguais": 590,
+      "lancar": 167,
+      "subir": 53,
+      "descer": 174,
+      "zerar": 47,
+      "bloqueadas": 14,
+      "status": "PENDENTE",
+      "porCompetencia": {
+        "2026-12": {
+          "celulas": 0,
+          "totvsCentavos": 0,
+          "propostoCentavos": 0
+        },
+        "2027-01": {
+          "celulas": 51,
+          "totvsCentavos": 10890074,
+          "propostoCentavos": 8936139
+        },
+        "2027-02": {
+          "celulas": 94,
+          "totvsCentavos": 29431832,
+          "propostoCentavos": 27295150
+        },
+        "2027-03": {
+          "celulas": 139,
+          "totvsCentavos": 40111150,
+          "propostoCentavos": 36225324
+        },
+        "2027-04": {
+          "celulas": 157,
+          "totvsCentavos": 0,
+          "propostoCentavos": 37197664
+        }
+      }
+    },
+    "CMPFM045": {
+      "operacao": "despesa do item de pedido",
+      "status": "IMPEDIDO",
+      "impedimento": "Confirmar nao grava no ERP e a troca vale para o grupo inteiro; manual ate resolver"
+    }
+  },
+  "mpsSemPreco": [
+    {
+      "mp": "1016365",
+      "descricao": "ARCO MF 2000 AA412"
+    }
+  ],
+  "loteParidade": ".agents/totvs_agent_minimo/data/rotina-orcamento/2026-12-01_0029/lote-fcpfm017-2026-12-01-paridade.json"
+}

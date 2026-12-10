@@ -1,0 +1,913 @@
+{
+  "fonte": ".agents/totvs_agent_minimo/data/classificacao-despesas-orcamento-mp-2026-11-25.json",
+  "plano": 500,
+  "centroCusto": 506,
+  "pai": 26081,
+  "despesas": 72,
+  "valorCentavos": 23696045,
+  "semFiltro": [
+    {
+      "codigo": 11346,
+      "descricao": "CADARCO JO 11MM REF. CHOCOLATE U"
+    },
+    {
+      "codigo": 11344,
+      "descricao": "CADARCO JO 11MM REF. NUDE U"
+    },
+    {
+      "codigo": 11089,
+      "descricao": "BJ 13-023 (REMOVIVEL) NUDE 42"
+    }
+  ],
+  "jaVinculadas": [],
+  "itens": [
+    {
+      "codigo": 11116,
+      "descricao": "GLOSS SPAN BRANCO U",
+      "filtro": {
+        "texto": "PAN BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 2821129,
+      "mps": [
+        "1013503"
+      ]
+    },
+    {
+      "codigo": 11663,
+      "descricao": "MALHA SIELLA 1.65 BRANCO U",
+      "filtro": {
+        "texto": "65 BRANC",
+        "resultados": 1
+      },
+      "totalCentavos": 2591920,
+      "mps": [
+        "1002876"
+      ]
+    },
+    {
+      "codigo": 11306,
+      "descricao": "MALHA SIELLA 1.65 CALLAS U",
+      "filtro": {
+        "texto": "65 CALLA",
+        "resultados": 1
+      },
+      "totalCentavos": 1263035,
+      "mps": [
+        "1010885"
+      ]
+    },
+    {
+      "codigo": 11035,
+      "descricao": "MICROFIBRA LUXURIUS 94516 PRETO U",
+      "filtro": {
+        "texto": "4516 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 1198500,
+      "mps": [
+        "1008466"
+      ]
+    },
+    {
+      "codigo": 11158,
+      "descricao": "TAG INSTITUCIONAL ROSE U",
+      "filtro": {
+        "texto": "IONAL ROSE U",
+        "resultados": 1
+      },
+      "totalCentavos": 1125000,
+      "mps": [
+        "1005867"
+      ]
+    },
+    {
+      "codigo": 11292,
+      "descricao": "ELAST. NILLO 16MM C/100MT PRETO U",
+      "filtro": {
+        "texto": "00MT PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 994175,
+      "mps": [
+        "1001351"
+      ]
+    },
+    {
+      "codigo": 11102,
+      "descricao": "BOJO 7004 PRETO 50",
+      "filtro": {
+        "texto": "004 PRETO 50",
+        "resultados": 1
+      },
+      "totalCentavos": 726872,
+      "mps": [
+        "1013040",
+        "1013039",
+        "1013042",
+        "1013041",
+        "1013038"
+      ]
+    },
+    {
+      "codigo": 11293,
+      "descricao": "ELAST. NILLO 16MM C/100MT CHOCOLATE U",
+      "filtro": {
+        "texto": "MT CHOCOLATE",
+        "resultados": 1
+      },
+      "totalCentavos": 660763,
+      "mps": [
+        "1001352"
+      ]
+    },
+    {
+      "codigo": 11371,
+      "descricao": "ELAST. GEBA DE 30MM B-07 2 FILETES CENTR CALLAS U",
+      "filtro": {
+        "texto": "NTR CALLAS U",
+        "resultados": 1
+      },
+      "totalCentavos": 574390,
+      "mps": [
+        "1014518"
+      ]
+    },
+    {
+      "codigo": 11336,
+      "descricao": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 PRETO U",
+      "filtro": {
+        "texto": "8483 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 499765,
+      "mps": [
+        "1001289"
+      ]
+    },
+    {
+      "codigo": 11322,
+      "descricao": "POWER JERSEY 5486 79%POLIAMIDA 21%ELASTA CHOCOLATE U",
+      "filtro": {
+        "texto": "TA CHOCOLATE",
+        "resultados": 1
+      },
+      "totalCentavos": 474000,
+      "mps": [
+        "1000064"
+      ]
+    },
+    {
+      "codigo": 11704,
+      "descricao": "BJ 207.605 MAOZINHA TAM 42 CHOCO/ESTLIEBE U",
+      "filtro": {
+        "texto": "TAM 42 CHOCO",
+        "resultados": 1
+      },
+      "totalCentavos": 443700,
+      "mps": [
+        "1000994"
+      ]
+    },
+    {
+      "codigo": 11040,
+      "descricao": "ELAST. DONNA 14MM BRANCO U",
+      "filtro": {
+        "texto": "14MM BRANCO",
+        "resultados": 1
+      },
+      "totalCentavos": 432800,
+      "mps": [
+        "1001642"
+      ]
+    },
+    {
+      "codigo": 11312,
+      "descricao": "TEC DE MALHA PLUME ACABADO 158746001011 PRETO U",
+      "filtro": {
+        "texto": "1011 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 374768,
+      "mps": [
+        "1004782"
+      ]
+    },
+    {
+      "codigo": 11337,
+      "descricao": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 CHOCOLATE U",
+      "filtro": {
+        "texto": "483 CHOCOLAT",
+        "resultados": 1
+      },
+      "totalCentavos": 349663,
+      "mps": [
+        "1001288"
+      ]
+    },
+    {
+      "codigo": 11101,
+      "descricao": "BOJO 7004 NUDE 50",
+      "filtro": {
+        "texto": "7004 NUDE 50",
+        "resultados": 1
+      },
+      "totalCentavos": 302185,
+      "mps": [
+        "1013068",
+        "1013069",
+        "1013067",
+        "1013066"
+      ]
+    },
+    {
+      "codigo": 11289,
+      "descricao": "ELAST. NILLO 16MM C/100MT NUDE U",
+      "filtro": {
+        "texto": "100MT NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 279968,
+      "mps": [
+        "1001360"
+      ]
+    },
+    {
+      "codigo": 11355,
+      "descricao": "BJ EXTRA CONFORT 213.385 TAM:48 NUDE U\u0010",
+      "filtro": {
+        "texto": "48 NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 273880,
+      "mps": [
+        "1003684"
+      ]
+    },
+    {
+      "codigo": 11667,
+      "descricao": "TULE (TELINHA) 100%POLIAMIDA CHOCOLATE U",
+      "filtro": {
+        "texto": "DA CHOCOLATE",
+        "resultados": 1
+      },
+      "totalCentavos": 273399,
+      "mps": [
+        "1000101"
+      ]
+    },
+    {
+      "codigo": 11043,
+      "descricao": "ELAST. DONNA 17MM NUDE U",
+      "filtro": {
+        "texto": "17MM NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 261800,
+      "mps": [
+        "1001655"
+      ]
+    },
+    {
+      "codigo": 11118,
+      "descricao": "VIES DE CETIM DE 2,5CM - ENVIESADO BRANCO U",
+      "filtro": {
+        "texto": "ADO BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 254712,
+      "mps": [
+        "1013506"
+      ]
+    },
+    {
+      "codigo": 11330,
+      "descricao": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 PRETO U",
+      "filtro": {
+        "texto": "8352 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 252332,
+      "mps": [
+        "1003301"
+      ]
+    },
+    {
+      "codigo": 11349,
+      "descricao": "BJ 214.254 - AUMENTAX TAM:42 CHOCOLATE U",
+      "filtro": {
+        "texto": "42 CHOCOLATE",
+        "resultados": 1
+      },
+      "totalCentavos": 248608,
+      "mps": [
+        "1000475"
+      ]
+    },
+    {
+      "codigo": 11088,
+      "descricao": "BJ 13-023 (REMOVIVEL) BRANCO 40",
+      "filtro": {
+        "texto": "RANCO 40",
+        "resultados": 1
+      },
+      "totalCentavos": 244351,
+      "mps": [
+        "1012399",
+        "1012398",
+        "1012400",
+        "1012401"
+      ]
+    },
+    {
+      "codigo": 11283,
+      "descricao": "BJ  207.605 TAM:46 CHOCO/ESTLIEBE U",
+      "filtro": {
+        "texto": "46 CHOCO",
+        "resultados": 1
+      },
+      "totalCentavos": 239320,
+      "mps": [
+        "1000996"
+      ]
+    },
+    {
+      "codigo": 11543,
+      "descricao": "ELAST MANACA BRILHOSO 13MM TRUFA U",
+      "filtro": {
+        "texto": "13MM TRUFA U",
+        "resultados": 1
+      },
+      "totalCentavos": 238000,
+      "mps": [
+        "1016498"
+      ]
+    },
+    {
+      "codigo": 11677,
+      "descricao": "TULE PELLE 88,80% POLIAMIDA 11,20% ELAST OLIVE U",
+      "filtro": {
+        "texto": "ELAST OLIVE",
+        "resultados": 1
+      },
+      "totalCentavos": 205829,
+      "mps": [
+        "1015609"
+      ]
+    },
+    {
+      "codigo": 11356,
+      "descricao": "ELAST. PAJAU 14 MM SUEDE U",
+      "filtro": {
+        "texto": "4 MM SUEDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 202200,
+      "mps": [
+        "1006100"
+      ]
+    },
+    {
+      "codigo": 11350,
+      "descricao": "BJ 214.254 - AUMENTAX TAM:44 CHOCOLATE U",
+      "filtro": {
+        "texto": "44 CHOCOLATE",
+        "resultados": 1
+      },
+      "totalCentavos": 189076,
+      "mps": [
+        "1000476"
+      ]
+    },
+    {
+      "codigo": 11060,
+      "descricao": "COTTON 30/1 - 3172 CHOCOLATE U",
+      "filtro": {
+        "texto": "172 CHOCOLAT",
+        "resultados": 1
+      },
+      "totalCentavos": 181532,
+      "mps": [
+        "1010506"
+      ]
+    },
+    {
+      "codigo": 11002,
+      "descricao": "ELAST. NILLO 25MM CHOCOLATE U",
+      "filtro": {
+        "texto": "25MM CHOCOLA",
+        "resultados": 1
+      },
+      "totalCentavos": 180280,
+      "mps": [
+        "1001374"
+      ]
+    },
+    {
+      "codigo": 11686,
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 VANILLA U",
+      "filtro": {
+        "texto": "82 VANILLA U",
+        "resultados": 1
+      },
+      "totalCentavos": 166042,
+      "mps": [
+        "1015246"
+      ]
+    },
+    {
+      "codigo": 11090,
+      "descricao": "BJ 13-023 (REMOVIVEL) CALLAS 48",
+      "filtro": {
+        "texto": "ALLAS 48",
+        "resultados": 1
+      },
+      "totalCentavos": 157758,
+      "mps": [
+        "1012436",
+        "1012435",
+        "1012434",
+        "1012437"
+      ]
+    },
+    {
+      "codigo": 11111,
+      "descricao": "ELASTICO TUSTI 10MM CALLAS U",
+      "filtro": {
+        "texto": "I 10MM CALLA",
+        "resultados": 1
+      },
+      "totalCentavos": 154230,
+      "mps": [
+        "1014194"
+      ]
+    },
+    {
+      "codigo": 11115,
+      "descricao": "BOJO 207.883 CHOCOLATE 50",
+      "filtro": {
+        "texto": "CHOCOLATE 50",
+        "resultados": 1
+      },
+      "totalCentavos": 145739,
+      "mps": [
+        "1013372",
+        "1013373"
+      ]
+    },
+    {
+      "codigo": 11333,
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 PRETO U",
+      "filtro": {
+        "texto": "8482 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 144592,
+      "mps": [
+        "1002832"
+      ]
+    },
+    {
+      "codigo": 11072,
+      "descricao": "RENDA ZG05914 RED VELVET U",
+      "filtro": {
+        "texto": "4 RED VELVET",
+        "resultados": 1
+      },
+      "totalCentavos": 142528,
+      "mps": [
+        "1013521"
+      ]
+    },
+    {
+      "codigo": 11331,
+      "descricao": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 CHOCOLATE U",
+      "filtro": {
+        "texto": "52 CHOCOLATE",
+        "resultados": 1
+      },
+      "totalCentavos": 131812,
+      "mps": [
+        "1003254"
+      ]
+    },
+    {
+      "codigo": 11033,
+      "descricao": "ELAST. TUI 5MM CHOCOLATE U",
+      "filtro": {
+        "texto": "I 5MM CHOCOL",
+        "resultados": 1
+      },
+      "totalCentavos": 131485,
+      "mps": [
+        "1001483"
+      ]
+    },
+    {
+      "codigo": 11263,
+      "descricao": "BJ EXTRA CONFORT 213.385 TAM:50 NUDE U",
+      "filtro": {
+        "texto": "50 NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 120404,
+      "mps": [
+        "1003685"
+      ]
+    },
+    {
+      "codigo": 11125,
+      "descricao": "BOJO 02-0011 CALLAS 46",
+      "filtro": {
+        "texto": "11 CALLAS 46",
+        "resultados": 1
+      },
+      "totalCentavos": 99734,
+      "mps": [
+        "1013553",
+        "1013554",
+        "1013551"
+      ]
+    },
+    {
+      "codigo": 11334,
+      "descricao": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 SUEDE U",
+      "filtro": {
+        "texto": "8483 SUEDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 93000,
+      "mps": [
+        "1011520"
+      ]
+    },
+    {
+      "codigo": 11001,
+      "descricao": "ELAST. NILLO 25MM BRANCO U",
+      "filtro": {
+        "texto": "25MM BRANCO",
+        "resultados": 1
+      },
+      "totalCentavos": 81076,
+      "mps": [
+        "1001372"
+      ]
+    },
+    {
+      "codigo": 11030,
+      "descricao": "ELAST. TUI 5MM CALLAS U",
+      "filtro": {
+        "texto": "5MM CALLAS U",
+        "resultados": 1
+      },
+      "totalCentavos": 80573,
+      "mps": [
+        "1011124"
+      ]
+    },
+    {
+      "codigo": 11684,
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 SUEDE U",
+      "filtro": {
+        "texto": "8482 SUEDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 66000,
+      "mps": [
+        "1011518"
+      ]
+    },
+    {
+      "codigo": 11311,
+      "descricao": "TEC DE MALHA PLUME ACABADO 158746001011 CONHAQUE U",
+      "filtro": {
+        "texto": "11 CONHAQUE",
+        "resultados": 1
+      },
+      "totalCentavos": 64460,
+      "mps": [
+        "1013476"
+      ]
+    },
+    {
+      "codigo": 11126,
+      "descricao": "BOJO 02-0011 PRETO 48",
+      "filtro": {
+        "texto": "011 PRETO 48",
+        "resultados": 1
+      },
+      "totalCentavos": 62328,
+      "mps": [
+        "1013545",
+        "1013543"
+      ]
+    },
+    {
+      "codigo": 11029,
+      "descricao": "ELAST. TUI 5MM NUDE U",
+      "filtro": {
+        "texto": "I 5MM NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 60787,
+      "mps": [
+        "1001492"
+      ]
+    },
+    {
+      "codigo": 11205,
+      "descricao": "LACO MIDI NUDE U",
+      "filtro": {
+        "texto": "MIDI NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 58924,
+      "mps": [
+        "1002772"
+      ]
+    },
+    {
+      "codigo": 11304,
+      "descricao": "MANTA CACHARREL D33  5MM CHOCOLATE U",
+      "filtro": {
+        "texto": "3  5MM CHOCO",
+        "resultados": 1
+      },
+      "totalCentavos": 47084,
+      "mps": [
+        "1000026"
+      ]
+    },
+    {
+      "codigo": 11360,
+      "descricao": "ELAST MANACA BRILHOSO 7MM NUDE U",
+      "filtro": {
+        "texto": "O 7MM NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 36525,
+      "mps": [
+        "1016510"
+      ]
+    },
+    {
+      "codigo": 11123,
+      "descricao": "VIES DE CETIM DE 2,5CM DE LARGURA AZUL AURA U",
+      "filtro": {
+        "texto": "A AZUL AURA",
+        "resultados": 1
+      },
+      "totalCentavos": 30600,
+      "mps": [
+        "1015239"
+      ]
+    },
+    {
+      "codigo": 11335,
+      "descricao": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 NUDE U",
+      "filtro": {
+        "texto": "58483 NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 29185,
+      "mps": [
+        "1003071"
+      ]
+    },
+    {
+      "codigo": 11354,
+      "descricao": "BJ EXTRA CONFORT 213.385 TAM:46 PRETO U",
+      "filtro": {
+        "texto": "46 PRETO",
+        "resultados": 1
+      },
+      "totalCentavos": 28975,
+      "mps": [
+        "1000603"
+      ]
+    },
+    {
+      "codigo": 11163,
+      "descricao": "ARGOLA PLAST 10MM  APA 001- 27068 NUDE U",
+      "filtro": {
+        "texto": "27068 NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 28433,
+      "mps": [
+        "1002206"
+      ]
+    },
+    {
+      "codigo": 11083,
+      "descricao": "BJ 10-019 PRETO 44",
+      "filtro": {
+        "texto": "019 PRETO 44",
+        "resultados": 1
+      },
+      "totalCentavos": 27799,
+      "mps": [
+        "1012300"
+      ]
+    },
+    {
+      "codigo": 11021,
+      "descricao": "ELAST. MOLETON 30MM CRU U",
+      "filtro": {
+        "texto": "N 30MM CRU U",
+        "resultados": 1
+      },
+      "totalCentavos": 25244,
+      "mps": [
+        "1001387"
+      ]
+    },
+    {
+      "codigo": 11169,
+      "descricao": "ARGOLA PLAST 13 MM APA 003 - 27070 BRANCO U",
+      "filtro": {
+        "texto": "070 BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 25006,
+      "mps": [
+        "1002209"
+      ]
+    },
+    {
+      "codigo": 11175,
+      "descricao": "REGULADOR PLAST 10MM  APR 001 20041 NUDE U",
+      "filtro": {
+        "texto": "20041 NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 25004,
+      "mps": [
+        "1002282"
+      ]
+    },
+    {
+      "codigo": 11020,
+      "descricao": "REGULADOR APR 002 POM  12 MM 27168 BRANCO U",
+      "filtro": {
+        "texto": "168 BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 25002,
+      "mps": [
+        "1004039"
+      ]
+    },
+    {
+      "codigo": 11127,
+      "descricao": "REGULADOR APR 002 POM  12 MM 27168 NUDE U",
+      "filtro": {
+        "texto": "27168 NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 25002,
+      "mps": [
+        "1004054"
+      ]
+    },
+    {
+      "codigo": 11176,
+      "descricao": "REGULADOR PLAST 10MM  APR 001 20041 NAVY U",
+      "filtro": {
+        "texto": "20041 NAVY U",
+        "resultados": 1
+      },
+      "totalCentavos": 25001,
+      "mps": [
+        "1007402"
+      ]
+    },
+    {
+      "codigo": 11164,
+      "descricao": "ARGOLA PLAST 10MM  APA 001- 27068 NAVY U",
+      "filtro": {
+        "texto": "27068 NAVY U",
+        "resultados": 1
+      },
+      "totalCentavos": 25000,
+      "mps": [
+        "1007400"
+      ]
+    },
+    {
+      "codigo": 11271,
+      "descricao": "TAG BOLINHAS UNICA C",
+      "filtro": {
+        "texto": "NHAS UNICA C",
+        "resultados": 1
+      },
+      "totalCentavos": 25000,
+      "mps": [
+        "1003421",
+        "1003423"
+      ]
+    },
+    {
+      "codigo": 11048,
+      "descricao": "BJ A113.153 XT PRETO 48",
+      "filtro": {
+        "texto": "XT PRETO 48",
+        "resultados": 1
+      },
+      "totalCentavos": 21680,
+      "mps": [
+        "1010418"
+      ]
+    },
+    {
+      "codigo": 11049,
+      "descricao": "BJ A113.153 XT CHOCOLATE 48",
+      "filtro": {
+        "texto": "XT CHOCOLATE",
+        "resultados": 1
+      },
+      "totalCentavos": 21680,
+      "mps": [
+        "1010415"
+      ]
+    },
+    {
+      "codigo": 11323,
+      "descricao": "LYCRA 5381- ATLETIKA 73,75%POLIAMIDA 26, CHOCOLATE U",
+      "filtro": {
+        "texto": "POLIAMIDA 26",
+        "resultados": 2
+      },
+      "totalCentavos": 1872977,
+      "mps": [
+        "1000088"
+      ]
+    },
+    {
+      "codigo": 11282,
+      "descricao": "BJ  207.605 TAM:44 CHOCO/ESTLIEBE U",
+      "filtro": {
+        "texto": "44 CHOCO",
+        "resultados": 2
+      },
+      "totalCentavos": 156468,
+      "mps": [
+        "1000995"
+      ]
+    },
+    {
+      "codigo": 11094,
+      "descricao": "BJ 13-023 (REMOVIVEL) CHOCOLATE 48",
+      "filtro": {
+        "texto": "CHOCOLATE 48",
+        "resultados": 4
+      },
+      "totalCentavos": 371836,
+      "mps": [
+        "1012393",
+        "1012394",
+        "1012395",
+        "1012396"
+      ]
+    },
+    {
+      "codigo": 11070,
+      "descricao": "VIES DE 2,5CM - VISCOSE M.V.S PRETO U",
+      "filtro": {
+        "texto": "IES DE 2",
+        "resultados": 4
+      },
+      "totalCentavos": 28018,
+      "mps": [
+        "1011733"
+      ]
+    },
+    {
+      "codigo": 11093,
+      "descricao": "BJ 13-023 (REMOVIVEL) PRETO 44",
+      "filtro": {
+        "texto": "PRETO 44",
+        "resultados": 5
+      },
+      "totalCentavos": 370978,
+      "mps": [
+        "1012354",
+        "1012353",
+        "1012355",
+        "1012352"
+      ]
+    },
+    {
+      "codigo": 11052,
+      "descricao": "LINHA MISTA 2.500 METROS (CA02) VANILLA U",
+      "filtro": {
+        "texto": "INHA MISTA 2",
+        "resultados": 5
+      },
+      "totalCentavos": 104124,
+      "mps": [
+        "1014491"
+      ]
+    }
+  ]
+}

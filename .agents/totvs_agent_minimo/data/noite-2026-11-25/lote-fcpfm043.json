@@ -1,0 +1,1749 @@
+{
+  "fonte": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\classificacao-criadas-fcpfm003-2026-11-25.json",
+  "plano": 500,
+  "centroCusto": 506,
+  "pai": 26081,
+  "despesas": 143,
+  "valorCentavos": 78067202,
+  "semFiltro": [
+    {
+      "codigo": 1524,
+      "descricao": "CADARCO JO 11MM REF. BRANCO U"
+    },
+    {
+      "codigo": 1549,
+      "descricao": "LINHA MISTA 2.500 METROS (CA02) MAUVE U"
+    },
+    {
+      "codigo": 1553,
+      "descricao": "CADARCO JO 11MM REF. CALLAS U"
+    },
+    {
+      "codigo": 1567,
+      "descricao": "LINHA MISTA 2.500 METROS (CA02) NAVY U"
+    },
+    {
+      "codigo": 1608,
+      "descricao": "CADARCO JO 11MM REF. DUNA U"
+    }
+  ],
+  "jaVinculadas": [],
+  "itens": [
+    {
+      "codigo": 1478,
+      "descricao": "RENDA ZG05914 BRANCO U",
+      "filtro": {
+        "texto": "914 BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 7600000,
+      "mps": [
+        "1011793"
+      ]
+    },
+    {
+      "codigo": 1479,
+      "descricao": "RENDA ZG05914 NUDE U",
+      "filtro": {
+        "texto": "05914 NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 3735000,
+      "mps": [
+        "1011795"
+      ]
+    },
+    {
+      "codigo": 1480,
+      "descricao": "RENDA ZG05914 AMEIXA U",
+      "filtro": {
+        "texto": "914 AMEIXA U",
+        "resultados": 1
+      },
+      "totalCentavos": 3577300,
+      "mps": [
+        "1015524"
+      ]
+    },
+    {
+      "codigo": 1481,
+      "descricao": "RENDA FM 313 BRANCO U",
+      "filtro": {
+        "texto": "313 BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 2990000,
+      "mps": [
+        "1014170"
+      ]
+    },
+    {
+      "codigo": 1482,
+      "descricao": "RENDA ZG05914 MALAGUETA U",
+      "filtro": {
+        "texto": "4 MALAGUETA",
+        "resultados": 1
+      },
+      "totalCentavos": 2963100,
+      "mps": [
+        "1015716"
+      ]
+    },
+    {
+      "codigo": 1483,
+      "descricao": "RENDA ZG05914 OLIVE U",
+      "filtro": {
+        "texto": "5914 OLIVE U",
+        "resultados": 1
+      },
+      "totalCentavos": 2805400,
+      "mps": [
+        "1015818"
+      ]
+    },
+    {
+      "codigo": 1484,
+      "descricao": "RENDA FM 313 NUDE U",
+      "filtro": {
+        "texto": "M 313 NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 2415000,
+      "mps": [
+        "1014171"
+      ]
+    },
+    {
+      "codigo": 1485,
+      "descricao": "BJ 17-026 COPA CASCA TRIANG ESTLIEBE 44",
+      "filtro": {
+        "texto": "G ESTLIEBE 4",
+        "resultados": 1
+      },
+      "totalCentavos": 2348030,
+      "mps": [
+        "1012368,1012367,1012369,1012366"
+      ]
+    },
+    {
+      "codigo": 1486,
+      "descricao": "RENDA FM 313 MALAGUETA U",
+      "filtro": {
+        "texto": "13 MALAGUETA",
+        "resultados": 1
+      },
+      "totalCentavos": 2254000,
+      "mps": [
+        "1015821"
+      ]
+    },
+    {
+      "codigo": 1487,
+      "descricao": "RENDA SEL 12528 BRANCO U",
+      "filtro": {
+        "texto": "528 BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 2200000,
+      "mps": [
+        "1015620"
+      ]
+    },
+    {
+      "codigo": 1488,
+      "descricao": "RENDA 12524KD MILKSHAKE U",
+      "filtro": {
+        "texto": "D MILKSHAKE",
+        "resultados": 1
+      },
+      "totalCentavos": 2160000,
+      "mps": [
+        "1015623"
+      ]
+    },
+    {
+      "codigo": 1489,
+      "descricao": "GLOSS SPAN PRETO U",
+      "filtro": {
+        "texto": "SPAN PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 2023962,
+      "mps": [
+        "1013500"
+      ]
+    },
+    {
+      "codigo": 1490,
+      "descricao": "BJ 21-030 CASCA C/ ALCA ESTLIEBE 48",
+      "filtro": {
+        "texto": "ESTLIEBE 48",
+        "resultados": 1
+      },
+      "totalCentavos": 1657209,
+      "mps": [
+        "1017200,1017198,1017199,1017196,1017197,1017201"
+      ]
+    },
+    {
+      "codigo": 1491,
+      "descricao": "MICROFIBRA LUXURIUS 94516 NAVY U",
+      "filtro": {
+        "texto": "94516 NAVY U",
+        "resultados": 1
+      },
+      "totalCentavos": 1348562,
+      "mps": [
+        "1008472"
+      ]
+    },
+    {
+      "codigo": 1492,
+      "descricao": "RENDA SJL 12541 DUNA U",
+      "filtro": {
+        "texto": "12541 DUNA U",
+        "resultados": 1
+      },
+      "totalCentavos": 1225400,
+      "mps": [
+        "1015604"
+      ]
+    },
+    {
+      "codigo": 1493,
+      "descricao": "RENDA FM 313 PRETO U",
+      "filtro": {
+        "texto": "313 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 1182200,
+      "mps": [
+        "1014169"
+      ]
+    },
+    {
+      "codigo": 1494,
+      "descricao": "TEC DE MALHA PLUME ACABADO 158746001011 ROSEWOOD U",
+      "filtro": {
+        "texto": "1 ROSEWOOD U",
+        "resultados": 1
+      },
+      "totalCentavos": 1164213,
+      "mps": [
+        "1016332"
+      ]
+    },
+    {
+      "codigo": 1495,
+      "descricao": "RENDAO TULLE 5541 PRETO U",
+      "filtro": {
+        "texto": "5541 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 1144000,
+      "mps": [
+        "1015714"
+      ]
+    },
+    {
+      "codigo": 1496,
+      "descricao": "RENDAO TULLE 5541 BRANCO U",
+      "filtro": {
+        "texto": "541 BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 1144000,
+      "mps": [
+        "1015715"
+      ]
+    },
+    {
+      "codigo": 1497,
+      "descricao": "RENDA SEL 12528 MALAGUETA U",
+      "filtro": {
+        "texto": "28 MALAGUETA",
+        "resultados": 1
+      },
+      "totalCentavos": 1133000,
+      "mps": [
+        "1015619"
+      ]
+    },
+    {
+      "codigo": 1498,
+      "descricao": "GLOSS SPAN MALBEC U",
+      "filtro": {
+        "texto": "PAN MALBEC U",
+        "resultados": 1
+      },
+      "totalCentavos": 1096200,
+      "mps": [
+        "1015824"
+      ]
+    },
+    {
+      "codigo": 1499,
+      "descricao": "RENDA 12524KD PRETO U",
+      "filtro": {
+        "texto": "24KD PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 1094800,
+      "mps": [
+        "1015621"
+      ]
+    },
+    {
+      "codigo": 1500,
+      "descricao": "RENDA 12524KD MALAGUETA U",
+      "filtro": {
+        "texto": "KD MALAGUETA",
+        "resultados": 1
+      },
+      "totalCentavos": 1094800,
+      "mps": [
+        "1015622"
+      ]
+    },
+    {
+      "codigo": 1501,
+      "descricao": "RENDA FM 313 OLIVE U",
+      "filtro": {
+        "texto": "313 OLIVE U",
+        "resultados": 1
+      },
+      "totalCentavos": 1004870,
+      "mps": [
+        "1015713"
+      ]
+    },
+    {
+      "codigo": 1502,
+      "descricao": "RENDA JL12527 DUNA U",
+      "filtro": {
+        "texto": "12527 DUNA U",
+        "resultados": 1
+      },
+      "totalCentavos": 1000000,
+      "mps": [
+        "1015624"
+      ]
+    },
+    {
+      "codigo": 1503,
+      "descricao": "RENDA JL12527 AMEIXA U",
+      "filtro": {
+        "texto": "527 AMEIXA U",
+        "resultados": 1
+      },
+      "totalCentavos": 1000000,
+      "mps": [
+        "1015625"
+      ]
+    },
+    {
+      "codigo": 1504,
+      "descricao": "RENDA 12624K VANILLA U",
+      "filtro": {
+        "texto": "4K VANILLA U",
+        "resultados": 1
+      },
+      "totalCentavos": 990000,
+      "mps": [
+        "1015626"
+      ]
+    },
+    {
+      "codigo": 1505,
+      "descricao": "RENDA 12624K AMENDOA U",
+      "filtro": {
+        "texto": "4K AMENDOA U",
+        "resultados": 1
+      },
+      "totalCentavos": 990000,
+      "mps": [
+        "1015645"
+      ]
+    },
+    {
+      "codigo": 1506,
+      "descricao": "RENDA SJL 12541 OLIVE U",
+      "filtro": {
+        "texto": "2541 OLIVE U",
+        "resultados": 1
+      },
+      "totalCentavos": 980100,
+      "mps": [
+        "1015605"
+      ]
+    },
+    {
+      "codigo": 1507,
+      "descricao": "LINHA BONFIO CLASSE  A CHOCOLATE U",
+      "filtro": {
+        "texto": "E  A CHOCOLA",
+        "resultados": 1
+      },
+      "totalCentavos": 804000,
+      "mps": [
+        "1001737"
+      ]
+    },
+    {
+      "codigo": 1508,
+      "descricao": "RENDA 12624K PRETO U",
+      "filtro": {
+        "texto": "624K PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 803000,
+      "mps": [
+        "1015628"
+      ]
+    },
+    {
+      "codigo": 1510,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G PRETO U",
+      "filtro": {
+        "texto": "200G PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 762360,
+      "mps": [
+        "1001705"
+      ]
+    },
+    {
+      "codigo": 1511,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CHOCOLATE U",
+      "filtro": {
+        "texto": "0G CHOCOLATE",
+        "resultados": 1
+      },
+      "totalCentavos": 762360,
+      "mps": [
+        "1001706"
+      ]
+    },
+    {
+      "codigo": 1512,
+      "descricao": "ELAST. DONNA 10MM BRANCO U",
+      "filtro": {
+        "texto": "A 10MM BRANC",
+        "resultados": 1
+      },
+      "totalCentavos": 684799,
+      "mps": [
+        "1001632"
+      ]
+    },
+    {
+      "codigo": 1513,
+      "descricao": "RENDA JL 312525 ROSEWOOD U",
+      "filtro": {
+        "texto": "5 ROSEWOOD U",
+        "resultados": 1
+      },
+      "totalCentavos": 649000,
+      "mps": [
+        "1015615"
+      ]
+    },
+    {
+      "codigo": 1514,
+      "descricao": "RENDA JL 312525 PRETO U",
+      "filtro": {
+        "texto": "2525 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 649000,
+      "mps": [
+        "1015616"
+      ]
+    },
+    {
+      "codigo": 1515,
+      "descricao": "LINHA BONFIO CLASSE  A PRETO U",
+      "filtro": {
+        "texto": "E  A PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 626800,
+      "mps": [
+        "1001736"
+      ]
+    },
+    {
+      "codigo": 1516,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CALLAS U",
+      "filtro": {
+        "texto": "00G CALLAS U",
+        "resultados": 1
+      },
+      "totalCentavos": 607500,
+      "mps": [
+        "1010800"
+      ]
+    },
+    {
+      "codigo": 1517,
+      "descricao": "ELAST. DONNA 10MM CHOCOLATE U",
+      "filtro": {
+        "texto": "A 10MM CHOCO",
+        "resultados": 1
+      },
+      "totalCentavos": 582812,
+      "mps": [
+        "1001634"
+      ]
+    },
+    {
+      "codigo": 1518,
+      "descricao": "RENDA 110715 PEROLA U",
+      "filtro": {
+        "texto": "715 PEROLA U",
+        "resultados": 1
+      },
+      "totalCentavos": 575000,
+      "mps": [
+        "1012860"
+      ]
+    },
+    {
+      "codigo": 1519,
+      "descricao": "RENDA FM 313 AMEIXA U",
+      "filtro": {
+        "texto": "313 AMEIXA U",
+        "resultados": 1
+      },
+      "totalCentavos": 529000,
+      "mps": [
+        "1015820"
+      ]
+    },
+    {
+      "codigo": 1520,
+      "descricao": "ELAST. PAJAU 14 MM BRANCO U",
+      "filtro": {
+        "texto": "4 MM BRANCO",
+        "resultados": 1
+      },
+      "totalCentavos": 509105,
+      "mps": [
+        "1001449"
+      ]
+    },
+    {
+      "codigo": 1521,
+      "descricao": "ELAST. NILLO 16MM C/100MT BRANCO U",
+      "filtro": {
+        "texto": "0MT BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 479427,
+      "mps": [
+        "1001350"
+      ]
+    },
+    {
+      "codigo": 1522,
+      "descricao": "RENDA ZG05914 BERINGELA U",
+      "filtro": {
+        "texto": "4 BERINGELA",
+        "resultados": 1
+      },
+      "totalCentavos": 464800,
+      "mps": [
+        "1015819"
+      ]
+    },
+    {
+      "codigo": 1525,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G NUDE U",
+      "filtro": {
+        "texto": "00G NUDE",
+        "resultados": 1
+      },
+      "totalCentavos": 381180,
+      "mps": [
+        "1001728"
+      ]
+    },
+    {
+      "codigo": 1526,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G BRANCO U",
+      "filtro": {
+        "texto": "00G BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 381180,
+      "mps": [
+        "1001704"
+      ]
+    },
+    {
+      "codigo": 1527,
+      "descricao": "ELAST. DONNA 10MM NAVY U",
+      "filtro": {
+        "texto": "10MM NAVY U",
+        "resultados": 1
+      },
+      "totalCentavos": 342399,
+      "mps": [
+        "1007389"
+      ]
+    },
+    {
+      "codigo": 1528,
+      "descricao": "MEIA MALHA CARDADA BACTERICIDA 2045 CHOCOLATE U",
+      "filtro": {
+        "texto": "45 CHOCOLATE",
+        "resultados": 1
+      },
+      "totalCentavos": 320886,
+      "mps": [
+        "1010031"
+      ]
+    },
+    {
+      "codigo": 1529,
+      "descricao": "LINHA BONFIO CLASSE  A NUDE U",
+      "filtro": {
+        "texto": "SE  A NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 313400,
+      "mps": [
+        "1001755"
+      ]
+    },
+    {
+      "codigo": 1530,
+      "descricao": "LINHA BONFIO CLASSE  A BRANCO U",
+      "filtro": {
+        "texto": "E  A BRANCO",
+        "resultados": 1
+      },
+      "totalCentavos": 313400,
+      "mps": [
+        "1001735"
+      ]
+    },
+    {
+      "codigo": 1531,
+      "descricao": "ELAST MANACA BRILHOSO 13MM CHOCOLATE U",
+      "filtro": {
+        "texto": "3MM CHOCOLAT",
+        "resultados": 1
+      },
+      "totalCentavos": 289394,
+      "mps": [
+        "1016495"
+      ]
+    },
+    {
+      "codigo": 1532,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G NAVY U",
+      "filtro": {
+        "texto": "G NAVY U",
+        "resultados": 1
+      },
+      "totalCentavos": 285885,
+      "mps": [
+        "1007386"
+      ]
+    },
+    {
+      "codigo": 1533,
+      "descricao": "RENDA 171145 100%POLIAMIDA MALBEC U",
+      "filtro": {
+        "texto": "IDA MALBEC U",
+        "resultados": 1
+      },
+      "totalCentavos": 277200,
+      "mps": [
+        "1015823"
+      ]
+    },
+    {
+      "codigo": 1534,
+      "descricao": "ELAST MANACA BRILHOSO 10MM CHOCOLATE U",
+      "filtro": {
+        "texto": "O 10MM CHOCO",
+        "resultados": 1
+      },
+      "totalCentavos": 271282,
+      "mps": [
+        "1016486"
+      ]
+    },
+    {
+      "codigo": 1535,
+      "descricao": "BJ 904.731 REMOVIVEL AMEIXA 10",
+      "filtro": {
+        "texto": "EL AMEIXA 10",
+        "resultados": 1
+      },
+      "totalCentavos": 259600,
+      "mps": [
+        "1016981,1016983,1016980,1016982"
+      ]
+    },
+    {
+      "codigo": 1537,
+      "descricao": "TAG BOLINHA FORRO ANTIBACTERIANO UNICA U",
+      "filtro": {
+        "texto": "IANO UNICA U",
+        "resultados": 1
+      },
+      "totalCentavos": 254000,
+      "mps": [
+        "1004745"
+      ]
+    },
+    {
+      "codigo": 1538,
+      "descricao": "BJ 13-023 REMOVIVEL MALAGUETA 44",
+      "filtro": {
+        "texto": "3 REMOVIVEL",
+        "resultados": 1
+      },
+      "totalCentavos": 242120,
+      "mps": [
+        "1015954,1015955,1015953,1015956"
+      ]
+    },
+    {
+      "codigo": 1539,
+      "descricao": "ELAST MANACA BRILHOSO 13MM BRANCO U",
+      "filtro": {
+        "texto": "3MM BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 238000,
+      "mps": [
+        "1016201"
+      ]
+    },
+    {
+      "codigo": 1540,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G MAUVE U",
+      "filtro": {
+        "texto": "200G MAUVE U",
+        "resultados": 1
+      },
+      "totalCentavos": 228708,
+      "mps": [
+        "1014386"
+      ]
+    },
+    {
+      "codigo": 1542,
+      "descricao": "RENDA 171145 100%POLIAMIDA AZUL AURA U",
+      "filtro": {
+        "texto": "DA AZUL AURA",
+        "resultados": 1
+      },
+      "totalCentavos": 203332,
+      "mps": [
+        "1015237"
+      ]
+    },
+    {
+      "codigo": 1543,
+      "descricao": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 BRANCO U",
+      "filtro": {
+        "texto": "352 BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 191980,
+      "mps": [
+        "1002896"
+      ]
+    },
+    {
+      "codigo": 1544,
+      "descricao": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 CALLAS U",
+      "filtro": {
+        "texto": "483 CALLAS U",
+        "resultados": 1
+      },
+      "totalCentavos": 186000,
+      "mps": [
+        "1011453"
+      ]
+    },
+    {
+      "codigo": 1545,
+      "descricao": "LAISE TELADA ZG10718 PRETO U",
+      "filtro": {
+        "texto": "0718 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 180000,
+      "mps": [
+        "1013129"
+      ]
+    },
+    {
+      "codigo": 1546,
+      "descricao": "ELAST. NILLO 25MM PRETO U",
+      "filtro": {
+        "texto": "25MM PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 179004,
+      "mps": [
+        "1001373"
+      ]
+    },
+    {
+      "codigo": 1547,
+      "descricao": "ELAST. JATAI 10MM CHOCOLATE U",
+      "filtro": {
+        "texto": "I 10MM CHOCO",
+        "resultados": 1
+      },
+      "totalCentavos": 176200,
+      "mps": [
+        "1001528"
+      ]
+    },
+    {
+      "codigo": 1548,
+      "descricao": "ABOTOADOR 100MM X 05 REGULAGEM - 8758485 SUEDE U",
+      "filtro": {
+        "texto": "8485 SUEDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 175000,
+      "mps": [
+        "1015870"
+      ]
+    },
+    {
+      "codigo": 1550,
+      "descricao": "ELAST. PAJAU 14 MM CHOCOLATE U",
+      "filtro": {
+        "texto": "4 MM CHOCOLA",
+        "resultados": 1
+      },
+      "totalCentavos": 171974,
+      "mps": [
+        "1001451"
+      ]
+    },
+    {
+      "codigo": 1552,
+      "descricao": "ELASTICO MYCORE 13MM TRUFA U",
+      "filtro": {
+        "texto": "E 13MM TRUFA",
+        "resultados": 1
+      },
+      "totalCentavos": 169456,
+      "mps": [
+        "1014576"
+      ]
+    },
+    {
+      "codigo": 1554,
+      "descricao": "TULE PELLE 88,80% POLIAMIDA 11,20% ELAST TRUFA U",
+      "filtro": {
+        "texto": "LAST TRUFA U",
+        "resultados": 1
+      },
+      "totalCentavos": 158693,
+      "mps": [
+        "1014203"
+      ]
+    },
+    {
+      "codigo": 1555,
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 BRANCO U",
+      "filtro": {
+        "texto": "482 BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 156406,
+      "mps": [
+        "1002831"
+      ]
+    },
+    {
+      "codigo": 1557,
+      "descricao": "ELAST. PAJAU 12 MM BRANCO U",
+      "filtro": {
+        "texto": "2 MM BRANCO",
+        "resultados": 1
+      },
+      "totalCentavos": 151722,
+      "mps": [
+        "1001499"
+      ]
+    },
+    {
+      "codigo": 1558,
+      "descricao": "ELAST MANACA BRILHOSO 10MM PRETO U",
+      "filtro": {
+        "texto": "SO 10MM PRET",
+        "resultados": 1
+      },
+      "totalCentavos": 148372,
+      "mps": [
+        "1014232"
+      ]
+    },
+    {
+      "codigo": 1559,
+      "descricao": "ELAST MANACA BRILHOSO 10MM NUDE U",
+      "filtro": {
+        "texto": "O 10MM NUDE",
+        "resultados": 1
+      },
+      "totalCentavos": 146748,
+      "mps": [
+        "1016487"
+      ]
+    },
+    {
+      "codigo": 1560,
+      "descricao": "ELAST. PAJAU 12 MM NUDE U",
+      "filtro": {
+        "texto": "12 MM NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 126000,
+      "mps": [
+        "1001510"
+      ]
+    },
+    {
+      "codigo": 1561,
+      "descricao": "ELAST. PAJAU 12 MM PRETO U",
+      "filtro": {
+        "texto": "2 MM PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 123800,
+      "mps": [
+        "1001500"
+      ]
+    },
+    {
+      "codigo": 1562,
+      "descricao": "ELAST. JATAI 14MM AMENDOA U",
+      "filtro": {
+        "texto": "4MM AMENDOA",
+        "resultados": 1
+      },
+      "totalCentavos": 118085,
+      "mps": [
+        "1015723"
+      ]
+    },
+    {
+      "codigo": 1563,
+      "descricao": "ELAST. PAJAU 14 MM NUDE U",
+      "filtro": {
+        "texto": "14 MM NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 114704,
+      "mps": [
+        "1001462"
+      ]
+    },
+    {
+      "codigo": 1564,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G RED VELVET U",
+      "filtro": {
+        "texto": "G RED VELVET",
+        "resultados": 1
+      },
+      "totalCentavos": 114354,
+      "mps": [
+        "1003670"
+      ]
+    },
+    {
+      "codigo": 1565,
+      "descricao": "ELAST. TATTO 18MM SUEDE U",
+      "filtro": {
+        "texto": "O 18MM SUEDE",
+        "resultados": 1
+      },
+      "totalCentavos": 113095,
+      "mps": [
+        "1015344"
+      ]
+    },
+    {
+      "codigo": 1566,
+      "descricao": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 BRANCO U",
+      "filtro": {
+        "texto": "483 BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 109630,
+      "mps": [
+        "1001287"
+      ]
+    },
+    {
+      "codigo": 1568,
+      "descricao": "ELAST MANACA BRILHOSO 10MM TRUFA U",
+      "filtro": {
+        "texto": "O 10MM TRUFA",
+        "resultados": 1
+      },
+      "totalCentavos": 98263,
+      "mps": [
+        "1016492"
+      ]
+    },
+    {
+      "codigo": 1569,
+      "descricao": "MEIA MALHA CARDADA BACTERICIDA 2045 NUDE U",
+      "filtro": {
+        "texto": "2045 NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 98145,
+      "mps": [
+        "1009918"
+      ]
+    },
+    {
+      "codigo": 1570,
+      "descricao": "ELAST. NILLO 16MM C/100MT CALLAS U",
+      "filtro": {
+        "texto": "0MT CALLAS U",
+        "resultados": 1
+      },
+      "totalCentavos": 96790,
+      "mps": [
+        "1010814"
+      ]
+    },
+    {
+      "codigo": 1571,
+      "descricao": "AVIAMENTO ELAST. DONNA 14MM CALLAS U",
+      "filtro": {
+        "texto": "4MM CALLAS U",
+        "resultados": 1
+      },
+      "totalCentavos": 95665,
+      "mps": [
+        "1011139"
+      ]
+    },
+    {
+      "codigo": 1572,
+      "descricao": "ELAST MANACA BRILHOSO 13MM AMENDOA U",
+      "filtro": {
+        "texto": "SO 13MM AMEN",
+        "resultados": 1
+      },
+      "totalCentavos": 95319,
+      "mps": [
+        "1016466"
+      ]
+    },
+    {
+      "codigo": 1573,
+      "descricao": "ELAST. NILLO 25MM NUDE U",
+      "filtro": {
+        "texto": "25MM NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 90140,
+      "mps": [
+        "1001379"
+      ]
+    },
+    {
+      "codigo": 1574,
+      "descricao": "ELAST LOTUS 4MM MALAGUETA U",
+      "filtro": {
+        "texto": "S 4MM MALAGU",
+        "resultados": 1
+      },
+      "totalCentavos": 89000,
+      "mps": [
+        "1015566"
+      ]
+    },
+    {
+      "codigo": 1575,
+      "descricao": "PELLE 5330 79% POLIAMIDA 21% ELASTANO MAUVE U",
+      "filtro": {
+        "texto": "TANO MAUVE U",
+        "resultados": 1
+      },
+      "totalCentavos": 82357,
+      "mps": [
+        "1014515"
+      ]
+    },
+    {
+      "codigo": 1576,
+      "descricao": "BJ 7004 TQC CASCA CALLAS 48",
+      "filtro": {
+        "texto": "CA CALLAS 48",
+        "resultados": 1
+      },
+      "totalCentavos": 81834,
+      "mps": [
+        "1013061"
+      ]
+    },
+    {
+      "codigo": 1577,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G TRUFA U",
+      "filtro": {
+        "texto": "200G TRUFA U",
+        "resultados": 1
+      },
+      "totalCentavos": 78164,
+      "mps": [
+        "1014198"
+      ]
+    },
+    {
+      "codigo": 1578,
+      "descricao": "BJ 213.385 EXT CONFORT TAM 48 PRETO U",
+      "filtro": {
+        "texto": "M 48 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 71665,
+      "mps": [
+        "1000607"
+      ]
+    },
+    {
+      "codigo": 1579,
+      "descricao": "ELAST. PAJAU 14 MM CALLAS U",
+      "filtro": {
+        "texto": "4 MM CALLAS",
+        "resultados": 1
+      },
+      "totalCentavos": 70180,
+      "mps": [
+        "1011882"
+      ]
+    },
+    {
+      "codigo": 1581,
+      "descricao": "ELAST. TATTO 13MM AMENDOA U",
+      "filtro": {
+        "texto": "TO 13MM AMEN",
+        "resultados": 1
+      },
+      "totalCentavos": 67545,
+      "mps": [
+        "1015830"
+      ]
+    },
+    {
+      "codigo": 1582,
+      "descricao": "ELASTICO MYCORE 13MM VANILLA U",
+      "filtro": {
+        "texto": "E 13MM VANIL",
+        "resultados": 1
+      },
+      "totalCentavos": 66520,
+      "mps": [
+        "1015249"
+      ]
+    },
+    {
+      "codigo": 1583,
+      "descricao": "TULE INVISIBLE M11TL0139CTLG BREAD 00019 U",
+      "filtro": {
+        "texto": "READ 00019 U",
+        "resultados": 1
+      },
+      "totalCentavos": 65670,
+      "mps": [
+        "1015817"
+      ]
+    },
+    {
+      "codigo": 1585,
+      "descricao": "BJ 311.922 TQC INTEIRO NUDE 46",
+      "filtro": {
+        "texto": "EIRO NUDE 46",
+        "resultados": 1
+      },
+      "totalCentavos": 61180,
+      "mps": [
+        "1013959"
+      ]
+    },
+    {
+      "codigo": 1586,
+      "descricao": "BJ 213.385 EXT CONFORT TAM 50 PRETO U",
+      "filtro": {
+        "texto": "M 50 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 60258,
+      "mps": [
+        "1000610"
+      ]
+    },
+    {
+      "codigo": 1587,
+      "descricao": "MEIA MALHA CARDADA BACTERICIDA 2045 MAUVE U",
+      "filtro": {
+        "texto": "2045 MAUVE U",
+        "resultados": 1
+      },
+      "totalCentavos": 53559,
+      "mps": [
+        "1014444"
+      ]
+    },
+    {
+      "codigo": 1588,
+      "descricao": "ELAST. DONNA 10MM MALAGUETA U",
+      "filtro": {
+        "texto": "A 10MM MALAG",
+        "resultados": 1
+      },
+      "totalCentavos": 44984,
+      "mps": [
+        "1016043"
+      ]
+    },
+    {
+      "codigo": 1589,
+      "descricao": "ELAST. TUI 5MM OLIVE U",
+      "filtro": {
+        "texto": "5MM OLIVE U",
+        "resultados": 1
+      },
+      "totalCentavos": 41697,
+      "mps": [
+        "1015466"
+      ]
+    },
+    {
+      "codigo": 1590,
+      "descricao": "BJ 213.385 EXT CONFORT TAM 52 AMEIXA U",
+      "filtro": {
+        "texto": "M 52 AMEIXA",
+        "resultados": 1
+      },
+      "totalCentavos": 41480,
+      "mps": [
+        "1016254"
+      ]
+    },
+    {
+      "codigo": 1591,
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 CALLAS U",
+      "filtro": {
+        "texto": "482 CALLAS U",
+        "resultados": 1
+      },
+      "totalCentavos": 40246,
+      "mps": [
+        "1011447"
+      ]
+    },
+    {
+      "codigo": 1592,
+      "descricao": "ELAST. PAJAU 14 MM DUNA U",
+      "filtro": {
+        "texto": "14 MM DUNA U",
+        "resultados": 1
+      },
+      "totalCentavos": 39740,
+      "mps": [
+        "1015448"
+      ]
+    },
+    {
+      "codigo": 1593,
+      "descricao": "BJ 213.385 EXT CONFORT TAM 52 PRETO U",
+      "filtro": {
+        "texto": "M 52 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 39518,
+      "mps": [
+        "1000991"
+      ]
+    },
+    {
+      "codigo": 1594,
+      "descricao": "REGULADOR PLAST 10MM  APR 001 20041 PRETO U",
+      "filtro": {
+        "texto": "0041 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 37054,
+      "mps": [
+        "1002246"
+      ]
+    },
+    {
+      "codigo": 1595,
+      "descricao": "ELAST. TUI 5MM DUNA U",
+      "filtro": {
+        "texto": "I 5MM DUNA U",
+        "resultados": 1
+      },
+      "totalCentavos": 36671,
+      "mps": [
+        "1015400"
+      ]
+    },
+    {
+      "codigo": 1596,
+      "descricao": "ARGOLA PLAST 10MM  APA 001- 27068 PRETO U",
+      "filtro": {
+        "texto": "7068 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 35895,
+      "mps": [
+        "1002169"
+      ]
+    },
+    {
+      "codigo": 1597,
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 OLIVE U",
+      "filtro": {
+        "texto": "8482 OLIVE U",
+        "resultados": 1
+      },
+      "totalCentavos": 35560,
+      "mps": [
+        "1015504"
+      ]
+    },
+    {
+      "codigo": 1598,
+      "descricao": "ELAST. DONNA 14MM MALAGUETA U",
+      "filtro": {
+        "texto": "14MM MALAGUE",
+        "resultados": 1
+      },
+      "totalCentavos": 34739,
+      "mps": [
+        "1015685"
+      ]
+    },
+    {
+      "codigo": 1599,
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 DUNA U",
+      "filtro": {
+        "texto": "58482 DUNA U",
+        "resultados": 1
+      },
+      "totalCentavos": 34240,
+      "mps": [
+        "1015505"
+      ]
+    },
+    {
+      "codigo": 1600,
+      "descricao": "ELAST. PAJAU 14 MM OLIVE U",
+      "filtro": {
+        "texto": "4 MM OLIVE U",
+        "resultados": 1
+      },
+      "totalCentavos": 33308,
+      "mps": [
+        "1015507"
+      ]
+    },
+    {
+      "codigo": 1601,
+      "descricao": "ELAST MANACA BRILHOSO 13MM ROSEWOOD U",
+      "filtro": {
+        "texto": "3MM ROSEWOOD",
+        "resultados": 1
+      },
+      "totalCentavos": 31355,
+      "mps": [
+        "1016227"
+      ]
+    },
+    {
+      "codigo": 1603,
+      "descricao": "ABOTOADOR 60MM X 04 REGULAGEM - 2752483 PRETO U",
+      "filtro": {
+        "texto": "2483 PRETO U",
+        "resultados": 1
+      },
+      "totalCentavos": 29680,
+      "mps": [
+        "1013617"
+      ]
+    },
+    {
+      "codigo": 1604,
+      "descricao": "ELAST. NILLO 25MM TRUFA U",
+      "filtro": {
+        "texto": "25MM TRUFA U",
+        "resultados": 1
+      },
+      "totalCentavos": 28488,
+      "mps": [
+        "1014860"
+      ]
+    },
+    {
+      "codigo": 1605,
+      "descricao": "REGULADOR METAL AMR 000 7MM DOURADO U",
+      "filtro": {
+        "texto": "0 7MM DOURAD",
+        "resultados": 1
+      },
+      "totalCentavos": 28026,
+      "mps": [
+        "1015124"
+      ]
+    },
+    {
+      "codigo": 1606,
+      "descricao": "ARGOLA METAL AMA 07MM DOURADO DOURADO U",
+      "filtro": {
+        "texto": "07MM DOURADO",
+        "resultados": 1
+      },
+      "totalCentavos": 28026,
+      "mps": [
+        "1015123"
+      ]
+    },
+    {
+      "codigo": 1607,
+      "descricao": "AVIAMENTO ELAST. PAJAU 12 MM CALLAS U",
+      "filtro": {
+        "texto": "2 MM CALLAS",
+        "resultados": 1
+      },
+      "totalCentavos": 27013,
+      "mps": [
+        "1011874"
+      ]
+    },
+    {
+      "codigo": 1610,
+      "descricao": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 DUNA U",
+      "filtro": {
+        "texto": "18352 DUNA U",
+        "resultados": 1
+      },
+      "totalCentavos": 25920,
+      "mps": [
+        "1015446"
+      ]
+    },
+    {
+      "codigo": 1611,
+      "descricao": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 OLIVE U",
+      "filtro": {
+        "texto": "8352 OLIVE U",
+        "resultados": 1
+      },
+      "totalCentavos": 25920,
+      "mps": [
+        "1015878"
+      ]
+    },
+    {
+      "codigo": 1612,
+      "descricao": "LACO MIDI BRANCO U",
+      "filtro": {
+        "texto": "IDI BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 25745,
+      "mps": [
+        "1002756"
+      ]
+    },
+    {
+      "codigo": 1613,
+      "descricao": "ELAST. DONNA 17MM TRUFA U",
+      "filtro": {
+        "texto": "17MM TRUFA U",
+        "resultados": 1
+      },
+      "totalCentavos": 25340,
+      "mps": [
+        "1014862"
+      ]
+    },
+    {
+      "codigo": 1614,
+      "descricao": "LACO MIDI TRUFA U",
+      "filtro": {
+        "texto": "MIDI TRUFA U",
+        "resultados": 1
+      },
+      "totalCentavos": 25033,
+      "mps": [
+        "1015346"
+      ]
+    },
+    {
+      "codigo": 1615,
+      "descricao": "ARGOLA PLAST 10MM  APA 001- 27068 CHOCOLATE U",
+      "filtro": {
+        "texto": "068 CHOCOLAT",
+        "resultados": 1
+      },
+      "totalCentavos": 25006,
+      "mps": [
+        "1002170"
+      ]
+    },
+    {
+      "codigo": 1616,
+      "descricao": "REGULADOR PLAST 10MM  APR 001 20041 CHOCOLATE U",
+      "filtro": {
+        "texto": "41 CHOCOLATE",
+        "resultados": 1
+      },
+      "totalCentavos": 25005,
+      "mps": [
+        "1002247"
+      ]
+    },
+    {
+      "codigo": 1617,
+      "descricao": "REGULADOR PLAST 10MM  APR 001 20041 BRANCO U",
+      "filtro": {
+        "texto": "041 BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 25005,
+      "mps": [
+        "1002245"
+      ]
+    },
+    {
+      "codigo": 1618,
+      "descricao": "ARGOLA PLAST 10MM  APA 001- 27068 BRANCO U",
+      "filtro": {
+        "texto": "068 BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 25004,
+      "mps": [
+        "1002168"
+      ]
+    },
+    {
+      "codigo": 1619,
+      "descricao": "REGULADOR APR 002 POM  12 MM 27168 CHOCOLATE U",
+      "filtro": {
+        "texto": "168 CHOCOLAT",
+        "resultados": 1
+      },
+      "totalCentavos": 25004,
+      "mps": [
+        "1004041"
+      ]
+    },
+    {
+      "codigo": 1620,
+      "descricao": "GANCHO APG 005 10MM BRANCO U",
+      "filtro": {
+        "texto": "5 10MM BRANC",
+        "resultados": 1
+      },
+      "totalCentavos": 25004,
+      "mps": [
+        "1002509"
+      ]
+    },
+    {
+      "codigo": 1622,
+      "descricao": "GANCHO APG 005 10MM CHOCOLATE U",
+      "filtro": {
+        "texto": "5 10MM CHOCO",
+        "resultados": 1
+      },
+      "totalCentavos": 25003,
+      "mps": [
+        "1002511"
+      ]
+    },
+    {
+      "codigo": 1623,
+      "descricao": "ELAST MANACA BRILHOSO 7MM BERINGE",
+      "filtro": {
+        "texto": "7MM BERINGE",
+        "resultados": 1
+      },
+      "totalCentavos": 14600,
+      "mps": [
+        "1016502"
+      ]
+    },
+    {
+      "codigo": 1625,
+      "descricao": "GANCHO APG 005 10MM MAUVE U",
+      "filtro": {
+        "texto": "5 10MM MAUVE",
+        "resultados": 1
+      },
+      "totalCentavos": 0,
+      "mps": [
+        "1014690"
+      ]
+    },
+    {
+      "codigo": 1509,
+      "descricao": "RENDA 171145 100%POLIAMIDA BRANCO U",
+      "filtro": {
+        "texto": "IDA BRANCO U",
+        "resultados": 2
+      },
+      "totalCentavos": 792002,
+      "mps": [
+        "1005839"
+      ]
+    },
+    {
+      "codigo": 1523,
+      "descricao": "FITA ADESIVA 70MM P/FECHAR CXS RLO C/1,5",
+      "filtro": {
+        "texto": "AR CXS RLO C",
+        "resultados": 2
+      },
+      "totalCentavos": 433954,
+      "mps": [
+        "5000157"
+      ]
+    },
+    {
+      "codigo": 1536,
+      "descricao": "RENDA 171145 100%POLIAMIDA PRETO U",
+      "filtro": {
+        "texto": "MIDA PRETO U",
+        "resultados": 2
+      },
+      "totalCentavos": 254087,
+      "mps": [
+        "1005840"
+      ]
+    },
+    {
+      "codigo": 1541,
+      "descricao": "AVIAMENTO LINHA MISTA 2.500 METROS (CA02) CALLAS U",
+      "filtro": {
+        "texto": "O LINHA MIST",
+        "resultados": 2
+      },
+      "totalCentavos": 216925,
+      "mps": [
+        "1010812"
+      ]
+    },
+    {
+      "codigo": 1551,
+      "descricao": "TULE (TELINHA) 100%POLIAMIDA PRETO U",
+      "filtro": {
+        "texto": "MIDA PRETO U",
+        "resultados": 2
+      },
+      "totalCentavos": 169541,
+      "mps": [
+        "1000100"
+      ]
+    },
+    {
+      "codigo": 1556,
+      "descricao": "PELLE 5330 79% POLIAMIDA 21% ELASTANO CALLAS U",
+      "filtro": {
+        "texto": "ANO CALLAS U",
+        "resultados": 2
+      },
+      "totalCentavos": 154137,
+      "mps": [
+        "1011308"
+      ]
+    },
+    {
+      "codigo": 1580,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G MALAGUETA U",
+      "filtro": {
+        "texto": "0G MALAGUETA",
+        "resultados": 2
+      },
+      "totalCentavos": 69853,
+      "mps": [
+        "1015562"
+      ]
+    },
+    {
+      "codigo": 1602,
+      "descricao": "TULE (TELINHA) 100%POLIAMIDA BRANCO U",
+      "filtro": {
+        "texto": "IDA BRANCO U",
+        "resultados": 2
+      },
+      "totalCentavos": 30463,
+      "mps": [
+        "1000099"
+      ]
+    },
+    {
+      "codigo": 1609,
+      "descricao": "AVIAMENTO LINHA MISTA 2.500 METROS (CA02) LOVE U",
+      "filtro": {
+        "texto": "O LINHA MIST",
+        "resultados": 2
+      },
+      "totalCentavos": 26666,
+      "mps": [
+        "1011208"
+      ]
+    },
+    {
+      "codigo": 1584,
+      "descricao": "LYCRA 5381- ATLETIKA 73,75%POLIAMIDA 26, PRETO U",
+      "filtro": {
+        "texto": "POLIAMIDA 26",
+        "resultados": 3
+      },
+      "totalCentavos": 63709,
+      "mps": [
+        "1000087"
+      ]
+    },
+    {
+      "codigo": 1621,
+      "descricao": "FECHO GIRATORIO 18 MM C/ LOGO CHOCOLATE U",
+      "filtro": {
+        "texto": "GO CHOCOLATE",
+        "resultados": 3
+      },
+      "totalCentavos": 25004,
+      "mps": [
+        "1002449"
+      ]
+    },
+    {
+      "codigo": 1624,
+      "descricao": "FECHO GIRATORIO 18 MM C/ LOGO PRE",
+      "filtro": {
+        "texto": "LOGO PRE",
+        "resultados": 3
+      },
+      "totalCentavos": 0,
+      "mps": [
+        "1002448"
+      ]
+    }
+  ]
+}

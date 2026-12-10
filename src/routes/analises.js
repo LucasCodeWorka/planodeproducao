@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const { readCacheByKey, writeCacheByKey } = require("../cache/matrizCache");
 const { calcularCurvaAbcReferencias } = require("../services/curvaAbcService");
-const { calcularPeriodosPlano } = require("../services/periodoPlanoService");
+const { calcularPeriodosPlano, PERIODOS_PLANO } = require("../services/periodoPlanoService");
 
 const router = express.Router();
 
@@ -397,6 +397,167 @@ router.post("/projecao-vs-venda", auth, async (req, res) => {
   }
 });
 
+// Cache curto: a consulta de venda do ano inteiro e pesada e o fechamento de um mes nao
+// muda depois que ele fecha.
+let projRealCache = { chave: null, data: null, timestamp: 0 };
+const PROJ_REAL_TTL = 10 * 60 * 1000;
+
+/**
+ * GET /api/analises/projetado-vs-realizado?ano=2026
+ *
+ * Previsto contra realizado, mes a mes, nos SKUs da matriz de planejamento.
+ *
+ * Por que existe: o horizonte do plano rola com o calendario. Em 03/11/2026 a Visao Geral
+ * passou a comecar em novembro e OUTUBRO SUMIU da tela — com ele, a unica leitura de quanto
+ * a projecao acertou. "Nao e porque estamos em novembro que devemos perder o realizado de
+ * outubro", e esta certo: o mes que fecha e o unico que diz se o modelo esta calibrado.
+ *
+ * Medido em 03/11/2026 para out/2026: previsto 167.104, realizado 139.861, desvio -16,3%.
+ * Aberto por continuidade, o erro nao esta espalhado — permanentes erraram 5% (116.791 ->
+ * 110.639) e edicao limitada errou 54% (37.566 -> 17.433). Sem a abertura, a conclusao
+ * seria "a projecao erra 16%", que e verdade e nao ajuda.
+ *
+ * So meses FECHADOS entram. O mes em curso tem venda parcial e apareceria como queda
+ * brutal — em 03/11 novembro estava com 875 pecas contra 108.226 projetadas, que e so o
+ * calendario, nao erro de previsao.
+ */
+router.get("/projetado-vs-realizado", auth, async (req, res) => {
+  try {
+    const pool = req.app.get("pool");
+    const hoje = new Date();
+    const ano = Number(req.query.ano) || hoje.getFullYear();
+    const chave = `${ano}`;
+
+    if (projRealCache.data && projRealCache.chave === chave && (Date.now() - projRealCache.timestamp) < PROJ_REAL_TTL) {
+      return res.json({ ...projRealCache.data, fromCache: true });
+    }
+
+    // A matriz completa tem ~4 MB. Projetar só ID e continuidade no banco evita
+    // transferi-la e fazer JSON.parse a cada abertura fria no Render.
+    const matriz = await pool.query(`
+      SELECT item->'produto'->>'idproduto' AS id,
+             item->'produto'->>'continuidade' AS continuidade
+        FROM app_cache c
+        CROSS JOIN LATERAL jsonb_array_elements(
+          CASE WHEN jsonb_typeof(c.data::jsonb->'data'->'rows') = 'array'
+               THEN c.data::jsonb->'data'->'rows'
+               WHEN jsonb_typeof(c.data::jsonb->'data') = 'array'
+               THEN c.data::jsonb->'data'
+               ELSE '[]'::jsonb END
+        ) item
+       WHERE c.key = $1`, ['matriz_planejamento']);
+    const continuidadePorId = new Map();
+    const ids = [];
+    for (const item of matriz.rows) {
+      const id = Number(item.id);
+      if (!Number.isFinite(id) || id <= 0) continue;
+      ids.push(id);
+      continuidadePorId.set(String(id), String(item.continuidade || "SEM CONTINUIDADE").trim().toUpperCase());
+    }
+    if (!ids.length) return res.status(503).json({ success: false, error: "Matriz indisponível no cache; tente novamente após o carregamento." });
+
+    // MES FECHADO SE JULGA COM OS SKUS DA EPOCA, nao com a matriz de hoje (03/12/2026).
+    // Depois da virada de dezembro, 679 SKUs projetados para novembro sairam da matriz por
+    // mudanca de status (349 viraram "OPORTUNIDADE ATE 1 ANO", 108 "EM LINHA NAO COMPRAR MP"...)
+    // e a tela passou a mostrar nov/2026 com previsto 106.884 em vez de 122.188 — perdendo os
+    // dois lados (previsto e vendido) desses produtos. Entram tambem todos os SKUs que tem
+    // projecao gravada no ano pedido; a continuidade deles vem do cadastro.
+    const naMatriz = new Set(ids.map(String));
+    const projetadosAno = await pool.query(
+      `SELECT DISTINCT idproduto::BIGINT AS id FROM app_projecoes WHERE ano = $1`, [ano]);
+    const foraDaMatriz = projetadosAno.rows.map((r) => Number(r.id)).filter((id) => Number.isFinite(id) && !naMatriz.has(String(id)));
+    if (foraDaMatriz.length) {
+      const cont = await pool.query(
+        `SELECT x::TEXT AS id, f_dic_prd_classificacao(x, 'DS'::text, 802::bigint) AS continuidade
+           FROM unnest($1::BIGINT[]) x`, [foraDaMatriz]);
+      for (const r of cont.rows) {
+        ids.push(Number(r.id));
+        continuidadePorId.set(String(r.id), String(r.continuidade || "SEM CONTINUIDADE").trim().toUpperCase());
+      }
+    }
+
+    const [realResult, projResult] = await Promise.all([
+      pool.query(
+        `SELECT idproduto::TEXT AS id, EXTRACT(MONTH FROM data)::INT AS mes, SUM(qt_liquida)::FLOAT AS q
+           FROM public.mv_vendas_qtd
+          WHERE idproduto = ANY($1::BIGINT[])
+            AND data >= make_date($2, 1, 1)
+            AND data < make_date($2 + 1, 1, 1)
+          GROUP BY 1, 2`,
+        [ids, ano]
+      ),
+      pool.query(
+        `SELECT idproduto::TEXT AS id, mes, quantidade AS q
+           FROM app_projecoes
+          WHERE ano = $2 AND idproduto::BIGINT = ANY($1::BIGINT[])`,
+        [ids, ano]
+      ),
+    ]);
+
+    // Ultimo mes FECHADO do ano pedido. Num ano passado, dezembro; no corrente, o anterior
+    // ao de hoje.
+    const ultimoFechado = ano < hoje.getFullYear() ? 12 : hoje.getMonth();
+
+    const vazio = () => ({ projetado: 0, realizado: 0, porContinuidade: {} });
+    const porMes = new Map();
+    const doMes = (m) => {
+      if (!porMes.has(m)) porMes.set(m, vazio());
+      return porMes.get(m);
+    };
+    const soma = (alvo, cont, campo, valor) => {
+      alvo[campo] += valor;
+      if (!alvo.porContinuidade[cont]) alvo.porContinuidade[cont] = { projetado: 0, realizado: 0 };
+      alvo.porContinuidade[cont][campo] += valor;
+    };
+
+    for (const r of projResult.rows || []) {
+      const m = Number(r.mes);
+      if (!(m >= 1 && m <= ultimoFechado)) continue;
+      soma(doMes(m), continuidadePorId.get(r.id) || "SEM CONTINUIDADE", "projetado", Number(r.q) || 0);
+    }
+    // SKU que saiu da matriz so conta no realizado do mes em que TINHA projecao: senao a venda
+    // de liquidacao de colecao antiga entrava como "realizado" sem previsto ao lado.
+    const projetadoNoMes = new Set((projResult.rows || []).map((r) => `${r.id}|${Number(r.mes)}`));
+    for (const r of realResult.rows || []) {
+      const m = Number(r.mes);
+      if (!(m >= 1 && m <= ultimoFechado)) continue;
+      if (!naMatriz.has(String(r.id)) && !projetadoNoMes.has(`${r.id}|${m}`)) continue;
+      soma(doMes(m), continuidadePorId.get(r.id) || "SEM CONTINUIDADE", "realizado", Number(r.q) || 0);
+    }
+
+    const meses = [...porMes.entries()]
+      .sort((a, b) => a[0] - b[0])
+      .map(([mes, v]) => ({
+        mes,
+        projetado: Math.round(v.projetado),
+        realizado: Math.round(v.realizado),
+        // Desvio relativo ao PREVISTO: e o previsto que estava sendo julgado.
+        desvio: v.projetado > 0 ? Number(((v.realizado - v.projetado) / v.projetado).toFixed(4)) : null,
+        porContinuidade: Object.entries(v.porContinuidade)
+          .map(([continuidade, x]) => ({
+            continuidade,
+            projetado: Math.round(x.projetado),
+            realizado: Math.round(x.realizado),
+            desvio: x.projetado > 0 ? Number(((x.realizado - x.projetado) / x.projetado).toFixed(4)) : null,
+          }))
+          .sort((a, b) => b.projetado - a.projetado),
+      }));
+
+    const payload = {
+      success: true,
+      ano,
+      ultimoFechado,
+      skus: ids.length,
+      meses,
+    };
+    projRealCache = { chave, data: payload, timestamp: Date.now() };
+    return res.json(payload);
+  } catch (error) {
+    console.error("[analises/projetado-vs-realizado] Erro:", error);
+    return res.status(500).json({ success: false, error: "Erro ao comparar projetado e realizado", details: error.message });
+  }
+});
+
 router.get("/snapshot-lotes/datas", auth, async (req, res) => {
   try {
     const pool = req.app.get("pool");
@@ -468,7 +629,11 @@ function tipoAlteracao(delta, qtdDe, qtdAte) {
   return "SEM_ALTERACAO";
 }
 
-const PERIODOS_PLANO = ["MA", "PX", "UL", "QT", "QU"];
+// A lista vem do `periodoPlanoService`, nao mais escrita aqui. Esta copia tinha CINCO
+// periodos enquanto o resto do sistema ja trabalhava com nove: a Sugestao de Plano e as
+// simulacoes simplesmente nao enxergavam SX, ST, OT e NV, e a emissao em bloco parava onde
+// esta linha parava. E a ultima das cinco copias divergentes que o servico foi criado para
+// matar — o comentario de la ja avisava que elas discordavam entre si no mesmo dia.
 
 function startOfMonth(date) {
   return new Date(date.getFullYear(), date.getMonth(), 1);
@@ -533,10 +698,10 @@ router.get("/snapshot-lotes/comparativo", auth, async (req, res) => {
     const pool = req.app.get("pool");
     const dataDe = req.query.de ? String(req.query.de).slice(0, 10) : null;
     const dataAte = req.query.ate ? String(req.query.ate).slice(0, 10) : null;
-    const periodos = String(req.query.periodos || "MA,PX,UL,QT,QU")
+    const periodos = String(req.query.periodos || PERIODOS_PLANO.join(","))
       .split(",")
       .map((p) => p.trim().toUpperCase())
-      .filter((p) => ["MA", "PX", "UL", "QT", "QU"].includes(p));
+      .filter((p) => PERIODOS_PLANO.includes(p));
     const apenasAlterados = req.query.apenas_alterados !== "false";
     const limit = Math.min(Number(req.query.limit) || 1000, 5000);
 
@@ -728,7 +893,7 @@ router.get("/snapshot-lotes/impacto", auth, async (req, res) => {
     const pool = req.app.get("pool");
     const dataDe = req.query.de ? String(req.query.de).slice(0, 10) : null;
     const dataAte = req.query.ate ? String(req.query.ate).slice(0, 10) : null;
-    const periodos = String(req.query.periodos || "MA,PX,UL,QT,QU")
+    const periodos = String(req.query.periodos || PERIODOS_PLANO.join(","))
       .split(",")
       .map((p) => p.trim().toUpperCase())
       .filter((p) => PERIODOS_PLANO.includes(p));
@@ -1167,7 +1332,7 @@ router.get("/snapshot-lotes/impacto-rapido", auth, async (req, res) => {
     const pool = req.app.get("pool");
     const dataDe = req.query.de ? String(req.query.de).slice(0, 10) : null;
     const dataAte = req.query.ate ? String(req.query.ate).slice(0, 10) : null;
-    const periodos = String(req.query.periodos || "MA,PX,UL,QT,QU")
+    const periodos = String(req.query.periodos || PERIODOS_PLANO.join(","))
       .split(",")
       .map((p) => p.trim().toUpperCase())
       .filter((p) => PERIODOS_PLANO.includes(p));
@@ -1677,7 +1842,9 @@ router.get("/snapshot-lotes/rotacao-anual", auth, async (req, res) => {
     const todosSkus = Array.from(new Set(Array.from(estados.values()).flatMap((mapa) => Array.from(mapa.keys()).map((key) => key.split("|")[0]))));
     const producaoPorLote = await queryProducaoPorLotes(pool, todosLotes, todosSkus);
     const rotacao = { preservados: 0, alterados: 0, inseridos: 0, produzidos: 0, limbos: 0, pecasLimbo: 0, pecasProduzidas: 0, skusAfetados: new Set() };
-    const transferencias = [{ de: "PX", para: "MA" }, { de: "UL", para: "PX" }, { de: "QT", para: "UL" }, { de: "QU", para: "QT" }];
+    // Quando o mes vira, cada periodo herda o conteudo do seguinte. Derivado da lista, para
+    // nao travar nos cinco primeiros.
+    const transferencias = PERIODOS_PLANO.slice(1).map((p, i) => ({ de: p, para: PERIODOS_PLANO[i] }));
     const transicoes = transicoesBase.map((item) => {
       const antes = estados.get(item.antes.snapshotAt) || new Map();
       const depois = estados.get(item.depois.snapshotAt) || new Map();
@@ -2139,7 +2306,9 @@ router.get("/snapshot-lotes/evolucao-anual", auth, async (req, res) => {
       const meses = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
       const mesCompetencia = {};
-      const offsets = { MA: 1, PX: 2, UL: 3, QT: 4, QU: 5 };
+      // Offset 1-based na ordem da lista, em vez de um mapa escrito a mao que envelhecia
+      // a cada periodo novo.
+      const offsets = Object.fromEntries(PERIODOS_PLANO.map((p, i) => [p, i + 1]));
       for (const periodo of PERIODOS_PLANO) {
         const mesIdx = (mesBase + offsets[periodo]) % 12;
         const anoComp = mesBase + offsets[periodo] > 11 ? anoBase + 1 : anoBase;

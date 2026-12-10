@@ -1,0 +1,1 @@
+preparo falhou (saida 1); ver C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-12-01_1305\preparo.out

@@ -1,0 +1,85 @@
+[21:48:32] AVISO: começando a paridade do orçamento (etapa 1); lote lote-fcpfm017-2026-12-01-paridade.json
+[21:48:50] tela FCPFM043 aberta
+[21:48:55] AVISO: ERRO inesperado: RuntimeError: Plano 500 não carregou no FCPFM043
+[21:49:24] AVISO: começando a paridade do orçamento (etapa 1); lote lote-fcpfm017-2026-12-01-paridade.json
+[21:49:43] tela FCPFM043 aberta
+[21:49:49] fcpfm043_existentes: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py --lote C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\lote-fcpfm043-vincular.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\noite\resultado-fcpfm043-existentes.jsonl --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\paridade_20261130\fcpfm043_existentes
+[21:51:35] fcpfm043_existentes: saída 0
+[21:51:35] AVISO: FCPFM043 (existentes) concluído
+Resultado: {'CONFIRMADO': 4, 'NAO_ENCONTRADO': 1}
+[21:52:07] tela FCPFM017 aberta
+[21:52:18] fcpfm017_paridade: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\lote-fcpfm017-2026-12-01-paridade.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\noite\resultado-fcpfm017-paridade.jsonl --ajustar --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\paridade_20261130\fcpfm017_paridade
+[23:34:25] AVISO: começando a paridade do orçamento (etapa 2); lote lote-fcpfm017-2026-12-01-paridade.json
+[23:36:01] AVISO: PAREI por segurança: Não consegui voltar à tela inicial para abrir FCPFM017 (pendência ou pergunta aberta)
+[23:36:42] AVISO: começando a paridade do orçamento (etapa 2); lote lote-fcpfm017-2026-12-01-paridade.json
+[23:37:00] tela FCPFM017 aberta
+[23:37:10] fcpfm017_paridade: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\lote-fcpfm017-2026-12-01-paridade.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\noite\resultado-fcpfm017-paridade.jsonl --ajustar --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\paridade_20261130\fcpfm017_paridade
+[00:27:02] fcpfm017_paridade: saída 1
+[00:27:02] FCPFM017 parou (tentativa 1); retomando: ar
+    raise RuntimeError(f"Valor nao entrou em {ano}/{despesa}/{mes}: {lido!r} != {esperado!r}")
+RuntimeError: Valor nao entrou em 2027/11181/4: '' != '263,56'
+[00:27:07] fcpfm017_paridade: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\lote-fcpfm017-2026-12-01-paridade.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\noite\resultado-fcpfm017-paridade.jsonl --ajustar --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\paridade_20261130\fcpfm017_paridade
+[00:28:06] fcpfm017_paridade: saída 1
+[00:28:06] FCPFM017 parou (tentativa 2); retomando: lancar_lote_fcpfm017.py", line 181, in configurar_filtro
+    raise RuntimeError(
+RuntimeError: Filtro digitado incorretamente: '11181' a '11181', esperado 11183
+[00:28:11] fcpfm017_paridade: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\lote-fcpfm017-2026-12-01-paridade.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\noite\resultado-fcpfm017-paridade.jsonl --ajustar --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\paridade_20261130\fcpfm017_paridade
+[00:29:02] fcpfm017_paridade: saída 1
+[00:29:02] AVISO: FCPFM017 (paridade) parou: ^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 95, in consultar
+    raise RuntimeError(f"Consulta nao carregou ano={ano}, despesa={despesa}")
+RuntimeError: Consulta nao carregou ano=2027, despesa=11183
+Pares despesa×ano: {'VERIFICADO': 219, 'JA_EXISTIA_CORRETO': 1}
+[00:29:04] conferidor: node scripts/conferir-criacao-despesas-fcpfm003.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\lote-criacao-fcpfm003-2026-12-01.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\resultado-criacao-fcpfm003-2026-11-30.jsonl
+[00:29:05] conferidor: saída 0
+[00:29:05] sincronizacao_despesas: pronto
+[00:29:05] conferidor: node scripts/conferir-criacao-despesas-fcpfm003.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\lote-criacao-fcpfm003-2026-12-01.json C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\resultado-criacao-fcpfm003-2026-11-30.jsonl --gravar
+[00:29:07] conferidor: saída 0
+[00:29:07] AVISO: despesas criadas: 10 de 10 conferidas e ligadas em app_mp_despesa
+[00:29:08] rotina_pos_criacao: node scripts/rotina-orcamento-mp.mjs --sem-aviso
+[00:31:43] rotina_pos_criacao: saída 0
+[00:31:43] AVISO: rotina (pos_criacao): FCPFM003 0 · FCPFM043 11 · FCPFM017 590 iguais, 167 lançar, 227 ajustar, 47 zerar, 14 bloqueadas
+[00:31:45] preparar_vinculos_novas: node scripts/preparar-vinculos-fcpfm043.mjs C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-12-01_0029\classificacao-despesas-orcamento-mp-2026-12-01.json VINCULAR_PLANO --saida C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-12-01_0029\lote-fcpfm043-novas.json
+[00:31:45] preparar_vinculos_novas: saída 0
+[00:33:20] AVISO: PAREI por segurança: Não consegui voltar à tela inicial para abrir FCPFM043 (pendência ou pergunta aberta)
+[00:34:24] AVISO: começando a paridade do orçamento (etapa 1); lote lote-fcpfm017-2026-12-01-paridade.json
+[00:34:28] FCPFM017 fechado (par não conferido descartado)
+[00:34:45] tela FCPFM043 aberta
+[00:34:51] fcpfm043_inicial: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py --lote C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-12-01_0029\lote-fcpfm043-novas.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\noite\resultado-fcpfm043-inicial.jsonl --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\paridade_20261201\fcpfm043_inicial
+[00:36:17] fcpfm043_inicial: saída 1
+[00:36:17] AVISO: FCPFM043 (inicial) parou: n executar
+    raise RuntimeError(f"Sem confirmação visual de sucesso: {caminho_depois}")
+RuntimeError: Sem confirmação visual de sucesso: C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\paridade_20261201\fcpfm043_inicial\003617_1645_confirmacao.png
+Resultado: {'CONFIRMADO': 2, 'CONFIRMACAO_INICIADA': 1}
+[00:36:18] AVISO: PAREI por segurança: Aviso aberto antes de ir para FCPFM017
+[00:37:12] AVISO: começando a paridade do orçamento (etapa 1); lote lote-fcpfm017-2026-12-01-paridade.json
+[00:37:47] tela FCPFM043 aberta
+[00:37:53] fcpfm043_inicial: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py --lote C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-12-01_0029\lote-fcpfm043-novas.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\noite\resultado-fcpfm043-inicial.jsonl --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\paridade_20261201\fcpfm043_inicial
+[00:42:45] fcpfm043_inicial: saída 0
+[00:42:45] AVISO: FCPFM043 (inicial) concluído
+Resultado: {'CONFIRMADO': 10, 'NAO_ENCONTRADO': 1}
+[00:43:19] tela FCPFM017 aberta
+[00:43:29] fcpfm017_paridade: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\lote-fcpfm017-2026-12-01-paridade.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\noite\resultado-fcpfm017-paridade.jsonl --ajustar --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\paridade_20261201\fcpfm017_paridade
+[01:10:54] fcpfm017_paridade: saída 1
+[01:10:54] FCPFM017 parou (tentativa 1); retomando:  raise RuntimeError(f"Valor não persistiu em {ano}/{despesa}/{mes}: {lido!r} != {esperado!r}")
+RuntimeError: Valor não persistiu em 2027/11366/4: '' != '309,44'
+[01:10:59] fcpfm017_paridade: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\lote-fcpfm017-2026-12-01-paridade.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\noite\resultado-fcpfm017-paridade.jsonl --ajustar --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\paridade_20261201\fcpfm017_paridade
+[01:44:34] fcpfm017_paridade: saída 0
+[01:44:34] AVISO: FCPFM017 (paridade) concluído: 696 células
+Pares despesa×ano: {'VERIFICADO': 352, 'JA_EXISTIA_CORRETO': 1}
+[01:44:35] esperando o espelho sincronizar (até 02:05)
+[02:05:05] rotina_conferencia: node scripts/rotina-orcamento-mp.mjs --sem-aviso
+[02:09:40] rotina_conferencia: saída 0
+[02:09:40] AVISO: rotina (conferencia): FCPFM003 0 · FCPFM043 1 · FCPFM017 813 iguais, 84 lançar, 100 ajustar, 26 zerar, 1 bloqueadas
+[02:09:42] FCPFM017 fechado (par não conferido descartado)
+[02:10:01] tela FCPFM017 aberta
+[02:10:11] fcpfm017_restante: python C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py --fonte C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-12-01_0205\lote-fcpfm017-2026-12-01-paridade.json --resultado C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-11-30_2122\noite\resultado-fcpfm017-restante.jsonl --ajustar --capturas C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\paridade_20261201\fcpfm017_restante
+[02:45:53] fcpfm017_restante: saída 0
+[02:45:53] AVISO: FCPFM017 (restante) concluído: 210 células
+Pares despesa×ano: {'VERIFICADO': 16, 'JA_EXISTIA_CORRETO': 96}
+[02:45:54] esperando o espelho sincronizar (até 04:05)
+[04:05:24] rotina_final: node scripts/rotina-orcamento-mp.mjs --sem-aviso
+[04:12:12] rotina_final: saída 0
+[04:12:12] AVISO: rotina (final): FCPFM003 0 · FCPFM043 1 · FCPFM017 997 iguais, 0 lançar, 0 ajustar, 0 zerar, 1 bloqueadas
+[04:12:13] AVISO: paridade concluída ✅
+Retrato final: C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\data\rotina-orcamento\2026-12-01_0405

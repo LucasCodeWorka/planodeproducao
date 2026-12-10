@@ -1,4 +1,4 @@
-export interface Produto {
+﻿export interface Produto {
   cd_seqgrupo: string;
   idproduto: string;
   apresentacao: string;
@@ -12,6 +12,8 @@ export interface Produto {
   cod_situacao?: string;
   linha?: string;
   grupo?: string;
+  /** Coleção do ERP (classificação 21). Ausente em cache montado antes de 30/11/2026. */
+  colecao?: string | null;
   marca: string;
   cd_empresa: number;
 }
@@ -45,6 +47,10 @@ export interface CalculoEstoqueMinimo {
   descricaoRegra: string;
 }
 
+// O backend serve os NOVE periodos desde que `PERIODOS_PLANO` passou a ser fonte unica
+// (`src/services/periodoPlanoService.js`). Este tipo parava em `sx`, entao `st`, `ot` e
+// `nv` chegavam no JSON e ficavam invisiveis para quem lesse pelo tipo — foi assim que a
+// tela de aprovacoes exportou tres CSVs identicos para um lote ST-OT-NV.
 export interface Plano {
   ma: number;  // mês atual
   px: number;  // próximo mês
@@ -52,6 +58,9 @@ export interface Plano {
   qt?: number; // quarto mês
   qu?: number; // quinto mês
   sx?: number; // sexto mês
+  st?: number; // sétimo mês
+  ot?: number; // oitavo mês
+  nv?: number; // nono mês
 }
 
 export interface Planejamento {
@@ -77,12 +86,24 @@ export interface ProjecoesMap {
 }
 
 /** Mapeamento dos períodos do plano para número de mês */
+// Mês (1-12) de cada período do plano. Os rótulos são posicionais e iguais aos do ERP:
+// MA = mês atual, PX = próximo, UL = o seguinte, e dali pelo ordinal.
+// Do QT em diante são opcionais porque nem toda tela pede o horizonte inteiro.
 export interface PeriodosPlano {
   MA: number;  // mês atual (ex: 3 para março)
   PX: number;  // próximo mês
   UL: number;  // mês seguinte
-  QT?: number; // quarto mês (opcional)
-  QU?: number; // quinto mês (opcional)
+  QT?: number; // quarto mês
+  QU?: number; // quinto mês
+  SX?: number; // sexto mês
+  ST?: number; // sétimo mês
+  OT?: number; // oitavo mês
+  NV?: number; // nono mês
+  DZ?: number; // décimo
+  ON?: number; // décimo primeiro
+  DO?: number; // décimo segundo
+  DT?: number; // décimo terceiro
+  QZ?: number; // décimo quarto — fecha dezembro do ano seguinte
 }
 
 /** Excedente de estoque das lojas por produto */

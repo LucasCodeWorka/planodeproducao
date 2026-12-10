@@ -1,0 +1,46 @@
+[matrizCache] Tabela app_cache pronta
+Lotes ja virados no ERP (MA = 2026-12).
+Lotes fora do padrao de rotulo: 36266 MA 2026-11 MOSTRUARIO MA INVERNO 27 | 36863 MA 2026-11 NOVEMBRO MA PERMANENTE 21 09
+Buscando matriz atual no banco...
+[matriz/paralela] Fase 1 — filtro: marca=LIEBE, status=EM LINHA,NOVA COLECAO, refs=
+[matriz/paralela] Fase 1 concluída em 307.4s — 3424 produtos
+[de-para] Adicionados 2427 IDs de refs antigas para busca de dados
+[períodos] Semestral : 2025-07-01 → 2026-01-01
+[períodos] 3M fechado: 2026-09-01 → 2026-12-01
+[matriz/paralela] Fase 2 — 5851 IDs, dimensoes em blocos e fatos isolados
+
+(node:34644) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ce_lu/OneDrive/Documentos/Nova%20pasta%20(4)/planodeproducao/frontend/app/lib/orcamentoMp.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\node_modules\pg-pool\index.js:45
+    Error.captureStackTrace(err)
+          ^
+
+error: remaining connection slots are reserved for non-replication superuser connections
+    at C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\node_modules\pg-pool\index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Promise.all (index 2)
+    at async timedStep (C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\src\services\producaoService.js:635:20)
+    at async buscarMatrizPlanejamentoRapida (C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\src\services\producaoService.js:644:34)
+    at async file:///C:/Users/ce_lu/OneDrive/Documentos/Nova%20pasta%20(4)/planodeproducao/scripts/preparar-valores-fcpfm017.mjs:92:7 {
+  length: 140,
+  severity: 'FATAL',
+  code: '53300',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'postinit.c',
+  line: '793',
+  routine: 'InitPostgres'
+}
+
+Node.js v26.13.0

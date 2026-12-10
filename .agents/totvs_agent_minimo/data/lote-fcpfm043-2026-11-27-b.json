@@ -1,0 +1,92 @@
+{
+  "fonte": "manual 27/11: trecho com '.' ou ')' (único no cadastro)",
+  "plano": 500,
+  "centroCusto": 506,
+  "pai": 26081,
+  "despesas": 8,
+  "valorCentavos": 0,
+  "semFiltro": [],
+  "jaVinculadas": [],
+  "itens": [
+    {
+      "codigo": 11346,
+      "descricao": "CADARCO JO 11MM REF. CHOCOLATE U",
+      "filtro": {
+        "texto": "REF. CHOCOLATE U",
+        "resultados": 1
+      },
+      "totalCentavos": 0,
+      "mps": []
+    },
+    {
+      "codigo": 11089,
+      "descricao": "BJ 13-023 (REMOVIVEL) NUDE 42",
+      "filtro": {
+        "texto": "REMOVIVEL) NUDE 42",
+        "resultados": 1
+      },
+      "totalCentavos": 0,
+      "mps": []
+    },
+    {
+      "codigo": 1553,
+      "descricao": "CADARCO JO 11MM REF. CALLAS U",
+      "filtro": {
+        "texto": "REF. CALLAS U",
+        "resultados": 1
+      },
+      "totalCentavos": 0,
+      "mps": []
+    },
+    {
+      "codigo": 11344,
+      "descricao": "CADARCO JO 11MM REF. NUDE U",
+      "filtro": {
+        "texto": "REF. NUDE U",
+        "resultados": 1
+      },
+      "totalCentavos": 0,
+      "mps": []
+    },
+    {
+      "codigo": 1608,
+      "descricao": "CADARCO JO 11MM REF. DUNA U",
+      "filtro": {
+        "texto": "REF. DUNA U",
+        "resultados": 1
+      },
+      "totalCentavos": 0,
+      "mps": []
+    },
+    {
+      "codigo": 1567,
+      "descricao": "LINHA MISTA 2.500 METROS (CA02) NAVY U",
+      "filtro": {
+        "texto": "(CA02) NAVY U",
+        "resultados": 1
+      },
+      "totalCentavos": 0,
+      "mps": []
+    },
+    {
+      "codigo": 1524,
+      "descricao": "CADARCO JO 11MM REF. BRANCO U",
+      "filtro": {
+        "texto": "REF. BRANCO U",
+        "resultados": 1
+      },
+      "totalCentavos": 0,
+      "mps": []
+    },
+    {
+      "codigo": 1549,
+      "descricao": "LINHA MISTA 2.500 METROS (CA02) MAUVE U",
+      "filtro": {
+        "texto": "(CA02) MAUVE U",
+        "resultados": 1
+      },
+      "totalCentavos": 0,
+      "mps": []
+    }
+  ]
+}

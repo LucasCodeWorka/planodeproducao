@@ -1,0 +1,1350 @@
+Lote 613 pares ano/despesa; pendentes nesta execução 610
+[1/610] 2026/1461: {11: 0, 12: 18660}
+  VERIFICADO: 186.60
+[2/610] 2026/1464: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[3/610] 2026/1465: {12: 0}
+  VERIFICADO: 0.00
+[4/610] 2026/1469: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[5/610] 2026/1470: {11: 629, 12: 2760}
+  VERIFICADO: 33.89
+[6/610] 2026/1471: {11: 3320, 12: 21130}
+Traceback (most recent call last):
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 344, in <module>
+    executar(parser.parse_args())
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 260, in executar
+    configurar_filtro(hwnd, ano, despesa, modelos)
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 163, in configurar_filtro
+    raise RuntimeError(
+RuntimeError: Filtro digitado incorretamente: '1470' a '1470', esperado 1471
+PAROU tentativa 1: RuntimeError: Filtro digitado incorretamente: '1470' a '1470', esperado 1471
+Lote 613 pares ano/despesa; pendentes nesta execução 605
+[1/605] 2026/1471: {11: 3320, 12: 21130}
+Traceback (most recent call last):
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 344, in <module>
+    executar(parser.parse_args())
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 260, in executar
+    configurar_filtro(hwnd, ano, despesa, modelos)
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 163, in configurar_filtro
+    raise RuntimeError(
+RuntimeError: Filtro digitado incorretamente: '1470' a '1470', esperado 1471
+PAROU tentativa 2: RuntimeError: Filtro digitado incorretamente: '1470' a '1470', esperado 1471
+Lote 613 pares ano/despesa; pendentes nesta execução 605
+[1/605] 2026/1471: {11: 3320, 12: 21130}
+Lote 613 pares ano/despesa; pendentes nesta execução 605
+[1/605] 2026/1471: {11: 3320, 12: 21130}
+  VERIFICADO: 244.50
+[2/605] 2026/1472: {11: 3582, 12: 895}
+  VERIFICADO: 44.77
+[3/605] 2026/1473: {11: 6244, 12: 32503}
+  VERIFICADO: 387.47
+[4/605] 2026/1474: {11: 3066, 12: 9864}
+  VERIFICADO: 129.30
+[5/605] 2026/1475: {11: 76787, 12: 146708}
+  VERIFICADO: 2234.95
+[6/605] 2026/1476: {11: 818, 12: 0}
+  VERIFICADO: 8.18
+[7/605] 2026/1477: {11: 1373, 12: 3620}
+  VERIFICADO: 49.93
+[8/605] 2026/1490: {11: 0, 12: 172579}
+  VERIFICADO: 1725.79
+[9/605] 2026/1523: {11: 21816, 12: 64371}
+  VERIFICADO: 861.87
+[10/605] 2026/11006: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[11/605] 2026/11018: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[12/605] 2026/11023: {12: 58539}
+  VERIFICADO: 585.39
+[13/605] 2026/11054: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[14/605] 2026/11068: {12: 0}
+  VERIFICADO: 0.00
+[15/605] 2026/11071: {11: 12303, 12: 0}
+  VERIFICADO: 123.03
+[16/605] 2026/11074: {11: 0, 12: 17264}
+  VERIFICADO: 172.64
+[17/605] 2026/11080: {12: 0}
+  VERIFICADO: 0.00
+[18/605] 2026/11090: {11: 0}
+  VERIFICADO: 0.00
+[19/605] 2026/11094: {12: 0}
+  VERIFICADO: 0.00
+[20/605] 2026/11116: {12: 0}
+  VERIFICADO: 0.00
+[21/605] 2026/11120: {12: 42640}
+  VERIFICADO: 426.40
+[22/605] 2026/11122: {11: 4414, 12: 33104}
+  VERIFICADO: 375.18
+[23/605] 2026/11123: {12: 0}
+  VERIFICADO: 0.00
+[24/605] 2026/11124: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[25/605] 2026/11128: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[26/605] 2026/11129: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[27/605] 2026/11132: {12: 0}
+  VERIFICADO: 0.00
+[28/605] 2026/11133: {12: 0}
+  VERIFICADO: 0.00
+[29/605] 2026/11138: {12: 0}
+  VERIFICADO: 0.00
+[30/605] 2026/11139: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[31/605] 2026/11140: {12: 0}
+  VERIFICADO: 0.00
+[32/605] 2026/11141: {12: 0}
+  VERIFICADO: 0.00
+[33/605] 2026/11143: {12: 0}
+  VERIFICADO: 0.00
+[34/605] 2026/11144: {12: 0}
+  VERIFICADO: 0.00
+[35/605] 2026/11145: {12: 0}
+  VERIFICADO: 0.00
+[36/605] 2026/11146: {12: 0}
+  VERIFICADO: 0.00
+[37/605] 2026/11147: {12: 0}
+  VERIFICADO: 0.00
+[38/605] 2026/11148: {12: 0}
+  VERIFICADO: 0.00
+[39/605] 2026/11164: {12: 1864}
+  VERIFICADO: 18.64
+[40/605] 2026/11166: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[41/605] 2026/11167: {12: 0}
+  VERIFICADO: 0.00
+[42/605] 2026/11171: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[43/605] 2026/11172: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[44/605] 2026/11174: {12: 0}
+  VERIFICADO: 0.00
+[45/605] 2026/11176: {12: 6405}
+  VERIFICADO: 64.05
+[46/605] 2026/11180: {12: 0}
+  VERIFICADO: 0.00
+[47/605] 2026/11181: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[48/605] 2026/11193: {12: 0}
+  VERIFICADO: 0.00
+[49/605] 2026/11206: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[50/605] 2026/11257: {12: 0}
+  VERIFICADO: 0.00
+[51/605] 2026/11260: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[52/605] 2026/11303: {12: 0}
+  VERIFICADO: 0.00
+[53/605] 2026/11307: {12: 0}
+  VERIFICADO: 0.00
+[54/605] 2026/11308: {12: 0}
+  VERIFICADO: 0.00
+[55/605] 2026/11341: {12: 0}
+  VERIFICADO: 0.00
+[56/605] 2026/11372: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[57/605] 2026/11382: {12: 0}
+  VERIFICADO: 0.00
+[58/605] 2026/11383: {12: 0}
+  VERIFICADO: 0.00
+[59/605] 2026/11385: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[60/605] 2026/11386: {12: 0}
+  VERIFICADO: 0.00
+[61/605] 2026/11387: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[62/605] 2026/11388: {12: 0}
+  JA_EXISTIA_CORRETO: 0.00
+[63/605] 2026/11389: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[64/605] 2026/11390: {12: 89}
+  VERIFICADO: 0.89
+[65/605] 2026/11393: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[66/605] 2026/11394: {12: 0}
+  VERIFICADO: 0.00
+[67/605] 2026/11395: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[68/605] 2026/11396: {12: 0}
+  VERIFICADO: 0.00
+[69/605] 2026/11397: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[70/605] 2026/11400: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[71/605] 2026/11402: {11: 36268, 12: 89644}
+  VERIFICADO: 1259.12
+[72/605] 2026/11404: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[73/605] 2026/11405: {11: 0}
+  VERIFICADO: 0.00
+[74/605] 2026/11409: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[75/605] 2026/11410: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[76/605] 2026/11411: {12: 0}
+  VERIFICADO: 0.00
+[77/605] 2026/11413: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[78/605] 2026/11417: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[79/605] 2026/11418: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[80/605] 2026/11420: {12: 0}
+  VERIFICADO: 0.00
+[81/605] 2026/11421: {12: 0}
+  JA_EXISTIA_CORRETO: 0.00
+[82/605] 2026/11422: {12: 0}
+  VERIFICADO: 0.00
+[83/605] 2026/11423: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[84/605] 2026/11424: {12: 0}
+  VERIFICADO: 0.00
+[85/605] 2026/11425: {12: 0}
+  VERIFICADO: 0.00
+[86/605] 2026/11427: {12: 0}
+  VERIFICADO: 0.00
+[87/605] 2026/11428: {12: 0}
+  VERIFICADO: 0.00
+[88/605] 2026/11437: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[89/605] 2026/11438: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[90/605] 2026/11439: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[91/605] 2026/11440: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[92/605] 2026/11441: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[93/605] 2026/11442: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[94/605] 2026/11443: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[95/605] 2026/11446: {12: 0}
+  VERIFICADO: 0.00
+[96/605] 2026/11448: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[97/605] 2026/11449: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[98/605] 2026/11450: {12: 0}
+  VERIFICADO: 0.00
+[99/605] 2026/11451: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[100/605] 2026/11452: {12: 0}
+  VERIFICADO: 0.00
+[101/605] 2026/11454: {12: 0}
+  VERIFICADO: 0.00
+[102/605] 2026/11456: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[103/605] 2026/11457: {12: 0}
+  VERIFICADO: 0.00
+[104/605] 2026/11458: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[105/605] 2026/11459: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[106/605] 2026/11460: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[107/605] 2026/11461: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[108/605] 2026/11463: {11: 13570, 12: 27334}
+  VERIFICADO: 409.04
+[109/605] 2026/11465: {12: 0}
+  VERIFICADO: 0.00
+[110/605] 2026/11466: {12: 0}
+  VERIFICADO: 0.00
+[111/605] 2026/11467: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[112/605] 2026/11468: {12: 0}
+  VERIFICADO: 0.00
+[113/605] 2026/11469: {12: 0}
+  VERIFICADO: 0.00
+[114/605] 2026/11470: {12: 0}
+  VERIFICADO: 0.00
+[115/605] 2026/11471: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[116/605] 2026/11473: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[117/605] 2026/11475: {12: 0}
+  VERIFICADO: 0.00
+[118/605] 2026/11526: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[119/605] 2026/11528: {12: 0}
+  VERIFICADO: 0.00
+[120/605] 2026/11533: {12: 0}
+  VERIFICADO: 0.00
+[121/605] 2026/11560: {12: 0}
+  VERIFICADO: 0.00
+[122/605] 2026/11561: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[123/605] 2026/11562: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[124/605] 2026/11563: {12: 0}
+  VERIFICADO: 0.00
+[125/605] 2026/11590: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[126/605] 2026/11594: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[127/605] 2026/11595: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[128/605] 2026/11597: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[129/605] 2026/11641: {12: 0}
+  VERIFICADO: 0.00
+[130/605] 2026/11645: {12: 0}
+  VERIFICADO: 0.00
+[131/605] 2026/11648: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[132/605] 2026/11649: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[133/605] 2026/11653: {12: 0}
+  VERIFICADO: 0.00
+[134/605] 2026/11654: {12: 0}
+  VERIFICADO: 0.00
+[135/605] 2026/11655: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[136/605] 2026/11656: {12: 0}
+  VERIFICADO: 0.00
+[137/605] 2026/11657: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[138/605] 2026/11658: {12: 0}
+  VERIFICADO: 0.00
+[139/605] 2026/11659: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[140/605] 2026/11660: {12: 0}
+  VERIFICADO: 0.00
+[141/605] 2026/11661: {12: 0}
+  VERIFICADO: 0.00
+[142/605] 2026/11662: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[143/605] 2026/11666: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[144/605] 2026/11681: {11: 0, 12: 0}
+Traceback (most recent call last):
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 362, in <module>
+    executar(parser.parse_args())
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 279, in executar
+    img = aguardar_linha(hwnd, ano, despesa, modelos, consultar(hwnd, ano, despesa, modelos))
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 95, in consultar
+    raise RuntimeError(f"Consulta nao carregou ano={ano}, despesa={despesa}")
+RuntimeError: Consulta nao carregou ano=2026, despesa=11681
+PAROU tentativa 1: RuntimeError: Consulta nao carregou ano=2026, despesa=11681
+Lote 613 pares ano/despesa; pendentes nesta execução 462
+[1/462] 2026/11681: {11: 0, 12: 0}
+  VERIFICADO: 0.00
+[2/462] 2026/11691: {11: 1121, 12: 3605}
+  VERIFICADO: 47.26
+[3/462] 2026/11698: {12: 10891}
+  VERIFICADO: 108.91
+[4/462] 2026/11702: {12: 0}
+  VERIFICADO: 0.00
+[5/462] 2027/1453: {2: 0}
+  VERIFICADO: 0.00
+[6/462] 2027/1454: {1: 0, 2: 0, 3: 90140}
+  VERIFICADO: 901.40
+[7/462] 2027/1455: {3: 191111}
+  VERIFICADO: 1911.11
+[8/462] 2027/1456: {3: 216400}
+  VERIFICADO: 2164.00
+[9/462] 2027/1457: {1: 55981, 3: 425966}
+  VERIFICADO: 4819.47
+[10/462] 2027/1458: {2: 0}
+  VERIFICADO: 0.00
+[11/462] 2027/1459: {1: 0, 2: 866299}
+  VERIFICADO: 8662.99
+[12/462] 2027/1460: {2: 20124, 3: 223267}
+  VERIFICADO: 2433.91
+[13/462] 2027/1461: {1: 31100, 2: 6220}
+  VERIFICADO: 373.20
+[14/462] 2027/1462: {1: 93000}
+  VERIFICADO: 930.00
+[15/462] 2027/1463: {2: 41480}
+  VERIFICADO: 414.80
+[16/462] 2027/1464: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[17/462] 2027/1465: {1: 0, 2: 0}
+  JA_EXISTIA_CORRETO: 0.00
+[18/462] 2027/1466: {2: 11563}
+  VERIFICADO: 115.63
+[19/462] 2027/1469: {1: 0}
+  VERIFICADO: 0.00
+[20/462] 2027/1470: {1: 5122, 2: 7321, 3: 9369}
+  VERIFICADO: 218.12
+[21/462] 2027/1471: {3: 604}
+  VERIFICADO: 6.04
+[22/462] 2027/1472: {1: 7561}
+  VERIFICADO: 75.61
+[23/462] 2027/1473: {1: 37645, 2: 33887, 3: 44990}
+  VERIFICADO: 1165.22
+[24/462] 2027/1474: {1: 4572, 2: 3252, 3: 4942}
+  VERIFICADO: 127.66
+[25/462] 2027/1475: {1: 216160, 2: 210502}
+  VERIFICADO: 4266.62
+[26/462] 2027/1476: {1: 5315}
+  VERIFICADO: 53.15
+[27/462] 2027/1477: {1: 5932, 2: 6380, 3: 8097}
+Traceback (most recent call last):
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 362, in <module>
+    executar(parser.parse_args())
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 343, in executar
+    raise RuntimeError(f"Valor não persistiu em {ano}/{despesa}/{mes}: {lido!r} != {esperado!r}")
+RuntimeError: Valor não persistiu em 2027/1477/1: '' != '59,32'
+PAROU tentativa 2: RuntimeError: Valor não persistiu em 2027/1477/1: '' != '59,32'
+Lote 613 pares ano/despesa; pendentes nesta execução 436
+[1/436] 2027/1477: {1: 5932, 2: 6380, 3: 8097}
+  JA_EXISTIA_CORRETO: 204.09
+[2/436] 2027/1478: {1: 1200000, 2: 2400000, 3: 2400000}
+  VERIFICADO: 60000.00
+[3/436] 2027/1479: {1: 2075000, 3: 1660000}
+  VERIFICADO: 37350.00
+[4/436] 2027/1480: {1: 1394400}
+  VERIFICADO: 13944.00
+[5/436] 2027/1481: {1: 345000, 3: 345000}
+  VERIFICADO: 6900.00
+[6/436] 2027/1482: {1: 1137100}
+  VERIFICADO: 11371.00
+[7/436] 2027/1483: {1: 1112200}
+  VERIFICADO: 11122.00
+[8/436] 2027/1484: {1: 345000, 3: 345000}
+  VERIFICADO: 6900.00
+[9/436] 2027/1485: {1: 0, 2: 694400, 3: 1635800}
+  VERIFICADO: 23302.00
+[10/436] 2027/1486: {1: 264500}
+  VERIFICADO: 2645.00
+[11/436] 2027/1487: {1: 913000}
+  VERIFICADO: 9130.00
+[12/436] 2027/1488: {1: 1056000}
+  VERIFICADO: 10560.00
+[13/436] 2027/1489: {2: 1305000, 3: 435000}
+Traceback (most recent call last):
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 362, in <module>
+    parser.add_argument("--dry-run", action="store_true")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 343, in executar
+    erradas = [e for e in erradas if not mesmo_valor(e[1], e[2])]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Valor não persistiu em 2027/1489/2: '' != '13.050,00'
+PAROU tentativa 3: RuntimeError: Valor não persistiu em 2027/1489/2: '' != '13.050,00'
+FIM
+Lote 613 pares ano/despesa; pendentes nesta execução 424
+[1/424] 2027/1489: {2: 1305000, 3: 435000}
+  JA_EXISTIA_CORRETO: 17400.00
+[2/424] 2027/1490: {1: 174926, 2: 843673, 3: 625432}
+  VERIFICADO: 16440.31
+[3/424] 2027/1491: {1: 599250, 3: 0}
+  VERIFICADO: 5992.50
+[4/424] 2027/1492: {1: 257400}
+  VERIFICADO: 2574.00
+[5/424] 2027/1493: {3: 1182200}
+  VERIFICADO: 11822.00
+[6/424] 2027/1494: {3: 0}
+  VERIFICADO: 0.00
+[7/424] 2027/1501: {1: 264500, 2: 475870}
+  VERIFICADO: 7403.70
+[8/424] 2027/1502: {1: 440000}
+  VERIFICADO: 4400.00
+[9/424] 2027/1503: {1: 440000}
+  VERIFICADO: 4400.00
+[10/424] 2027/1504: {1: 385000}
+  VERIFICADO: 3850.00
+[11/424] 2027/1505: {1: 385000}
+  VERIFICADO: 3850.00
+[12/424] 2027/1506: {1: 12100}
+  VERIFICADO: 121.00
+[13/424] 2027/1507: {1: 402000, 2: 402000}
+  VERIFICADO: 8040.00
+[14/424] 2027/1509: {2: 792002}
+  VERIFICADO: 7920.02
+[15/424] 2027/1510: {1: 381180, 2: 381180}
+  VERIFICADO: 7623.60
+[16/424] 2027/1511: {1: 381180, 2: 381180}
+  VERIFICADO: 7623.60
+[17/424] 2027/1512: {2: 684799}
+  VERIFICADO: 6847.99
+[18/424] 2027/1515: {1: 313400, 2: 313400}
+  VERIFICADO: 6268.00
+[19/424] 2027/1516: {2: 607500}
+  VERIFICADO: 6075.00
+[20/424] 2027/1517: {3: 582812}
+  VERIFICADO: 5828.12
+[21/424] 2027/1518: {1: 287500, 3: 287500}
+  VERIFICADO: 5750.00
+[22/424] 2027/1519: {1: 264500}
+  VERIFICADO: 2645.00
+[23/424] 2027/1520: {3: 280327}
+Lote 613 pares ano/despesa; pendentes nesta execução 402
+[1/402] 2027/1520: {3: 280327}
+  VERIFICADO: 2803.27
+[2/402] 2027/1521: {2: 244720, 3: 237766}
+  VERIFICADO: 4824.86
+[3/402] 2027/1522: {1: 232400}
+  VERIFICADO: 2324.00
+[4/402] 2027/1524: {2: 274400, 3: 137200}
+  VERIFICADO: 4116.00
+[5/402] 2027/1525: {2: 381180}
+  VERIFICADO: 3811.80
+[6/402] 2027/1526: {2: 381180}
+  VERIFICADO: 3811.80
+[7/402] 2027/1527: {2: 342399}
+  VERIFICADO: 3423.99
+[8/402] 2027/1528: {3: 555481}
+  VERIFICADO: 5554.81
+[9/402] 2027/1529: {2: 313400}
+  VERIFICADO: 3134.00
+[10/402] 2027/1530: {2: 313400}
+  VERIFICADO: 3134.00
+[11/402] 2027/1531: {3: 291179}
+  VERIFICADO: 2911.79
+[12/402] 2027/1532: {2: 285885}
+  VERIFICADO: 2858.85
+[13/402] 2027/1534: {3: 280669}
+  VERIFICADO: 2806.69
+[14/402] 2027/1535: {2: 139250}
+  VERIFICADO: 1392.50
+[15/402] 2027/1536: {3: 254087}
+  VERIFICADO: 2540.87
+[16/402] 2027/1537: {2: 254000}
+  VERIFICADO: 2540.00
+[17/402] 2027/1538: {1: 57606, 2: 105071, 3: 67363}
+  VERIFICADO: 2300.40
+[18/402] 2027/1539: {3: 238000}
+  VERIFICADO: 2380.00
+[19/402] 2027/1540: {2: 228708}
+  VERIFICADO: 2287.08
+[20/402] 2027/1541: {2: 216925}
+  VERIFICADO: 2169.25
+[21/402] 2027/1542: {3: 203332}
+  VERIFICADO: 2033.32
+[22/402] 2027/1543: {2: 92000, 3: 92000}
+  VERIFICADO: 1840.00
+[23/402] 2027/1544: {1: 186000}
+  VERIFICADO: 1860.00
+[24/402] 2027/1545: {3: 180000}
+  VERIFICADO: 1800.00
+[25/402] 2027/1546: {3: 270420}
+  VERIFICADO: 2704.20
+[26/402] 2027/1547: {3: 176200}
+  VERIFICADO: 1762.00
+[27/402] 2027/1548: {1: 175000}
+  VERIFICADO: 1750.00
+[28/402] 2027/1549: {2: 173540}
+  VERIFICADO: 1735.40
+[29/402] 2027/1550: {3: 231087}
+  VERIFICADO: 2310.87
+[30/402] 2027/1551: {3: 339081}
+  VERIFICADO: 3390.81
+[31/402] 2027/1552: {3: 479600}
+  VERIFICADO: 4796.00
+[32/402] 2027/1553: {3: 174020}
+  VERIFICADO: 1740.20
+[33/402] 2027/1554: {3: 587741}
+  VERIFICADO: 5877.41
+[34/402] 2027/1555: {2: 66000, 3: 132000}
+  VERIFICADO: 1980.00
+[35/402] 2027/1557: {3: 151722}
+  VERIFICADO: 1517.22
+[36/402] 2027/1558: {3: 149000}
+  VERIFICADO: 1490.00
+[37/402] 2027/1559: {3: 149000}
+  VERIFICADO: 1490.00
+[38/402] 2027/1560: {3: 126000}
+  VERIFICADO: 1260.00
+[39/402] 2027/1561: {3: 172323}
+  VERIFICADO: 1723.23
+[40/402] 2027/1562: {2: 118085}
+  VERIFICADO: 1180.85
+[41/402] 2027/1564: {2: 114354}
+  VERIFICADO: 1143.54
+[42/402] 2027/1565: {1: 113094, 3: 473200}
+  VERIFICADO: 5862.94
+[43/402] 2027/1566: {3: 186000}
+  VERIFICADO: 1860.00
+[44/402] 2027/1567: {2: 104124}
+  VERIFICADO: 1041.24
+[45/402] 2027/1568: {3: 149000}
+  VERIFICADO: 1490.00
+[46/402] 2027/1569: {3: 555599}
+  VERIFICADO: 5555.99
+[47/402] 2027/1571: {3: 216400}
+  VERIFICADO: 2164.00
+[48/402] 2027/1573: {3: 90140}
+  VERIFICADO: 901.40
+[49/402] 2027/1574: {1: 89000}
+  VERIFICADO: 890.00
+[50/402] 2027/1580: {1: 28126}
+  VERIFICADO: 281.26
+[51/402] 2027/1587: {3: 632759}
+  VERIFICADO: 6327.59
+[52/402] 2027/1588: {3: 158600}
+  VERIFICADO: 1586.00
+[53/402] 2027/1590: {2: 41480}
+  VERIFICADO: 414.80
+[54/402] 2027/1594: {2: 9}
+  VERIFICADO: 0.09
+[55/402] 2027/1595: {3: 64220}
+  VERIFICADO: 642.20
+[56/402] 2027/1596: {2: 1094}
+  VERIFICADO: 10.94
+[57/402] 2027/1598: {3: 200400}
+  VERIFICADO: 2004.00
+[58/402] 2027/1601: {3: 238000}
+  VERIFICADO: 2380.00
+[59/402] 2027/1602: {3: 153891}
+  VERIFICADO: 1538.91
+[60/402] 2027/1603: {3: 117000}
+  VERIFICADO: 1170.00
+[61/402] 2027/1605: {2: 34, 3: 27992}
+  VERIFICADO: 280.26
+[62/402] 2027/1606: {2: 34, 3: 27992}
+  VERIFICADO: 280.26
+[63/402] 2027/1612: {2: 12124, 3: 11770}
+  VERIFICADO: 238.94
+[64/402] 2027/1613: {3: 261800}
+  VERIFICADO: 2618.00
+[65/402] 2027/1623: {1: 14600}
+  VERIFICADO: 146.00
+[66/402] 2027/1626: {1: 747000, 3: 498000}
+  VERIFICADO: 12450.00
+[67/402] 2027/1627: {3: 1120752}
+Traceback (most recent call last):
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 368, in <module>
+    executar(parser.parse_args())
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 279, in executar
+    img = aguardar_linha(hwnd, ano, despesa, modelos, consultar(hwnd, ano, despesa, modelos))
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 95, in consultar
+    raise RuntimeError(f"Consulta nao carregou ano={ano}, despesa={despesa}")
+RuntimeError: Consulta nao carregou ano=2027, despesa=1627
+PAROU rodada-c tentativa 1: RuntimeError: Consulta nao carregou ano=2027, despesa=1627
+Lote 613 pares ano/despesa; pendentes nesta execução 336
+[1/336] 2027/1627: {3: 1120752}
+  VERIFICADO: 11207.52
+[2/336] 2027/1628: {3: 266601}
+  VERIFICADO: 2666.01
+[3/336] 2027/1629: {3: 159600}
+  VERIFICADO: 1596.00
+[4/336] 2027/1631: {3: 111000}
+  VERIFICADO: 1110.00
+[5/336] 2027/1632: {3: 21}
+  VERIFICADO: 0.21
+[6/336] 2027/11001: {1: 0, 2: 0, 3: 90140}
+  VERIFICADO: 901.40
+[7/336] 2027/11002: {1: 180280}
+  VERIFICADO: 1802.80
+[8/336] 2027/11003: {1: 62111, 2: 118886, 3: 175731}
+  VERIFICADO: 3567.28
+[9/336] 2027/11004: {2: 32160}
+  VERIFICADO: 321.60
+[10/336] 2027/11006: {1: 114930, 2: 629245}
+  VERIFICADO: 7441.75
+[11/336] 2027/11016: {3: 216655}
+  VERIFICADO: 2166.55
+[12/336] 2027/11017: {1: 0, 3: 872444}
+  VERIFICADO: 8724.44
+[13/336] 2027/11018: {1: 0, 2: 1}
+Traceback (most recent call last):
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 368, in <module>
+    executar(parser.parse_args())
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 330, in executar
+    raise RuntimeError(f"Valor digitado não confere em {ano}/{despesa}/{mes}: {lido!r} != {esperado!r}")
+RuntimeError: Valor digitado não confere em 2027/11018/1: '53,76' != '0,00'
+PAROU rodada-c tentativa 2: RuntimeError: Valor digitado não confere em 2027/11018/1: '53,76' != '0,00'
+Lote 613 pares ano/despesa; pendentes nesta execução 324
+[1/324] 2027/11018: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[2/324] 2027/11020: {2: 11914, 3: 13088}
+  VERIFICADO: 250.02
+[3/324] 2027/11021: {2: 2756, 3: 22469}
+  VERIFICADO: 252.25
+[4/324] 2027/11023: {1: 0, 2: 148200, 3: 199787}
+  VERIFICADO: 3479.87
+[5/324] 2027/11024: {1: 0, 2: 148199}
+  VERIFICADO: 1481.99
+[6/324] 2027/11025: {1: 0, 2: 145601, 3: 145600}
+  VERIFICADO: 2912.01
+[7/324] 2027/11026: {1: 24869}
+  VERIFICADO: 248.69
+[8/324] 2027/11030: {3: 77113}
+  VERIFICADO: 771.13
+[9/324] 2027/11031: {1: 0, 2: 449801}
+  VERIFICADO: 4498.01
+[10/324] 2027/11032: {1: 0, 2: 276800}
+  VERIFICADO: 2768.00
+[11/324] 2027/11034: {1: 0, 2: 114000}
+  VERIFICADO: 1140.00
+[12/324] 2027/11035: {1: 943180}
+Traceback (most recent call last):
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 368, in <module>
+    
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 334, in executar
+    for mes, _, esperado in erradas:
+                                     
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 77, in consultar
+    raise RuntimeError("Aviso de consulta nao fechou apos confirmacoes")
+RuntimeError: Aviso de consulta nao fechou apos confirmacoes
+PAROU rodada-c tentativa 3: RuntimeError: Aviso de consulta nao fechou apos confirmacoes
+Lote 613 pares ano/despesa; pendentes nesta execução 313
+[1/313] 2027/11035: {1: 943180}
+  JA_EXISTIA_CORRETO: 9431.80
+[2/313] 2027/11039: {1: 675901, 2: 675900}
+  VERIFICADO: 13518.01
+[3/313] 2027/11040: {2: 432800}
+  VERIFICADO: 4328.00
+[4/313] 2027/11041: {2: 661200}
+  VERIFICADO: 6612.00
+[5/313] 2027/11043: {3: 261800}
+  VERIFICADO: 2618.00
+[6/313] 2027/11044: {1: 0}
+  VERIFICADO: 0.00
+[7/313] 2027/11048: {2: 21680}
+  VERIFICADO: 216.80
+[8/313] 2027/11049: {2: 21680}
+  VERIFICADO: 216.80
+[9/313] 2027/11052: {2: 104124}
+  VERIFICADO: 1041.24
+[10/313] 2027/11054: {1: 0, 2: 52768, 3: 127200}
+  VERIFICADO: 1799.68
+[11/313] 2027/11060: {3: 222000}
+  VERIFICADO: 2220.00
+[12/313] 2027/11068: {1: 6081, 2: 11323, 3: 14567}
+  VERIFICADO: 319.71
+[13/313] 2027/11071: {1: 57167, 2: 9655}
+  VERIFICADO: 668.22
+[14/313] 2027/11074: {1: 9111}
+  VERIFICADO: 91.11
+[15/313] 2027/11079: {2: 5}
+  VERIFICADO: 0.05
+[16/313] 2027/11080: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[17/313] 2027/11081: {2: 10, 3: 0}
+  VERIFICADO: 0.10
+[18/313] 2027/11084: {2: 24160}
+  VERIFICADO: 241.60
+[19/313] 2027/11085: {2: 112680, 3: 50040}
+  VERIFICADO: 1627.20
+[20/313] 2027/11086: {1: 0, 2: 212840, 3: 86268}
+  VERIFICADO: 2991.08
+[21/313] 2027/11088: {1: 0, 2: 103600, 3: 140751}
+  VERIFICADO: 2443.51
+[22/313] 2027/11089: {2: 97149}
+  VERIFICADO: 971.49
+[23/313] 2027/11090: {1: 31018, 2: 40269, 3: 65119}
+  VERIFICADO: 1364.06
+[24/313] 2027/11093: {2: 56640, 3: 314338}
+  VERIFICADO: 3709.78
+[25/313] 2027/11094: {1: 47894, 2: 115001, 3: 208941}
+Lote 613 pares ano/despesa; pendentes nesta execução 289
+[1/289] 2027/11094: {1: 47894, 2: 115001, 3: 208941}
+  VERIFICADO: 3718.36
+[2/289] 2027/11101: {3: 302185}
+  VERIFICADO: 3021.85
+[3/289] 2027/11102: {3: 726872}
+  VERIFICADO: 7268.72
+[4/289] 2027/11103: {1: 0, 3: 2036436}
+  VERIFICADO: 20364.36
+[5/289] 2027/11112: {3: 403590}
+  VERIFICADO: 4035.90
+[6/289] 2027/11113: {3: 292801}
+Traceback (most recent call last):
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 380, in <module>
+    executar(parser.parse_args())
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 279, in executar
+    img = aguardar_linha(hwnd, ano, despesa, modelos, consultar(hwnd, ano, despesa, modelos))
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 95, in consultar
+    raise RuntimeError(f"Consulta nao carregou ano={ano}, despesa={despesa}")
+RuntimeError: Consulta nao carregou ano=2027, despesa=11113
+PAROU rodada-d tentativa 1: RuntimeError: Consulta nao carregou ano=2027, despesa=11113
+Lote 613 pares ano/despesa; pendentes nesta execução 284
+[1/284] 2027/11113: {3: 292801}
+  VERIFICADO: 2928.01
+[2/284] 2027/11115: {2: 37720}
+  VERIFICADO: 377.20
+[3/284] 2027/11116: {1: 0, 2: 725000, 3: 1260409}
+  VERIFICADO: 19854.09
+[4/284] 2027/11122: {1: 0}
+  VERIFICADO: 0.00
+[5/284] 2027/11124: {1: 0}
+  VERIFICADO: 0.00
+[6/284] 2027/11126: {2: 21440, 3: 28216}
+  VERIFICADO: 496.56
+[7/284] 2027/11127: {2: 741, 3: 24261}
+  VERIFICADO: 250.02
+[8/284] 2027/11128: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[9/284] 2027/11129: {1: 0, 2: 2, 3: 26904}
+  VERIFICADO: 269.06
+[10/284] 2027/11130: {1: 0, 2: 469467}
+  VERIFICADO: 4694.67
+[11/284] 2027/11132: {1: 0, 2: 761711, 3: 496297}
+  VERIFICADO: 12580.08
+[12/284] 2027/11133: {1: 0, 2: 347917, 3: 179185}
+  VERIFICADO: 5271.02
+[13/284] 2027/11134: {1: 37479, 2: 1185583, 3: 1112125}
+  VERIFICADO: 23351.87
+[14/284] 2027/11135: {1: 32305, 2: 1564946, 3: 1265997}
+  VERIFICADO: 28632.48
+[15/284] 2027/11136: {1: 84709, 2: 446465}
+  VERIFICADO: 5311.74
+[16/284] 2027/11138: {1: 0, 2: 348575, 3: 241283}
+  VERIFICADO: 5898.58
+[17/284] 2027/11139: {1: 0, 2: 329255}
+  VERIFICADO: 3292.55
+[18/284] 2027/11140: {1: 0, 2: 314960}
+  VERIFICADO: 3149.60
+[19/284] 2027/11141: {1: 0, 2: 785985, 3: 691457}
+  VERIFICADO: 14774.42
+[20/284] 2027/11142: {2: 622156, 3: 758258}
+  VERIFICADO: 13804.14
+[21/284] 2027/11143: {1: 0, 2: 854625, 3: 127606}
+  VERIFICADO: 9822.31
+[22/284] 2027/11144: {1: 0, 2: 2292400}
+  VERIFICADO: 22924.00
+[23/284] 2027/11145: {1: 6548, 2: 955104}
+  VERIFICADO: 9616.52
+[24/284] 2027/11146: {1: 0, 2: 389621}
+  VERIFICADO: 3896.21
+[25/284] 2027/11147: {1: 0, 2: 1249480}
+  VERIFICADO: 12494.80
+[26/284] 2027/11148: {1: 29424, 2: 459425}
+  VERIFICADO: 4888.49
+[27/284] 2027/11149: {1: 0, 2: 294742, 3: 318935}
+  VERIFICADO: 6136.77
+[28/284] 2027/11158: {2: 1125000}
+  VERIFICADO: 11250.00
+[29/284] 2027/11163: {2: 2, 3: 28633}
+  VERIFICADO: 286.35
+[30/284] 2027/11164: {3: 23136}
+  VERIFICADO: 231.36
+[31/284] 2027/11166: {1: 0, 2: 1, 3: 25453}
+  VERIFICADO: 254.54
+[32/284] 2027/11167: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[33/284] 2027/11169: {1: 8016, 2: 8579, 3: 8411}
+  VERIFICADO: 250.06
+[34/284] 2027/11170: {2: 7426, 3: 17578}
+  VERIFICADO: 250.04
+[35/284] 2027/11171: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[36/284] 2027/11172: {1: 0, 2: 2, 3: 27249}
+  VERIFICADO: 272.51
+[37/284] 2027/11173: {1: 949, 2: 14321, 3: 18558}
+  VERIFICADO: 338.28
+[38/284] 2027/11174: {1: 0, 2: 1}
+Traceback (most recent call last):
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 380, in <module>
+    executar(parser.parse_args())
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 361, in executar
+    raise RuntimeError(f"Valor não persistiu em {ano}/{despesa}/{mes}: {lido!r} != {esperado!r}")
+RuntimeError: Valor não persistiu em 2027/11174/2: '' != '0,01'
+PAROU rodada-d tentativa 2: RuntimeError: Valor não persistiu em 2027/11174/2: '' != '0,01'
+Lote 613 pares ano/despesa; pendentes nesta execução 247
+[1/247] 2027/11174: {1: 0, 2: 1}
+  JA_EXISTIA_CORRETO: 0.01
+[2/247] 2027/11175: {3: 25005}
+  VERIFICADO: 250.05
+[3/247] 2027/11176: {3: 18596}
+  VERIFICADO: 185.96
+[4/247] 2027/11180: {1: 0, 2: 3}
+  VERIFICADO: 0.03
+[5/247] 2027/11181: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[6/247] 2027/11183: {1: 320000, 2: 320000, 3: 800000}
+  VERIFICADO: 14400.00
+[7/247] 2027/11185: {1: 12121, 2: 794798}
+  VERIFICADO: 8069.19
+[8/247] 2027/11187: {2: 2}
+  VERIFICADO: 0.02
+[9/247] 2027/11193: {1: 0, 2: 70}
+  VERIFICADO: 0.70
+[10/247] 2027/11199: {3: 0}
+  VERIFICADO: 0.00
+[11/247] 2027/11201: {1: 33641, 2: 100533}
+  VERIFICADO: 1341.74
+[12/247] 2027/11202: {1: 39086, 2: 146440}
+  VERIFICADO: 1855.26
+[13/247] 2027/11203: {1: 0, 2: 141055}
+  VERIFICADO: 1410.55
+[14/247] 2027/11205: {2: 17467, 3: 41457}
+  VERIFICADO: 589.24
+[15/247] 2027/11206: {1: 0, 2: 7093, 3: 29960}
+  VERIFICADO: 370.53
+[16/247] 2027/11257: {1: 0, 2: 4}
+  VERIFICADO: 0.04
+[17/247] 2027/11260: {1: 0}
+  VERIFICADO: 0.00
+[18/247] 2027/11267: {2: 77440}
+  VERIFICADO: 774.40
+[19/247] 2027/11271: {2: 25000}
+  VERIFICADO: 250.00
+[20/247] 2027/11283: {2: 123530}
+  VERIFICADO: 1235.30
+[21/247] 2027/11289: {3: 279968}
+  VERIFICADO: 2799.68
+[22/247] 2027/11290: {1: 18354, 2: 305900, 3: 307343}
+  VERIFICADO: 6315.97
+[23/247] 2027/11291: {1: 0, 2: 183540, 3: 183540}
+  VERIFICADO: 3670.80
+[24/247] 2027/11293: {3: 704134}
+  VERIFICADO: 7041.34
+[25/247] 2027/11294: {1: 3954, 2: 12452, 3: 15788}
+  VERIFICADO: 321.94
+[26/247] 2027/11295: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[27/247] 2027/11303: {1: 0}
+  VERIFICADO: 0.00
+[28/247] 2027/11305: {2: 1350200}
+  VERIFICADO: 13502.00
+[29/247] 2027/11307: {1: 2360182, 2: 2777601}
+  VERIFICADO: 51377.83
+[30/247] 2027/11308: {1: 833624, 2: 1942629}
+  VERIFICADO: 27762.53
+[31/247] 2027/11309: {1: 1671349, 2: 4674461}
+  VERIFICADO: 63458.10
+[32/247] 2027/11310: {1: 936481, 2: 4594982, 3: 5244279}
+  VERIFICADO: 107757.42
+[33/247] 2027/11312: {1: 0, 2: 0, 3: 1120752}
+  VERIFICADO: 11207.52
+[34/247] 2027/11322: {3: 474000}
+  VERIFICADO: 4740.00
+[35/247] 2027/11326: {2: 17, 3: 0}
+  VERIFICADO: 0.17
+[36/247] 2027/11328: {1: 138000, 2: 92000, 3: 46000}
+  VERIFICADO: 2760.00
+[37/247] 2027/11329: {1: 92000, 2: 138000, 3: 0}
+  VERIFICADO: 2300.00
+[38/247] 2027/11330: {2: 92000, 3: 196212}
+  VERIFICADO: 2882.12
+[39/247] 2027/11331: {3: 231172}
+  VERIFICADO: 2311.72
+[40/247] 2027/11332: {1: 66000, 2: 66000, 3: 66000}
+  VERIFICADO: 1980.00
+[41/247] 2027/11333: {2: 66000, 3: 132000}
+  VERIFICADO: 1980.00
+[42/247] 2027/11334: {1: 93000}
+  VERIFICADO: 930.00
+[43/247] 2027/11336: {2: 465000, 3: 42205}
+  VERIFICADO: 5072.05
+[44/247] 2027/11337: {3: 427783}
+  VERIFICADO: 4277.83
+[45/247] 2027/11340: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[46/247] 2027/11341: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[47/247] 2027/11342: {2: 137200}
+  VERIFICADO: 1372.00
+[48/247] 2027/11344: {2: 205800, 3: 172304}
+  VERIFICADO: 3781.04
+[49/247] 2027/11345: {1: 0, 2: 411600, 3: 137200}
+  VERIFICADO: 5488.00
+[50/247] 2027/11346: {3: 437006}
+  VERIFICADO: 4370.06
+[51/247] 2027/11349: {3: 609840}
+  VERIFICADO: 6098.40
+[52/247] 2027/11350: {3: 426888}
+  VERIFICADO: 4268.88
+[53/247] 2027/11353: {2: 63600}
+  VERIFICADO: 636.00
+[54/247] 2027/11355: {2: 219900}
+  VERIFICADO: 2199.00
+[55/247] 2027/11357: {1: 0, 2: 134000}
+  VERIFICADO: 1340.00
+[56/247] 2027/11359: {1: 44270}
+  VERIFICADO: 442.70
+[57/247] 2027/11360: {1: 36525}
+  VERIFICADO: 365.25
+[58/247] 2027/11361: {1: 25000}
+  VERIFICADO: 250.00
+[59/247] 2027/11363: {2: 276800}
+  VERIFICADO: 2768.00
+[60/247] 2027/11364: {1: 0, 2: 64220}
+  VERIFICADO: 642.20
+[61/247] 2027/11365: {1: 0, 2: 68000}
+  VERIFICADO: 680.00
+[62/247] 2027/11366: {1: 0, 2: 415200, 3: 138400}
+  VERIFICADO: 5536.00
+[63/247] 2027/11367: {3: 163728}
+  VERIFICADO: 1637.28
+[64/247] 2027/11370: {1: 0, 2: 1234135}
+  VERIFICADO: 12341.35
+[65/247] 2027/11371: {1: 574390}
+  VERIFICADO: 5743.90
+[66/247] 2027/11372: {1: 0, 2: 574390}
+  VERIFICADO: 5743.90
+[67/247] 2027/11373: {1: 171200, 3: 342400}
+  VERIFICADO: 5136.00
+[68/247] 2027/11374: {1: 0, 2: 171200, 3: 171200}
+  VERIFICADO: 3424.00
+[69/247] 2027/11375: {1: 0, 2: 158600}
+  VERIFICADO: 1586.00
+[70/247] 2027/11376: {1: 0, 2: 158600}
+  VERIFICADO: 1586.00
+[71/247] 2027/11377: {1: 0, 2: 171200, 3: 171200}
+  VERIFICADO: 3424.00
+[72/247] 2027/11378: {1: 84059, 2: 171201, 3: 171200}
+  VERIFICADO: 4264.60
+[73/247] 2027/11379: {3: 713701}
+  VERIFICADO: 7137.01
+[74/247] 2027/11380: {1: 0, 2: 649199}
+  VERIFICADO: 6491.99
+[75/247] 2027/11381: {1: 0, 2: 649201}
+  VERIFICADO: 6492.01
+[76/247] 2027/11382: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[77/247] 2027/11383: {1: 9109, 2: 106182, 3: 134152}
+  VERIFICADO: 2494.43
+[78/247] 2027/11384: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[79/247] 2027/11385: {2: 1}
+  VERIFICADO: 0.01
+[80/247] 2027/11386: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[81/247] 2027/11387: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[82/247] 2027/11388: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[83/247] 2027/11389: {1: 0, 2: 1, 3: 25112}
+  VERIFICADO: 251.13
+[84/247] 2027/11390: {1: 9231, 2: 10304, 3: 13255}
+  VERIFICADO: 327.90
+[85/247] 2027/11391: {2: 1, 3: 25629}
+  VERIFICADO: 256.30
+[86/247] 2027/11392: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[87/247] 2027/11393: {2: 1}
+  VERIFICADO: 0.01
+[88/247] 2027/11394: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[89/247] 2027/11395: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[90/247] 2027/11396: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[91/247] 2027/11397: {1: 0, 2: 1, 3: 25112}
+  VERIFICADO: 251.13
+[92/247] 2027/11398: {1: 0, 2: 7881, 3: 18096}
+  VERIFICADO: 259.77
+[93/247] 2027/11399: {1: 62514, 2: 53666, 3: 171453}
+  VERIFICADO: 2876.33
+[94/247] 2027/11400: {1: 8026, 2: 26206, 3: 24903}
+  VERIFICADO: 591.35
+[95/247] 2027/11401: {1: 0}
+  VERIFICADO: 0.00
+[96/247] 2027/11402: {2: 35698}
+  VERIFICADO: 356.98
+[97/247] 2027/11403: {1: 0, 2: 366624}
+  VERIFICADO: 3666.24
+[98/247] 2027/11404: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[99/247] 2027/11405: {2: 60912}
+  VERIFICADO: 609.12
+[100/247] 2027/11408: {1: 152860, 2: 0, 3: 60693}
+  VERIFICADO: 2135.53
+[101/247] 2027/11409: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[102/247] 2027/11410: {1: 37222, 2: 0}
+  VERIFICADO: 372.22
+[103/247] 2027/11411: {1: 152860, 2: 152860}
+  VERIFICADO: 3057.20
+[104/247] 2027/11412: {1: 152860, 2: 0}
+  VERIFICADO: 1528.60
+[105/247] 2027/11413: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[106/247] 2027/11416: {1: 0, 2: 269061, 3: 269060}
+Traceback (most recent call last):
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 380, in <module>
+    executar(parser.parse_args())
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 311, in executar
+    lido = ler(img, 262 + (mes - 1) * 16, modelos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 115, in ler
+    raise RuntimeError(f"OCR incerto em {x0}:{x1}, y={y}: {valor!r}, {distancias}")
+RuntimeError: OCR incerto em 798:884, y=294: '2.463,56', [14, 0, 0, 0, 0, 0, 0, 0]
+PAROU rodada-d tentativa 3: RuntimeError: OCR incerto em 798:884, y=294: '2.463,56', [14, 0, 0, 0, 0, 0, 0, 0]
+Lote 613 pares ano/despesa; pendentes nesta execução 142
+[1/142] 2027/11416: {1: 0, 2: 269061, 3: 269060}
+  VERIFICADO: 5381.21
+[2/142] 2027/11417: {1: 0, 2: 0, 3: 0}
+  VERIFICADO: 0.00
+[3/142] 2027/11418: {2: 0}
+  VERIFICADO: 0.00
+[4/142] 2027/11420: {1: 0, 2: 315313}
+  VERIFICADO: 3153.13
+[5/142] 2027/11421: {1: 0, 2: 203185}
+  VERIFICADO: 2031.85
+[6/142] 2027/11422: {1: 0, 2: 202383}
+  VERIFICADO: 2023.83
+[7/142] 2027/11423: {1: 0, 2: 406063}
+  VERIFICADO: 4060.63
+[8/142] 2027/11424: {1: 45633, 2: 584704}
+  VERIFICADO: 6303.37
+[9/142] 2027/11425: {2: 40640}
+  VERIFICADO: 406.40
+[10/142] 2027/11426: {1: 0, 2: 60960}
+  VERIFICADO: 609.60
+[11/142] 2027/11427: {1: 0, 2: 173384}
+  VERIFICADO: 1733.84
+[12/142] 2027/11428: {1: 0, 2: 71120}
+  VERIFICADO: 711.20
+[13/142] 2027/11429: {1: 0, 2: 101600}
+  VERIFICADO: 1016.00
+[14/142] 2027/11430: {1: 0, 2: 60960}
+  VERIFICADO: 609.60
+[15/142] 2027/11431: {1: 42934, 2: 256766, 3: 102452}
+  VERIFICADO: 4021.52
+[16/142] 2027/11437: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[17/142] 2027/11438: {1: 0, 2: 3, 3: 26580}
+  VERIFICADO: 265.83
+[18/142] 2027/11439: {2: 1}
+  VERIFICADO: 0.01
+[19/142] 2027/11440: {1: 0, 2: 1, 3: 25125}
+  VERIFICADO: 251.26
+[20/142] 2027/11441: {1: 0, 2: 10171, 3: 16618}
+  VERIFICADO: 267.89
+[21/142] 2027/11442: {1: 0, 2: 6807, 3: 19151}
+  VERIFICADO: 259.58
+[22/142] 2027/11443: {1: 0, 2: 1, 3: 25276}
+  VERIFICADO: 252.77
+[23/142] 2027/11444: {1: 0, 2: 1, 3: 25125}
+  VERIFICADO: 251.26
+[24/142] 2027/11445: {2: 9220, 3: 19119}
+  VERIFICADO: 283.39
+[25/142] 2027/11446: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[26/142] 2027/11447: {1: 0, 2: 1202, 3: 26586}
+  VERIFICADO: 277.88
+[27/142] 2027/11448: {2: 1}
+  VERIFICADO: 0.01
+[28/142] 2027/11449: {1: 0, 2: 1, 3: 25149}
+  VERIFICADO: 251.50
+[29/142] 2027/11450: {1: 0, 2: 1, 3: 25149}
+  VERIFICADO: 251.50
+[30/142] 2027/11451: {1: 0, 2: 1, 3: 25449}
+  VERIFICADO: 254.50
+[31/142] 2027/11452: {1: 0, 2: 2402, 3: 23386}
+  VERIFICADO: 257.88
+[32/142] 2027/11453: {1: 0, 2: 9271, 3: 20475}
+  VERIFICADO: 297.46
+[33/142] 2027/11454: {1: 0, 2: 187720}
+  VERIFICADO: 1877.20
+[34/142] 2027/11455: {1: 187720}
+  VERIFICADO: 1877.20
+[35/142] 2027/11456: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[36/142] 2027/11457: {1: 0, 2: 3, 3: 27685}
+  VERIFICADO: 276.88
+[37/142] 2027/11458: {1: 0, 2: 1, 3: 25125}
+  VERIFICADO: 251.26
+[38/142] 2027/11459: {1: 0, 2: 10171, 3: 16618}
+  VERIFICADO: 267.89
+[39/142] 2027/11460: {1: 0, 2: 6807, 3: 19151}
+  VERIFICADO: 259.58
+[40/142] 2027/11461: {1: 0, 2: 10227, 3: 15731}
+  VERIFICADO: 259.58
+[41/142] 2027/11463: {1: 155892, 2: 66544, 3: 111637}
+  VERIFICADO: 3340.73
+[42/142] 2027/11464: {1: 0, 2: 120000}
+  VERIFICADO: 1200.00
+[43/142] 2027/11465: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[44/142] 2027/11466: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[45/142] 2027/11467: {1: 0, 2: 4513, 3: 22294}
+  VERIFICADO: 268.07
+[46/142] 2027/11468: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[47/142] 2027/11469: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[48/142] 2027/11470: {1: 0, 2: 64}
+  VERIFICADO: 0.64
+[49/142] 2027/11471: {1: 0, 2: 105}
+  VERIFICADO: 1.05
+[50/142] 2027/11473: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[51/142] 2027/11475: {1: 0, 2: 388000, 3: 149761}
+  VERIFICADO: 5377.61
+[52/142] 2027/11476: {1: 0, 2: 194000, 3: 246121}
+  VERIFICADO: 4401.21
+[53/142] 2027/11477: {1: 0, 2: 194000, 3: 194000}
+  VERIFICADO: 3880.00
+[54/142] 2027/11478: {1: 0, 2: 98000}
+  VERIFICADO: 980.00
+[55/142] 2027/11479: {1: 29400, 2: 98000}
+  VERIFICADO: 1274.00
+[56/142] 2027/11484: {3: 0}
+  VERIFICADO: 0.00
+[57/142] 2027/11485: {1: 0}
+  VERIFICADO: 0.00
+[58/142] 2027/11487: {1: 0}
+  VERIFICADO: 0.00
+[59/142] 2027/11491: {1: 0, 2: 445000}
+  VERIFICADO: 4450.00
+[60/142] 2027/11502: {1: 0, 2: 167960}
+  VERIFICADO: 1679.60
+[61/142] 2027/11526: {1: 0, 2: 3432000}
+  VERIFICADO: 34320.00
+[62/142] 2027/11527: {1: 0}
+  VERIFICADO: 0.00
+[63/142] 2027/11528: {1: 0, 2: 0, 3: 0}
+  VERIFICADO: 0.00
+[64/142] 2027/11533: {1: 830414, 2: 308427, 3: 345737}
+  VERIFICADO: 14845.78
+[65/142] 2027/11534: {1: 0, 2: 146000}
+  VERIFICADO: 1460.00
+[66/142] 2027/11535: {1: 0, 2: 146000}
+  VERIFICADO: 1460.00
+[67/142] 2027/11543: {2: 238000}
+  VERIFICADO: 2380.00
+[68/142] 2027/11544: {1: 0, 2: 357000, 3: 238000}
+  VERIFICADO: 5950.00
+[69/142] 2027/11545: {1: 127687, 3: 476000}
+  VERIFICADO: 6036.87
+[70/142] 2027/11546: {1: 54000, 2: 0, 3: 108000}
+  VERIFICADO: 1620.00
+[71/142] 2027/11547: {1: 0, 2: 108000}
+  VERIFICADO: 1080.00
+[72/142] 2027/11548: {1: 0, 2: 108000}
+  VERIFICADO: 1080.00
+[73/142] 2027/11549: {1: 0, 2: 108000, 3: 108000}
+  VERIFICADO: 2160.00
+[74/142] 2027/11560: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[75/142] 2027/11561: {1: 0, 2: 14374, 3: 30686}
+  VERIFICADO: 450.60
+[76/142] 2027/11562: {1: 0, 2: 14298, 3: 28212}
+  VERIFICADO: 425.10
+[77/142] 2027/11563: {1: 0, 2: 13861, 3: 36979}
+  VERIFICADO: 508.40
+[78/142] 2027/11564: {1: 14548, 2: 36910, 3: 49116}
+  VERIFICADO: 1005.74
+[79/142] 2027/11587: {1: 6927, 3: 161080}
+  VERIFICADO: 1680.07
+[80/142] 2027/11588: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[81/142] 2027/11589: {1: 177188, 2: 0}
+  VERIFICADO: 1771.88
+[82/142] 2027/11590: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[83/142] 2027/11591: {1: 161080, 2: 0, 3: 29317}
+  VERIFICADO: 1903.97
+[84/142] 2027/11592: {1: 0, 2: 0, 3: 158793}
+  VERIFICADO: 1587.93
+[85/142] 2027/11593: {3: 77}
+  VERIFICADO: 0.77
+[86/142] 2027/11594: {1: 0, 2: 12}
+  VERIFICADO: 0.12
+[87/142] 2027/11595: {1: 0, 2: 2}
+  VERIFICADO: 0.02
+[88/142] 2027/11596: {1: 0, 2: 8091, 3: 25718}
+  VERIFICADO: 338.09
+[89/142] 2027/11597: {1: 0, 2: 2, 3: 25157}
+  VERIFICADO: 251.59
+[90/142] 2027/11604: {2: 84377, 3: 224933}
+  VERIFICADO: 3093.10
+[91/142] 2027/11605: {1: 0, 2: 331651, 3: 822141}
+  VERIFICADO: 11537.92
+[92/142] 2027/11637: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[93/142] 2027/11638: {1: 0}
+  VERIFICADO: 0.00
+[94/142] 2027/11640: {2: 60800}
+  VERIFICADO: 608.00
+[95/142] 2027/11641: {1: 0, 2: 124050}
+  VERIFICADO: 1240.50
+[96/142] 2027/11642: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[97/142] 2027/11645: {1: 0}
+  VERIFICADO: 0.00
+[98/142] 2027/11646: {1: 0, 2: 1242486, 3: 0}
+  VERIFICADO: 12424.86
+[99/142] 2027/11647: {1: 0, 2: 1219686}
+  VERIFICADO: 12196.86
+[100/142] 2027/11648: {2: 12}
+  VERIFICADO: 0.12
+[101/142] 2027/11649: {1: 0, 2: 12, 3: 25951}
+  VERIFICADO: 259.63
+[102/142] 2027/11650: {2: 758431}
+  VERIFICADO: 7584.31
+[103/142] 2027/11652: {1: 0, 2: 6517, 3: 21064}
+  VERIFICADO: 275.81
+[104/142] 2027/11653: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[105/142] 2027/11654: {1: 0, 2: 3527, 3: 24061}
+  VERIFICADO: 275.88
+[106/142] 2027/11655: {1: 0, 2: 1, 3: 25126}
+  VERIFICADO: 251.27
+[107/142] 2027/11656: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[108/142] 2027/11657: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[109/142] 2027/11658: {1: 0, 2: 1, 3: 25348}
+  VERIFICADO: 253.49
+[110/142] 2027/11659: {1: 0, 2: 1, 3: 25643}
+  VERIFICADO: 256.44
+[111/142] 2027/11660: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[112/142] 2027/11661: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[113/142] 2027/11662: {1: 0, 2: 1}
+  VERIFICADO: 0.01
+[114/142] 2027/11664: {1: 0, 2: 0}
+  VERIFICADO: 0.00
+[115/142] 2027/11665: {2: 14810}
+  VERIFICADO: 148.10
+[116/142] 2027/11666: {1: 1060480, 2: 2337684, 3: 1624879}
+  VERIFICADO: 50230.43
+[117/142] 2027/11667: {3: 508624}
+  VERIFICADO: 5086.24
+[118/142] 2027/11671: {1: 0}
+  VERIFICADO: 0.00
+[119/142] 2027/11673: {1: 0, 2: 17, 3: 0}
+  VERIFICADO: 0.17
+[120/142] 2027/11677: {1: 205829}
+  VERIFICADO: 2058.29
+[121/142] 2027/11681: {1: 64848, 2: 61612, 3: 26420}
+  VERIFICADO: 1528.80
+[122/142] 2027/11682: {1: 138000, 2: 0}
+  VERIFICADO: 1380.00
+[123/142] 2027/11683: {1: 138000, 2: 46000}
+  VERIFICADO: 1840.00
+[124/142] 2027/11684: {1: 66000}
+  VERIFICADO: 660.00
+[125/142] 2027/11686: {2: 132000, 3: 34372}
+  VERIFICADO: 1663.72
+[126/142] 2027/11687: {1: 186000, 3: 93000}
+  VERIFICADO: 2790.00
+[127/142] 2027/11689: {1: 186000}
+  VERIFICADO: 1860.00
+[128/142] 2027/11690: {1: 0, 2: 435000}
+  VERIFICADO: 4350.00
+[129/142] 2027/11691: {1: 4249, 2: 7307, 3: 9717}
+  VERIFICADO: 212.73
+[130/142] 2027/11692: {1: 0, 2: 27, 3: 77530}
+  VERIFICADO: 775.57
+[131/142] 2027/11693: {1: 51744}
+  VERIFICADO: 517.44
+[132/142] 2027/11694: {1: 96228, 2: 132000}
+  VERIFICADO: 2282.28
+[133/142] 2027/11695: {3: 137200}
+  VERIFICADO: 1372.00
+[134/142] 2027/11696: {1: 0, 2: 205800, 3: 137200}
+  VERIFICADO: 3430.00
+[135/142] 2027/11697: {3: 300916}
+  VERIFICADO: 3009.16
+[136/142] 2027/11698: {1: 32284, 2: 20683, 3: 26707}
+  VERIFICADO: 796.74
+[137/142] 2027/11701: {3: 555599}
+  VERIFICADO: 5555.99
+[138/142] 2027/11702: {1: 0, 2: 124440}
+  VERIFICADO: 1244.40
+[139/142] 2027/11703: {1: 0, 2: 0, 3: 516600}
+  VERIFICADO: 5166.00
+[140/142] 2027/11704: {2: 265469}
+  VERIFICADO: 2654.69
+[141/142] 2027/11707: {3: 62000}
+  VERIFICADO: 620.00
+[142/142] 2027/11710: {1: 0, 2: 489440}
+  VERIFICADO: 4894.40
+LOTE COMPLETO rodada-d tentativa 4
+FIM-D

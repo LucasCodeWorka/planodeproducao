@@ -1,0 +1,352 @@
+{
+  "calculadoEm": "2026-12-01T00:24:13.272Z",
+  "totalDespesasErp": 1641,
+  "resumo": {
+    "LIGAR_LOCAL": {
+      "mps": 0,
+      "despesasDistintas": 0,
+      "futuroCentavos": 0,
+      "compradoCentavos": 0
+    },
+    "LIGAR_E_VINCULAR": {
+      "mps": 0,
+      "despesasDistintas": 0,
+      "futuroCentavos": 0,
+      "compradoCentavos": 0
+    },
+    "VINCULAR_PLANO": {
+      "mps": 5,
+      "despesasDistintas": 5,
+      "futuroCentavos": 233542,
+      "compradoCentavos": 0
+    },
+    "REVISAR": {
+      "mps": 0,
+      "despesasDistintas": 0,
+      "futuroCentavos": 0,
+      "compradoCentavos": 0
+    },
+    "CRIAR": {
+      "mps": 10,
+      "despesasDistintas": 0,
+      "futuroCentavos": 383914,
+      "compradoCentavos": 0
+    }
+  },
+  "itens": [
+    {
+      "mp": "1002510",
+      "grupo": "1600",
+      "cor": "300",
+      "descricao": "GANCHO APG 005 10MM PRETO U",
+      "futuroCentavos": 25010,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11257,
+          "nome": "GANCHO APG 005 10MM SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11258,
+          "nome": "GANCHO APG 005 10MM LADY U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11259,
+          "nome": "GANCHO APG 005 10MM NUDE U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11260,
+          "nome": "GANCHO APG 005 10MM VANILLA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1004043",
+      "grupo": "3344",
+      "cor": "300",
+      "descricao": "REGULADOR APR 016 POM  18 MM PRETO U",
+      "futuroCentavos": 29975,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11659,
+          "nome": "REGULADOR APR 016 POM  18 MM AMEIXA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11660,
+          "nome": "REGULADOR APR 016 POM  18 MM OLIVE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11661,
+          "nome": "REGULADOR APR 016 POM  18 MM MALAGUETA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11662,
+          "nome": "REGULADOR APR 016 POM  18 MM BERINGELA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1002376",
+      "grupo": "1424",
+      "cor": "300",
+      "descricao": "ARGOLA DE 18MM APA 005 PRETO U",
+      "futuroCentavos": 29707,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11191,
+          "nome": "ARGOLA DE 18MM APA 005 CALLAS U",
+          "noPlano": false
+        },
+        {
+          "codigo": 11192,
+          "nome": "ARGOLA DE 18MM APA 005 POP U",
+          "noPlano": false
+        },
+        {
+          "codigo": 1633,
+          "nome": "ARGOLA DE 18MM APA 005 TRUFA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11190,
+          "nome": "ARGOLA DE 18MM APA 005 NUDE U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1001501",
+      "grupo": "1039",
+      "cor": "500",
+      "descricao": "ELAST. PAJAU 12 MM CHOCOLATE U",
+      "futuroCentavos": 63940,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 1557,
+          "nome": "ELAST. PAJAU 12 MM BRANCO U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1560,
+          "nome": "ELAST. PAJAU 12 MM NUDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1561,
+          "nome": "ELAST. PAJAU 12 MM PRETO U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11034,
+          "nome": "ELAST. PAJAU 12 MM TRUFA U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1015339",
+      "grupo": "14217",
+      "cor": "1785",
+      "descricao": "ELAST. TATTO 13MM CALLAS U",
+      "futuroCentavos": 90233,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 1581,
+          "nome": "ELAST. TATTO 13MM AMENDOA U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11185,
+          "nome": "ELAST. TATTO 13MM SUEDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11186,
+          "nome": "ELAST. TATTO 13MM PRETO U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1015340",
+      "grupo": "14217",
+      "cor": "300",
+      "descricao": "ELAST. TATTO 13MM PRETO U",
+      "futuroCentavos": 68633,
+      "compradoCentavos": 0,
+      "despesaLocal": 11186,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11186
+    },
+    {
+      "mp": "1005813",
+      "grupo": "799",
+      "cor": "1694",
+      "descricao": "BJ 113.153 TQC CASCA TAM 46 ESTLIEBE U",
+      "futuroCentavos": 59935,
+      "compradoCentavos": 0,
+      "despesaLocal": 11352,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11352
+    },
+    {
+      "mp": "1015335",
+      "grupo": "13471",
+      "cor": "1885",
+      "descricao": "ABOTOADOR 60MM X 04 REGULAGEM - 2752483 TRUFA U",
+      "futuroCentavos": 32020,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 1603,
+          "nome": "ABOTOADOR 60MM X 04 REGULAGEM - 2752483 PRETO U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11419,
+          "nome": "ABOTOADOR 60MM X 04 REGULAGEM - 2752483 MALAGUETA U",
+          "noPlano": false
+        }
+      ]
+    },
+    {
+      "mp": "1002550",
+      "grupo": "1624",
+      "cor": "500",
+      "descricao": "VIES INTIME 15MM CHOCOLATE U",
+      "futuroCentavos": 31869,
+      "compradoCentavos": 0,
+      "despesaLocal": 11262,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11262
+    },
+    {
+      "mp": "1012182",
+      "grupo": "12483",
+      "cor": "300",
+      "descricao": "ABOTOADOR 100MM X 05 REGULAGEM - 8758485 PRETO U",
+      "futuroCentavos": 28850,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 1548,
+          "nome": "ABOTOADOR 100MM X 05 REGULAGEM - 8758485 SUEDE U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1005475",
+      "grupo": "999",
+      "cor": "0045",
+      "descricao": "ELAST. NILLO 16MM C/100MT SUEDE U",
+      "futuroCentavos": 25141,
+      "compradoCentavos": 0,
+      "despesaLocal": 11288,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11288
+    },
+    {
+      "mp": "1014201",
+      "grupo": "7461",
+      "cor": "1885",
+      "descricao": "MEIA MALHA CARDADA BACTERICIDA 2045 TRUFA U",
+      "futuroCentavos": 47964,
+      "compradoCentavos": 0,
+      "despesaLocal": 11699,
+      "acao": "VINCULAR_PLANO",
+      "despesa": 11699
+    },
+    {
+      "mp": "1005831",
+      "grupo": "5818",
+      "cor": "1694",
+      "descricao": "MANTA ALGODAO D26MC 3MM ESTLIEBE U",
+      "futuroCentavos": 29811,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": []
+    },
+    {
+      "mp": "1017012",
+      "grupo": "1114",
+      "cor": "2382",
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G MALBEC U",
+      "futuroCentavos": 27138,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 1516,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CALLAS U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1525,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G NUDE U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1526,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G BRANCO U",
+          "noPlano": true
+        },
+        {
+          "codigo": 1532,
+          "nome": "FIO  STICK HELANCA 100%POLIAMIDA C/200G NAVY U",
+          "noPlano": true
+        }
+      ]
+    },
+    {
+      "mp": "1004558",
+      "grupo": "585",
+      "cor": "1711",
+      "descricao": "MANTA CACHARREL D26MC 3MM 60% POLIURETAN NUDE(ESSENCE) U",
+      "futuroCentavos": 27230,
+      "compradoCentavos": 0,
+      "despesaLocal": null,
+      "acao": "CRIAR",
+      "irmas": [
+        {
+          "codigo": 11671,
+          "nome": "MANTA CACHARREL D26MC 3MM 60% POLIURETAN CALLAS U",
+          "noPlano": true
+        },
+        {
+          "codigo": 11320,
+          "nome": "MANTA CACHARREL D26MC 3MM 60% POLIURETAN PRETO U",
+          "noPlano": true
+        }
+      ]
+    }
+  ]
+}

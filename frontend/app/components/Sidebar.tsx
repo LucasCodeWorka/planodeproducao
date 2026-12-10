@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Factory, ChevronLeft, ChevronRight, ChevronDown, LogOut, Settings, TrendingDown, CheckSquare, SlidersHorizontal, CalendarClock, Gauge, Boxes, PackagePlus, BarChart3, WalletCards, GitCompareArrows, AlertTriangle, MinusCircle, CalendarRange, LineChart } from 'lucide-react';
+import { Factory, ChevronLeft, ChevronRight, ChevronDown, LogOut, Settings, TrendingDown, CheckSquare, SlidersHorizontal, CalendarClock, Gauge, Boxes, PackagePlus, BarChart3, WalletCards, ListChecks, GitCompareArrows, AlertTriangle, MinusCircle, CalendarRange, LineChart, Shuffle, Search } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import { clearToken, COM_HUB } from '../lib/auth';
 import { PessoaHub } from './PessoaHub';
@@ -18,8 +18,9 @@ const GRUPOS_NAV = [
     itens: [
       { href: '/projecoes', label: 'Projeções', Icon: TrendingDown },
       { href: '/projecao-permanentes', label: 'Proj. Permanentes', Icon: CalendarRange },
-      { href: '/projecao-macro', label: 'Visão Macro', Icon: LineChart },
-      { href: '/visao-geral-2', label: 'Visão Geral 2 (teste)', Icon: LineChart },
+      // Visão Macro saiu do menu a pedido do Celso (24/11/2026). A página /projecao-macro
+      // continua no ar; para voltar: { href: '/projecao-macro', label: 'Visão Macro', Icon: LineChart },
+      { href: '/visao-geral-2', label: 'Projeção x Capacidade', Icon: LineChart },
     ],
   },
   {
@@ -40,6 +41,9 @@ const GRUPOS_NAV = [
     itens: [
       { href: '/capacidade', label: 'Capacidade', Icon: Gauge },
       { href: '/capacidade-matriz', label: 'Matriz Capacidade', Icon: Gauge },
+      { href: '/lista-vs-producao', label: 'Lista × Produção', Icon: GitCompareArrows },
+      // Distribuição sugerida e Laboratório viraram uma aba só (18/11/2026).
+      { href: '/laboratorio-capacidade', label: 'Capacidade x Plano', Icon: Shuffle },
     ],
   },
   {
@@ -49,6 +53,7 @@ const GRUPOS_NAV = [
     itens: [
       { href: '/curva-abc', label: 'Curva ABC', Icon: BarChart3 },
       { href: '/extrato-plano', label: 'Extrato Plano', Icon: GitCompareArrows },
+      { href: '/historia-produto', label: 'História do Produto (busca por SKU)', Icon: Search },
     ],
   },
 ];
@@ -155,6 +160,10 @@ export default function Sidebar({ onCollapse }: SidebarProps) {
           </div>
         )}
         <div className="space-y-1">
+          {/* Operação Integrada: escondida da sidebar a pedido do usuário em 2026-11-13 —
+              visual ficou longe da referência aprovada. Rota /operacao-integrada continua
+              existindo, só não tem mais link aqui. */}
+
           <button onClick={() => router.push('/')} className={`${navItemBase} ${pathname === '/' ? navActive : navInactive}`}>
             <Factory size={20} className="shrink-0" />
             {!collapsed && <span>Plano de Produção</span>}
@@ -246,6 +255,10 @@ export default function Sidebar({ onCollapse }: SidebarProps) {
             <button onClick={() => router.push('/orcamento-mp')} className={`${navItemBase} ${pathname === '/orcamento-mp' ? navActive : navInactive}`}>
               <WalletCards size={20} className="shrink-0" />
               {!collapsed && <span>Orcamento MP</span>}
+            </button>
+            <button onClick={() => router.push('/orcamento-totvs')} className={`${navItemBase} ${pathname === '/orcamento-totvs' ? navActive : navInactive}`}>
+              <ListChecks size={20} className="shrink-0" />
+              {!collapsed && <span>Orçamento no TOTVS</span>}
             </button>
           </div>
         </div>

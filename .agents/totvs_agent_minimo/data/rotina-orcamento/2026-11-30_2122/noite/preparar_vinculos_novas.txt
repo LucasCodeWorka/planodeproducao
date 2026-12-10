@@ -1,0 +1,15 @@
+{
+  "destino": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\rotina-orcamento\\2026-12-01_0029\\lote-fcpfm043-novas.json",
+  "despesas": 11,
+  "porResultadosNaBusca": {
+    "1": 10,
+    "2": 1
+  },
+  "semFiltro": 0,
+  "jaVinculadas": 0,
+  "exemplo": [
+    "1643 \"O 13MM CALLA\" (1) ELAST. TATTO 13MM CALLAS U",
+    "1644 \"2 MM CHOCOLA\" (1) ELAST. PAJAU 12 MM CHOCOLATE U",
+    "1645 \"2483 TRUFA U\" (1) ABOTOADOR 60MM X 04 REGULAGEM - 2752483 TRUFA U"
+  ]
+}

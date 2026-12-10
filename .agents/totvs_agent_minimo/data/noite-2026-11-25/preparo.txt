@@ -1,0 +1,788 @@
+[matrizCache] Tabela app_cache pronta
+Buscando matriz atual no banco...
+Matriz: 3345 SKUs, 2110 com plano.
+Calculando consumo atual de MP...
+[consumo-mp/analise] Queries paralelas concluídas em 68.1s
+Consumo: 1202 MPs.
+Consultando custo TOTVS em lotes de 500...
+[TOTVS] Buscando custos para lote 1 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 2 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 3 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 4 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 5 de 5 - MPs: 202
+[TOTVS] Custos processados: 1202 MPs com custo
+{
+  "resumo": {
+    "criadoEm": "2026-11-26T00:00:56.525Z",
+    "periodos": {
+      "MA": "2026-11",
+      "PX": "2026-12",
+      "UL": "2027-01",
+      "QT": "2027-02",
+      "QU": "2027-03"
+    },
+    "skus": 3345,
+    "mps": 1202,
+    "mpsComValor": 681,
+    "valorFuturo": 916811.93,
+    "valorComprado": 1366588.16,
+    "semDespesa": 8,
+    "comDespesaForaPlano": 135,
+    "semPrecoComNecessidade": 0
+  },
+  "arquivo": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\preparo.json"
+}
+SEM_DESPESA [
+  { mp: '1014081', valor: 250.01 },
+  { mp: '1013981', valor: 250.01 },
+  { mp: '1014079', valor: 250.01 },
+  { mp: '1014078', valor: 250 },
+  { mp: '1016386', valor: 0.1 },
+  { mp: '1010507', valor: 1110 },
+  { mp: '1016385', valor: 0.1 },
+  { mp: '1011790', valor: 12450 }
+]
+FORA_PLANO_TOP_30 [
+  { mp: '1000087', despesa: 1584, valor: 10942.4 },
+  { mp: '1015625', despesa: 1503, valor: 10000 },
+  { mp: '1015626', despesa: 1504, valor: 9900 },
+  { mp: '1015645', despesa: 1505, valor: 9900 },
+  { mp: '1015605', despesa: 1506, valor: 9801 },
+  { mp: '1001737', despesa: 1507, valor: 8040 },
+  { mp: '1015628', despesa: 1508, valor: 8030 },
+  { mp: '1005839', despesa: 1509, valor: 7920.02 },
+  { mp: '1001705', despesa: 1510, valor: 7623.6 },
+  { mp: '1001706', despesa: 1511, valor: 7623.6 },
+  { mp: '1001632', despesa: 1512, valor: 6847.99 },
+  { mp: '1015615', despesa: 1513, valor: 6490 },
+  { mp: '1015616', despesa: 1514, valor: 6490 },
+  { mp: '1001736', despesa: 1515, valor: 6268 },
+  { mp: '1010800', despesa: 1516, valor: 6075 },
+  { mp: '1001634', despesa: 1517, valor: 5828.12 },
+  { mp: '1012860', despesa: 1518, valor: 5750 },
+  { mp: '1015820', despesa: 1519, valor: 5290 },
+  { mp: '1001449', despesa: 1520, valor: 5091.05 },
+  { mp: '1001350', despesa: 1521, valor: 4824.86 },
+  { mp: '1015819', despesa: 1522, valor: 4648 },
+  { mp: '5000157', despesa: 1523, valor: 4339.54 },
+  { mp: '1006526', despesa: 1524, valor: 4183.66 },
+  { mp: '1001728', despesa: 1525, valor: 3811.8 },
+  { mp: '1001704', despesa: 1526, valor: 3811.8 },
+  { mp: '1006529', despesa: 11344, valor: 3781.04 },
+  { mp: '1006527', despesa: 11346, valor: 3566.55 },
+  { mp: '1007389', despesa: 1527, valor: 3423.99 },
+  { mp: '1010031', despesa: 1528, valor: 3400.36 },
+  { mp: '1001755', despesa: 1529, valor: 3134 }
+]
+
+(node:21168) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ce_lu/OneDrive/Documentos/Nova%20pasta%20(4)/planodeproducao/frontend/app/lib/orcamentoMp.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[matrizCache] Tabela app_cache pronta
+Buscando matriz atual no banco...
+Matriz: 3345 SKUs, 2110 com plano.
+Calculando consumo atual de MP...
+[consumo-mp/analise] Queries paralelas concluídas em 98.1s
+Consumo: 1202 MPs.
+Consultando custo TOTVS em lotes de 500...
+[TOTVS] Buscando custos para lote 1 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 2 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 3 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 4 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 5 de 5 - MPs: 202
+[TOTVS] Custos processados: 1202 MPs com custo
+{
+  "resumo": {
+    "criadoEm": "2026-11-26T00:04:12.429Z",
+    "periodos": {
+      "MA": "2026-11",
+      "PX": "2026-12",
+      "UL": "2027-01",
+      "QT": "2027-02",
+      "QU": "2027-03"
+    },
+    "skus": 3345,
+    "mps": 1202,
+    "mpsComValor": 681,
+    "valorFuturo": 916811.93,
+    "valorComprado": 1366588.16,
+    "semDespesa": 8,
+    "comDespesaForaPlano": 135,
+    "semPrecoComNecessidade": 0
+  },
+  "arquivo": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\preparo.json"
+}
+SEM_DESPESA [
+  { mp: '1014081', valor: 250.01 },
+  { mp: '1013981', valor: 250.01 },
+  { mp: '1014079', valor: 250.01 },
+  { mp: '1014078', valor: 250 },
+  { mp: '1016386', valor: 0.1 },
+  { mp: '1010507', valor: 1110 },
+  { mp: '1016385', valor: 0.1 },
+  { mp: '1011790', valor: 12450 }
+]
+FORA_PLANO_TOP_30 [
+  { mp: '1000087', despesa: 1584, valor: 10942.4 },
+  { mp: '1015625', despesa: 1503, valor: 10000 },
+  { mp: '1015626', despesa: 1504, valor: 9900 },
+  { mp: '1015645', despesa: 1505, valor: 9900 },
+  { mp: '1015605', despesa: 1506, valor: 9801 },
+  { mp: '1001737', despesa: 1507, valor: 8040 },
+  { mp: '1015628', despesa: 1508, valor: 8030 },
+  { mp: '1005839', despesa: 1509, valor: 7920.02 },
+  { mp: '1001705', despesa: 1510, valor: 7623.6 },
+  { mp: '1001706', despesa: 1511, valor: 7623.6 },
+  { mp: '1001632', despesa: 1512, valor: 6847.99 },
+  { mp: '1015615', despesa: 1513, valor: 6490 },
+  { mp: '1015616', despesa: 1514, valor: 6490 },
+  { mp: '1001736', despesa: 1515, valor: 6268 },
+  { mp: '1010800', despesa: 1516, valor: 6075 },
+  { mp: '1001634', despesa: 1517, valor: 5828.12 },
+  { mp: '1012860', despesa: 1518, valor: 5750 },
+  { mp: '1015820', despesa: 1519, valor: 5290 },
+  { mp: '1001449', despesa: 1520, valor: 5091.05 },
+  { mp: '1001350', despesa: 1521, valor: 4824.86 },
+  { mp: '1015819', despesa: 1522, valor: 4648 },
+  { mp: '5000157', despesa: 1523, valor: 4339.54 },
+  { mp: '1006526', despesa: 1524, valor: 4183.66 },
+  { mp: '1001728', despesa: 1525, valor: 3811.8 },
+  { mp: '1001704', despesa: 1526, valor: 3811.8 },
+  { mp: '1006529', despesa: 11344, valor: 3781.04 },
+  { mp: '1006527', despesa: 11346, valor: 3566.55 },
+  { mp: '1007389', despesa: 1527, valor: 3423.99 },
+  { mp: '1010031', despesa: 1528, valor: 3400.36 },
+  { mp: '1001755', despesa: 1529, valor: 3134 }
+]
+
+(node:11992) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ce_lu/OneDrive/Documentos/Nova%20pasta%20(4)/planodeproducao/frontend/app/lib/orcamentoMp.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[matrizCache] Tabela app_cache pronta
+Buscando matriz atual no banco...
+Matriz: 3345 SKUs, 2110 com plano.
+Calculando consumo atual de MP...
+[consumo-mp/analise] Queries paralelas concluídas em 76.2s
+Consumo: 1202 MPs.
+Consultando custo TOTVS em lotes de 500...
+[TOTVS] Buscando custos para lote 1 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 2 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 3 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 4 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 5 de 5 - MPs: 202
+[TOTVS] Custos processados: 1202 MPs com custo
+{
+  "resumo": {
+    "criadoEm": "2026-11-26T00:09:16.909Z",
+    "periodos": {
+      "MA": "2026-11",
+      "PX": "2026-12",
+      "UL": "2027-01",
+      "QT": "2027-02",
+      "QU": "2027-03"
+    },
+    "skus": 3345,
+    "mps": 1202,
+    "mpsComValor": 681,
+    "valorFuturo": 916811.93,
+    "valorComprado": 1366588.16,
+    "semDespesa": 8,
+    "comDespesaForaPlano": 135,
+    "semPrecoComNecessidade": 0
+  },
+  "arquivo": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\preparo.json"
+}
+SEM_DESPESA [
+  { mp: '1014081', valor: 250.01 },
+  { mp: '1013981', valor: 250.01 },
+  { mp: '1014079', valor: 250.01 },
+  { mp: '1014078', valor: 250 },
+  { mp: '1016386', valor: 0.1 },
+  { mp: '1010507', valor: 1110 },
+  { mp: '1016385', valor: 0.1 },
+  { mp: '1011790', valor: 12450 }
+]
+FORA_PLANO_TOP_30 [
+  { mp: '1000087', despesa: 1584, valor: 10942.4 },
+  { mp: '1015625', despesa: 1503, valor: 10000 },
+  { mp: '1015626', despesa: 1504, valor: 9900 },
+  { mp: '1015645', despesa: 1505, valor: 9900 },
+  { mp: '1015605', despesa: 1506, valor: 9801 },
+  { mp: '1001737', despesa: 1507, valor: 8040 },
+  { mp: '1015628', despesa: 1508, valor: 8030 },
+  { mp: '1005839', despesa: 1509, valor: 7920.02 },
+  { mp: '1001705', despesa: 1510, valor: 7623.6 },
+  { mp: '1001706', despesa: 1511, valor: 7623.6 },
+  { mp: '1001632', despesa: 1512, valor: 6847.99 },
+  { mp: '1015615', despesa: 1513, valor: 6490 },
+  { mp: '1015616', despesa: 1514, valor: 6490 },
+  { mp: '1001736', despesa: 1515, valor: 6268 },
+  { mp: '1010800', despesa: 1516, valor: 6075 },
+  { mp: '1001634', despesa: 1517, valor: 5828.12 },
+  { mp: '1012860', despesa: 1518, valor: 5750 },
+  { mp: '1015820', despesa: 1519, valor: 5290 },
+  { mp: '1001449', despesa: 1520, valor: 5091.05 },
+  { mp: '1001350', despesa: 1521, valor: 4824.86 },
+  { mp: '1015819', despesa: 1522, valor: 4648 },
+  { mp: '5000157', despesa: 1523, valor: 4339.54 },
+  { mp: '1006526', despesa: 1524, valor: 4183.66 },
+  { mp: '1001728', despesa: 1525, valor: 3811.8 },
+  { mp: '1001704', despesa: 1526, valor: 3811.8 },
+  { mp: '1006529', despesa: 11344, valor: 3781.04 },
+  { mp: '1006527', despesa: 11346, valor: 3566.55 },
+  { mp: '1007389', despesa: 1527, valor: 3423.99 },
+  { mp: '1010031', despesa: 1528, valor: 3400.36 },
+  { mp: '1001755', despesa: 1529, valor: 3134 }
+]
+
+(node:7704) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ce_lu/OneDrive/Documentos/Nova%20pasta%20(4)/planodeproducao/frontend/app/lib/orcamentoMp.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[matrizCache] Tabela app_cache pronta
+Buscando matriz atual no banco...
+Matriz: 3345 SKUs, 2110 com plano.
+Calculando consumo atual de MP...
+[consumo-mp/analise] Queries paralelas concluídas em 78.9s
+Consumo: 1202 MPs.
+Consultando custo TOTVS em lotes de 500...
+[TOTVS] Buscando custos para lote 1 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 2 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 3 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 4 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 5 de 5 - MPs: 202
+[TOTVS] Custos processados: 1202 MPs com custo
+{
+  "resumo": {
+    "criadoEm": "2026-11-26T00:14:52.981Z",
+    "periodos": {
+      "MA": "2026-11",
+      "PX": "2026-12",
+      "UL": "2027-01",
+      "QT": "2027-02",
+      "QU": "2027-03"
+    },
+    "skus": 3345,
+    "mps": 1202,
+    "mpsComValor": 681,
+    "valorFuturo": 916811.93,
+    "valorComprado": 1366588.16,
+    "semDespesa": 8,
+    "comDespesaForaPlano": 135,
+    "semPrecoComNecessidade": 0
+  },
+  "arquivo": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\preparo.json"
+}
+SEM_DESPESA [
+  { mp: '1014081', valor: 250.01 },
+  { mp: '1013981', valor: 250.01 },
+  { mp: '1014079', valor: 250.01 },
+  { mp: '1014078', valor: 250 },
+  { mp: '1016386', valor: 0.1 },
+  { mp: '1010507', valor: 1110 },
+  { mp: '1016385', valor: 0.1 },
+  { mp: '1011790', valor: 12450 }
+]
+FORA_PLANO_TOP_30 [
+  { mp: '1000087', despesa: 1584, valor: 10942.4 },
+  { mp: '1015625', despesa: 1503, valor: 10000 },
+  { mp: '1015626', despesa: 1504, valor: 9900 },
+  { mp: '1015645', despesa: 1505, valor: 9900 },
+  { mp: '1015605', despesa: 1506, valor: 9801 },
+  { mp: '1001737', despesa: 1507, valor: 8040 },
+  { mp: '1015628', despesa: 1508, valor: 8030 },
+  { mp: '1005839', despesa: 1509, valor: 7920.02 },
+  { mp: '1001705', despesa: 1510, valor: 7623.6 },
+  { mp: '1001706', despesa: 1511, valor: 7623.6 },
+  { mp: '1001632', despesa: 1512, valor: 6847.99 },
+  { mp: '1015615', despesa: 1513, valor: 6490 },
+  { mp: '1015616', despesa: 1514, valor: 6490 },
+  { mp: '1001736', despesa: 1515, valor: 6268 },
+  { mp: '1010800', despesa: 1516, valor: 6075 },
+  { mp: '1001634', despesa: 1517, valor: 5828.12 },
+  { mp: '1012860', despesa: 1518, valor: 5750 },
+  { mp: '1015820', despesa: 1519, valor: 5290 },
+  { mp: '1001449', despesa: 1520, valor: 5091.05 },
+  { mp: '1001350', despesa: 1521, valor: 4824.86 },
+  { mp: '1015819', despesa: 1522, valor: 4648 },
+  { mp: '5000157', despesa: 1523, valor: 4339.54 },
+  { mp: '1006526', despesa: 1524, valor: 4183.66 },
+  { mp: '1001728', despesa: 1525, valor: 3811.8 },
+  { mp: '1001704', despesa: 1526, valor: 3811.8 },
+  { mp: '1006529', despesa: 11344, valor: 3781.04 },
+  { mp: '1006527', despesa: 11346, valor: 3566.55 },
+  { mp: '1007389', despesa: 1527, valor: 3423.99 },
+  { mp: '1010031', despesa: 1528, valor: 3400.36 },
+  { mp: '1001755', despesa: 1529, valor: 3134 }
+]
+
+(node:23804) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ce_lu/OneDrive/Documentos/Nova%20pasta%20(4)/planodeproducao/frontend/app/lib/orcamentoMp.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[matrizCache] Tabela app_cache pronta
+Buscando matriz atual no banco...
+Matriz: 3345 SKUs, 2110 com plano.
+Calculando consumo atual de MP...
+[consumo-mp/analise] Queries paralelas concluídas em 61.8s
+Consumo: 1202 MPs.
+Consultando custo TOTVS em lotes de 500...
+[TOTVS] Buscando custos para lote 1 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 2 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 3 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 4 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 5 de 5 - MPs: 202
+[TOTVS] Custos processados: 1202 MPs com custo
+{
+  "resumo": {
+    "criadoEm": "2026-11-26T00:22:45.198Z",
+    "periodos": {
+      "MA": "2026-11",
+      "PX": "2026-12",
+      "UL": "2027-01",
+      "QT": "2027-02",
+      "QU": "2027-03"
+    },
+    "skus": 3345,
+    "mps": 1202,
+    "mpsComValor": 681,
+    "valorFuturo": 916811.93,
+    "valorComprado": 1366588.16,
+    "semDespesa": 8,
+    "comDespesaForaPlano": 135,
+    "semPrecoComNecessidade": 0
+  },
+  "arquivo": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\preparo.json"
+}
+SEM_DESPESA [
+  { mp: '1014081', valor: 250.01 },
+  { mp: '1013981', valor: 250.01 },
+  { mp: '1014079', valor: 250.01 },
+  { mp: '1014078', valor: 250 },
+  { mp: '1016386', valor: 0.1 },
+  { mp: '1010507', valor: 1110 },
+  { mp: '1016385', valor: 0.1 },
+  { mp: '1011790', valor: 12450 }
+]
+FORA_PLANO_TOP_30 [
+  { mp: '1000087', despesa: 1584, valor: 10942.4 },
+  { mp: '1015625', despesa: 1503, valor: 10000 },
+  { mp: '1015626', despesa: 1504, valor: 9900 },
+  { mp: '1015645', despesa: 1505, valor: 9900 },
+  { mp: '1015605', despesa: 1506, valor: 9801 },
+  { mp: '1001737', despesa: 1507, valor: 8040 },
+  { mp: '1015628', despesa: 1508, valor: 8030 },
+  { mp: '1005839', despesa: 1509, valor: 7920.02 },
+  { mp: '1001705', despesa: 1510, valor: 7623.6 },
+  { mp: '1001706', despesa: 1511, valor: 7623.6 },
+  { mp: '1001632', despesa: 1512, valor: 6847.99 },
+  { mp: '1015615', despesa: 1513, valor: 6490 },
+  { mp: '1015616', despesa: 1514, valor: 6490 },
+  { mp: '1001736', despesa: 1515, valor: 6268 },
+  { mp: '1010800', despesa: 1516, valor: 6075 },
+  { mp: '1001634', despesa: 1517, valor: 5828.12 },
+  { mp: '1012860', despesa: 1518, valor: 5750 },
+  { mp: '1015820', despesa: 1519, valor: 5290 },
+  { mp: '1001449', despesa: 1520, valor: 5091.05 },
+  { mp: '1001350', despesa: 1521, valor: 4824.86 },
+  { mp: '1015819', despesa: 1522, valor: 4648 },
+  { mp: '5000157', despesa: 1523, valor: 4339.54 },
+  { mp: '1006526', despesa: 1524, valor: 4183.66 },
+  { mp: '1001728', despesa: 1525, valor: 3811.8 },
+  { mp: '1001704', despesa: 1526, valor: 3811.8 },
+  { mp: '1006529', despesa: 11344, valor: 3781.04 },
+  { mp: '1006527', despesa: 11346, valor: 3566.55 },
+  { mp: '1007389', despesa: 1527, valor: 3423.99 },
+  { mp: '1010031', despesa: 1528, valor: 3400.36 },
+  { mp: '1001755', despesa: 1529, valor: 3134 }
+]
+
+(node:25340) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ce_lu/OneDrive/Documentos/Nova%20pasta%20(4)/planodeproducao/frontend/app/lib/orcamentoMp.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[matrizCache] Tabela app_cache pronta
+Buscando matriz atual no banco...
+Matriz: 3345 SKUs, 2110 com plano.
+Calculando consumo atual de MP...
+[consumo-mp/analise] Queries paralelas concluídas em 82.2s
+Consumo: 1202 MPs.
+Consultando custo TOTVS em lotes de 500...
+[TOTVS] Buscando custos para lote 1 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 2 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 3 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 4 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 5 de 5 - MPs: 202
+[TOTVS] Custos processados: 1202 MPs com custo
+{
+  "resumo": {
+    "criadoEm": "2026-11-26T00:31:04.931Z",
+    "periodos": {
+      "MA": "2026-11",
+      "PX": "2026-12",
+      "UL": "2027-01",
+      "QT": "2027-02",
+      "QU": "2027-03"
+    },
+    "skus": 3345,
+    "mps": 1202,
+    "mpsComValor": 681,
+    "valorFuturo": 916811.93,
+    "valorComprado": 1366588.16,
+    "semDespesa": 8,
+    "comDespesaForaPlano": 135,
+    "semPrecoComNecessidade": 0
+  },
+  "arquivo": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\preparo.json"
+}
+SEM_DESPESA [
+  { mp: '1014081', valor: 250.01 },
+  { mp: '1013981', valor: 250.01 },
+  { mp: '1014079', valor: 250.01 },
+  { mp: '1014078', valor: 250 },
+  { mp: '1016386', valor: 0.1 },
+  { mp: '1010507', valor: 1110 },
+  { mp: '1016385', valor: 0.1 },
+  { mp: '1011790', valor: 12450 }
+]
+FORA_PLANO_TOP_30 [
+  { mp: '1000087', despesa: 1584, valor: 10942.4 },
+  { mp: '1015625', despesa: 1503, valor: 10000 },
+  { mp: '1015626', despesa: 1504, valor: 9900 },
+  { mp: '1015645', despesa: 1505, valor: 9900 },
+  { mp: '1015605', despesa: 1506, valor: 9801 },
+  { mp: '1001737', despesa: 1507, valor: 8040 },
+  { mp: '1015628', despesa: 1508, valor: 8030 },
+  { mp: '1005839', despesa: 1509, valor: 7920.02 },
+  { mp: '1001705', despesa: 1510, valor: 7623.6 },
+  { mp: '1001706', despesa: 1511, valor: 7623.6 },
+  { mp: '1001632', despesa: 1512, valor: 6847.99 },
+  { mp: '1015615', despesa: 1513, valor: 6490 },
+  { mp: '1015616', despesa: 1514, valor: 6490 },
+  { mp: '1001736', despesa: 1515, valor: 6268 },
+  { mp: '1010800', despesa: 1516, valor: 6075 },
+  { mp: '1001634', despesa: 1517, valor: 5828.12 },
+  { mp: '1012860', despesa: 1518, valor: 5750 },
+  { mp: '1015820', despesa: 1519, valor: 5290 },
+  { mp: '1001449', despesa: 1520, valor: 5091.05 },
+  { mp: '1001350', despesa: 1521, valor: 4824.86 },
+  { mp: '1015819', despesa: 1522, valor: 4648 },
+  { mp: '5000157', despesa: 1523, valor: 4339.54 },
+  { mp: '1006526', despesa: 1524, valor: 4183.66 },
+  { mp: '1001728', despesa: 1525, valor: 3811.8 },
+  { mp: '1001704', despesa: 1526, valor: 3811.8 },
+  { mp: '1006529', despesa: 11344, valor: 3781.04 },
+  { mp: '1006527', despesa: 11346, valor: 3566.55 },
+  { mp: '1007389', despesa: 1527, valor: 3423.99 },
+  { mp: '1010031', despesa: 1528, valor: 3400.36 },
+  { mp: '1001755', despesa: 1529, valor: 3134 }
+]
+
+(node:25448) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ce_lu/OneDrive/Documentos/Nova%20pasta%20(4)/planodeproducao/frontend/app/lib/orcamentoMp.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[matrizCache] Tabela app_cache pronta
+Buscando matriz atual no banco...
+Matriz: 3345 SKUs, 2102 com plano.
+Calculando consumo atual de MP...
+[consumo-mp/analise] Queries paralelas concluídas em 145.1s
+Consumo: 1197 MPs.
+Consultando custo TOTVS em lotes de 500...
+[TOTVS] Buscando custos para lote 1 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 2 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 3 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 4 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 5 de 5 - MPs: 197
+[TOTVS] Custos processados: 1197 MPs com custo
+{
+  "resumo": {
+    "criadoEm": "2026-11-26T20:58:36.498Z",
+    "periodos": {
+      "MA": "2026-11",
+      "PX": "2026-12",
+      "UL": "2027-01",
+      "QT": "2027-02",
+      "QU": "2027-03"
+    },
+    "skus": 3345,
+    "mps": 1197,
+    "mpsComValor": 716,
+    "valorFuturo": 858373.2,
+    "valorComprado": 1535013.51,
+    "semDespesa": 16,
+    "comDespesaForaPlano": 16,
+    "semPrecoComNecessidade": 0
+  },
+  "arquivo": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\preparo.json"
+}
+SEM_DESPESA [
+  { mp: '1014081', valor: 250.01 },
+  { mp: '1013981', valor: 250.01 },
+  { mp: '1014079', valor: 250.01 },
+  { mp: '1014078', valor: 250 },
+  { mp: '1003310', valor: 1439.41 },
+  { mp: '1010507', valor: 1110 },
+  { mp: '1016386', valor: 0.1 },
+  { mp: '1016385', valor: 0.1 },
+  { mp: '1011790', valor: 12450 },
+  { mp: '1005491', valor: 11207.52 },
+  { mp: '1014878', valor: 0 },
+  { mp: '1014879', valor: 0 },
+  { mp: '1003566', valor: 0 },
+  { mp: '1010921', valor: 0 },
+  { mp: '1015467', valor: 1596 },
+  { mp: '1001653', valor: 2666.01 }
+]
+FORA_PLANO_TOP_30 [
+  { mp: '1006526', despesa: 1524, valor: 4116 },
+  { mp: '1006527', despesa: 11346, valor: 3856.39 },
+  { mp: '1006529', despesa: 11344, valor: 3781.04 },
+  { mp: '1010816', despesa: 1553, valor: 1740.2 },
+  { mp: '1014470', despesa: 1549, valor: 1735.4 },
+  { mp: '1015204', despesa: 1567, valor: 1041.24 },
+  { mp: '1005812', despesa: 11351, valor: 767.86 },
+  { mp: '1012420', despesa: 11089, valor: 741.7 },
+  { mp: '1012418', despesa: 11089, valor: 625.44 },
+  { mp: '1016056', despesa: 11707, valor: 620 },
+  { mp: '1012421', despesa: 11089, valor: 568.6 },
+  { mp: '1012419', despesa: 11089, valor: 514 },
+  { mp: '1015444', despesa: 1608, valor: 268.35 },
+  { mp: '1011863', despesa: 11079, valor: 0.05 },
+  { mp: '1007315', despesa: 11187, valor: 0.02 },
+  { mp: '1004042', despesa: 11297, valor: 0 }
+]
+
+(node:31656) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ce_lu/OneDrive/Documentos/Nova%20pasta%20(4)/planodeproducao/frontend/app/lib/orcamentoMp.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[matrizCache] Tabela app_cache pronta
+Buscando matriz atual no banco...
+Matriz: 3345 SKUs, 2102 com plano.
+Calculando consumo atual de MP...
+[consumo-mp/analise] Queries paralelas concluídas em 191.7s
+Consumo: 1196 MPs.
+Consultando custo TOTVS em lotes de 500...
+[TOTVS] Buscando custos para lote 1 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 2 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 3 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 4 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 5 de 5 - MPs: 196
+[TOTVS] Custos processados: 1196 MPs com custo
+{
+  "resumo": {
+    "criadoEm": "2026-11-27T10:49:41.493Z",
+    "periodos": {
+      "MA": "2026-11",
+      "PX": "2026-12",
+      "UL": "2027-01",
+      "QT": "2027-02",
+      "QU": "2027-03"
+    },
+    "skus": 3345,
+    "mps": 1196,
+    "mpsComValor": 716,
+    "valorFuturo": 857884.64,
+    "valorComprado": 1535013.51,
+    "semDespesa": 16,
+    "comDespesaForaPlano": 16,
+    "semPrecoComNecessidade": 0
+  },
+  "arquivo": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\preparo.json"
+}
+SEM_DESPESA [
+  { mp: '1014081', valor: 250.01 },
+  { mp: '1013981', valor: 250.01 },
+  { mp: '1014079', valor: 250.01 },
+  { mp: '1014078', valor: 250 },
+  { mp: '1003310', valor: 1439.41 },
+  { mp: '1010507', valor: 1110 },
+  { mp: '1016386', valor: 0.1 },
+  { mp: '1016385', valor: 0.1 },
+  { mp: '1011790', valor: 12450 },
+  { mp: '1005491', valor: 11207.52 },
+  { mp: '1014878', valor: 0 },
+  { mp: '1014879', valor: 0 },
+  { mp: '1003566', valor: 0 },
+  { mp: '1010921', valor: 0 },
+  { mp: '1015467', valor: 1596 },
+  { mp: '1001653', valor: 2666.01 }
+]
+FORA_PLANO_TOP_30 [
+  { mp: '1006526', despesa: 1524, valor: 4116 },
+  { mp: '1006527', despesa: 11346, valor: 3856.39 },
+  { mp: '1006529', despesa: 11344, valor: 3781.04 },
+  { mp: '1010816', despesa: 1553, valor: 1740.2 },
+  { mp: '1014470', despesa: 1549, valor: 1735.4 },
+  { mp: '1015204', despesa: 1567, valor: 1041.24 },
+  { mp: '1005812', despesa: 11351, valor: 767.86 },
+  { mp: '1012420', despesa: 11089, valor: 741.7 },
+  { mp: '1012418', despesa: 11089, valor: 625.44 },
+  { mp: '1016056', despesa: 11707, valor: 620 },
+  { mp: '1012421', despesa: 11089, valor: 568.6 },
+  { mp: '1012419', despesa: 11089, valor: 514 },
+  { mp: '1015444', despesa: 1608, valor: 268.35 },
+  { mp: '1011863', despesa: 11079, valor: 0.05 },
+  { mp: '1007315', despesa: 11187, valor: 0.02 },
+  { mp: '1004042', despesa: 11297, valor: 0 }
+]
+
+(node:31464) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ce_lu/OneDrive/Documentos/Nova%20pasta%20(4)/planodeproducao/frontend/app/lib/orcamentoMp.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[matrizCache] Tabela app_cache pronta
+Buscando matriz atual no banco...
+Matriz: 3353 SKUs, 2105 com plano.
+Calculando consumo atual de MP...
+[consumo-mp/analise] Queries paralelas concluídas em 109.1s
+Consumo: 1197 MPs.
+Consultando custo TOTVS em lotes de 500...
+[TOTVS] Buscando custos para lote 1 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 2 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 3 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 4 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 5 de 5 - MPs: 197
+[TOTVS] Custos processados: 1197 MPs com custo
+{
+  "resumo": {
+    "criadoEm": "2026-11-27T10:54:04.940Z",
+    "periodos": {
+      "MA": "2026-11",
+      "PX": "2026-12",
+      "UL": "2027-01",
+      "QT": "2027-02",
+      "QU": "2027-03"
+    },
+    "skus": 3353,
+    "mps": 1197,
+    "mpsComValor": 715,
+    "valorFuturo": 885430.12,
+    "valorComprado": 1535013.51,
+    "semDespesa": 16,
+    "comDespesaForaPlano": 17,
+    "semPrecoComNecessidade": 1
+  },
+  "arquivo": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\preparo.json"
+}
+SEM_DESPESA [
+  { mp: '1014081', valor: 250.01 },
+  { mp: '1013981', valor: 250.01 },
+  { mp: '1014079', valor: 250.01 },
+  { mp: '1014078', valor: 250 },
+  { mp: '1003310', valor: 1439.41 },
+  { mp: '1010507', valor: 1110 },
+  { mp: '1016386', valor: 0.1 },
+  { mp: '1016385', valor: 0.1 },
+  { mp: '1011790', valor: 12450 },
+  { mp: '1005491', valor: 11207.52 },
+  { mp: '1014878', valor: 0 },
+  { mp: '1014879', valor: 0 },
+  { mp: '1003566', valor: 0 },
+  { mp: '1010921', valor: 0 },
+  { mp: '1015467', valor: 1596 },
+  { mp: '1001653', valor: 2666.01 }
+]
+FORA_PLANO_TOP_30 [
+  { mp: '1000474', despesa: 11348, valor: 7302.83 },
+  { mp: '1006527', despesa: 11346, valor: 4370.06 },
+  { mp: '1006526', despesa: 1524, valor: 4116 },
+  { mp: '1006529', despesa: 11344, valor: 3781.04 },
+  { mp: '1010816', despesa: 1553, valor: 1740.2 },
+  { mp: '1014470', despesa: 1549, valor: 1735.4 },
+  { mp: '1015204', despesa: 1567, valor: 1041.24 },
+  { mp: '1005812', despesa: 11351, valor: 767.86 },
+  { mp: '1012420', despesa: 11089, valor: 741.7 },
+  { mp: '1012418', despesa: 11089, valor: 625.44 },
+  { mp: '1016056', despesa: 11707, valor: 620 },
+  { mp: '1012421', despesa: 11089, valor: 568.6 },
+  { mp: '1012419', despesa: 11089, valor: 514 },
+  { mp: '1015444', despesa: 1608, valor: 268.35 },
+  { mp: '1011863', despesa: 11079, valor: 0.05 },
+  { mp: '1007315', despesa: 11187, valor: 0.02 },
+  { mp: '1004042', despesa: 11297, valor: 0 }
+]
+
+(node:28988) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ce_lu/OneDrive/Documentos/Nova%20pasta%20(4)/planodeproducao/frontend/app/lib/orcamentoMp.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[matrizCache] Tabela app_cache pronta
+Buscando matriz atual no banco...
+Matriz: 3353 SKUs, 2105 com plano.
+Calculando consumo atual de MP...
+[consumo-mp/analise] Queries paralelas concluídas em 116.4s
+Consumo: 1197 MPs.
+Consultando custo TOTVS em lotes de 500...
+[TOTVS] Buscando custos para lote 1 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 2 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 3 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 4 de 5 - MPs: 250
+[TOTVS] Buscando custos para lote 5 de 5 - MPs: 197
+[TOTVS] Custos processados: 1197 MPs com custo
+{
+  "resumo": {
+    "criadoEm": "2026-11-27T11:05:52.822Z",
+    "periodos": {
+      "MA": "2026-11",
+      "PX": "2026-12",
+      "UL": "2027-01",
+      "QT": "2027-02",
+      "QU": "2027-03"
+    },
+    "skus": 3353,
+    "mps": 1197,
+    "mpsComValor": 715,
+    "valorFuturo": 885430.12,
+    "valorComprado": 1535013.51,
+    "semDespesa": 16,
+    "comDespesaForaPlano": 17,
+    "semPrecoComNecessidade": 1
+  },
+  "arquivo": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\preparo.json"
+}
+SEM_DESPESA [
+  { mp: '1014081', valor: 250.01 },
+  { mp: '1013981', valor: 250.01 },
+  { mp: '1014079', valor: 250.01 },
+  { mp: '1014078', valor: 250 },
+  { mp: '1003310', valor: 1439.41 },
+  { mp: '1010507', valor: 1110 },
+  { mp: '1016386', valor: 0.1 },
+  { mp: '1016385', valor: 0.1 },
+  { mp: '1011790', valor: 12450 },
+  { mp: '1005491', valor: 11207.52 },
+  { mp: '1014878', valor: 0 },
+  { mp: '1014879', valor: 0 },
+  { mp: '1003566', valor: 0 },
+  { mp: '1010921', valor: 0 },
+  { mp: '1015467', valor: 1596 },
+  { mp: '1001653', valor: 2666.01 }
+]
+FORA_PLANO_TOP_30 [
+  { mp: '1000474', despesa: 11348, valor: 7302.83 },
+  { mp: '1006527', despesa: 11346, valor: 4370.06 },
+  { mp: '1006526', despesa: 1524, valor: 4116 },
+  { mp: '1006529', despesa: 11344, valor: 3781.04 },
+  { mp: '1010816', despesa: 1553, valor: 1740.2 },
+  { mp: '1014470', despesa: 1549, valor: 1735.4 },
+  { mp: '1015204', despesa: 1567, valor: 1041.24 },
+  { mp: '1005812', despesa: 11351, valor: 767.86 },
+  { mp: '1012420', despesa: 11089, valor: 741.7 },
+  { mp: '1012418', despesa: 11089, valor: 625.44 },
+  { mp: '1016056', despesa: 11707, valor: 620 },
+  { mp: '1012421', despesa: 11089, valor: 568.6 },
+  { mp: '1012419', despesa: 11089, valor: 514 },
+  { mp: '1015444', despesa: 1608, valor: 268.35 },
+  { mp: '1011863', despesa: 11079, valor: 0.05 },
+  { mp: '1007315', despesa: 11187, valor: 0.02 },
+  { mp: '1004042', despesa: 11297, valor: 0 }
+]
+
+(node:27548) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/ce_lu/OneDrive/Documentos/Nova%20pasta%20(4)/planodeproducao/frontend/app/lib/orcamentoMp.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

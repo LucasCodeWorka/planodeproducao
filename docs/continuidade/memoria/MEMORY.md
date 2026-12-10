@@ -1,0 +1,34 @@
+- [Nunca rodar next build com o dev server](nunca-rodar-next-build-com-dev-server.md) — corrompe o .next e deixa a tela morta com HTML 200
+- [HTTP 200 não prova página viva](http-200-nao-prova-pagina-viva.md) — tela travada em "Carregando dados..." pede olhar nos chunks JS, não no GET /
+- [Não usar modais de pergunta](nao-usar-modais-de-pergunta.md) — investigar e agir; pergunta só em texto corrido, e uma por vez
+- [Escrita no banco só em tabela nossa](sem-escrita-no-banco-sem-aprovacao.md) — app_* livre (25/11); ERP nunca; app_projecoes e TOTVS com aprovação
+- [Sem teste de navegador](sem-teste-de-navegador.md) — validação por checks estáticos; o olho é do usuário
+- [Ambiente local do projeto](ambiente-local-do-projeto.md) — portas, logs, login da API e como reiniciar sem derrubar o serviço errado
+- [Push nos dois remotes](push-nos-dois-remotes.md) — origin e lucas, confirmados via git ls-remote
+- [Usuário: PCP na Liebe](usuario-pcp-liebe.md) — espera evidência medida e mudança reversível
+- [Origem das projeções é a trilha de auditoria](origem-das-projecoes-e-a-trilha-de-auditoria.md) — agrupar por origem antes de culpar fórmula
+- [Projeções não têm ano](projecoes-sem-ano.md) — mapa indexado só por mês; ano maior sobrescreve, e os CSVs de `data/` são fotos velhas do banco
+- [Validar por ordem de grandeza](validar-por-ordem-de-grandeza.md) — reproduzir o valor exato de uma tela existente é o teste de aceite, não teorizar
+- [Medir campos antes de propor fórmula](medir-campos-antes-de-formula.md) — os nomes enganam: `estoque_disponivel` é atual+processo, `plano` da matriz é o restante
+- [Nomenclatura "Plano previsto"](nomenclatura-plano-previsto-pendente.md) — decisão em aberto sobre o rótulo na Visão Macro
+- [Classificação hoje vs hist_dproduto](classificacao-hoje-vs-hist-dproduto.md) — venda histórica precisa de status da época, não de hoje; falta auditar outros arquivos
+- [Verificar no cenário real](verificar-no-cenario-real.md) — mostrar antes/depois nos parâmetros que o usuário usa, não num baseline neutro
+- [Capacidade é sempre acumulada](capacidade-sempre-acumulada.md) — o que não cabe num mês transborda; mês isolado é diagnóstico, não leitura
+- [Capacidade em peças vem do medido](capacidade-em-pecas-vem-do-medido.md) — min/peça do ERP, nunca de mix; e por que o Disponível explodia
+- [Dias disponíveis do mês corrente](dias-disponiveis-do-mes-corrente.md) — `capacidade_dias.json` é manual e envelhece; confira antes de afirmar ocupação
+- [Valor antigo na tela é cache](valor-antigo-na-tela-e-cache.md) — se eu gravei e a API confirma, dizer "é cache" de cara, sem investigar
+- [Disco do Render é efêmero](disco-do-render-e-efemero.md) — config salva em `data/*.json` some todo deploy; só o banco persiste
+- [capacidade_grupos.json está corrompido](capacidade-grupos-json-esta-corrompido.md) — `capacidade_diaria` traz código de referência; use a medida do ERP para rateio
+- [ANATOMIC deixou de sobrar](anatomic-deixou-de-sobrar.md) — 318% → 98% depois da limpeza do cadastro; o sintoma que originou a investigação sumiu
+- [mv_geo3 usa a mesma base do plano](mv-geo3-usa-mesma-base-do-plano.md) — geo3 view → mv_geo3 → refresh 2h; MA+MG é deliberado, não bug; datas hardcoded têm dono
+- [Localização do projeto geo2](localizacao-projeto-geo2.md) — repo irmão com reposição de lojas, pipeline geo3/mv_geo3 e integração TOTVS Moda de pedidos
+- [Cache de respostas (SWR)](cache-de-respostas-swr.md) — rotas lentas servidas do cache e refeitas por trás; X-Cache-Idade antes de culpar fórmula; banco perto do limite de conexões
+- [Laboratório de capacidade](laboratorio-de-capacidade.md) — investigação capacidade x plano com o PCP; conclusões vão para docs/analise-capacidade/conclusoes.md
+- [Carga = processo + plano pendente](carga-capacidade-processo-mais-pendente.md) — nunca lote cheio; pendente = lote − gerou OP; usuário cansado de explicar
+- [CMPFM045 despesa do item de pedido](cmpfm045-despesa-item-pedido.md) — Confirmar não grava no ERP; troca vale para o grupo inteiro; não automatizar sem resolver
+- [Sucesso na tela não prova o lugar](sucesso-na-tela-nao-prova-lugar-no-totvs.md) — 118 vínculos FCPFM043 "confirmados" foram para a raiz do plano 500; conferir pai/CC no espelho
+- [Idioma das respostas](responder-em-ingles.md) — português (o inglês de 26/11 manhã foi temporário)
+- [Espelho sincroniza no minuto 45](espelho-sincroniza-no-minuto-45.md) — rodada no :45, dados visíveis ~10-15 min depois
+- [Orçamento: painel é o pai](orcamento-painel-e-o-pai.md) — despesas vêm do painel; FCPFM017 tem que bater 100%; nunca dizer 'concluído' com divergência
+- [Virada mensal dos lotes](virada-mensal-dos-lotes.md) — último dia do mês o app adianta o MA antes do ERP virar; orçamento detecta e simula
+- [Rotina do orçamento MP](rotina-orcamento-mp.md) — comparação semanal agendada, histórico em app_orcamento_rotina, paridade só após validação

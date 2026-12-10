@@ -1,0 +1,19 @@
+{
+  "gravar": false,
+  "conferidas": 10,
+  "ok": 10,
+  "naoGravadoNoTotvs": 0,
+  "naoSincronizado": [],
+  "duplicado": [],
+  "foraDoPerfil": []
+}
+app_mp_despesa: 10 grupo+cor ligados. Classificação para o FCPFM043: .agents/totvs_agent_minimo/data/classificacao-criadas-fcpfm003-2026-12-01.json
+{
+  "gravar": true,
+  "conferidas": 10,
+  "ok": 10,
+  "naoGravadoNoTotvs": 0,
+  "naoSincronizado": [],
+  "duplicado": [],
+  "foraDoPerfil": []
+}

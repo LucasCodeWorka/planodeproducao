@@ -1,0 +1,57 @@
+{
+  "fonte": "RECONSTRUIDO em 27/11 a partir de resultado-criacao-fcpfm003-2026-11-27.jsonl (o arquivo original foi sobrescrito pelo preparador; MPs ligadas em app_mp_despesa)",
+  "status": "CRIADO",
+  "despesas": 10,
+  "itens": [
+    {
+      "seqgrupo": "12099",
+      "cor": "500",
+      "descricao": "RENDA ZG05914 CHOCOLATE U"
+    },
+    {
+      "seqgrupo": "4855",
+      "cor": "0003",
+      "descricao": "TEC DE MALHA PLUME ACABADO 158746001011 RED VELVET U"
+    },
+    {
+      "seqgrupo": "1069",
+      "cor": "500",
+      "descricao": "ELAST. DONNA 17MM CHOCOLATE U"
+    },
+    {
+      "seqgrupo": "3719",
+      "cor": "1901",
+      "descricao": "ELAST. MIRELA 13MM AMEIXA U"
+    },
+    {
+      "seqgrupo": "2580",
+      "cor": "300",
+      "descricao": "PELLE 5330 79% POLIAMIDA 21% ELASTANO PRETO U"
+    },
+    {
+      "seqgrupo": "11248",
+      "cor": "300",
+      "descricao": "COTTON 30/1 - 3172 PRETO U"
+    },
+    {
+      "seqgrupo": "17840",
+      "cor": "904",
+      "descricao": "ARCO MF 2001 AA421 UNICA 46"
+    },
+    {
+      "seqgrupo": "1424",
+      "cor": "TF",
+      "descricao": "ARGOLA DE 18MM APA 005 TRUFA U"
+    },
+    {
+      "seqgrupo": "3344",
+      "cor": "TF",
+      "descricao": "REGULADOR APR 016 POM  18 MM TRUFA U"
+    },
+    {
+      "seqgrupo": "2914",
+      "cor": "300",
+      "descricao": "ESPARTILHO APE 001 10MM PRETO U"
+    }
+  ]
+}

@@ -1,0 +1,597 @@
+{
+ "origem": "vr_fcp_planoctai: plano 500, sem pai, com despesa (vinculos errados da noite de 25/11)",
+ "paiDestino": 26081,
+ "ccDestino": 506,
+ "itens": [
+  {
+   "seq": 27016,
+   "despesa": 1503,
+   "descricao": "RENDA JL12527 AMEIXA U"
+  },
+  {
+   "seq": 27018,
+   "despesa": 1504,
+   "descricao": "RENDA 12624K VANILLA U"
+  },
+  {
+   "seq": 27020,
+   "despesa": 1505,
+   "descricao": "RENDA 12624K AMENDOA U"
+  },
+  {
+   "seq": 27022,
+   "despesa": 1506,
+   "descricao": "RENDA SJL 12541 OLIVE U"
+  },
+  {
+   "seq": 27024,
+   "despesa": 1507,
+   "descricao": "LINHA BONFIO CLASSE  A CHOCOLA"
+  },
+  {
+   "seq": 27026,
+   "despesa": 1508,
+   "descricao": "RENDA 12624K PRETO U"
+  },
+  {
+   "seq": 27028,
+   "despesa": 1510,
+   "descricao": "FIO  STICK HELANCA 100%POLIAMI"
+  },
+  {
+   "seq": 27030,
+   "despesa": 1511,
+   "descricao": "FIO  STICK HELANCA 100%POLIAMI"
+  },
+  {
+   "seq": 27032,
+   "despesa": 1512,
+   "descricao": "ELAST. DONNA 10MM BRANCO U"
+  },
+  {
+   "seq": 27034,
+   "despesa": 1513,
+   "descricao": "RENDA JL 312525 ROSEWOOD U"
+  },
+  {
+   "seq": 27036,
+   "despesa": 1514,
+   "descricao": "RENDA JL 312525 PRETO U"
+  },
+  {
+   "seq": 27038,
+   "despesa": 1515,
+   "descricao": "LINHA BONFIO CLASSE  A PRETO U"
+  },
+  {
+   "seq": 27040,
+   "despesa": 1516,
+   "descricao": "FIO  STICK HELANCA 100%POLIAMI"
+  },
+  {
+   "seq": 27042,
+   "despesa": 1517,
+   "descricao": "ELAST. DONNA 10MM CHOCOLATE U"
+  },
+  {
+   "seq": 27044,
+   "despesa": 1518,
+   "descricao": "RENDA 110715 PEROLA U"
+  },
+  {
+   "seq": 27046,
+   "despesa": 1519,
+   "descricao": "RENDA FM 313 AMEIXA U"
+  },
+  {
+   "seq": 27048,
+   "despesa": 1520,
+   "descricao": "ELAST. PAJAU 14 MM BRANCO U"
+  },
+  {
+   "seq": 27050,
+   "despesa": 1521,
+   "descricao": "ELAST. NILLO 16MM C/100MT BRAN"
+  },
+  {
+   "seq": 27052,
+   "despesa": 1522,
+   "descricao": "RENDA ZG05914 BERINGELA U"
+  },
+  {
+   "seq": 27054,
+   "despesa": 1525,
+   "descricao": "FIO  STICK HELANCA 100%POLIAMI"
+  },
+  {
+   "seq": 27056,
+   "despesa": 1526,
+   "descricao": "FIO  STICK HELANCA 100%POLIAMI"
+  },
+  {
+   "seq": 27058,
+   "despesa": 1527,
+   "descricao": "ELAST. DONNA 10MM NAVY U"
+  },
+  {
+   "seq": 27060,
+   "despesa": 1528,
+   "descricao": "MEIA MALHA CARDADA BACTERICIDA"
+  },
+  {
+   "seq": 27062,
+   "despesa": 1529,
+   "descricao": "LINHA BONFIO CLASSE  A NUDE U"
+  },
+  {
+   "seq": 27064,
+   "despesa": 1530,
+   "descricao": "LINHA BONFIO CLASSE  A BRANCO"
+  },
+  {
+   "seq": 27066,
+   "despesa": 1531,
+   "descricao": "ELAST MANACA BRILHOSO 13MM CHO"
+  },
+  {
+   "seq": 27068,
+   "despesa": 1532,
+   "descricao": "FIO  STICK HELANCA 100%POLIAMI"
+  },
+  {
+   "seq": 27070,
+   "despesa": 1533,
+   "descricao": "RENDA 171145 100%POLIAMIDA MAL"
+  },
+  {
+   "seq": 27072,
+   "despesa": 1534,
+   "descricao": "ELAST MANACA BRILHOSO 10MM CHO"
+  },
+  {
+   "seq": 27074,
+   "despesa": 1535,
+   "descricao": "BJ 904.731 REMOVIVEL AMEIXA 10"
+  },
+  {
+   "seq": 27076,
+   "despesa": 1537,
+   "descricao": "TAG BOLINHA FORRO ANTIBACTERIA"
+  },
+  {
+   "seq": 27078,
+   "despesa": 1538,
+   "descricao": "BJ 13-023 REMOVIVEL MALAGUETA"
+  },
+  {
+   "seq": 27080,
+   "despesa": 1539,
+   "descricao": "ELAST MANACA BRILHOSO 13MM BRA"
+  },
+  {
+   "seq": 27082,
+   "despesa": 1540,
+   "descricao": "FIO  STICK HELANCA 100%POLIAMI"
+  },
+  {
+   "seq": 27084,
+   "despesa": 1542,
+   "descricao": "RENDA 171145 100%POLIAMIDA AZU"
+  },
+  {
+   "seq": 27086,
+   "despesa": 1543,
+   "descricao": "ABOTOADOR 30MM X 03 REGULAGEM"
+  },
+  {
+   "seq": 27088,
+   "despesa": 1544,
+   "descricao": "ABOTOADOR 60MM X 03 REGULAGEM"
+  },
+  {
+   "seq": 27090,
+   "despesa": 1545,
+   "descricao": "LAISE TELADA ZG10718 PRETO U"
+  },
+  {
+   "seq": 27092,
+   "despesa": 1546,
+   "descricao": "ELAST. NILLO 25MM PRETO U"
+  },
+  {
+   "seq": 27094,
+   "despesa": 1547,
+   "descricao": "ELAST. JATAI 10MM CHOCOLATE U"
+  },
+  {
+   "seq": 27096,
+   "despesa": 1548,
+   "descricao": "ABOTOADOR 100MM X 05 REGULAGEM"
+  },
+  {
+   "seq": 27098,
+   "despesa": 1550,
+   "descricao": "ELAST. PAJAU 14 MM CHOCOLATE U"
+  },
+  {
+   "seq": 27100,
+   "despesa": 1552,
+   "descricao": "ELASTICO MYCORE 13MM TRUFA U"
+  },
+  {
+   "seq": 27102,
+   "despesa": 1554,
+   "descricao": "TULE PELLE 88,80% POLIAMIDA 11"
+  },
+  {
+   "seq": 27104,
+   "despesa": 1555,
+   "descricao": "ABOTOADOR 40MM X 03 REGULAGEM"
+  },
+  {
+   "seq": 27106,
+   "despesa": 1557,
+   "descricao": "ELAST. PAJAU 12 MM BRANCO U"
+  },
+  {
+   "seq": 27108,
+   "despesa": 1558,
+   "descricao": "ELAST MANACA BRILHOSO 10MM PRE"
+  },
+  {
+   "seq": 27110,
+   "despesa": 1559,
+   "descricao": "ELAST MANACA BRILHOSO 10MM NUD"
+  },
+  {
+   "seq": 27112,
+   "despesa": 1560,
+   "descricao": "ELAST. PAJAU 12 MM NUDE U"
+  },
+  {
+   "seq": 27114,
+   "despesa": 1561,
+   "descricao": "ELAST. PAJAU 12 MM PRETO U"
+  },
+  {
+   "seq": 27116,
+   "despesa": 1562,
+   "descricao": "ELAST. JATAI 14MM AMENDOA U"
+  },
+  {
+   "seq": 27118,
+   "despesa": 1563,
+   "descricao": "ELAST. PAJAU 14 MM NUDE U"
+  },
+  {
+   "seq": 27120,
+   "despesa": 1564,
+   "descricao": "FIO  STICK HELANCA 100%POLIAMI"
+  },
+  {
+   "seq": 27122,
+   "despesa": 1565,
+   "descricao": "ELAST. TATTO 18MM SUEDE U"
+  },
+  {
+   "seq": 27124,
+   "despesa": 1566,
+   "descricao": "ABOTOADOR 60MM X 03 REGULAGEM"
+  },
+  {
+   "seq": 27126,
+   "despesa": 1568,
+   "descricao": "ELAST MANACA BRILHOSO 10MM TRU"
+  },
+  {
+   "seq": 27128,
+   "despesa": 1569,
+   "descricao": "MEIA MALHA CARDADA BACTERICIDA"
+  },
+  {
+   "seq": 27130,
+   "despesa": 1570,
+   "descricao": "ELAST. NILLO 16MM C/100MT CALL"
+  },
+  {
+   "seq": 27132,
+   "despesa": 1571,
+   "descricao": "AVIAMENTO ELAST. DONNA 14MM CA"
+  },
+  {
+   "seq": 27134,
+   "despesa": 1572,
+   "descricao": "ELAST MANACA BRILHOSO 13MM AME"
+  },
+  {
+   "seq": 27136,
+   "despesa": 1573,
+   "descricao": "ELAST. NILLO 25MM NUDE U"
+  },
+  {
+   "seq": 27138,
+   "despesa": 1574,
+   "descricao": "ELAST LOTUS 4MM MALAGUETA U"
+  },
+  {
+   "seq": 27140,
+   "despesa": 1575,
+   "descricao": "PELLE 5330 79% POLIAMIDA 21% E"
+  },
+  {
+   "seq": 27142,
+   "despesa": 1576,
+   "descricao": "BJ 7004 TQC CASCA CALLAS 48"
+  },
+  {
+   "seq": 27144,
+   "despesa": 1577,
+   "descricao": "FIO  STICK HELANCA 100%POLIAMI"
+  },
+  {
+   "seq": 27146,
+   "despesa": 1578,
+   "descricao": "BJ 213.385 EXT CONFORT TAM 48"
+  },
+  {
+   "seq": 27148,
+   "despesa": 1579,
+   "descricao": "ELAST. PAJAU 14 MM CALLAS U"
+  },
+  {
+   "seq": 27150,
+   "despesa": 1581,
+   "descricao": "ELAST. TATTO 13MM AMENDOA U"
+  },
+  {
+   "seq": 27152,
+   "despesa": 1582,
+   "descricao": "ELASTICO MYCORE 13MM VANILLA U"
+  },
+  {
+   "seq": 27154,
+   "despesa": 1583,
+   "descricao": "TULE INVISIBLE M11TL0139CTLG B"
+  },
+  {
+   "seq": 27156,
+   "despesa": 1585,
+   "descricao": "BJ 311.922 TQC INTEIRO NUDE 46"
+  },
+  {
+   "seq": 27158,
+   "despesa": 1586,
+   "descricao": "BJ 213.385 EXT CONFORT TAM 50"
+  },
+  {
+   "seq": 27160,
+   "despesa": 1587,
+   "descricao": "MEIA MALHA CARDADA BACTERICIDA"
+  },
+  {
+   "seq": 27162,
+   "despesa": 1588,
+   "descricao": "ELAST. DONNA 10MM MALAGUETA U"
+  },
+  {
+   "seq": 27164,
+   "despesa": 1589,
+   "descricao": "ELAST. TUI 5MM OLIVE U"
+  },
+  {
+   "seq": 27166,
+   "despesa": 1590,
+   "descricao": "BJ 213.385 EXT CONFORT TAM 52"
+  },
+  {
+   "seq": 27168,
+   "despesa": 1591,
+   "descricao": "ABOTOADOR 40MM X 03 REGULAGEM"
+  },
+  {
+   "seq": 27170,
+   "despesa": 1592,
+   "descricao": "ELAST. PAJAU 14 MM DUNA U"
+  },
+  {
+   "seq": 27172,
+   "despesa": 1593,
+   "descricao": "BJ 213.385 EXT CONFORT TAM 52"
+  },
+  {
+   "seq": 27174,
+   "despesa": 1594,
+   "descricao": "REGULADOR PLAST 10MM  APR 001"
+  },
+  {
+   "seq": 27176,
+   "despesa": 1595,
+   "descricao": "ELAST. TUI 5MM DUNA U"
+  },
+  {
+   "seq": 27178,
+   "despesa": 1596,
+   "descricao": "ARGOLA PLAST 10MM  APA 001- 27"
+  },
+  {
+   "seq": 27180,
+   "despesa": 1597,
+   "descricao": "ABOTOADOR 40MM X 03 REGULAGEM"
+  },
+  {
+   "seq": 27182,
+   "despesa": 1598,
+   "descricao": "ELAST. DONNA 14MM MALAGUETA U"
+  },
+  {
+   "seq": 27184,
+   "despesa": 1599,
+   "descricao": "ABOTOADOR 40MM X 03 REGULAGEM"
+  },
+  {
+   "seq": 27186,
+   "despesa": 1600,
+   "descricao": "ELAST. PAJAU 14 MM OLIVE U"
+  },
+  {
+   "seq": 27188,
+   "despesa": 1601,
+   "descricao": "ELAST MANACA BRILHOSO 13MM ROS"
+  },
+  {
+   "seq": 27190,
+   "despesa": 1603,
+   "descricao": "ABOTOADOR 60MM X 04 REGULAGEM"
+  },
+  {
+   "seq": 27192,
+   "despesa": 1604,
+   "descricao": "ELAST. NILLO 25MM TRUFA U"
+  },
+  {
+   "seq": 27194,
+   "despesa": 1605,
+   "descricao": "REGULADOR METAL AMR 000 7MM DO"
+  },
+  {
+   "seq": 27196,
+   "despesa": 1606,
+   "descricao": "ARGOLA METAL AMA 07MM DOURADO"
+  },
+  {
+   "seq": 27198,
+   "despesa": 1607,
+   "descricao": "AVIAMENTO ELAST. PAJAU 12 MM C"
+  },
+  {
+   "seq": 27200,
+   "despesa": 1610,
+   "descricao": "ABOTOADOR 30MM X 03 REGULAGEM"
+  },
+  {
+   "seq": 27202,
+   "despesa": 1611,
+   "descricao": "ABOTOADOR 30MM X 03 REGULAGEM"
+  },
+  {
+   "seq": 27204,
+   "despesa": 1612,
+   "descricao": "LACO MIDI BRANCO U"
+  },
+  {
+   "seq": 27206,
+   "despesa": 1613,
+   "descricao": "ELAST. DONNA 17MM TRUFA U"
+  },
+  {
+   "seq": 27208,
+   "despesa": 1614,
+   "descricao": "LACO MIDI TRUFA U"
+  },
+  {
+   "seq": 27210,
+   "despesa": 1615,
+   "descricao": "ARGOLA PLAST 10MM  APA 001- 27"
+  },
+  {
+   "seq": 27212,
+   "despesa": 1616,
+   "descricao": "REGULADOR PLAST 10MM  APR 001"
+  },
+  {
+   "seq": 27214,
+   "despesa": 1617,
+   "descricao": "REGULADOR PLAST 10MM  APR 001"
+  },
+  {
+   "seq": 27216,
+   "despesa": 1618,
+   "descricao": "ARGOLA PLAST 10MM  APA 001- 27"
+  },
+  {
+   "seq": 27218,
+   "despesa": 1619,
+   "descricao": "REGULADOR APR 002 POM  12 MM 2"
+  },
+  {
+   "seq": 27220,
+   "despesa": 1620,
+   "descricao": "GANCHO APG 005 10MM BRANCO U"
+  },
+  {
+   "seq": 27222,
+   "despesa": 1622,
+   "descricao": "GANCHO APG 005 10MM CHOCOLATE"
+  },
+  {
+   "seq": 27224,
+   "despesa": 1623,
+   "descricao": "ELAST MANACA BRILHOSO 7MM BERI"
+  },
+  {
+   "seq": 27226,
+   "despesa": 1625,
+   "descricao": "GANCHO APG 005 10MM MAUVE U"
+  },
+  {
+   "seq": 27228,
+   "despesa": 1509,
+   "descricao": "RENDA 171145 100%POLIAMIDA BRA"
+  },
+  {
+   "seq": 27230,
+   "despesa": 1523,
+   "descricao": "FITA ADESIVA 70MM P/FECHAR CXS"
+  },
+  {
+   "seq": 27232,
+   "despesa": 1536,
+   "descricao": "RENDA 171145 100%POLIAMIDA PRE"
+  },
+  {
+   "seq": 27234,
+   "despesa": 1541,
+   "descricao": "AVIAMENTO LINHA MISTA 2.500 ME"
+  },
+  {
+   "seq": 27236,
+   "despesa": 1551,
+   "descricao": "TULE (TELINHA) 100%POLIAMIDA P"
+  },
+  {
+   "seq": 27238,
+   "despesa": 1556,
+   "descricao": "PELLE 5330 79% POLIAMIDA 21% E"
+  },
+  {
+   "seq": 27240,
+   "despesa": 1580,
+   "descricao": "FIO  STICK HELANCA 100%POLIAMI"
+  },
+  {
+   "seq": 27242,
+   "despesa": 1602,
+   "descricao": "TULE (TELINHA) 100%POLIAMIDA B"
+  },
+  {
+   "seq": 27244,
+   "despesa": 1609,
+   "descricao": "AVIAMENTO LINHA MISTA 2.500 ME"
+  },
+  {
+   "seq": 27246,
+   "despesa": 1584,
+   "descricao": "LYCRA 5381- ATLETIKA 73,75%POL"
+  },
+  {
+   "seq": 27248,
+   "despesa": 1621,
+   "descricao": "FECHO GIRATORIO 18 MM C/ LOGO"
+  },
+  {
+   "seq": 27250,
+   "despesa": 1624,
+   "descricao": "FECHO GIRATORIO 18 MM C/ LOGO"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+  "meses": [
+    "2026-12",
+    "2027-01",
+    "2027-02",
+    "2027-03",
+    "2027-04"
+  ],
+  "virada": {
+    "simulada": true,
+    "deslocamento": 1,
+    "mesMaErp": "2026-11",
+    "mesMaApp": "2026-12",
+    "votos": {
+      "2026-11": 29,
+      "2026-10": 1
+    },
+    "foraDoPadrao": [
+      {
+        "lote": "36441",
+        "rotulo": "MA",
+        "descricao": "2026-10 OUTUBRO MA PERMANENTE",
+        "mes": "2026-10"
+      }
+    ]
+  },
+  "tempos": {
+    "preparo": 129,
+    "conferencia": 0,
+    "lote": 1
+  },
+  "painel": {
+    "futuro": 1176120.6,
+    "comprado": 1539016.35,
+    "mps": 719
+  },
+  "espelhoLidoEm": "2026-12-01T00:24:14.181Z",
+  "componentes": {
+    "FCPFM003": {
+      "operacao": "cadastrar despesa",
+      "pendentes": 10,
+      "status": "PENDENTE"
+    },
+    "FCPFM043": {
+      "operacao": "vincular ao plano 500 / CC 506",
+      "pendentes": 5,
+      "status": "PENDENTE"
+    },
+    "FCPFM017": {
+      "operacao": "valor mensal (orcamento + comprado)",
+      "iguais": 367,
+      "lancar": 266,
+      "subir": 84,
+      "descer": 263,
+      "zerar": 83,
+      "bloqueadas": 18,
+      "status": "PENDENTE",
+      "porCompetencia": {
+        "2026-12": {
+          "celulas": 30,
+          "totvsCentavos": 1291350,
+          "propostoCentavos": 1409525
+        },
+        "2027-01": {
+          "celulas": 78,
+          "totvsCentavos": 13566457,
+          "propostoCentavos": 10045171
+        },
+        "2027-02": {
+          "celulas": 126,
+          "totvsCentavos": 33174933,
+          "propostoCentavos": 30726626
+        },
+        "2027-03": {
+          "celulas": 211,
+          "totvsCentavos": 51237813,
+          "propostoCentavos": 47289940
+        },
+        "2027-04": {
+          "celulas": 251,
+          "totvsCentavos": 0,
+          "propostoCentavos": 64248718
+        }
+      }
+    },
+    "CMPFM045": {
+      "operacao": "despesa do item de pedido",
+      "status": "IMPEDIDO",
+      "impedimento": "Confirmar nao grava no ERP e a troca vale para o grupo inteiro; manual ate resolver"
+    }
+  },
+  "mpsSemPreco": [
+    {
+      "mp": "1016365",
+      "descricao": "ARCO MF 2000 AA412"
+    }
+  ],
+  "loteParidade": ".agents/totvs_agent_minimo/data/rotina-orcamento/2026-11-30_2122/lote-fcpfm017-2026-12-01-paridade.json"
+}

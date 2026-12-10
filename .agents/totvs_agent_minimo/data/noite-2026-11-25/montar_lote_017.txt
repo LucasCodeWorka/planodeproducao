@@ -1,0 +1,300 @@
+{
+  "arquivos": [
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-26.json",
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-26-relatorio.json"
+  ],
+  "jaCorretoNoTotvs": 196,
+  "lancar": {
+    "entradas": 203,
+    "despesas": 126,
+    "total": "R$ 232.557,59",
+    "porCompetencia": {
+      "2026-11": "R$ 906,64",
+      "2026-12": "R$ 10.439,53",
+      "2027-01": "R$ 19.585,93",
+      "2027-02": "R$ 35.569,92",
+      "2027-03": "R$ 166.055,57"
+    }
+  },
+  "ajustar": {
+    "entradas": 649,
+    "subir": "R$ 81.820,93",
+    "descer": "R$ 458.822,58"
+  },
+  "bloqueado": {
+    "entradas": 18,
+    "total": "R$ 12.955,43",
+    "semDespesa": "R$ 1.000,03",
+    "foraDoPlano": "R$ 11.955,40"
+  }
+}
+{
+  "arquivos": [
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-26.json",
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-26-relatorio.json"
+  ],
+  "jaCorretoNoTotvs": 196,
+  "lancar": {
+    "entradas": 203,
+    "despesas": 126,
+    "total": "R$ 232.557,59",
+    "porCompetencia": {
+      "2026-11": "R$ 906,64",
+      "2026-12": "R$ 10.439,53",
+      "2027-01": "R$ 19.585,93",
+      "2027-02": "R$ 35.569,92",
+      "2027-03": "R$ 166.055,57"
+    }
+  },
+  "ajustar": {
+    "entradas": 649,
+    "subir": "R$ 81.820,93",
+    "descer": "R$ 458.822,58"
+  },
+  "bloqueado": {
+    "entradas": 18,
+    "total": "R$ 12.955,43",
+    "semDespesa": "R$ 1.000,03",
+    "foraDoPlano": "R$ 11.955,40"
+  }
+}
+{
+  "arquivos": [
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-26.json",
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-26-relatorio.json"
+  ],
+  "jaCorretoNoTotvs": 196,
+  "lancar": {
+    "entradas": 203,
+    "despesas": 126,
+    "total": "R$ 232.557,59",
+    "porCompetencia": {
+      "2026-11": "R$ 906,64",
+      "2026-12": "R$ 10.439,53",
+      "2027-01": "R$ 19.585,93",
+      "2027-02": "R$ 35.569,92",
+      "2027-03": "R$ 166.055,57"
+    }
+  },
+  "ajustar": {
+    "entradas": 649,
+    "subir": "R$ 81.820,93",
+    "descer": "R$ 458.822,58"
+  },
+  "bloqueado": {
+    "entradas": 18,
+    "total": "R$ 12.955,43",
+    "semDespesa": "R$ 1.000,03",
+    "foraDoPlano": "R$ 11.955,40"
+  }
+}
+{
+  "arquivos": [
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-26.json",
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-26-relatorio.json"
+  ],
+  "jaCorretoNoTotvs": 196,
+  "lancar": {
+    "entradas": 203,
+    "despesas": 126,
+    "total": "R$ 232.557,59",
+    "porCompetencia": {
+      "2026-11": "R$ 906,64",
+      "2026-12": "R$ 10.439,53",
+      "2027-01": "R$ 19.585,93",
+      "2027-02": "R$ 35.569,92",
+      "2027-03": "R$ 166.055,57"
+    }
+  },
+  "ajustar": {
+    "entradas": 649,
+    "subir": "R$ 81.820,93",
+    "descer": "R$ 458.822,58"
+  },
+  "bloqueado": {
+    "entradas": 18,
+    "total": "R$ 12.955,43",
+    "semDespesa": "R$ 1.000,03",
+    "foraDoPlano": "R$ 11.955,40"
+  }
+}
+{
+  "arquivos": [
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-26.json",
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-26-relatorio.json"
+  ],
+  "jaCorretoNoTotvs": 196,
+  "lancar": {
+    "entradas": 100,
+    "despesas": 57,
+    "total": "R$ 169.621,04",
+    "porCompetencia": {
+      "2026-11": "R$ 679,73",
+      "2026-12": "R$ 8.411,90",
+      "2027-01": "R$ 16.366,06",
+      "2027-02": "R$ 29.419,57",
+      "2027-03": "R$ 114.743,78"
+    }
+  },
+  "ajustar": {
+    "entradas": 649,
+    "subir": "R$ 81.820,93",
+    "descer": "R$ 458.822,58"
+  },
+  "bloqueado": {
+    "entradas": 121,
+    "total": "R$ 75.891,98",
+    "semDespesa": "R$ 1.000,03",
+    "foraDoPlano": "R$ 74.891,95"
+  }
+}
+{
+  "arquivos": [
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-26.json",
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-26-relatorio.json"
+  ],
+  "jaCorretoNoTotvs": 196,
+  "lancar": {
+    "entradas": 100,
+    "despesas": 57,
+    "total": "R$ 169.621,04",
+    "porCompetencia": {
+      "2026-11": "R$ 679,73",
+      "2026-12": "R$ 8.411,90",
+      "2027-01": "R$ 16.366,06",
+      "2027-02": "R$ 29.419,57",
+      "2027-03": "R$ 114.743,78"
+    }
+  },
+  "ajustar": {
+    "entradas": 649,
+    "subir": "R$ 81.820,93",
+    "descer": "R$ 458.822,58"
+  },
+  "bloqueado": {
+    "entradas": 121,
+    "total": "R$ 75.891,98",
+    "semDespesa": "R$ 1.000,03",
+    "foraDoPlano": "R$ 74.891,95"
+  }
+}
+{
+  "arquivos": [
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-26.json",
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-26-relatorio.json"
+  ],
+  "jaCorretoNoTotvs": 143,
+  "lancar": {
+    "entradas": 74,
+    "despesas": 52,
+    "total": "R$ 35.979,58",
+    "porCompetencia": {
+      "2026-11": "R$ 218,14",
+      "2026-12": "R$ 1.688,16",
+      "2027-01": "R$ 2.611,75",
+      "2027-02": "R$ 2.365,38",
+      "2027-03": "R$ 29.096,15"
+    }
+  },
+  "ajustar": {
+    "entradas": 802,
+    "subir": "R$ 89.384,72",
+    "descer": "R$ 494.041,73"
+  },
+  "bloqueado": {
+    "entradas": 17,
+    "total": "R$ 9.129,03",
+    "semDespesa": "R$ 2.439,44",
+    "foraDoPlano": "R$ 6.689,59"
+  }
+}
+{
+  "arquivos": [
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-27.json",
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-27-relatorio.json"
+  ],
+  "jaCorretoNoTotvs": 146,
+  "lancar": {
+    "entradas": 71,
+    "despesas": 52,
+    "total": "R$ 34.073,28",
+    "porCompetencia": {
+      "2026-11": "R$ 0,00",
+      "2026-12": "R$ 0,00",
+      "2027-01": "R$ 2.611,75",
+      "2027-02": "R$ 2.365,38",
+      "2027-03": "R$ 29.096,15"
+    }
+  },
+  "ajustar": {
+    "entradas": 802,
+    "subir": "R$ 89.358,16",
+    "descer": "R$ 494.503,73"
+  },
+  "bloqueado": {
+    "entradas": 17,
+    "total": "R$ 9.129,03",
+    "semDespesa": "R$ 2.439,44",
+    "foraDoPlano": "R$ 6.689,59"
+  }
+}
+{
+  "arquivos": [
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-27.json",
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-27-relatorio.json"
+  ],
+  "jaCorretoNoTotvs": 140,
+  "lancar": {
+    "entradas": 73,
+    "despesas": 52,
+    "total": "R$ 43.510,58",
+    "porCompetencia": {
+      "2026-11": "R$ 0,00",
+      "2026-12": "R$ 0,00",
+      "2027-01": "R$ 7.900,52",
+      "2027-02": "R$ 7.244,21",
+      "2027-03": "R$ 28.365,85"
+    }
+  },
+  "ajustar": {
+    "entradas": 808,
+    "subir": "R$ 99.308,76",
+    "descer": "R$ 494.162,65"
+  },
+  "bloqueado": {
+    "entradas": 20,
+    "total": "R$ 16.945,53",
+    "semDespesa": "R$ 2.439,44",
+    "foraDoPlano": "R$ 14.506,09"
+  }
+}
+{
+  "arquivos": [
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-27.json",
+    "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\noite-2026-11-25\\lote-fcpfm017-2026-11-27-relatorio.json"
+  ],
+  "jaCorretoNoTotvs": 140,
+  "lancar": {
+    "entradas": 73,
+    "despesas": 52,
+    "total": "R$ 43.510,58",
+    "porCompetencia": {
+      "2026-11": "R$ 0,00",
+      "2026-12": "R$ 0,00",
+      "2027-01": "R$ 7.900,52",
+      "2027-02": "R$ 7.244,21",
+      "2027-03": "R$ 28.365,85"
+    }
+  },
+  "ajustar": {
+    "entradas": 808,
+    "subir": "R$ 99.308,76",
+    "descer": "R$ 494.162,65"
+  },
+  "bloqueado": {
+    "entradas": 20,
+    "total": "R$ 16.945,53",
+    "semDespesa": "R$ 2.439,44",
+    "foraDoPlano": "R$ 14.506,09"
+  }
+}

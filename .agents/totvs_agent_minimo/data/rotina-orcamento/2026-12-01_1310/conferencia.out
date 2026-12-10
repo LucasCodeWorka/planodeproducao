@@ -1,0 +1,269 @@
+{
+  "resumo": {
+    "calculadoEm": "2026-12-01T16:28:02.335Z",
+    "meses": [
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04"
+    ],
+    "mps": 1166,
+    "mpsComValor": 717,
+    "necessidadeCentavos": 117492010,
+    "lancadoHistoricoCentavos": 53308901,
+    "diferencaCentavos": 64183109,
+    "despesasComNecessidade": 497,
+    "mpsSemDespesa": [],
+    "despesasForaPlano": [
+      {
+        "despesa": 11262,
+        "mps": [
+          "1002550"
+        ],
+        "totalCentavos": 31869
+      }
+    ],
+    "mpsSemPreco": [
+      {
+        "mp": "1016365",
+        "descricao": "ARCO MF 2000 AA412",
+        "artigo": "ARCO",
+        "preco": 0,
+        "origemPreco": "SEM_PRECO",
+        "necessidade": 378,
+        "valorFuturo": 0,
+        "valorComprado": 0,
+        "valorOrcamento": 0,
+        "porPeriodo": {
+          "MA": {
+            "comprado": 0,
+            "futuro": 0
+          },
+          "PX": {
+            "comprado": 0,
+            "futuro": 0
+          },
+          "UL": {
+            "comprado": 0,
+            "futuro": 0
+          },
+          "QT": {
+            "comprado": 0,
+            "futuro": 0
+          },
+          "QU": {
+            "comprado": 0,
+            "futuro": 0
+          }
+        }
+      }
+    ],
+    "competenciasDiferentes": 1469,
+    "lotes": [
+      {
+        "arquivo": "lote-pronto-fcpfm017-2026-10-15.json",
+        "entradas": 513,
+        "totalCentavos": 42767169
+      },
+      {
+        "arquivo": "lote-oito-fcpfm017-2026-10-16.json",
+        "entradas": 16,
+        "totalCentavos": 299338
+      },
+      {
+        "arquivo": "lote-42-fcpfm017-pronto-2026-10-16.json",
+        "entradas": 78,
+        "totalCentavos": 7545659
+      },
+      {
+        "arquivo": "lote-duas-duplicadas-fcpfm017-2026-10-19.json",
+        "entradas": 3,
+        "totalCentavos": 658165
+      },
+      {
+        "arquivo": "lote-embalagens-pino-fcpfm017-2026-10-19.json",
+        "entradas": 36,
+        "totalCentavos": 2038570
+      }
+    ]
+  },
+  "maioresDiferencas": [
+    {
+      "despesa": "11310",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 5166902,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 5166902
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 4665477,
+      "lancadoCentavos": 7622,
+      "diferencaCentavos": 4657855
+    },
+    {
+      "despesa": "11310",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 4594982,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4594982
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 4444329,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 4444329
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 3432000,
+      "lancadoCentavos": 192694,
+      "diferencaCentavos": 3239306
+    },
+    {
+      "despesa": "11310",
+      "competencia": "2027-04",
+      "necessidadeCentavos": 3167543,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 3167543
+    },
+    {
+      "despesa": "11309",
+      "competencia": "2027-04",
+      "necessidadeCentavos": 2982810,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2982810
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 2777600,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2777600
+    },
+    {
+      "despesa": "1478",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 2400000,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2400000
+    },
+    {
+      "despesa": "1478",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2400000,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2400000
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 1586285,
+      "lancadoCentavos": 3936122,
+      "diferencaCentavos": -2349837
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 2337684,
+      "lancadoCentavos": 4144,
+      "diferencaCentavos": 2333540
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-12",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 2295018,
+      "diferencaCentavos": -2295018
+    },
+    {
+      "despesa": "11144",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 2184200,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2184200
+    },
+    {
+      "despesa": "11307",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2165646,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2165646
+    },
+    {
+      "despesa": "1479",
+      "competencia": "2027-01",
+      "necessidadeCentavos": 2075000,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2075000
+    },
+    {
+      "despesa": "11305",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 2006546,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 2006546
+    },
+    {
+      "despesa": "11308",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1942629,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1942629
+    },
+    {
+      "despesa": "11323",
+      "competencia": "2027-04",
+      "necessidadeCentavos": 1799741,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1799741
+    },
+    {
+      "despesa": "11135",
+      "competencia": "2027-02",
+      "necessidadeCentavos": 1771074,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1771074
+    },
+    {
+      "despesa": "11526",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1672677,
+      "diferencaCentavos": -1672677
+    },
+    {
+      "despesa": "1479",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1660000,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1660000
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2027-03",
+      "necessidadeCentavos": 1624880,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1624880
+    },
+    {
+      "despesa": "1478",
+      "competencia": "2027-04",
+      "necessidadeCentavos": 1600000,
+      "lancadoCentavos": 0,
+      "diferencaCentavos": 1600000
+    },
+    {
+      "despesa": "11666",
+      "competencia": "2026-11",
+      "necessidadeCentavos": 0,
+      "lancadoCentavos": 1554219,
+      "diferencaCentavos": -1554219
+    }
+  ]
+}
+

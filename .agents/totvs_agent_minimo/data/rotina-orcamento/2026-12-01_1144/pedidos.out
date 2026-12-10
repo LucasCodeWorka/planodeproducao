@@ -1,0 +1,32 @@
+{
+  "arquivo": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\rotina-orcamento\\2026-12-01_1144\\auditoria-pedidos.json",
+  "itensPendentes": 1220,
+  "pedidos": 380,
+  "porSituacao": {
+    "DESPESA_DIFERENTE": {
+      "itens": 1190,
+      "pedidos": 352,
+      "mps": 598,
+      "valorPendente": "R$ 1.647.146,28"
+    },
+    "SEM_DESPESA": {
+      "itens": 21,
+      "pedidos": 20,
+      "mps": 16,
+      "valorPendente": "R$ 39.952,46"
+    },
+    "SO_NA_CAPA": {
+      "itens": 9,
+      "pedidos": 9,
+      "mps": 9,
+      "valorPendente": "R$ 0,00"
+    }
+  },
+  "cadastroDoProduto": {
+    "mps": 717,
+    "ok": 0,
+    "semPadrao": 565,
+    "diferente": 152
+  }
+}
+

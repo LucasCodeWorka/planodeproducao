@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -6,6 +6,7 @@ import Sidebar from '../components/Sidebar';
 import { EstoqueLojaDisponivelAggregado, PeriodosPlano, Planejamento, ProjecoesMap } from '../types';
 import { authHeaders, getToken } from '../lib/auth';
 import { fetchNoCache } from '../lib/api';
+import { PERIODOS_PLANO, campoDoPeriodo, ordemDoPeriodo, type PeriodoPlano } from '../lib/periodos';
 import { OP_MIN_REGRAS_FIXAS, RegraOpMinRow } from '../lib/opMinRules';
 import { projecaoMesPlanejamento } from '../lib/projecao';
 
@@ -35,7 +36,23 @@ function logTempoSugestao(label: string, startedAt: number, extra?: string) {
   console.log(`[sugestao-plano] ${label}: ${elapsed.toFixed(1)}ms${extra ? ` — ${extra}` : ''}`);
 }
 
-type PeriodoAlvo = 'MA' | 'PX' | 'UL' | 'QT' | 'QU' | 'SX';
+// A lista vem de `lib/periodos.ts`, a fonte unica do frontend — era a DECIMA copia escrita
+// a mao, e parava em NV. Com ela fixa aqui, estender o horizonte para dezembro do ano
+// seguinte mudava a Visao Geral e deixava a tela que EMITE o plano sem os cinco periodos
+// novos: dava para ver a necessidade e nao dava para lanca-la.
+const PERIODOS = PERIODOS_PLANO;
+type PeriodoAlvo = PeriodoPlano;
+/**
+ * Mes (1-12) de um periodo, a partir do mes do MA. Os periodos sao consecutivos, entao o
+ * mes sai da propria posicao na lista — antes QT, QU e SX eram calculados a mao com
+ * `mesSeguinte` encadeado e o resto vinha de `periodos[...]`, o que impedia acrescentar
+ * periodo sem mexer em cada ternario.
+ */
+function mesDoPeriodoDe(periodos: PeriodosPlano, p: PeriodoAlvo) {
+  const base = Number(periodos.MA || 0);
+  if (!base) return 0;
+  return ((base - 1 + ordemDoPeriodo(p)) % 12) + 1;
+}
 type MAModo = 'EMERGENCIA' | 'COBERTURA';
 // Forma de emitir o plano. NECESSIDADE e o comportamento historico da tela: soma o que cada
 // SKU precisa para atingir a cobertura (bottom-up). CAPACIDADE parte de um teto de fabrica e
@@ -107,24 +124,23 @@ type Row = {
   planoSemCorte: number;
   projMes: number;
   dispAnterior: number;
+  // Disponivel DEPOIS de cada periodo, por rotulo. Era um campo por periodo; virou mapa
+  // pelo mesmo motivo do plano — acrescentar periodo nao pode exigir caçar ternarios.
+  dispPorPeriodo: Record<PeriodoAlvo, number>;
   dispMA: number;
-  dispPX: number;
-  dispUL: number;
-  dispQT: number;
-  dispQU: number;
-  dispSX: number;
   dispMesAlvo: number;
   coberturaMA: number;
-  planoMA: number;
-  planoPX: number;
-  planoUL: number;
-  planoQT: number;
-  planoQU: number;
-  planoSX: number;
+  // Plano de cada periodo, por rotulo: { MA: 100, PX: 0, ... NV: 0 }. Era um campo por
+  // periodo (planoMA..planoPeriodo.SX); virou mapa para acrescentar periodo nao exigir mexer em
+  // dezenas de ternarios espalhados.
+  planoPeriodo: Record<PeriodoAlvo, number>;
   planoAtual: number;
   planoSugerido: number;
   planoBaseSemOpMin: number;
   planoAntesCapacidade: number;
+  // Peças que a etapa de ocupação por capacidade acrescentou além da necessidade. Fica
+  // separado para o teto de antecipação valer só sobre o acréscimo.
+  extraCapacidade?: number;
   deltaPlano: number;
   dispPos: number;
   coberturaPos: number;
@@ -296,6 +312,17 @@ type MpViabilidade = {
 
 type MpStatus = 'OK' | 'PRODUTIVEL' | 'BLOQUEADO' | 'SOLICITAR_COMPRA' | 'NA';
 type GrupoCapacidadeConfig = { grupo: string; tipo: string; capacidade_diaria: number };
+// Gap acumulado por periodo, da MESMA rota que alimenta a Cobertura do Plano da tela
+// principal e a tabela Capacidade x Venda da Visao Geral. `diasNecessarios` e
+// `diasDisponiveis` ja vem ACUMULADOS desde o primeiro periodo, e `diasNecessarios` ja
+// inclui o processo e todo o plano lancado (edicao limitada junto).
+type GapMes = { periodo: string; mes: number; tempoAcumulado: number; diasNecessarios: number; diasDisponiveis: number; gap: number };
+type GapMensal = { capacidadeDiariaTotal: number; processoCarga: number; meses: GapMes[] };
+// Capacidade MEDIDA por grupo (minutos trabalhados / dias com movimento, ultimos 3 meses).
+// E a mesma base da Visao Geral. Existe porque `capacidade_grupos.json` esta com codigo de
+// referencia de produto no lugar de minutos — a soma dele da 7.671.414 min/dia, contra
+// 55.433 medidos, e a proporcao entre grupos fica proporcional a numero de referencia.
+type GrupoReal = { grupo: string; minutosTrabalhados?: number; diasComMovimento?: number };
 type GrupoRefConfig = { grupo: string; referencia: string };
 type TempoRefConfig = { idreferencia: string; referencia_padrao?: string; tempo_segundos: number };
 type ReprojecaoPreview = {
@@ -426,6 +453,90 @@ export default function SugestaoPlanoPage() {
   const [salvarSomenteReducao, setSalvarSomenteReducao] = useState(false);
   const [atenderNegativos, setAtenderNegativos] = useState(false);
   const [capacidadeGrupos, setCapacidadeGrupos] = useState<GrupoCapacidadeConfig[]>([]);
+  // ── EMISSAO EM LOTE ───────────────────────────────────────────────────────────
+  // O plano e arrastado: o disponivel que sobra de um periodo e a base do seguinte. Por
+  // isso, hoje, cada periodo so pode ser emitido depois que o anterior foi implantado no
+  // ERP — cinco idas e voltas para cobrir PX..SX.
+  //
+  // `planoLote` guarda, por SKU, o plano que ESTA sessao ja decidiu. O motor le dele antes
+  // da matriz, entao o encadeamento acontece em memoria e os periodos saem numa rodada so.
+  // Vazio = comportamento de sempre.
+  type PlanoPeriodos = Partial<Record<Lowercase<PeriodoAlvo>, number>>;
+  const [planoLote, setPlanoLote] = useState<Map<string, PlanoPeriodos>>(new Map());
+
+  // ── SIMULACOES JA SALVAS, APLICADAS POR CIMA DA MATRIZ ──────────────────────────
+  //
+  // O plano e arrastado, mas o periodo seguinte so enxerga o anterior depois que o Fagner
+  // implanta no ERP. O lote resolvia isso rodando tudo numa cascata — e na pratica ficou
+  // dificil de conferir, porque o PCP perde o controle de um periodo por vez.
+  //
+  // Aqui e o caminho do meio, igual ao seletor de SIMULACAO da tela principal: emite ST,
+  // salva, e na hora de emitir OT marca a simulacao do ST. O motor passa a ler o plano
+  // DELA no lugar do que esta na matriz, sem nada ter ido para o ERP.
+  //
+  // Cada simulacao sobrepoe SOMENTE o periodo que ela emitiu (`periodoAlvo`). Aplicar os
+  // nove campos faria a simulacao do ST tambem reescrever OT e NV com a foto velha da
+  // matriz que ela carregava — justamente os periodos que ainda vao ser calculados.
+  type SimSalva = { id: string; nome: string; criadaEm: number; periodo: PeriodoAlvo; campo: Lowercase<PeriodoAlvo>; pecas: number; planos: { chave: string }[] };
+  const [simulacoesSalvas, setSimulacoesSalvas] = useState<SimSalva[]>([]);
+  const [simsAplicadas, setSimsAplicadas] = useState<Set<string>>(new Set());
+  const [simsAberto, setSimsAberto] = useState(false);
+
+  const planoDeSimulacoes = useMemo(() => {
+    const mapa = new Map<string, PlanoPeriodos>();
+    // Ordem cronologica: a simulacao mais nova do mesmo periodo prevalece.
+    const aplicaveis = simulacoesSalvas
+      .filter((s) => simsAplicadas.has(s.id))
+      .sort((a, b) => a.criadaEm - b.criadaEm);
+    for (const sim of aplicaveis) {
+      for (const linha of sim.planos) {
+        const chave = String(linha?.chave || '').trim();
+        if (!chave) continue;
+        const atual = mapa.get(chave) || {};
+        atual[sim.campo] = Math.round(Number((linha as unknown as Record<string, number>)[sim.campo] || 0));
+        mapa.set(chave, atual);
+      }
+    }
+    return mapa;
+  }, [simulacoesSalvas, simsAplicadas]);
+
+  async function carregarSimulacoesSalvas() {
+    try {
+      const r = await fetchNoCache(`${API_URL}/api/simulacoes?limit=30`, { headers: authHeaders() });
+      const p = await r.json();
+      const lista: SimSalva[] = (Array.isArray(p?.data) ? p.data : [])
+        .map((x: { id?: string; nome?: string; createdAt?: number; parametros?: { periodoAlvo?: string; planos?: { chave: string }[] }; resumo?: { aumentoTotal?: number } }) => {
+          const per = String(x?.parametros?.periodoAlvo || '').trim().toUpperCase();
+          if (!(PERIODOS as readonly string[]).includes(per) || per === 'MA') return null;
+          const planos = Array.isArray(x?.parametros?.planos) ? x.parametros!.planos! : [];
+          if (!planos.length) return null;
+          return {
+            id: String(x.id),
+            nome: String(x.nome || ''),
+            criadaEm: Number(x.createdAt || 0),
+            periodo: per as PeriodoAlvo,
+            campo: campoDoPeriodo(per as PeriodoAlvo),
+            pecas: Number(x?.resumo?.aumentoTotal || 0),
+            planos,
+          };
+        })
+        .filter(Boolean) as SimSalva[];
+      setSimulacoesSalvas(lista.sort((a, b) => b.criadaEm - a.criadaEm));
+    } catch {
+      setSimulacoesSalvas([]);
+    }
+  }
+  useEffect(() => { carregarSimulacoesSalvas(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
+  // Fila do lote. O calculo e um useMemo que reage a `periodoAlvo`, entao a sequencia e
+  // dirigida por fora: troca o periodo, espera o render, colhe o resultado, avanca.
+  const [lote, setLote] = useState<{ fila: PeriodoAlvo[]; indice: number; resumo: { periodo: PeriodoAlvo; pecas: number; alterados: number }[] } | null>(null);
+  const [resumoLote, setResumoLote] = useState<{ periodo: PeriodoAlvo; pecas: number; alterados: number }[]>([]);
+  // Intervalo escolhido pelo PCP: emite DE um periodo ATE outro, em cascata. MA fica fora
+  // porque tem modos proprios (emergencia/cobertura) e ja esta em execucao na fabrica.
+  const [loteDe, setLoteDe] = useState<PeriodoAlvo>('PX');
+  const [loteAte, setLoteAte] = useState<PeriodoAlvo>('NV');
+  const [gapMensal, setGapMensal] = useState<GapMensal | null>(null);
+  const [capacidadeRealGrupos, setCapacidadeRealGrupos] = useState<GrupoReal[]>([]);
   const [capacidadeGrupoRefs, setCapacidadeGrupoRefs] = useState<GrupoRefConfig[]>([]);
   const [capacidadeDias, setCapacidadeDias] = useState<Record<string, number>>({});
   const [capacidadeTemposRef, setCapacidadeTemposRef] = useState<TempoRefConfig[]>([]);
@@ -449,21 +560,31 @@ export default function SugestaoPlanoPage() {
   const [pctCapacidade, setPctCapacidade] = useState(90);
   const [somenteDeltaNegativo, setSomenteDeltaNegativo] = useState(false);
   const [somenteNegativoMA, setSomenteNegativoMA] = useState(false);
-  const [considerarCapacidade, setConsiderarCapacidade] = useState(false);
+  // EXCECOES de modo, por periodo. O lote e encadeado mas os periodos nao precisam ser
+  // emitidos da mesma forma: o caso real que originou isto foi "ST por capacidade, OT e NV
+  // por necessidade" — abril entra com estoque herdado e a necessidade sozinha deixaria a
+  // fabrica em metade de um mes, enquanto maio e junho ja caminham no ritmo da demanda.
+  // Vazio = todos os periodos seguem `modoEmissao`, que e o comportamento de sempre.
+  const [modoPorPeriodo, setModoPorPeriodo] = useState<Partial<Record<PeriodoAlvo, ModoEmissao>>>({});
 
+  // MA nunca usa capacidade: o fluxo dele retorna antes do bloco, e ele tem modos proprios.
+  const modoDoPeriodo = (p: PeriodoAlvo): ModoEmissao =>
+    (p === 'MA' ? 'NECESSIDADE' : (modoPorPeriodo[p] ?? modoEmissao));
+
+  // Modo do periodo que esta na tela. DERIVADO, nao estado: antes `considerarCapacidade` era
+  // um `useState` sincronizado por `useEffect`, e isso atrasava um render. No lote — que
+  // troca `periodoAlvo` sozinho e colhe o resultado assim que `rows` muda — esse atraso
+  // significava colher o periodo novo com o modo do periodo anterior. Derivando, o calculo
+  // e o modo andam sempre no mesmo render.
+  const modoEmissaoAlvo = modoDoPeriodo(periodoAlvo);
+  const considerarCapacidade = modoEmissaoAlvo === 'CAPACIDADE';
+
+  // Trocar o modo GERAL limpa as excecoes: senao o PCP mudaria o seletor e um periodo
+  // continuaria no modo antigo sem nada na tela dizendo por que.
   const aplicarModoEmissao = (novoModo: ModoEmissao) => {
     setModoEmissao(novoModo);
-    setConsiderarCapacidade(novoModo === 'CAPACIDADE' && periodoAlvo !== 'MA');
+    setModoPorPeriodo({});
   };
-
-  useEffect(() => {
-    if (periodoAlvo === 'MA') {
-      setConsiderarCapacidade(false);
-      setModoEmissao('NECESSIDADE');
-      return;
-    }
-    setConsiderarCapacidade(modoEmissao === 'CAPACIDADE');
-  }, [periodoAlvo, modoEmissao]);
 
   const [usarEstoqueLojas, setUsarEstoqueLojas] = useState(false);
   const [estoqueLojasDisponivel, setEstoqueLojasDisponivel] = useState<Map<number, EstoqueLojaDisponivelAggregado>>(new Map());
@@ -658,12 +779,33 @@ export default function SugestaoPlanoPage() {
           const medirFetchSettled = (label: string, url: string, init?: RequestInit) =>
             medirFetch(label, url, init);
 
-          const [capConfigResult, capTemposResult, reprojResult, curvaResult] = await Promise.allSettled([
+          // `de`/`ate` do capacidade/real: os 3 meses fechados anteriores ao corrente, a
+          // mesma janela que a Visao Geral usa para medir a capacidade diaria dos grupos.
+          const hojeCap = new Date();
+          const isoMesCap = (delta: number) => {
+            const d = new Date(hojeCap.getFullYear(), hojeCap.getMonth() + delta, 1);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
+          };
+          const [capConfigResult, capTemposResult, reprojResult, curvaResult, gapResult, capRealResult] = await Promise.allSettled([
             medirFetchSettled('capacidade-config', `${API_URL}/api/capacidade/config`, { headers: authHeaders() }),
             medirFetchSettled('capacidade-tempos-ref', `${API_URL}/api/capacidade/tempos-ref`, { headers: authHeaders() }),
             medirFetchSettled('reprojecao-fechada', `${API_URL}/api/projecoes/reprojecao-fechada`, { headers: authHeaders() }),
             medirFetchSettled('curva-abc-referencias', `${API_URL}/api/analises/curva-abc-referencias`, { headers: authHeaders() }),
+            medirFetchSettled('capacidade-gap-mensal', `${API_URL}/api/capacidade/gap-mensal`, { headers: authHeaders() }),
+            medirFetchSettled('capacidade-real', `${API_URL}/api/capacidade/real?de=${isoMesCap(-3)}&ate=${isoMesCap(0)}`, { headers: authHeaders() }),
           ]);
+
+          if (gapResult.status === 'fulfilled' && gapResult.value.ok) {
+            const pGap = await gapResult.value.json();
+            setGapMensal(Array.isArray(pGap?.meses)
+              ? { capacidadeDiariaTotal: Number(pGap.capacidadeDiariaTotal || 0), processoCarga: Number(pGap.processoCarga || 0), meses: pGap.meses as GapMes[] }
+              : null);
+          }
+
+          if (capRealResult.status === 'fulfilled' && capRealResult.value.ok) {
+            const pReal = await capRealResult.value.json();
+            setCapacidadeRealGrupos(Array.isArray(pReal?.data) ? pReal.data : []);
+          }
 
           if (capConfigResult.status === 'fulfilled' && capConfigResult.value.ok) {
             const pCapConfig = await capConfigResult.value.json();
@@ -793,10 +935,8 @@ export default function SugestaoPlanoPage() {
   }, [considerarProjecaoNova, reprojecaoPreview, projecoes, periodos]);
 
   const resumoMudancaProjecao = useMemo(() => {
-    const mesQT = mesSeguinte(Number(periodos.UL || 0));
-    const mesQU = mesSeguinte(mesQT);
-    const mesSX = mesSeguinte(mesQU);
-    const targetMes = String(periodoAlvo === 'QT' ? mesQT : (periodoAlvo === 'QU' ? mesQU : (periodoAlvo === 'SX' ? mesSX : periodos[periodoAlvo])));
+    const mesDoPeriodo = (p: PeriodoAlvo) => mesDoPeriodoDe(periodos, p);
+    const targetMes = String(mesDoPeriodo(periodoAlvo));
     let alterados = 0;
     let originalTotal = 0;
     let novoTotal = 0;
@@ -843,15 +983,40 @@ export default function SugestaoPlanoPage() {
 
   const rows = useMemo<Row[]>(() => {
     const tRows = nowMs();
-    const mesQT = mesSeguinte(Number(periodos.UL || 0));
-    const mesQU = mesSeguinte(mesQT);
-    const mesSX = mesSeguinte(mesQU);
+    const mesDoPeriodo = (p: PeriodoAlvo) => mesDoPeriodoDe(periodos, p);
+    const mesQT = mesDoPeriodo('QT');
+    const mesQU = mesDoPeriodo('QU');
+    const mesSX = mesDoPeriodo('SX');
     // Agora todos os períodos (MA, PX, UL, QT, QU, SX) usam OP mínima e capacidade
     const alvoComOpMinECapacidade = true;
+    // Capacidade por grupo, MEDIDA no ERP (minutos trabalhados / dias com movimento nos 3
+    // meses fechados) — a mesma base da Visao Geral.
+    //
+    // Nao da para usar `capacidade_grupos.json` aqui: ele esta com codigo de referencia de
+    // produto no lugar de minutos (a soma da 7.671.414 contra 55.433 medidos), entao o peso
+    // de cada grupo sai proporcional a numero de referencia. Na pratica MOTIVACAO ficava com
+    // 1/5 do que aguenta e PAULO BRUNO com o dobro — o plano ia para a oficina errada.
+    //
+    // E tem um efeito pior, que so apareceu quando o orcamento passou a ser medido: um grupo
+    // que nao produz mais (EXCELENCIA, sem nenhum movimento nos 3 meses) continuava com peso
+    // no cadastro e puxava parte da carga de 24 referencias de sutia. Como o orcamento dele e
+    // zero, a conta proporcional travava em zero e NENHUMA peca subia. Com a medida ele sai do
+    // rateio sozinho e a carga vai para quem de fato costura.
+    const medidaPorGrupo = new Map<string, number>();
+    for (const g of capacidadeRealGrupos) {
+      const key = normRef(g.grupo || '');
+      const dias = Number(g.diasComMovimento || 0);
+      if (!key || !(dias > 0)) continue;
+      medidaPorGrupo.set(key, Number(g.minutosTrabalhados || 0) / dias);
+    }
+    const temMedida = medidaPorGrupo.size > 0;
     const capacidadeDiariaByGrupo = new Map<string, number>();
     capacidadeGrupos.forEach((g) => {
       const key = normRef(g.grupo);
-      if (key) capacidadeDiariaByGrupo.set(key, Number(g.capacidade_diaria || 0));
+      if (!key) return;
+      // Sem medida carregada (offline, erro na rota) cai no cadastro: pior, mas a tela nao
+      // para. Com medida, grupo sem movimento fica em zero de proposito.
+      capacidadeDiariaByGrupo.set(key, temMedida ? Number(medidaPorGrupo.get(key) || 0) : Number(g.capacidade_diaria || 0));
     });
     const gruposByReferencia = new Map<string, string[]>();
     capacidadeGrupoRefs.forEach((r) => {
@@ -862,6 +1027,60 @@ export default function SugestaoPlanoPage() {
       if (!cur.includes(grupo)) cur.push(grupo);
       gruposByReferencia.set(ref, cur);
     });
+
+    // ── Fallback por TIPO de produto ──────────────────────────────────────────────
+    // 17 referencias permanentes nao estao em `capacidade_grupo_refs.json` — quase todas da
+    // linha IDEAL, que nunca foi cadastrada. Sem grupo elas ficam FORA do teto de % e recebem
+    // a necessidade cheia: 96.464 minutos de carga que a fabrica vai ter que fazer sem nunca
+    // terem sido orcados. As duas maiores (123606 e 123019) sao as mesmas que ja apareceram
+    // sem grupo na analise de novembro, entao o buraco nao e novo.
+    //
+    // A heranca e pelo `grupo` do produto (SUTIA, CALCA, CAMISOLA...), que e o que de fato
+    // determina onde a peca pode ser costurada — os proprios grupos de capacidade trazem isso
+    // no nome (SU, CA, SO). Nao da para herdar por LINHA: todas as faltantes sao IDEAL e
+    // nenhuma referencia IDEAL esta mapeada, entao nao existe de quem herdar.
+    //
+    // Entram so os grupos DOMINANTES do tipo (pelo menos metade da frequencia do mais comum),
+    // senao um SUTIA herdaria os 15 grupos que ja costuraram algum sutia alguma vez, inclusive
+    // excecoes. Grupo desativado herdado nao faz mal: ele tem capacidade medida zero e sai do
+    // rateio sozinho.
+    const tipoPorReferencia = new Map<string, string>();
+    for (const item of dadosBase) {
+      const ref = normRef(item.produto?.referencia || '');
+      const tipo = normRef((item.produto as unknown as Record<string, string> | undefined)?.grupo || '');
+      if (ref && tipo && !tipoPorReferencia.has(ref)) tipoPorReferencia.set(ref, tipo);
+    }
+    const contagemPorTipo = new Map<string, Map<string, number>>();
+    gruposByReferencia.forEach((grupos, ref) => {
+      const tipo = tipoPorReferencia.get(ref);
+      if (!tipo) return;
+      const cont = contagemPorTipo.get(tipo) || new Map<string, number>();
+      grupos.forEach((g) => cont.set(g, (cont.get(g) || 0) + 1));
+      contagemPorTipo.set(tipo, cont);
+    });
+    const gruposDominantesPorTipo = new Map<string, string[]>();
+    contagemPorTipo.forEach((cont, tipo) => {
+      let maior = 0;
+      cont.forEach((n) => { if (n > maior) maior = n; });
+      if (!(maior > 0)) return;
+      const dominantes: string[] = [];
+      cont.forEach((n, g) => { if (n >= maior * 0.5) dominantes.push(g); });
+      gruposDominantesPorTipo.set(tipo, dominantes);
+    });
+    // Quem herdou, para a tela poder dizer que o numero veio de palpite e nao de cadastro.
+    const referenciasHerdaramGrupo = new Set<string>();
+    const gruposDaReferencia = (ref: string): string[] => {
+      const proprio = gruposByReferencia.get(ref);
+      if (proprio && proprio.length) return proprio;
+      const tipo = tipoPorReferencia.get(ref);
+      const herdado = tipo ? gruposDominantesPorTipo.get(tipo) : undefined;
+      if (herdado && herdado.length) {
+        referenciasHerdaramGrupo.add(ref);
+        return herdado;
+      }
+      return [];
+    };
+
     const tempoByIdRef = new Map<string, number>();
     capacidadeTemposRef.forEach((t) => {
       const key = String(t.idreferencia || '').trim();
@@ -921,7 +1140,7 @@ export default function SugestaoPlanoPage() {
       const bloquearMeioLoteCurvaATamanho = curvaRef === 'A' && TAMANHOS_GRANDES_CORTE_CHEIO.has(tamanhoNorm);
       // Cobertura alvo baseada na curva ABC configurada
       const cobAlvoBase = getCoberturaMinPorCurva(curvaRef, cfg);
-      const gruposRef = gruposByReferencia.get(refNorm) || [];
+      const gruposRef = gruposDaReferencia(refNorm);
       const somaCapGrupos = gruposRef.reduce((acc, grupo) => acc + Math.max(0, Number(capacidadeDiariaByGrupo.get(grupo) || 0)), 0);
       const grupoRateios = gruposRef.map((grupo) => {
         const cap = Math.max(0, Number(capacidadeDiariaByGrupo.get(grupo) || 0));
@@ -947,31 +1166,55 @@ export default function SugestaoPlanoPage() {
       const emP = Number(item.estoques.em_processo || 0);
       const dispAtual = estoqueAtual - pedidosPendentes;
       const dispAtualComProcesso = dispAtual + emP;
-      const pMA = Number(item.plano?.ma || 0);
-      const pPX = Number(item.plano?.px || 0);
-      const pUL = Number(item.plano?.ul || 0);
-      const pQT = Number((item.plano as { qt?: number } | undefined)?.qt || 0);
-      const pQU = Number((item.plano as { qu?: number } | undefined)?.qu || 0);
-      const pSX = Number((item.plano as { sx?: number } | undefined)?.sx || 0);
-      const prMA = projecaoMesPlanejamento(Number(projecoesAtivas[id]?.[String(periodos.MA)] || 0), periodos.MA);
-      const prPX = Number(projecoesAtivas[id]?.[String(periodos.PX)] || 0);
-      const prUL = Number(projecoesAtivas[id]?.[String(periodos.UL)] || 0);
-      const prQT = Number(projecoesAtivas[id]?.[String(mesQT)] || 0);
-      const prQU = Number(projecoesAtivas[id]?.[String(mesQU)] || 0);
-      const prSX = Number(projecoesAtivas[id]?.[String(mesSX)] || 0);
-      const dispMA = dispAtual + emP + pMA - prMA;
-      const dispPX = dispMA + pPX - prPX;
-      const dispUL = dispPX + pUL - prUL;
-      const dispQT = dispUL + pQT - prQT;
-      const dispQU = dispQT + pQU - prQU;
-      const dispSX = dispQU + pSX - prSX;
+      // Plano de cada periodo. O que o LOTE ja decidiu vence o que esta na matriz — e isso
+      // que faz a emissao em sequencia funcionar sem passar pelo ERP no meio: o disponivel
+      // que sobra de um periodo vira a base do proximo (dispMA -> ... -> dispSX logo abaixo).
+      // Fora do lote o mapa fica vazio e tudo segue vindo da matriz, como sempre.
+      const chaveDoItem = chaveItem(item);
+      const planoLoteDoSku = planoLote.get(chaveDoItem);
+      const planoSimDoSku = planoDeSimulacoes.get(chaveDoItem);
+      const planoDoPeriodo = (per: Lowercase<PeriodoAlvo>) => {
+        // Precedencia: o lote em memoria (decisao desta sessao) ganha da simulacao salva,
+        // que ganha da matriz (o que esta no ERP). Da mais novo para o mais antigo.
+        const doLote = planoLoteDoSku?.[per];
+        if (doLote !== undefined) return Number(doLote);
+        const daSim = planoSimDoSku?.[per];
+        if (daSim !== undefined) return Number(daSim);
+        return Number((item.plano as unknown as Record<string, number> | undefined)?.[per] || 0);
+      };
+      const pMA = planoDoPeriodo('ma');
+      const pPX = planoDoPeriodo('px');
+      const pUL = planoDoPeriodo('ul');
+      const pQT = planoDoPeriodo('qt');
+      const pQU = planoDoPeriodo('qu');
+      const pSX = planoDoPeriodo('sx');
+      // CADEIA DO DISPONIVEL, periodo a periodo. O plano e arrastado: o que sobra de um mes
+      // entra no seguinte. Antes isto eram seis linhas e dois ternarios encadeados, e cada
+      // periodo novo exigia mexer nos tres lugares — foi assim que ST ficou de fora.
+      //
+      // `dispPorPeriodo[p]` = disponivel DEPOIS do periodo p. O de antes e o do periodo
+      // anterior (no MA, o estoque de hoje com o que esta em processo).
+      const projecaoDoPeriodo = (per: PeriodoAlvo) => {
+        const mes = mesDoPeriodo(per);
+        const bruta = Number(projecoesAtivas[id]?.[String(mes)] || 0);
+        // So o mes corrente e pro-rata: dele ja passou parte, e o plano cobre o que falta.
+        return per === 'MA' ? projecaoMesPlanejamento(bruta, mes) : bruta;
+      };
+      const dispPorPeriodo = {} as Record<PeriodoAlvo, number>;
+      let acumulado = dispAtualComProcesso;
+      for (const per of PERIODOS) {
+        acumulado = acumulado + planoDoPeriodo(campoDoPeriodo(per)) - projecaoDoPeriodo(per);
+        dispPorPeriodo[per] = acumulado;
+      }
+      const dispMA = dispPorPeriodo.MA;
 
-      const mesAlvo = periodoAlvo === 'QT' ? mesQT : (periodoAlvo === 'QU' ? mesQU : (periodoAlvo === 'SX' ? mesSX : periodos[periodoAlvo]));
+      const mesAlvo = mesDoPeriodo(periodoAlvo);
       const projMes = Number(projecoesAtivas[id]?.[String(mesAlvo)] || 0);
-      // dispAnterior = disponível ANTES do período alvo (entrada do mês)
-      const dispAnterior = periodoAlvo === 'MA' ? dispAtualComProcesso : (periodoAlvo === 'PX' ? dispMA : (periodoAlvo === 'UL' ? dispPX : (periodoAlvo === 'QT' ? dispUL : (periodoAlvo === 'QU' ? dispQT : dispQU))));
-      // dispMesAlvo = disponível APÓS o período alvo (saída do mês, com plano atual)
-      const dispMesAlvo = periodoAlvo === 'MA' ? dispMA : (periodoAlvo === 'PX' ? dispPX : (periodoAlvo === 'UL' ? dispUL : (periodoAlvo === 'QT' ? dispQT : (periodoAlvo === 'QU' ? dispQU : dispSX))));
+      const ordemAlvo = ordemDoPeriodo(periodoAlvo);
+      // Entrada do mes: o disponivel que sobrou do periodo anterior.
+      const dispAnterior = ordemAlvo <= 0 ? dispAtualComProcesso : dispPorPeriodo[PERIODOS[ordemAlvo - 1]];
+      // Saida do mes, com o plano que esta la hoje.
+      const dispMesAlvo = dispPorPeriodo[periodoAlvo];
 
       // Para MA, o comportamento depende do modo selecionado.
       let cobAlvo = cobAlvoBase;
@@ -1052,7 +1295,7 @@ export default function SugestaoPlanoPage() {
         }
 
         // Para PX em diante: aplicar lógica de meio lote baseada na cobertura máxima por curva ABC (ou IDEAL)
-        if (!bloquearMeioLoteCurvaATamanho && (periodoAlvo === 'PX' || periodoAlvo === 'UL' || periodoAlvo === 'QT' || periodoAlvo === 'QU' || periodoAlvo === 'SX') && cfg.usar_corte_minimo && lote > 1 && min > 0 && planoSugerido > 0) {
+        if (!bloquearMeioLoteCurvaATamanho && cfg.usar_corte_minimo && lote > 1 && min > 0 && planoSugerido > 0) {
           const cobMax = getCoberturaMaxPorCurva(curvaRef, cfg, linhaItem);
           const cobMaxTolerada = getCoberturaMaxToleradaParaCorteMinimo(curvaRef, cobMax);
           const dispPosAtual = dispAnterior + planoSugerido - projMes;
@@ -1114,20 +1357,11 @@ export default function SugestaoPlanoPage() {
         planoSemCorte,
         projMes,
         dispAnterior,
+        dispPorPeriodo,
         dispMA,
-        dispPX,
-        dispUL,
-        dispQT,
-        dispQU,
-        dispSX,
         dispMesAlvo,
         coberturaMA,
-        planoMA: pMA,
-        planoPX: pPX,
-        planoUL: pUL,
-        planoQT: pQT,
-        planoQU: pQU,
-        planoSX: pSX,
+        planoPeriodo: Object.fromEntries(PERIODOS.map((per) => [per, planoDoPeriodo(campoDoPeriodo(per))])) as Record<PeriodoAlvo, number>,
         planoAtual,
         planoSugerido,
         planoBaseSemOpMin: planoSugerido,
@@ -1302,6 +1536,47 @@ export default function SugestaoPlanoPage() {
     const somaCapCadastro = capacidadeGrupos.reduce((acc, g) => acc + Math.max(0, Number(g.capacidade_diaria || 0)), 0);
     const fatorBaseCap = somaCapCadastro > 0 ? CAPACIDADE_DIARIA_ALVO / somaCapCadastro : 1;
 
+    // So os grupos que a tela conhece entram no rateio do orcamento, senao a soma das fatias
+    // passa de 1. Grupo sem medida nos 3 meses fica com fatia zero de proposito: capacidade
+    // que a fabrica nao tem nao pode receber plano.
+    const somaMedidaConhecida = capacidadeGrupos.reduce((acc, g) => acc + Math.max(0, Number(medidaPorGrupo.get(normRef(g.grupo)) || 0)), 0);
+
+    // ORCAMENTO ACUMULADO. A conta vem da `gap-mensal`, a mesma rota da Cobertura do Plano e
+    // da tabela Capacidade x Venda — assim esta tela para de ter uma opiniao propria sobre
+    // dias e capacidade e passa a ler a mesma que o PCP ja confere na Visao Geral.
+    //
+    // Antes: `capDiaria x dias DO MES ALVO x pct`. Isso trata fevereiro como se a fabrica
+    // comecasse limpa nele, quando outubro esta a 270% e dezembro e janeiro a 100% — o que
+    // nao coube transborda e come o mes seguinte.
+    //
+    // Agora: a folga e `pct x dias de fabrica ACUMULADOS - dias necessarios ACUMULADOS`.
+    // `diasNecessarios` da rota ja inclui o processo e TODO o plano lancado, edicao limitada
+    // junto — por isso aqui NAO se desconta a reserva de EL outra vez, ela ja esta dentro.
+    // O que se devolve e so o plano de permanentes do proprio periodo alvo, que esta prestes
+    // a ser substituido pela sugestao: sem isso ele seria contado como comprometido e como
+    // sugerido ao mesmo tempo.
+    const gapAlvo = gapMensal?.meses?.find((x) => x.periodo === periodoAlvo) || null;
+    const capDiariaGap = Number(gapMensal?.capacidadeDiariaTotal || 0);
+    let orcamentoAcumuladoTotal: number | null = null;
+    if (modoEmissaoAlvo === 'CAPACIDADE' && gapAlvo && capDiariaGap > 0) {
+      // Derivado do proprio periodo, nunca escrito a mao. A escada de `if` que estava aqui
+      // terminava em `: 'sx'`, entao ST, OT e NV liam o plano de MARCO para medir a carga ja
+      // comprometida — o orcamento de capacidade saia errado nos tres periodos novos, e
+      // justamente no modo que existe para preencher a fabrica.
+      const planoCampoAlvo = campoDoPeriodo(periodoAlvo);
+      let cargaPermAlvo = 0;
+      for (const item of dadosBase) {
+        const cont = String(item.produto?.continuidade || '').trim().toUpperCase();
+        if (cont === 'EDICAO LIMITADA' || cont === 'EDIÇÃO LIMITADA') continue;
+        const qtd = Number((item.plano as unknown as Record<string, number> | undefined)?.[planoCampoAlvo] || 0);
+        const tempo = Number(tempoByIdRef.get(String(item.produto?.cd_seqgrupo || '')) || 0);
+        if (qtd > 0 && tempo > 0) cargaPermAlvo += qtd * tempo;
+      }
+      const necComprometido = gapAlvo.diasNecessarios - cargaPermAlvo / capDiariaGap;
+      const folgaDias = gapAlvo.diasDisponiveis * (pctCapacidade / 100) - necComprometido;
+      orcamentoAcumuladoTotal = Math.max(0, folgaDias * capDiariaGap);
+    }
+
     // Reserva de edicao limitada. Essas linhas sao excluidas do universo da tela (ver o filtro
     // de continuidade em baseRows), entao a carga delas NUNCA entra no calculo de capacidade —
     // mas o lote existe e ocupa a fabrica de verdade. Por isso vira reserva, descontada do
@@ -1311,10 +1586,11 @@ export default function SugestaoPlanoPage() {
     // compilador confirma isso (periodoAlvo ja vem estreitado sem 'MA'). Por consequencia o
     // modo CAPACIDADE vale de PX em diante — o que atende o alvo pedido (QU/janeiro), mas
     // precisa de trabalho proprio no dia em que quiserem usa-lo no mes corrente.
-    const planoCampoReserva = periodoAlvo === 'PX' ? 'px'
-      : periodoAlvo === 'UL' ? 'ul' : periodoAlvo === 'QT' ? 'qt' : periodoAlvo === 'QU' ? 'qu' : 'sx';
+    // Mesmo motivo do `planoCampoAlvo` acima: a reserva de edicao limitada de ST/OT/NV
+    // estava sendo lida do campo de marco.
+    const planoCampoReserva = campoDoPeriodo(periodoAlvo);
     const reservaPorGrupo = new Map<string, number>();
-    if (modoEmissao === 'CAPACIDADE') {
+    if (modoEmissaoAlvo === 'CAPACIDADE') {
       for (const item of dadosBase) {
         const cont = String(item.produto?.continuidade || '').trim().toUpperCase();
         if (cont !== 'EDICAO LIMITADA' && cont !== 'EDIÇÃO LIMITADA') continue;
@@ -1322,7 +1598,7 @@ export default function SugestaoPlanoPage() {
         if (!(qtd > 0)) continue;
         const tempo = Number(tempoByIdRef.get(String(item.produto?.cd_seqgrupo || '')) || 0);
         if (!(tempo > 0)) continue;
-        const gruposRes = gruposByReferencia.get(normRef(item.produto?.referencia || '')) || [];
+        const gruposRes = gruposDaReferencia(normRef(item.produto?.referencia || ''));
         const somaRes = gruposRes.reduce((acc, g) => acc + Math.max(0, Number(capacidadeDiariaByGrupo.get(g) || 0)), 0);
         if (!(somaRes > 0)) continue;
         for (const g of gruposRes) {
@@ -1336,7 +1612,16 @@ export default function SugestaoPlanoPage() {
       const grupoKey = normRef(grupo.grupo);
       const capDiaria = Number(grupo.capacidade_diaria || 0);
 
-      if (modoEmissao === 'CAPACIDADE') {
+      if (modoEmissaoAlvo === 'CAPACIDADE') {
+        if (orcamentoAcumuladoTotal !== null && temMedida) {
+          // Fatia do grupo no orcamento acumulado, pela capacidade medida dele. A reserva de
+          // edicao limitada NAO entra aqui: ela ja esta dentro dos dias necessarios da rota.
+          const fatia = Math.max(0, Number(medidaPorGrupo.get(grupoKey) || 0)) / somaMedidaConhecida;
+          extraCargaPorGrupo.set(grupoKey, orcamentoAcumuladoTotal * fatia);
+          return;
+        }
+        // Sem a rota (offline, erro) ou sem medida: cai no comportamento antigo, mes isolado
+        // e cadastro. Pior, mas previsivel — melhor que emitir plano zerado sem avisar.
         const orcamento = capDiaria * fatorBaseCap * diasAlvoCap * (pctCapacidade / 100);
         extraCargaPorGrupo.set(grupoKey, Math.max(0, orcamento - Number(reservaPorGrupo.get(grupoKey) || 0)));
         return;
@@ -1357,9 +1642,9 @@ export default function SugestaoPlanoPage() {
         const rateio = row.grupoRateios.find((g) => g.grupo === grupoKey)?.rateio || 0;
         if (!(rateio > 0) || !(row.tempoRef > 0)) return;
         processoCarga += row.emProcesso * row.tempoRef * rateio;
-        cargaMA += row.planoMA * row.tempoRef * rateio;
-        cargaPX += row.planoPX * row.tempoRef * rateio;
-        cargaUL += row.planoUL * row.tempoRef * rateio;
+        cargaMA += row.planoPeriodo.MA * row.tempoRef * rateio;
+        cargaPX += row.planoPeriodo.PX * row.tempoRef * rateio;
+        cargaUL += row.planoPeriodo.UL * row.tempoRef * rateio;
       });
 
       const saldoAcumPX = (capMA - (processoCarga + cargaMA)) + (capPX - cargaPX);
@@ -1396,9 +1681,7 @@ export default function SugestaoPlanoPage() {
     const coberturaAtual = (row: Row) => {
       if (!(Number(row.estoqueMin || 0) > 0)) return 0;
       const dispBase =
-        periodoAlvo === 'PX' ? Number(row.dispPX || 0) :
-        periodoAlvo === 'UL' ? Number(row.dispUL || 0) :
-        Number(row.dispQT || 0);
+        Number(row.dispPorPeriodo?.[PERIODOS[Math.max(0, ordemDoPeriodo(periodoAlvo) - 1)]] || 0);
       return dispBase / Number(row.estoqueMin || 0);
     };
 
@@ -1541,10 +1824,207 @@ export default function SugestaoPlanoPage() {
       });
     }
 
+    // ── Modo CAPACIDADE: OCUPAR a sobra do orcamento ──────────────────────────────
+    // Ate aqui o motor so sabia CORTAR: ele calcula a necessidade (bottom-up, cobertura
+    // minima por curva) e, se ela nao couber, reduz. Quando a necessidade e MENOR que o
+    // teto — que e o caso de fevereiro, 66.685 pecas contra orcamento de ~117.800 — nada
+    // acontece e o plano sai na necessidade. Mas "plano por capacidade a 90%" quer o
+    // contrario: usar a fabrica que esta parada, antecipando producao.
+    //
+    // Entao aqui a sobra vira cobertura. Cada SKU pode subir ate a cobertura MAXIMA da sua
+    // curva (a mesma do cadastro, onde a linha IDEAL ja tem regra propria), em lotes
+    // inteiros, nunca em quantidade quebrada. A ordem e por risco: quem tem menos cobertura
+    // depois do plano recebe primeiro, e entre iguais vale a curva (A antes de D).
+    //
+    // Round-robin de um lote por vez, e nao "enche o primeiro e passa para o proximo":
+    // senao os primeiros SKUs da fila comiam o orcamento inteiro e o resto da fabrica
+    // continuava parada. O limite de rodadas e so trava de seguranca.
+    if (modoEmissaoAlvo === 'CAPACIDADE') {
+      const aplicar = (row: Row, extra: number) => {
+        if (!(extra > 0)) return;
+        // Acumula o que ESTA etapa colocou, separado do plano de necessidade: o teto de
+        // antecipacao vale sobre o acrescimo, nao sobre o plano inteiro.
+        row.extraCapacidade = Number(row.extraCapacidade || 0) + extra;
+        row.planoSugerido = Number(row.planoSugerido || 0) + extra;
+        row.deltaPlano = row.planoSugerido - row.planoAtual;
+        row.dispPos = row.dispAnterior + row.planoSugerido - row.projMes;
+        row.coberturaPos = Number(row.estoqueMin || 0) > 0 ? row.dispPos / Number(row.estoqueMin || 0) : 0;
+        row.grupoRateios.forEach((g) => {
+          const consumo = extra * Number(row.tempoRef || 0) * g.rateio;
+          extraCargaPorGrupo.set(g.grupo, Math.max(0, Number(extraCargaPorGrupo.get(g.grupo) || 0) - consumo));
+        });
+      };
+      // A cobertura MAXIMA DA CURVA nao limita aqui: quando se escolhe "por capacidade a
+      // 90%", o teto de ocupacao e que manda. Medido antes de soltar: com ela segurando, o
+      // plano parava em ~73.500 pecas, e subir a cobertura maxima da curva A de 0,5x para
+      // 1,5x rendia so 2.766 pecas — o freio era o mix, nao a politica de estoque.
+      //
+      // MAS A ANTECIPACAO E LIMITADA, e o limite e em MESES DE DEMANDA — nao em lote nem em
+      // orcamento solto. Sem esse limite acontece o seguinte: a cada passe os grupos saturados
+      // saem de cena, e nos ultimos passes sobram poucos SKUs (os de grupo ocioso) que
+      // absorvem sozinhos todo o orcamento restante. O fator fica gigante PARA ELES. Foi
+      // assim que uma bermuda de 36 pecas/mes recebeu 1.860 pecas: 35 meses de cobertura.
+      // Proporcional a demanda, sim, mas com multiplicador absurdo.
+      //
+      // O teto e o mesmo para todos: ninguem antecipa mais do que MESES_ANTECIPACAO meses da
+      // propria venda. Isso e o que "aumento proporcional" quer dizer de verdade — a fabrica
+      // anda para frente por igual, e nao escolhe algumas referencias para enterrar estoque.
+      // Se com esse teto a capacidade nao fecha em 90%, a capacidade sobra: e a resposta
+      // honesta, porque nao existe o que produzir sem fazer peca que ninguem vai vender.
+      const MESES_ANTECIPACAO = 1.5;
+      // Quanto ainda cabe neste SKU sem passar do teto, em pecas.
+      const espacoDe = (r: Row) => Math.max(0, MESES_ANTECIPACAO * Number(r.projMes || 0) - Number(r.extraCapacidade || 0));
+      //
+      // Subida PROPORCIONAL A DEMANDA do mes (`projMes`), nao por igual: assim o plano cresce
+      // mantendo o mix que a venda pede, em vez de inchar o que ninguem compra. A cada passe
+      // calcula-se o maior fator `x` que ainda cabe em TODOS os grupos (o grupo mais apertado
+      // manda), aplica-se, e repete-se com o que sobrou — grupo saturado sai de cena e quem
+      // nao depende dele continua subindo.
+      const candidatos = rowsCap.filter((r) => (
+        Number(r.tempoRef || 0) > 0 && r.grupoRateios.length > 0 && Number(r.projMes || 0) > 0
+      ));
+      let ativos = candidatos;
+      for (let passe = 0; passe < 12 && ativos.length > 0; passe += 1) {
+        // Consumo de minutos, por grupo, para cada unidade do fator x.
+        const consumoPorGrupo = new Map<string, number>();
+        for (const r of ativos) {
+          r.grupoRateios.forEach((g) => {
+            const consumo = Number(r.projMes || 0) * Number(r.tempoRef || 0) * g.rateio;
+            consumoPorGrupo.set(g.grupo, (consumoPorGrupo.get(g.grupo) || 0) + consumo);
+          });
+        }
+        let x = Number.POSITIVE_INFINITY;
+        consumoPorGrupo.forEach((consumo, g) => {
+          if (!(consumo > 0)) return;
+          x = Math.min(x, Math.max(0, Number(extraCargaPorGrupo.get(g) || 0)) / consumo);
+        });
+        if (!Number.isFinite(x) || !(x > 0)) break;
+        let aplicouAlgo = false;
+        for (const r of ativos) {
+          const bruto = Math.min(x * Number(r.projMes || 0), espacoDe(r));
+          const lote = Math.max(1, Math.round(Number(r.corteMin || 1)));
+          const extra = cfg.usar_corte_minimo ? roundDownByLot(bruto, lote) : Math.floor(bruto);
+          if (!(extra > 0)) continue;
+          aplicar(r, extra);
+          aplicouAlgo = true;
+        }
+        // Sem nenhum incremento inteiro, o residuo e menor que um lote: parar evita girar em
+        // falso. Senao, segue com quem ainda tem grupo com folga E espaco ate o teto.
+        if (!aplicouAlgo) break;
+        ativos = ativos.filter((r) => (
+          espacoDe(r) > 0 && r.grupoRateios.every((g) => Number(extraCargaPorGrupo.get(g.grupo) || 0) > 0)
+        ));
+      }
+      // Sobra final: UM lote por SKU, uma unica passada, em quem ainda tem espaco ate o teto
+      // e cabe no grupo. Antes isto eram 30 rodadas dando um lote por rodada, sem olhar o
+      // espaco do SKU — foi o que gerou 31 lotes (1.860 pecas) para uma bermuda de 36/mes.
+      // Uma passada so: o que nao couber aqui fica como capacidade ociosa, que e honesto.
+      const mopUp = candidatos.slice().sort((a, b) => Number(b.projMes || 0) - Number(a.projMes || 0));
+      for (const row of mopUp) {
+        const lote = Math.max(1, Math.round(Number(row.corteMin || 1)));
+        if (!(espacoDe(row) >= lote)) continue;
+        const cabe = row.grupoRateios.every((g) => {
+          const porPeca = Number(row.tempoRef || 0) * g.rateio;
+          return !(porPeca > 0) || lote * porPeca <= Math.max(0, Number(extraCargaPorGrupo.get(g.grupo) || 0));
+        });
+        if (!cabe) continue;
+        aplicar(row, lote);
+      }
+    }
+
     logDiagnosticoChave('4-rowsCap (fim capacidade)', rowsCap);
     logTempoSugestao('calculo rows', tRows, `periodo=${periodoAlvo} fase=capacidade items=${rowsCap.length}`);
     return rowsCap;
-  }, [dadosBase, cfg, cortes, projecoes, projecoesAtivas, periodos, periodoAlvo, vendasReais, margemCobMA, maModo, capacidadeGrupos, capacidadeGrupoRefs, capacidadeDias, capacidadeTemposRef, considerarCapacidade, filtroSuspensos, modoEmissao, pctCapacidade]);
+  }, [dadosBase, cfg, cortes, projecoes, projecoesAtivas, periodos, periodoAlvo, vendasReais, margemCobMA, maModo, capacidadeGrupos, capacidadeGrupoRefs, capacidadeDias, capacidadeTemposRef, filtroSuspensos, modoEmissaoAlvo, pctCapacidade, gapMensal, capacidadeRealGrupos, planoLote, planoDeSimulacoes]);
+
+  // Motor do lote: colhe o periodo que acabou de ser calculado e avanca para o proximo.
+  //
+  // Roda depois do render, quando `rows` ja corresponde ao `periodoAlvo` atual (os dois saem
+  // do mesmo useMemo). A ordem e sempre colher -> gravar no `planoLote` -> trocar o periodo;
+  // a troca dispara novo calculo, agora com o periodo anterior ja sobreposto.
+  useEffect(() => {
+    if (!lote) return;
+    const periodo = lote.fila[lote.indice];
+    if (!periodo || periodo !== periodoAlvo || !rows.length) return;
+    const campo = periodo.toLowerCase() as keyof PlanoPeriodos;
+    const proximo = new Map(planoLote);
+    let pecas = 0;
+    let alterados = 0;
+    for (const r of rows) {
+      const chave = String(r.chave || '').trim();
+      if (!chave) continue;
+      const valor = Math.round(Number(r.planoSugerido || 0));
+      proximo.set(chave, { ...(proximo.get(chave) || {}), [campo]: valor });
+      pecas += valor;
+      if (valor !== Math.round(Number(r.planoAtual || 0))) alterados += 1;
+    }
+    const resumo = [...lote.resumo, { periodo, pecas, alterados }];
+    const indice = lote.indice + 1;
+    setPlanoLote(proximo);
+    if (indice >= lote.fila.length) {
+      setLote(null);
+      setOkMsg(`Lote concluido: ${resumo.map((x) => `${x.periodo} ${x.pecas.toLocaleString('pt-BR')}`).join(' · ')}. Confira periodo a periodo antes de salvar.`);
+      setResumoLote(resumo);
+      // Volta o seletor para o PRIMEIRO periodo do lote. Terminando no ultimo, a tela
+      // ficava em "NV" e o botao lia "Emitir NV ate NV" — parecia que so NV tinha rodado,
+      // quando os tres haviam sido calculados em cascata.
+      setPeriodoAlvo(lote.fila[0]);
+      return;
+    }
+    setLote({ ...lote, indice, resumo });
+    setPeriodoAlvo(lote.fila[indice]);
+    // `rows` entra de proposito: e o sinal de que o calculo do periodo atual terminou.
+  }, [lote, rows, periodoAlvo, planoLote]);
+
+  // Leitura acumulada do periodo alvo, na mesma conta da tabela Capacidade x Venda: dias
+  // necessarios somados desde o primeiro periodo contra dias de fabrica somados. Serve para
+  // o PCP ver ANTES de emitir onde o plano sugerido coloca a ocupacao — e se ela respeita o
+  // teto escolhido. Sem isto o numero so aparecia depois de salvar e abrir a Visao Geral.
+  const ocupacaoAcumulada = useMemo(() => {
+    const gapAlvo = gapMensal?.meses?.find((x) => x.periodo === periodoAlvo) || null;
+    const capDia = Number(gapMensal?.capacidadeDiariaTotal || 0);
+    if (!gapAlvo || !(capDia > 0)) return null;
+    // Carga que o plano lancado do periodo ja tem de permanentes: sai da conta porque a
+    // sugestao vai substitui-la. O resto (processo, demais periodos, edicao limitada) fica.
+    let cargaPermAlvo = 0;
+    let cargaSugerida = 0;
+    for (const r of rows) {
+      const t = Number(r.tempoRef || 0);
+      if (!(t > 0)) continue;
+      cargaPermAlvo += Number(r.planoAtual || 0) * t;
+      cargaSugerida += Number(r.planoSugerido || 0) * t;
+    }
+    const necComprometido = gapAlvo.diasNecessarios - cargaPermAlvo / capDia;
+    const necDepois = necComprometido + cargaSugerida / capDia;
+    const disp = Number(gapAlvo.diasDisponiveis || 0);
+    const teto = disp * (pctCapacidade / 100);
+    // Quanto do plano ficou ACIMA da cobertura maxima da curva. Em modo CAPACIDADE a
+    // cobertura deixou de ser limite (ver a etapa de ocupacao), entao este numero e o preco
+    // da decisao: estoque acima do ideal, em peca, para a fabrica nao ficar parada.
+    let acimaCobertura = 0;
+    let skusAcima = 0;
+    for (const r of rows) {
+      const min = Number(r.estoqueMin || 0);
+      if (!(min > 0)) continue;
+      const limite = getCoberturaMaxPorCurva(r.curvaABCItem, cfg, r.linha) * min;
+      const excedente = Number(r.dispPos || 0) - limite;
+      if (excedente > 0) { acimaCobertura += excedente; skusAcima += 1; }
+    }
+    return {
+      acimaCobertura,
+      skusAcima,
+      dias: disp,
+      necAntes: necComprometido,
+      necDepois,
+      ocupAntes: disp > 0 ? necComprometido / disp : 0,
+      ocupDepois: disp > 0 ? necDepois / disp : 0,
+      teto,
+      folgaDias: teto - necDepois,
+      folgaMin: (teto - necDepois) * capDia,
+      cargaSugerida,
+      capDia,
+    };
+  }, [gapMensal, periodoAlvo, rows, pctCapacidade, cfg]);
 
   // No modo CAPACIDADE, linha sem grupo de capacidade cadastrado (grupoRateios vazio) nunca
   // passa pelas fases de corte/incremento — nenhuma das tres a enxerga (todas filtram
@@ -1553,8 +2033,16 @@ export default function SugestaoPlanoPage() {
   // sem nenhum teto. Ou seja: o "X% da capacidade" combinado na tela nao vale para elas —
   // ficam de fora do rateio, silenciosamente, e isso precisa aparecer, senao o teto parece
   // valer para 100% do plano quando na pratica nao vale.
+  // A config de capacidade chega em `/api/capacidade/config`, que leva ~23s. Enquanto ela
+  // nao chega, `capacidadeDiariaByGrupo` esta vazio, TODA referencia sai com rateio zero e
+  // a tela acusava "sem grupo cadastrado" para o plano inteiro — 105 referencias, das quais
+  // 101 estao cadastradas. Pior que o aviso falso: nesse intervalo o teto de % nao se aplica
+  // a ninguem, porque linha sem rateio nao e limitada. Entao o estado "carregando" precisa
+  // ser visivel e diferente de "nao cadastrado".
+  const capacidadeConfigCarregada = capacidadeGrupos.length > 0 && capacidadeGrupoRefs.length > 0;
   const referenciasSemGrupoCapacidade = useMemo(() => {
-    if (modoEmissao !== 'CAPACIDADE' || periodoAlvo === 'MA') return [];
+    if (modoEmissaoAlvo !== 'CAPACIDADE' || periodoAlvo === 'MA') return [];
+    if (!capacidadeConfigCarregada) return [];
     const set = new Set<string>();
     for (const r of rows) {
       if (r.grupoRateios.length === 0 && Number(r.planoSugerido || 0) > 0) {
@@ -1562,7 +2050,7 @@ export default function SugestaoPlanoPage() {
       }
     }
     return Array.from(set).sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
-  }, [rows, modoEmissao, periodoAlvo]);
+  }, [rows, modoEmissaoAlvo, periodoAlvo, capacidadeConfigCarregada]);
 
   const rowsVisiveis = useMemo(() => {
     return rows.filter((r) => {
@@ -1572,7 +2060,7 @@ export default function SugestaoPlanoPage() {
       if (filtroLinha !== 'TODAS' && String(r.linha || '').trim().toUpperCase() !== filtroLinha) return false;
       if (filtroFamilia !== 'TODAS' && String(r.familia || '').trim().toUpperCase() !== filtroFamilia) return false;
       if (filtroOpMin === 'BLOQUEADA' && !Boolean(r.opMinNaoAtendida)) return false;
-      if ((periodoAlvo === 'PX' || periodoAlvo === 'UL' || periodoAlvo === 'QT' || periodoAlvo === 'QU' || periodoAlvo === 'SX') && filtroMeioLoteUL === 'MEIO_LOTE' && !Boolean(r.usouMeioLote)) return false;
+      if ((periodoAlvo !== 'MA') && filtroMeioLoteUL === 'MEIO_LOTE' && !Boolean(r.usouMeioLote)) return false;
       // Filtro por curva ABC
       if (filtroCurvaABC.length > 0) {
         const refNorm = String(r.referencia || '').trim().toUpperCase();
@@ -1679,7 +2167,7 @@ export default function SugestaoPlanoPage() {
       delta += planoEmissao - planoBaseAtual;
     });
 
-    if (modoEmissao === 'CAPACIDADE' && periodoAlvo !== 'MA') {
+    if (modoEmissaoAlvo === 'CAPACIDADE' && periodoAlvo !== 'MA') {
       return {
         atual: Math.round(atual),
         sugerido: Math.round(sugerido),
@@ -1688,17 +2176,13 @@ export default function SugestaoPlanoPage() {
     }
 
     return { atual: Math.round(atual), sugerido: Math.round(sugerido), delta: Math.round(delta) };
-  }, [rowsVisiveisTela, modoEmissao, periodoAlvo]);
+  }, [rowsVisiveisTela, modoEmissaoAlvo, periodoAlvo]);
 
   function exportarAlteracoesCSV() {
-    const planoAtualPeriodo = (r: Row) => {
-      if (periodoAlvo === 'MA') return r.planoMA;
-      if (periodoAlvo === 'PX') return r.planoPX;
-      if (periodoAlvo === 'UL') return r.planoUL;
-      if (periodoAlvo === 'QT') return r.planoQT;
-      if (periodoAlvo === 'QU') return r.planoQU;
-      return r.planoSX;
-    };
+    // Pelo proprio periodo. A escada de `if` que estava aqui terminava em `.SX`, entao o
+    // CSV de ST, OT e NV trazia o plano ANTES de marco na coluna "antes" — e o filtro
+    // `antes !== agora` abaixo passava a comparar periodos diferentes.
+    const planoAtualPeriodo = (r: Row) => r.planoPeriodo[periodoAlvo];
     const periodoLower = periodoAlvo.toLowerCase();
     const alteracoes = rows
       .map((r) => ({
@@ -1758,7 +2242,7 @@ export default function SugestaoPlanoPage() {
 
   // Conta SKUs que usaram corte_min / 2 (MA Emergência, PX, UL, QT, QU e SX)
   const resumoMeioLote = useMemo(() => {
-    const habilitado = (periodoAlvo === 'MA' && maModo === 'EMERGENCIA') || periodoAlvo === 'PX' || periodoAlvo === 'UL' || periodoAlvo === 'QT' || periodoAlvo === 'QU' || periodoAlvo === 'SX';
+    const habilitado = (periodoAlvo === 'MA' && maModo === 'EMERGENCIA') || periodoAlvo !== 'MA';
     if (!habilitado) {
       return { skus: 0, pecas: 0 };
     }
@@ -1868,7 +2352,7 @@ export default function SugestaoPlanoPage() {
   }, [rows, rowsVisiveisTela, salvarSomenteVisiveis, salvarSomenteReducao, atenderNegativos]);
 
   const resumoCapacidadeUL = useMemo(() => {
-    if (!(periodoAlvo === 'UL' || periodoAlvo === 'QT' || periodoAlvo === 'QU' || periodoAlvo === 'SX')) {
+    if (!(ordemDoPeriodo(periodoAlvo) >= 2)) {
       return { ligado: false, cortados: 0, qtdCortada: 0, qtdMantida: 0, itensNegativos: 0, pecasNegativas: 0 };
     }
     let cortados = 0;
@@ -1878,7 +2362,7 @@ export default function SugestaoPlanoPage() {
     let pecasNegativas = 0;
     rowsVisiveisTela.forEach((r) => {
       const base = Math.max(0, Number(r.planoSugerido || 0));
-      const atual = Math.max(0, Number((periodoAlvo === 'UL' ? r.planoUL : (periodoAlvo === 'QT' ? r.planoQT : (periodoAlvo === 'QU' ? r.planoQU : r.planoSX))) || 0));
+      const atual = Math.max(0, Number((periodoAlvo === 'UL' ? r.planoPeriodo.UL : (periodoAlvo === 'QT' ? r.planoPeriodo.QT : (periodoAlvo === 'QU' ? r.planoPeriodo.QU : r.planoPeriodo.SX))) || 0));
       if (base > 0) qtdMantida += base;
       if (considerarCapacidade && base < atual) {
         cortados += 1;
@@ -1900,7 +2384,7 @@ export default function SugestaoPlanoPage() {
   }, [periodoAlvo, rowsVisiveisTela, considerarCapacidade]);
 
   const diagnosticoCapacidadeUL = useMemo(() => {
-    if (!(periodoAlvo === 'UL' || periodoAlvo === 'QT' || periodoAlvo === 'QU' || periodoAlvo === 'SX')) {
+    if (!(ordemDoPeriodo(periodoAlvo) >= 2)) {
       return {
         cargaDisponivelUL: 0,
         cargaSugeridaUL: 0,
@@ -1948,20 +2432,20 @@ export default function SugestaoPlanoPage() {
         const rateio = row.grupoRateios.find((g) => g.grupo === grupoKey)?.rateio || 0;
         if (!(rateio > 0) || !(Number(row.tempoRef || 0) > 0)) return;
         processoCarga += Number(row.emProcesso || 0) * Number(row.tempoRef || 0) * rateio;
-        cargaMA += Number(row.planoMA || 0) * Number(row.tempoRef || 0) * rateio;
-        cargaPX += Number(row.planoPX || 0) * Number(row.tempoRef || 0) * rateio;
+        cargaMA += Number(row.planoPeriodo.MA || 0) * Number(row.tempoRef || 0) * rateio;
+        cargaPX += Number(row.planoPeriodo.PX || 0) * Number(row.tempoRef || 0) * rateio;
         cargaUL += Number((periodoAlvo === 'UL'
           ? (considerarCapacidade ? row.planoAntesCapacidade : row.planoSugerido)
-          : row.planoUL) || 0) * Number(row.tempoRef || 0) * rateio;
+          : row.planoPeriodo.UL) || 0) * Number(row.tempoRef || 0) * rateio;
         cargaQT += Number((periodoAlvo === 'QT'
           ? (considerarCapacidade ? row.planoAntesCapacidade : row.planoSugerido)
-          : row.planoQT) || 0) * Number(row.tempoRef || 0) * rateio;
+          : row.planoPeriodo.QT) || 0) * Number(row.tempoRef || 0) * rateio;
         cargaQU += Number((periodoAlvo === 'QU'
           ? (considerarCapacidade ? row.planoAntesCapacidade : row.planoSugerido)
-          : row.planoQU) || 0) * Number(row.tempoRef || 0) * rateio;
+          : row.planoPeriodo.QU) || 0) * Number(row.tempoRef || 0) * rateio;
         cargaSX += Number((periodoAlvo === 'SX'
           ? (considerarCapacidade ? row.planoAntesCapacidade : row.planoSugerido)
-          : row.planoSX) || 0) * Number(row.tempoRef || 0) * rateio;
+          : row.planoPeriodo.SX) || 0) * Number(row.tempoRef || 0) * rateio;
       });
 
       const disponivelUL = Math.max(0, (capMA - (processoCarga + cargaMA)) + (capPX - cargaPX) + capUL);
@@ -2001,7 +2485,7 @@ export default function SugestaoPlanoPage() {
   }, [periodoAlvo, capacidadeDias, periodos, capacidadeGrupos, rows, cfg, considerarCapacidade]);
 
   const coberturaSugeridaAutomatica = useMemo(() => {
-    if (!(periodoAlvo === 'UL' || periodoAlvo === 'QT' || periodoAlvo === 'QU' || periodoAlvo === 'SX')) {
+    if (!(ordemDoPeriodo(periodoAlvo) >= 2)) {
       return {
         curvaA: Number(cfg.cobertura_min_a || 0),
         curvaB: Number(cfg.cobertura_min_b || 0),
@@ -2213,12 +2697,12 @@ export default function SugestaoPlanoPage() {
       const planos = rows
         .map((r) => {
           const inScope = rowsVisiveisSet.has(String(r.idproduto || '').trim());
-          const maAjustado = Math.max(0, Number(r.planoMA || 0));
-          const pxAjustado = periodoAlvo === 'PX' && inScope ? Math.max(0, Number(r.planoSugerido || 0)) : Math.max(0, Number(r.planoPX || 0));
-          const ulAjustado = periodoAlvo === 'UL' && inScope ? Math.max(0, Number(r.planoSugerido || 0)) : Math.max(0, Number(r.planoUL || 0));
-          const qtAjustado = periodoAlvo === 'QT' && inScope ? Math.max(0, Number(r.planoSugerido || 0)) : Math.max(0, Number(r.planoQT || 0));
-          const quAjustado = periodoAlvo === 'QU' && inScope ? Math.max(0, Number(r.planoSugerido || 0)) : Math.max(0, Number(r.planoQU || 0));
-          const sxAjustado = periodoAlvo === 'SX' && inScope ? Math.max(0, Number(r.planoSugerido || 0)) : Math.max(0, Number(r.planoSX || 0));
+          const maAjustado = Math.max(0, Number(r.planoPeriodo.MA || 0));
+          const pxAjustado = periodoAlvo === 'PX' && inScope ? Math.max(0, Number(r.planoSugerido || 0)) : Math.max(0, Number(r.planoPeriodo.PX || 0));
+          const ulAjustado = periodoAlvo === 'UL' && inScope ? Math.max(0, Number(r.planoSugerido || 0)) : Math.max(0, Number(r.planoPeriodo.UL || 0));
+          const qtAjustado = periodoAlvo === 'QT' && inScope ? Math.max(0, Number(r.planoSugerido || 0)) : Math.max(0, Number(r.planoPeriodo.QT || 0));
+          const quAjustado = periodoAlvo === 'QU' && inScope ? Math.max(0, Number(r.planoSugerido || 0)) : Math.max(0, Number(r.planoPeriodo.QU || 0));
+          const sxAjustado = periodoAlvo === 'SX' && inScope ? Math.max(0, Number(r.planoSugerido || 0)) : Math.max(0, Number(r.planoPeriodo.SX || 0));
           return {
             idproduto: String(r.idproduto || '').trim(),
             idreferencia: String(r.idreferencia || '').trim(),
@@ -2234,11 +2718,11 @@ export default function SugestaoPlanoPage() {
         .filter((p) => p.idproduto && (p.ma > 0 || p.px > 0 || p.ul > 0 || p.qt > 0 || p.qu > 0 || p.sx > 0));
 
       const aumentoMA = rowsVisiveis.reduce((acc, r) => {
-        if (periodoAlvo === 'PX') return acc + Math.max(0, Number(r.planoSugerido || 0) - Number(r.planoPX || 0));
-        if (periodoAlvo === 'UL') return acc + Math.max(0, Number(r.planoSugerido || 0) - Number(r.planoUL || 0));
-        if (periodoAlvo === 'QT') return acc + Math.max(0, Number(r.planoSugerido || 0) - Number(r.planoQT || 0));
-        if (periodoAlvo === 'QU') return acc + Math.max(0, Number(r.planoSugerido || 0) - Number(r.planoQU || 0));
-        return acc + Math.max(0, Number(r.planoSugerido || 0) - Number(r.planoSX || 0));
+        if (periodoAlvo === 'PX') return acc + Math.max(0, Number(r.planoSugerido || 0) - Number(r.planoPeriodo.PX || 0));
+        if (periodoAlvo === 'UL') return acc + Math.max(0, Number(r.planoSugerido || 0) - Number(r.planoPeriodo.UL || 0));
+        if (periodoAlvo === 'QT') return acc + Math.max(0, Number(r.planoSugerido || 0) - Number(r.planoPeriodo.QT || 0));
+        if (periodoAlvo === 'QU') return acc + Math.max(0, Number(r.planoSugerido || 0) - Number(r.planoPeriodo.QU || 0));
+        return acc + Math.max(0, Number(r.planoSugerido || 0) - Number(r.planoPeriodo.SX || 0));
       }, 0);
       if (!planos.length) {
         setMpViab({
@@ -2394,26 +2878,22 @@ export default function SugestaoPlanoPage() {
       const alteradosKeys = new Set(alterados.map((r) => String(r.chave || '').trim()).filter(Boolean));
       const negativosKeys = new Set(negativosAtendidos.map((r) => String(r.chave || '').trim()).filter(Boolean));
 
+      // Grava o plano COMPLETO do SKU — os nove periodos. So o periodo alvo recebe a
+      // sugestao; os outros vao com o valor que ja tinham, seja da matriz ou do lote.
       const buildPlano = (r: Row, aplicarSugestao: boolean, planoOverride?: number) => {
-        const getValorPeriodo = (periodo: string) => {
-          if (periodo !== periodoAlvo) {
-            return Math.round(periodo === 'MA' ? r.planoMA : (periodo === 'PX' ? r.planoPX : (periodo === 'UL' ? r.planoUL : (periodo === 'QT' ? r.planoQT : (periodo === 'QU' ? r.planoQU : r.planoSX)))));
-          }
+        const getValorPeriodo = (periodo: PeriodoAlvo) => {
+          const atual = Number(r.planoPeriodo?.[periodo] || 0);
+          if (periodo !== periodoAlvo) return Math.round(atual);
           if (planoOverride !== undefined) return Math.round(planoOverride);
-          return Math.round(aplicarSugestao ? r.planoSugerido : (periodo === 'MA' ? r.planoMA : (periodo === 'PX' ? r.planoPX : (periodo === 'UL' ? r.planoUL : (periodo === 'QT' ? r.planoQT : (periodo === 'QU' ? r.planoQU : r.planoSX))))));
+          return Math.round(aplicarSugestao ? r.planoSugerido : atual);
         };
         return {
           chave: r.chave,
-          ma: getValorPeriodo('MA'),
-          px: getValorPeriodo('PX'),
-          ul: getValorPeriodo('UL'),
-          qt: getValorPeriodo('QT'),
-          qu: getValorPeriodo('QU'),
-          sx: getValorPeriodo('SX'),
+          ...Object.fromEntries(PERIODOS.map((per) => [campoDoPeriodo(per), getValorPeriodo(per)])),
         };
       };
 
-      const planosMap = new Map<string, { chave: string; ma: number; px: number; ul: number; qt: number; qu: number; sx: number }>();
+      const planosMap = new Map<string, { chave: string } & Record<string, number | string>>();
 
       // Sempre salva o plano final completo: itens fora do escopo entram sem alteração.
       rows.forEach((r) => {
@@ -2452,14 +2932,14 @@ export default function SugestaoPlanoPage() {
       const payload = {
         // O modo entra no nome, e nao so no subtipo: e o nome que aparece na lista de
         // simulacoes, e os dois tipos de plano precisam ser distinguiveis por quem escolhe.
-        nome: `Sugestão Plano ${periodoAlvo}${periodoAlvo === 'MA' ? ` · ${maModo === 'EMERGENCIA' ? 'Emergência' : 'Cobertura'}` : ''}${modoEmissao === 'CAPACIDADE' ? ` · Capacidade ${pctCapacidade}%` : ''}${atenderNegativos && negativosAtendidos.length > 0 ? ' + Negativos' : ''} · ${new Date().toLocaleDateString('pt-BR')}`,
+        nome: `Sugestão Plano ${periodoAlvo}${periodoAlvo === 'MA' ? ` · ${maModo === 'EMERGENCIA' ? 'Emergência' : 'Cobertura'}` : ''}${modoEmissaoAlvo === 'CAPACIDADE' ? ` · Capacidade ${pctCapacidade}%` : ''}${atenderNegativos && negativosAtendidos.length > 0 ? ' + Negativos' : ''} · ${new Date().toLocaleDateString('pt-BR')}`,
         parametros: {
           tipo: 'SUGESTAO_PLANO',
-          subtipo: modoEmissao === 'CAPACIDADE'
+          subtipo: modoEmissaoAlvo === 'CAPACIDADE'
             ? `CAPACIDADE_${pctCapacidade}_${periodoAlvo}`
             : (periodoAlvo === 'MA' ? (maModo === 'EMERGENCIA' ? 'MA_EMERGENCIA' : 'MA_COBERTURA') : `MES_${periodoAlvo}`),
-          modoEmissao,
-          pctCapacidade: modoEmissao === 'CAPACIDADE' ? pctCapacidade : null,
+          modoEmissao: modoEmissaoAlvo,
+          pctCapacidade: modoEmissaoAlvo === 'CAPACIDADE' ? pctCapacidade : null,
           statusAprovacao: 'PENDENTE',
           origem: 'SUGESTAO_PLANO',
           periodoAlvo,
@@ -2471,6 +2951,13 @@ export default function SugestaoPlanoPage() {
             aplicarSomenteVisiveis: salvarSomenteVisiveis,
             somenteReducao: salvarSomenteReducao,
             atenderNegativos,
+            // Rastro de quais simulacoes salvas foram aplicadas por cima da matriz neste
+            // calculo. Sem isto, duas sugestoes do mesmo periodo com numeros diferentes
+            // ficariam indistinguiveis — a diferenca esta justamente no que cada uma
+            // considerou como ja decidido.
+            simulacoesConsideradas: simulacoesSalvas
+              .filter((x) => simsAplicadas.has(x.id))
+              .map((x) => ({ id: x.id, periodo: x.periodo, nome: x.nome })),
             planoCompleto: true,
           },
           usarEstoqueLojas,
@@ -2492,7 +2979,7 @@ export default function SugestaoPlanoPage() {
           negativosAtendidos: negativosAtendidos.length,
           deltaNegativosAtendidos,
         },
-        observacoes: `Gerado na Sugestão de Plano. Emissão=${modoEmissao === 'CAPACIDADE' ? `CAPACIDADE ${pctCapacidade}% de ${CAPACIDADE_DIARIA_ALVO.toLocaleString('pt-BR')} min/dia, menos a reserva de edição limitada do período` : 'NECESSIDADE'}. Filtros: cont=${filtroCont}, suspensos=${filtroSuspensos}, curvas=${filtroCurvaABC.length ? filtroCurvaABC.join('/') : 'TODAS'}, aplicarVisiveis=${salvarSomenteVisiveis ? 'SIM' : 'NAO'}, somenteReducao=${salvarSomenteReducao ? 'SIM' : 'NAO'}, atenderNegativos=${atenderNegativos ? 'SIM' : 'NAO'}, planoCompleto=SIM, viab=${filtroViabilidade}, estoqueLojas=${usarEstoqueLojas ? 'SIM' : 'NAO'}.`,
+        observacoes: `Gerado na Sugestão de Plano. Emissão=${modoEmissaoAlvo === 'CAPACIDADE' ? `CAPACIDADE ${pctCapacidade}% de ${CAPACIDADE_DIARIA_ALVO.toLocaleString('pt-BR')} min/dia, menos a reserva de edição limitada do período` : 'NECESSIDADE'}. Filtros: cont=${filtroCont}, suspensos=${filtroSuspensos}, curvas=${filtroCurvaABC.length ? filtroCurvaABC.join('/') : 'TODAS'}, aplicarVisiveis=${salvarSomenteVisiveis ? 'SIM' : 'NAO'}, somenteReducao=${salvarSomenteReducao ? 'SIM' : 'NAO'}, atenderNegativos=${atenderNegativos ? 'SIM' : 'NAO'}, planoCompleto=SIM, viab=${filtroViabilidade}, estoqueLojas=${usarEstoqueLojas ? 'SIM' : 'NAO'}.`,
       };
 
       const res = await fetchNoCache(`${API_URL}/api/simulacoes`, {
@@ -2505,9 +2992,95 @@ export default function SugestaoPlanoPage() {
       const escopoMsg = 'plano completo com restante sem alteração';
       const reducaoMsg = salvarSomenteReducao ? ' somente reduções' : '';
       const negativosMsg = negativosAtendidos.length > 0 ? ` + ${negativosAtendidos.length} negativos atendidos (+${fmt(deltaNegativosAtendidos)} pçs)` : '';
+      // Recarrega a lista para a sugestao recem-salva ja aparecer em "Considerar
+      // simulação" — e esse o fluxo: salva ST, marca ST, emite OT.
+      await carregarSimulacoesSalvas();
       setOkMsg(`Sugestão salva com ${alterados.length} itens alterados e ${planos.length} itens no ${escopoMsg}${reducaoMsg}${negativosMsg}.`);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Erro ao salvar sugestão');
+    } finally {
+      setSalvandoSugestao(false);
+    }
+  }
+
+  // Salva TODOS os periodos do lote de uma vez — uma simulacao por periodo, com um
+  // `loteId` comum. Sem isto o PCP teria que trocar o seletor e clicar Salvar em cada um,
+  // que e exatamente a repeticao que o lote veio eliminar.
+  //
+  // O plano por SKU sai de `rows[].planoPeriodo`, que ja carrega o resultado do lote nos
+  // nove periodos (o motor le o `planoLote` antes da matriz). As tres simulacoes gravam o
+  // mesmo plano completo e se diferenciam pelo periodo que cada uma assume como alvo —
+  // e assim que o Fagner aprova e exporta um de cada vez, sem perder o encadeamento.
+  async function salvarLoteCompleto() {
+    if (!resumoLote.length) return;
+    try {
+      setSalvandoSugestao(true);
+      setError(null);
+      setOkMsg(null);
+      const loteId = `LOTE-${Date.now()}`;
+      const planos = rows
+        .filter((r) => String(r.chave || '').trim())
+        .map((r) => ({
+          chave: r.chave,
+          ...Object.fromEntries(PERIODOS.map((per) => [campoDoPeriodo(per), Math.round(Number(r.planoPeriodo?.[per] || 0))])),
+        }));
+      if (!planos.length) throw new Error('Nenhum item elegível para salvar.');
+
+      const salvos: string[] = [];
+      for (const item of resumoLote) {
+        const payload = {
+          nome: `Sugestão Plano ${item.periodo} · Lote ${resumoLote.map((x) => x.periodo).join('-')} · ${new Date().toLocaleDateString('pt-BR')}`,
+          parametros: {
+            tipo: 'SUGESTAO_PLANO',
+            subtipo: `MES_${item.periodo}`,
+            // O modo e POR PERIODO: num lote pode haver ST por capacidade e OT/NV por
+            // necessidade. Gravar o modo global aqui faria a simulacao mentir sobre como
+            // ela propria foi gerada, que e justamente o que o PCP vai conferir depois.
+            modoEmissao: modoDoPeriodo(item.periodo),
+            pctCapacidade: modoDoPeriodo(item.periodo) === 'CAPACIDADE' ? pctCapacidade : null,
+            statusAprovacao: 'PENDENTE',
+            origem: 'SUGESTAO_PLANO_LOTE',
+            periodoAlvo: item.periodo,
+            loteId,
+            lotePeriodos: resumoLote.map((x) => x.periodo),
+            maModo: null,
+            filtros: {
+              continuidade: filtroCont,
+              suspensos: filtroSuspensos,
+              curvasABC: filtroCurvaABC,
+              aplicarSomenteVisiveis: false,
+              somenteReducao: false,
+              atenderNegativos: false,
+              planoCompleto: true,
+            },
+            usarEstoqueLojas,
+            estoqueLojasSnapshot: [],
+            considerarProjecaoNova,
+            reprojecaoPreview: [],
+            planos,
+          },
+          resumo: {
+            alterados: item.alterados,
+            deltaTotal: 0,
+            aumentoTotal: item.pecas,
+            retiradaTotal: 0,
+            negativosAtendidos: 0,
+            deltaNegativosAtendidos: 0,
+          },
+          observacoes: `Emitido em LOTE (${resumoLote.map((x) => x.periodo).join(' → ')}), encadeado: o disponível de cada período entra no seguinte. ${item.periodo} = ${item.pecas.toLocaleString('pt-BR')} peças em ${item.alterados.toLocaleString('pt-BR')} SKUs alterados. Emissão=${modoDoPeriodo(item.periodo)}${modoDoPeriodo(item.periodo) === 'CAPACIDADE' ? ` ${pctCapacidade}%` : ''}. Modos do lote: ${resumoLote.map((x) => `${x.periodo}=${modoDoPeriodo(x.periodo)}`).join(', ')}. loteId=${loteId}.`,
+        };
+        const res = await fetchNoCache(`${API_URL}/api/simulacoes`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...authHeaders() },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok || !data?.success) throw new Error(data?.error || `Erro ao salvar ${item.periodo}`);
+        salvos.push(item.periodo);
+      }
+      setOkMsg(`${salvos.length} sugestões salvas (${salvos.join(', ')}), com ${planos.length} itens cada e o mesmo loteId. Falta aprovar e exportar cada uma.`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Erro ao salvar o lote');
     } finally {
       setSalvandoSugestao(false);
     }
@@ -2593,8 +3166,121 @@ export default function SugestaoPlanoPage() {
                     <option value="QT">QT</option>
                     <option value="QU">QU</option>
                     <option value="SX">SX</option>
+                    <option value="ST">ST</option>
+                    <option value="OT">OT</option>
+                    <option value="NV">NV</option>
                   </select>
                 </label>
+                {/* EMISSAO EM LOTE, de um periodo ate outro. Roda em cascata: o disponivel
+                    que sobra de cada mes entra no seguinte, do mesmo jeito que o PCP faz
+                    hoje manualmente — so que sem a ida ao ERP entre um e outro. MA fica de
+                    fora da lista porque tem modos proprios e ja esta em execucao. */}
+                <div className="flex items-end gap-2 pl-3 ml-1 border-l border-gray-200">
+                  <label className="flex flex-col">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">Lote de</span>
+                    <select
+                      value={loteDe}
+                      onChange={(e) => {
+                        const novo = e.target.value as PeriodoAlvo;
+                        setLoteDe(novo);
+                        if (ordemDoPeriodo(novo) > ordemDoPeriodo(loteAte)) setLoteAte(novo);
+                      }}
+                      disabled={!!lote}
+                      className="border border-gray-300 rounded px-2 py-1.5 text-sm font-medium bg-gray-50 hover:bg-white focus:ring-2 focus:ring-brand-primary/20 disabled:opacity-50"
+                    >
+                      {PERIODOS.filter((p) => p !== 'MA').map((p) => <option key={p} value={p}>{p}</option>)}
+                    </select>
+                  </label>
+                  <label className="flex flex-col">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">até</span>
+                    <select
+                      value={loteAte}
+                      onChange={(e) => {
+                        const novo = e.target.value as PeriodoAlvo;
+                        setLoteAte(novo);
+                        if (ordemDoPeriodo(novo) < ordemDoPeriodo(loteDe)) setLoteDe(novo);
+                      }}
+                      disabled={!!lote}
+                      className="border border-gray-300 rounded px-2 py-1.5 text-sm font-medium bg-gray-50 hover:bg-white focus:ring-2 focus:ring-brand-primary/20 disabled:opacity-50"
+                    >
+                      {PERIODOS.filter((p) => p !== 'MA').map((p) => <option key={p} value={p}>{p}</option>)}
+                    </select>
+                  </label>
+                  <button
+                    type="button"
+                    disabled={!!lote || loading || carregandoComplementos || !rows.length}
+                    title="Calcula cada periodo do intervalo em sequencia, encadeando o disponivel de um no seguinte. Nada e salvo nem exportado — o resultado aparece abaixo para conferencia."
+                    onClick={() => {
+                      const fila = PERIODOS.filter((p) => (
+                        p !== 'MA'
+                        && ordemDoPeriodo(p) >= ordemDoPeriodo(loteDe)
+                        && ordemDoPeriodo(p) <= ordemDoPeriodo(loteAte)
+                      ));
+                      if (!fila.length) { setError('Intervalo vazio: escolha de um periodo ate outro a partir de PX.'); return; }
+                      setError(null);
+                      setOkMsg(null);
+                      setResumoLote([]);
+                      setPlanoLote(new Map());
+                      setLote({ fila, indice: 0, resumo: [] });
+                      setPeriodoAlvo(fila[0]);
+                    }}
+                    className="border border-brand-primary/40 text-brand-dark rounded px-3 py-1.5 text-sm font-medium bg-white hover:bg-brand-primary/5 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {lote
+                      ? `Calculando ${lote.fila[lote.indice]}... (${lote.indice + 1}/${lote.fila.length})`
+                      : `Emitir ${loteDe} até ${loteAte}`}
+                  </button>
+                </div>
+                {/* MODO POR PERIODO. O lote e encadeado, mas os periodos nao precisam ser
+                    emitidos da mesma forma. O caso que originou isto: abril (ST) entra com
+                    estoque herdado, entao a necessidade sozinha pede 57.836 pecas contra uma
+                    demanda de 137.994 — a fabrica ficaria em menos de metade de um mes.
+                    Maio e junho ja caminham no ritmo da propria demanda e nao precisam do
+                    teto de capacidade. Sem esta linha o PCP teria que rodar dois lotes e
+                    perder o encadeamento entre eles. */}
+                {(() => {
+                  const fila = PERIODOS.filter((p) => (
+                    p !== 'MA'
+                    && ordemDoPeriodo(p) >= ordemDoPeriodo(loteDe)
+                    && ordemDoPeriodo(p) <= ordemDoPeriodo(loteAte)
+                  ));
+                  if (fila.length < 2) return null;
+                  return (
+                    <div className="flex items-end gap-2 pl-3 ml-1 border-l border-gray-200">
+                      <div className="flex flex-col">
+                        <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">
+                          Modo por período
+                        </span>
+                        <div className="flex gap-1.5">
+                          {fila.map((p) => {
+                            const modo = modoDoPeriodo(p);
+                            const cap = modo === 'CAPACIDADE';
+                            return (
+                              <button
+                                key={p}
+                                type="button"
+                                disabled={!!lote}
+                                title={`${p}: ${cap ? `por capacidade (${pctCapacidade}%)` : 'por necessidade'}. Clique para trocar só este período.`}
+                                onClick={() => setModoPorPeriodo((m) => ({
+                                  ...m,
+                                  [p]: cap ? 'NECESSIDADE' : 'CAPACIDADE',
+                                }))}
+                                className={`rounded border px-2 py-1.5 text-xs font-semibold disabled:opacity-50 ${
+                                  cap
+                                    ? 'border-amber-300 bg-amber-50 text-amber-800'
+                                    : 'border-gray-300 bg-gray-50 text-gray-600 hover:bg-white'
+                                }`}
+                              >
+                                {p}
+                                <span className="ml-1 font-normal">{cap ? `cap ${pctCapacidade}%` : 'nec'}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
                 {periodoAlvo === 'MA' && (
                   <label className="flex flex-col">
                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">Modo</span>
@@ -2607,6 +3293,67 @@ export default function SugestaoPlanoPage() {
                       <option value="COBERTURA">Cobertura</option>
                     </select>
                   </label>
+                )}
+                {/* CONSIDERAR SIMULACOES JA SALVAS. Emite ST, salva, marca aqui, e o OT
+                    sai ja contando com o ST — sem nada ter ido para o ERP. E o seletor de
+                    SIMULACAO da tela principal, trazido para onde o plano e feito. */}
+                {periodoAlvo !== 'MA' && simulacoesSalvas.length > 0 && (
+                  <div className="relative flex flex-col">
+                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">Considerar simulação</span>
+                    <button
+                      type="button"
+                      onClick={() => setSimsAberto((v) => !v)}
+                      disabled={!!lote}
+                      title="Aplica o plano de simulações já salvas por cima da matriz, como se elas estivessem implantadas. Só o período que cada uma emitiu é sobreposto."
+                      className={`flex items-center gap-2 rounded border px-2 py-1.5 text-sm font-medium disabled:opacity-50 ${
+                        simsAplicadas.size > 0 ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-gray-300 bg-gray-50 hover:bg-white'
+                      }`}
+                    >
+                      {simsAplicadas.size}/{simulacoesSalvas.length}
+                      <span className="text-[10px] text-gray-500">{simsAberto ? '▴' : '▾'}</span>
+                    </button>
+                    {simsAberto && (
+                      <div className="absolute top-full z-30 mt-1 w-80 rounded-lg border border-gray-200 bg-white p-2 shadow-lg">
+                        <div className="mb-1 flex items-center justify-between gap-2 px-1">
+                          <span className="text-[11px] text-gray-500">Últimas {simulacoesSalvas.length} salvas</span>
+                          <button type="button" onClick={() => setSimsAplicadas(new Set())} className="rounded border border-gray-200 px-2 py-0.5 text-[11px] hover:bg-gray-50">Limpar</button>
+                        </div>
+                        <div className="max-h-60 overflow-y-auto">
+                          {simulacoesSalvas.map((sim) => {
+                            // Emitir OT lendo uma simulacao de OT seria circular: ela
+                            // sobreporia o proprio periodo que esta sendo calculado.
+                            const circular = sim.periodo === periodoAlvo;
+                            const marcada = simsAplicadas.has(sim.id);
+                            return (
+                              <label
+                                key={sim.id}
+                                title={circular ? `Esta simulação é do próprio ${periodoAlvo} que você está emitindo — ela sobreporia o cálculo.` : sim.nome}
+                                className={`flex items-center gap-2 rounded px-1 py-1 text-xs ${circular ? 'opacity-40' : 'cursor-pointer hover:bg-gray-50'}`}
+                              >
+                                <input
+                                  type="checkbox"
+                                  disabled={circular}
+                                  checked={marcada}
+                                  onChange={(e) => setSimsAplicadas((atual) => {
+                                    const novo = new Set(atual);
+                                    if (e.target.checked) novo.add(sim.id); else novo.delete(sim.id);
+                                    return novo;
+                                  })}
+                                  className="h-3.5 w-3.5 accent-amber-600"
+                                />
+                                <span className="w-8 shrink-0 font-mono font-bold text-amber-800">{sim.periodo}</span>
+                                <span className="shrink-0 font-mono text-gray-600">{fmt(sim.pecas)}</span>
+                                <span className="truncate text-gray-500">{new Date(sim.criadaEm).toLocaleDateString('pt-BR')}</span>
+                              </label>
+                            );
+                          })}
+                        </div>
+                        <div className="mt-1 border-t border-gray-100 px-1 pt-1 text-[10px] leading-snug text-gray-500">
+                          Sobrepõe só o período de cada simulação. O lote em memória, quando existe, prevalece.
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 )}
                 {/* Só de PX em diante: o fluxo de MA retorna antes do bloco de capacidade,
                     então em MA este seletor não teria efeito nenhum. */}
@@ -2624,7 +3371,11 @@ export default function SugestaoPlanoPage() {
                     </select>
                   </label>
                 )}
-                {periodoAlvo !== 'MA' && modoEmissao === 'CAPACIDADE' && (
+                {/* Aparece tambem quando a capacidade esta ligada so em ALGUM periodo do
+                    lote: senao, com a tela parada em OT (necessidade) e o ST marcado como
+                    capacidade, o percentual que o ST vai usar some da vista e nao tem como
+                    ajustar. */}
+                {periodoAlvo !== 'MA' && (modoEmissaoAlvo === 'CAPACIDADE' || Object.values(modoPorPeriodo).includes('CAPACIDADE')) && (
                   <label className="flex flex-col">
                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">% da capacidade</span>
                     <select
@@ -2645,7 +3396,67 @@ export default function SugestaoPlanoPage() {
                   necessidade, nao do historico) — mas o teto combinado na tela nao vale para
                   estas, e isso tem que ficar visivel, ou o "X% da capacidade" parece valer
                   para 100% do plano quando na pratica nao vale. */}
-              {modoEmissao === 'CAPACIDADE' && periodoAlvo !== 'MA' && referenciasSemGrupoCapacidade.length > 0 && (
+              {/* Resultado do lote. Nada foi salvo nem exportado — e so a conta, para o PCP
+                  conferir periodo a periodo antes de decidir. */}
+              {resumoLote.length > 0 && !lote && (
+                <div className="w-full bg-violet-50 border border-violet-200 rounded-lg p-3 text-sm text-violet-900">
+                  <div className="font-semibold mb-1">Lote calculado — {resumoLote.length} periodo(s), encadeados</div>
+                  <div className="overflow-x-auto">
+                    <table className="text-xs">
+                      <thead className="text-violet-700">
+                        <tr>
+                          <th className="px-2 py-1 text-left">Periodo</th>
+                          {resumoLote.map((x) => <th key={x.periodo} className="px-2 py-1 text-right">{x.periodo}</th>)}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td className="px-2 py-1 text-violet-700">Pecas</td>
+                          {resumoLote.map((x) => <td key={x.periodo} className="px-2 py-1 text-right font-mono font-bold">{fmt(x.pecas)}</td>)}
+                        </tr>
+                        <tr>
+                          <td className="px-2 py-1 text-violet-700">SKUs alterados</td>
+                          {resumoLote.map((x) => <td key={x.periodo} className="px-2 py-1 text-right font-mono">{fmt(x.alterados)}</td>)}
+                        </tr>
+                        {/* Com modo por periodo, "57.836 pecas" sozinho nao diz nada: a
+                            mesma celula significa coisas diferentes se o periodo saiu por
+                            necessidade ou por capacidade. A linha anda junto com o numero. */}
+                        <tr>
+                          <td className="px-2 py-1 text-violet-700">Emissao</td>
+                          {resumoLote.map((x) => {
+                            const cap = modoDoPeriodo(x.periodo) === 'CAPACIDADE';
+                            return (
+                              <td key={x.periodo} className={`px-2 py-1 text-right font-mono ${cap ? 'font-bold text-amber-700' : 'text-violet-500'}`}>
+                                {cap ? `cap ${pctCapacidade}%` : 'nec'}
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3 mt-2">
+                    <button
+                      type="button"
+                      disabled={salvandoSugestao}
+                      onClick={salvarLoteCompleto}
+                      className="bg-brand-primary text-white rounded px-3 py-1.5 text-sm font-medium hover:bg-brand-dark disabled:opacity-50"
+                    >
+                      {salvandoSugestao ? 'Salvando...' : `Salvar as ${resumoLote.length} sugestoes`}
+                    </button>
+                    <span className="text-[11px] text-violet-700">
+                      Grava uma simulacao por periodo, com o mesmo loteId. Nada e exportado — o CSV de cada periodo sai no botao Exportar, trocando o seletor.
+                    </span>
+                  </div>
+                </div>
+              )}
+              {modoEmissaoAlvo === 'CAPACIDADE' && periodoAlvo !== 'MA' && !capacidadeConfigCarregada && (
+                <div className="w-full bg-red-50 border border-red-300 rounded-lg p-3 text-sm text-red-800">
+                  <strong>Capacidade ainda carregando — não emita agora.</strong>
+                  {' '}Sem a configuração de grupos, nenhuma linha é limitada e o teto de {pctCapacidade}% não vale para ninguém: o plano sai com a necessidade cheia, sem aviso. Espere os cartões de ocupação aparecerem.
+                </div>
+              )}
+              {modoEmissaoAlvo === 'CAPACIDADE' && periodoAlvo !== 'MA' && referenciasSemGrupoCapacidade.length > 0 && (
                 <div className="w-full bg-amber-50 border border-amber-200 rounded-lg p-3 text-sm text-amber-800">
                   <strong>{referenciasSemGrupoCapacidade.length} referência{referenciasSemGrupoCapacidade.length > 1 ? 's' : ''} sem grupo de capacidade cadastrado</strong>
                   {' '}— ficam fora do teto de {pctCapacidade}% e recebem a necessidade cheia, sem rateio de fábrica. Atualize <code className="bg-amber-100 px-1 rounded">data/capacidade_grupo_refs.json</code> para essas referências entrarem no cálculo:
@@ -2782,7 +3593,7 @@ export default function SugestaoPlanoPage() {
                     <option value="BLOQUEADA">Bloqueada</option>
                   </select>
                 </label>
-                {(periodoAlvo === 'PX' || periodoAlvo === 'UL' || periodoAlvo === 'QT' || periodoAlvo === 'QU' || periodoAlvo === 'SX') && (
+                {(periodoAlvo !== 'MA') && (
                   <label className="flex flex-col">
                     <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">1/2 Corte</span>
                     <select
@@ -3299,7 +4110,7 @@ export default function SugestaoPlanoPage() {
                     </div>
                   </div>
                 </div>
-                {(periodoAlvo === 'PX' || periodoAlvo === 'UL' || periodoAlvo === 'QT' || periodoAlvo === 'QU' || periodoAlvo === 'SX') && resumoMeioLote.skus > 0 && (
+                {resumoMeioLote.skus > 0 && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2.5">
                       <div className="text-[11px] text-amber-700">SKUs com Corte Mín ÷ 2</div>
@@ -3313,7 +4124,70 @@ export default function SugestaoPlanoPage() {
                     </div>
                   </div>
                 )}
-                {(periodoAlvo === 'UL' || periodoAlvo === 'QT' || periodoAlvo === 'QU' || periodoAlvo === 'SX') && (
+                {ocupacaoAcumulada && (
+                  <div className="rounded-md border border-violet-200 bg-violet-50 px-3 py-2.5 mb-3">
+                    <div className="flex items-baseline justify-between flex-wrap gap-2">
+                      <div className="text-[11px] font-semibold text-violet-900 uppercase tracking-wide">
+                        Ocupação acumulada até {periodoAlvo}
+                      </div>
+                      <div
+                        className="text-[11px] text-violet-700"
+                        title="Mesma conta da Cobertura do Plano e da tabela Capacidade x Venda: dias necessários somados desde o primeiro período contra dias de fábrica somados. O que não coube num mês transborda para o seguinte."
+                      >
+                        {ocupacaoAcumulada.dias.toLocaleString('pt-BR')} dias de fábrica acumulados
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-2">
+                      <div>
+                        <div className="text-[11px] text-gray-500">Já comprometido</div>
+                        <div className="text-lg font-bold text-gray-700 leading-tight">
+                          {ocupacaoAcumulada.necAntes.toFixed(2)}d
+                        </div>
+                        <div className="text-[11px] text-gray-500">
+                          {(ocupacaoAcumulada.ocupAntes * 100).toFixed(1)}% · processo, períodos anteriores e edição limitada
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-[11px] text-gray-500">Com o plano sugerido</div>
+                        <div className={`text-lg font-bold leading-tight ${ocupacaoAcumulada.ocupDepois > pctCapacidade / 100 ? 'text-red-700' : 'text-emerald-700'}`}>
+                          {(ocupacaoAcumulada.ocupDepois * 100).toFixed(1)}%
+                        </div>
+                        <div className="text-[11px] text-gray-500">
+                          {ocupacaoAcumulada.necDepois.toFixed(2)}d de {ocupacaoAcumulada.dias.toLocaleString('pt-BR')}d
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-[11px] text-gray-500">Teto ({pctCapacidade}%)</div>
+                        <div className="text-lg font-bold text-violet-700 leading-tight">
+                          {ocupacaoAcumulada.teto.toFixed(2)}d
+                        </div>
+                        <div className="text-[11px] text-gray-500">
+                          {fmt(ocupacaoAcumulada.teto * ocupacaoAcumulada.capDia)} min
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-[11px] text-gray-500">{ocupacaoAcumulada.folgaDias >= 0 ? 'Folga até o teto' : 'Passou do teto'}</div>
+                        <div className={`text-lg font-bold leading-tight ${ocupacaoAcumulada.folgaDias >= 0 ? 'text-emerald-700' : 'text-red-700'}`}>
+                          {ocupacaoAcumulada.folgaDias >= 0 ? '' : '−'}{Math.abs(ocupacaoAcumulada.folgaDias).toFixed(2)}d
+                        </div>
+                        <div className="text-[11px] text-gray-500">
+                          {fmt(Math.abs(ocupacaoAcumulada.folgaMin))} min
+                        </div>
+                      </div>
+                      {modoEmissaoAlvo === 'CAPACIDADE' && ocupacaoAcumulada.acimaCobertura > 0 && (
+                        <div className="col-span-2 md:col-span-4 border-t border-violet-200 pt-2 mt-1">
+                          <div className="text-[11px] text-gray-500">O preço de encher a fábrica</div>
+                          <div className="text-sm text-amber-800">
+                            <strong>{fmt(ocupacaoAcumulada.acimaCobertura)} peças</strong> ficam acima da cobertura máxima da curva,
+                            em {fmt(ocupacaoAcumulada.skusAcima)} SKUs. No modo por capacidade a cobertura não limita o plano —
+                            o teto de {pctCapacidade}% é que manda, e o estoque extra é a consequência.
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+                {(ordemDoPeriodo(periodoAlvo) >= 2) && (
                   <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
                     <div className={`rounded-md border px-3 py-2.5 ${considerarCapacidade ? 'border-amber-200 bg-amber-50' : 'border-gray-200 bg-gray-50'}`}>
                       <div className="text-[11px] text-gray-500">Capacidade ativa ({periodoAlvo})</div>
@@ -3346,7 +4220,7 @@ export default function SugestaoPlanoPage() {
                     </div>
                   </div>
                 )}
-                {(periodoAlvo === 'UL' || periodoAlvo === 'QT' || periodoAlvo === 'QU' || periodoAlvo === 'SX') && (
+                {(ordemDoPeriodo(periodoAlvo) >= 2) && (
                   <>
                     <div className="pt-1 text-xs font-semibold text-gray-600 uppercase tracking-wide">Ajuste estimado pela capacidade</div>
                     <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
@@ -3501,20 +4375,11 @@ export default function SugestaoPlanoPage() {
                               planoSemCorte: 0,
                               projMes: 0,
                               dispAnterior: 0,
+                              dispPorPeriodo: Object.fromEntries(PERIODOS.map((per) => [per, 0])) as Record<PeriodoAlvo, number>,
                               dispMA: 0,
-                              dispPX: 0,
-                              dispUL: 0,
-                              dispQT: 0,
-                              dispQU: 0,
-                              dispSX: 0,
                               dispMesAlvo: 0,
                               coberturaMA: 0,
-                              planoMA: 0,
-                              planoPX: 0,
-                              planoUL: 0,
-                              planoQT: 0,
-                              planoQU: 0,
-                              planoSX: 0,
+                              planoPeriodo: Object.fromEntries(PERIODOS.map((per) => [per, 0])) as Record<PeriodoAlvo, number>,
                               planoAtual: 0,
                               planoSugerido: 0,
                               planoBaseSemOpMin: 0,
@@ -3748,7 +4613,7 @@ export default function SugestaoPlanoPage() {
                         const refKey = `${cont.continuidade}__${refGroup.referencia}`;
                         const refOpen = expandedRefs.has(refKey);
                         const refOpMinNaoAtendida = refGroup.itens.some((r) => Boolean(r.opMinNaoAtendida));
-                        const refMeioLoteUL = (periodoAlvo === 'PX' || periodoAlvo === 'UL' || periodoAlvo === 'QT' || periodoAlvo === 'QU' || periodoAlvo === 'SX') && refGroup.itens.some((r) => Boolean(r.usouMeioLote));
+                        const refMeioLoteUL = (periodoAlvo !== 'MA') && refGroup.itens.some((r) => Boolean(r.usouMeioLote));
                         const refOpMinFaltante = refGroup.itens.reduce((max, r) => Math.max(max, Number(r.opMinFaltante || 0)), 0);
                         const refTotais = refGroup.itens.reduce((acc, r) => ({
                           estoqueAtual: acc.estoqueAtual + Number(r.estoqueAtual || 0),
@@ -3848,7 +4713,7 @@ export default function SugestaoPlanoPage() {
                               const st = statusViabilidadeRow(r);
                               const aumentoPlano = Number(r.deltaPlano || 0) > 0;
                               const opMinBloqueada = Boolean(r.opMinNaoAtendida);
-                              const meioLoteUL = (periodoAlvo === 'PX' || periodoAlvo === 'UL' || periodoAlvo === 'QT' || periodoAlvo === 'QU' || periodoAlvo === 'SX') && Boolean(r.usouMeioLote);
+                              const meioLoteUL = (periodoAlvo !== 'MA') && Boolean(r.usouMeioLote);
                               const rowBgClass = isActive
                                 ? 'bg-blue-50'
                                 : opMinBloqueada

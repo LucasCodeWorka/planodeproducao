@@ -1,17 +1,38 @@
-'use client';
+﻿'use client';
 
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ChevronRight, LayoutGrid, RefreshCw, TriangleAlert } from 'lucide-react';
+import { CalendarOff, Camera, ChevronDown, ChevronRight, History, LayoutGrid, Loader2, RefreshCw, TriangleAlert } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import Sidebar from '../components/Sidebar';
 import PainelCapacidade, { type ResumoDiasCapacidade } from '../components/PainelCapacidade';
 import CapacidadeVsVenda, { MesCapacidadeVenda } from '../components/CapacidadeVsVenda';
-import { diasDeFabricaNoMes, diasUteisNoMes } from '../lib/feriados';
+import OcupacaoPorGrupo, { type GrupoOcupacao } from '../components/OcupacaoPorGrupo';
+import PlanoPelaLista from '../laboratorio-capacidade/PlanoPelaLista';
+import type { LeituraListaMes } from '../laboratorio-capacidade/ProducaoDistribuida';
+import { calendario } from '../laboratorio-capacidade/matriz';
+import ProjetadoVsRealizado, { type MesFechado } from '../components/ProjetadoVsRealizado';
+import CenariosSalvos, { type CenarioSalvo } from '../components/CenariosSalvos';
+import ResumoMudancas from '../components/ResumoMudancas';
+import { diasDeFabricaNoMes, diasDeParadaNoMes, diasUteisNoMes, paradasDoMes } from '../lib/feriados';
 import { authHeaders, getToken } from '../lib/auth';
 import { fetchNoCache } from '../lib/api';
+import { PERIODOS_PLANO, campoDoPeriodo } from '../lib/periodos';
 import { CRESCIMENTO_FABRICA_PADRAO, fatorFabricaMes } from '../lib/regraProjecao';
+import { MIN_PECA_MOVE_PADRAO, TOTAL_ANO_MOVE, pecasMove } from '../lib/liebeMove';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+
+// Tira uma carga (PER:min,...) de outra, período a período. Usado para separar a Liebe Move
+// — que vai direcionada ao grupo/família dela — do resto da carga extra, que segue rateado.
+function subtrairCarga(total: string, parte: string): string {
+  if (!parte) return total;
+  const menos = new Map(parte.split(',').map((x) => { const [k, v] = x.split(':'); return [k, Number(v) || 0] as [string, number]; }));
+  return total.split(',').filter(Boolean).map((x) => {
+    const [k, v] = x.split(':');
+    const resto = Math.round((Number(v) || 0) - (menos.get(k) || 0));
+    return resto > 0 ? `${k}:${resto}` : '';
+  }).filter(Boolean).join(',');
+}
 const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'] as const;
 type Month = typeof MONTHS[number];
 const CURVAS = ['A', 'B', 'C', 'D'] as const;
@@ -25,10 +46,23 @@ const PERIODOS_CAPACIDADE = ['MA', 'PX', 'UL', 'QT'] as const;
 const MOSTRAR_PAINEL_CAPACIDADE = false;
 // Idem para a tabela da Visao Geral, que hoje duplica o que o relatorio ja mostra.
 const MOSTRAR_TABELA_VISAO_GERAL = false;
+// Ocupação por grupo de produto: substituída pelo Plano 2027 pela lista (19/11/2026). true
+// volta a buscá-la (a tela só a mostra no modo foto de cenários antigos).
+const MOSTRAR_OCUPACAO_POR_GRUPO = false;
 // Idem para a faixa de cobertura-alvo: o estado continua valendo nos defaults.
 const MOSTRAR_COBERTURA_ALVO = false;
 // Idem para a previsao de termino do plano corrente (MA).
 const MOSTRAR_PREVISAO_TERMINO = false;
+// TENDÊNCIA DE QUEDA NA VENDA (PCP e diretoria, 24/11/2026). Out e nov venderam abaixo do
+// projetado e a leitura é que a tendência continua. Padrão da tela, sem clique: a projeção
+// de venda dos próximos N meses (a partir do mês seguinte ao corrente) cai pela MÉDIA de
+// dois desvios medidos — o do ano nos meses fechados (projetado × realizado) e o do mês em
+// curso (vendido + o que falta, contra o projetado do mês cheio). Em 24/11: −16,5% e −5,4%,
+// média −11%. Só a Liebe: a Liebe Move é marca nova, com estudo próprio. A projeção NÃO é
+// trocada: o gráfico de Venda mostra o valor de hoje e uma seta até onde ele pode cair.
+const OPCOES_QUEDA_MESES = [4, 6, 8, 0] as const;
+const QUEDA_MESES_PADRAO = 4;
+const CHAVE_QUEDA_MESES = 'vg2.quedaVendaMeses';
 const CORES_MES = [
   { th: 'text-blue-700',    td: 'bg-blue-50/60' },
   { th: 'text-violet-700',  td: 'bg-violet-50/60' },
@@ -138,6 +172,72 @@ export default function VisaoGeral2Page() {
   // maio ficam sempre em +20% (fatorFabricaMes). As bases são carregadas uma vez com taxa zero; o clique apenas
   // recompõe os valores no navegador, sem buscar novamente matriz, capacidade ou vendas.
   const [cenarioFabrica, setCenarioFabrica] = useState<number>(CRESCIMENTO_FABRICA_PADRAO);
+  // Liebe Move: nasce DESLIGADA. A marca ainda nao tem plano nem lote no ERP, entao a
+  // leitura padrao da tela tem que continuar sendo a da Liebe — a Move e uma pergunta que
+  // o PCP liga quando quer fazer, nao um numero que muda a tela sozinho.
+  const [incluirMove, setIncluirMove] = useState(true);
+  // Tendência de queda na venda: quantos meses à frente ela vale (0 = sem queda).
+  const [quedaMeses, setQuedaMesesEstado] = useState<number>(QUEDA_MESES_PADRAO);
+  useEffect(() => {
+    try {
+      const salvo = window.localStorage.getItem(CHAVE_QUEDA_MESES);
+      if (salvo !== null && (OPCOES_QUEDA_MESES as readonly number[]).includes(Number(salvo))) setQuedaMesesEstado(Number(salvo));
+    } catch { /* sem storage: fica o padrão */ }
+  }, []);
+  const setQuedaMeses = (n: number) => {
+    setQuedaMesesEstado(n);
+    try { window.localStorage.setItem(CHAVE_QUEDA_MESES, String(n)); } catch { /* sem storage */ }
+  };
+  // Tempos MEDIDOS por grupo de produto, da `/api/capacidade/tempos-por-grupo`. A Move nao
+  // tem tempo proprio, entao cada familia dela aponta para um grupo que a fabrica ja produz
+  // e herda o minuto dele — premissa conferivel no lugar de um numero digitado no olho.
+  type TempoGrupo = { grupo: string; referencias: number; min_peca_medio: number; min_peca_minimo: number; min_peca_maximo: number };
+  const [temposPorGrupo, setTemposPorGrupo] = useState<TempoGrupo[]>([]);
+  const [ocupacaoGrupo, setOcupacaoGrupo] = useState<{ dados: GrupoOcupacao[]; capacidadeDiariaTotal: number; temMedida: boolean } | null>(null);
+  const [fechamento, setFechamento] = useState<{ ano: number; meses: MesFechado[] } | null>(null);
+  const [erroFechamento, setErroFechamento] = useState<string | null>(null);
+  // Comeca CARREGANDO, nao vazio. O bloco tem busca propria e a rota e lenta; ate ela
+  // responder a tela simplesmente nao desenhava nada ali, e isso se parece com deploy que
+  // nao subiu — foi exatamente a leitura que o PCP fez no Render em 05/11/2026.
+  const [carregandoFechamento, setCarregandoFechamento] = useState(true);
+  // Como a ocupacao acha a celula de cada carga. Comeca no cadastro, que e a leitura
+  // que a Sugestao de Plano ja usa — trocar o padrao faria duas telas discordarem.
+  // Ocupação por grupo: só a LISTA referência → grupo (decisão do PCP, 18/11/2026).
+  const alocacaoOcup = 'lista' as const;
+  const [carregandoOcup, setCarregandoOcup] = useState(false);
+  // Minuto por peca da Move: a media das referencias que a fabrica JA produz, ponderada
+  // pelo numero de referencias de cada grupo. Da 8,96.
+  //
+  // Chegamos aqui depois de duas tentativas piores. A primeira foi um numero digitado na
+  // tela, que ninguem conseguia conferir. A segunda apontava cada familia da Move para um
+  // grupo de produto e herdava o tempo dele — mais preciso, mas o PCP dispensou, e com
+  // razao: medido, a faixa inteira de incerteza (de CALCA a 5,48 ate SUTIA a 10,78) muda o
+  // custo anual da Move de 4,8 para 9,4 dias de fabrica. Em 2027 inteiro. O veredito
+  // ("cabe") e o mesmo nas duas pontas, entao refinar a premissa nao mudaria decisao
+  // nenhuma — so acrescentava quatro seletores na tela.
+  //
+  // Se um dia a Move tiver tempo proprio cadastrado, ele entra pelo mesmo caminho de todo o
+  // resto e esta conta sai.
+  // Os tempos da PROPRIA Move ganham de tudo. Antes a tela usava a media das referencias
+  // que a fabrica ja produz (8,97) como procuracao, porque a Move era estudo e nao tinha
+  // tempo cadastrado. Agora tem. Quem nao tem entra como zero, a pedido do PCP — e e por
+  // isso que a cobertura aparece ao lado do numero.
+  // Min/peca da Liebe Move pelos tempos DELA. `semTempo` entra como zero, por decisao do
+  // PCP — por isso a cobertura viaja junto e aparece na tela.
+  // Estoque fisico que fica fora do recorte planejavel — soma na linha de estoque.
+  // Como a Ocupacao por grupo escreve o percentual: acumulado (o padrao) ou em meses,
+  // que e como a diretoria le. So visual — nenhuma conta do backend muda.
+  const [unidadeOcup, setUnidadeOcup] = useState<'dias' | 'meses'>('dias');
+  const [estoqueFora, setEstoqueFora] = useState(0);
+  // Estoque fisico de HOJE, a marca LIEBE inteira. E onde a linha do fisico comeca.
+  const [estoqueFisicoHoje, setEstoqueFisicoHoje] = useState(0);
+  const [moveMedido, setMoveMedido] = useState<{ minPeca: number; comTempo: number; skus: number } | null>(null);
+  const minPecaMove = useMemo(() => {
+    if (moveMedido && moveMedido.minPeca > 0) return moveMedido.minPeca;
+    const refs = temposPorGrupo.reduce((a, t) => a + t.referencias, 0);
+    if (!refs) return MIN_PECA_MOVE_PADRAO;
+    return temposPorGrupo.reduce((a, t) => a + t.min_peca_medio * t.referencias, 0) / refs;
+  }, [temposPorGrupo, moveMedido]);
   // Perfil sazonal da produtividade diaria, por mes do calendario. Sem ele a capacidade
   // do ultimo mes fechado vale para os 15 meses do horizonte, e a variacao real de 14%
   // entre o melhor e o pior mes some.
@@ -146,8 +246,68 @@ export default function VisaoGeral2Page() {
   // que nao existe mais. E o `nivel` daqui que define a capacidade em pecas — a capacidade
   // diaria do dias-resumo se cancela na conta da tabela.
   const [indiceMensalAtual, setIndiceMensalAtual] = useState<{ nivel: number; data: Record<string, number> } | null>(null);
+  // Férias de fevereiro entram no cenário inicial; o PCP pode desligá-las no cabeçalho.
+  const [comFerias, setComFerias] = useState(true);
+  const [aplicarJornada42, setAplicarJornada42] = useState(true);
+  // Metas de capacidade para o futuro: o nivel medido no ERP continua intacto.
+  const [ganhoEficiencia, setGanhoEficiencia] = useState(false);
+  const [sabadosPorPeriodo, setSabadosPorPeriodo] = useState<Record<string, number>>(
+    () => Object.fromEntries(PERIODOS_PLANO.map((per) => [per, 4]))
+  );
+  const [sabadosRascunho, setSabadosRascunho] = useState<Record<string, number>>(
+    () => Object.fromEntries(PERIODOS_PLANO.map((per) => [per, 4]))
+  );
+  const [sabadosPadrao, setSabadosPadrao] = useState(4);
+  const [ajustarSabadosMes, setAjustarSabadosMes] = useState(false);
+  // Os meses continuam pré-configurados com 4 sábados para facilitar a escolha,
+  // mas nenhum sábado entra na capacidade antes de o PCP ativar a opção.
+  const [aplicarSabados, setAplicarSabados] = useState(false);
+  const [sabadosFamilia, setSabadosFamilia] = useState<'TODOS' | 'SUTIA' | 'CALCINHA'>('TODOS');
+  const [mostrarSabados, setMostrarSabados] = useState(false);
+  const sabadosParam = useMemo(() => aplicarSabados ? Object.entries(sabadosPorPeriodo)
+    .filter(([, n]) => n > 0).map(([per, n]) => `${per}:${n}`).join(',') : '', [aplicarSabados, sabadosPorPeriodo]);
+  const sabadosFamiliaParam = aplicarSabados && sabadosParam ? sabadosFamilia : 'TODOS';
+  const sequenciaDias = useRef(0);
+  const sequenciaGap = useRef(0);
+  const sequenciaCapacidade = useRef(0);
+  // FOTO DO CENARIO. Guarda o que a tela mostra HOJE, para comparar depois — o horizonte
+  // rola, lote e baixado, capacidade e remedida, e a mesma tela conta outra historia na
+  // semana seguinte. Sem foto, "estava 75%" vira discussao sem prova.
+  const [salvandoCenario, setSalvandoCenario] = useState(false);
+  const [cenarios, setCenarios] = useState<CenarioSalvo[]>([]);
+  const [cenarioAberto, setCenarioAberto] = useState<CenarioSalvo | null>(null);
+  const [carregandoCenario, setCarregandoCenario] = useState(false);
+  const [painelCenarios, setPainelCenarios] = useState(false);
+  const [verFoto, setVerFoto] = useState(false);
+  // A carga extra muda junto com o cenario da tela. As funcoes de busca leem dela por REF
+  // para nao entrarem na lista de dependencias de cada efeito e dispararem recarga em
+  // cascata — quem decide quando rebuscar continua sendo o botao.
+  // Espelho em ESTADO da carga extra. O memo que a calcula nasce depois, no arquivo, e
+  // efeito nao pode depender de variavel declarada abaixo — sem o espelho a tabela de baixo
+  // carregava uma vez sem a carga extra e nunca mais, e o grafico mostrava 112% onde ela
+  // mostrava 124%. O ref serve so de valor corrente para quem e chamado a mao.
+  const cargaExtraRef = useRef('');
+  // A parte da carga extra que é LIEBE MOVE, em minutos por período. Ela tem dono pelo mix do
+  // ERP (anatomic → LIDERANÇA / família ANATOMIC) e vai direcionada, não rateada.
+  const cargaMoveRef = useRef('');
+  const [extraParaRotas, setExtraParaRotas] = useState('');
+  // Leitura do plano que a Capacidade x Venda publica, para a Ocupacao por grupo se alinhar.
+  const [ocupPlanoDaTela, setOcupPlanoDaTela] = useState<(number | null)[]>([]);
+  // Plano desenhado no gráfico, mês a mês (MA, PX, UL...), para o Laboratório de capacidade.
+  const [planoDaTela, setPlanoDaTela] = useState<number[]>([]);
+  // PLANO 2027 PELA LISTA (PCP, 19/11/2026): a análise principal da execução do plano. A
+  // linha Σ Fábrica dela (ocupação e o que empurra) é o que o gráfico mostra embaixo do plano.
+  const [leituraLista, setLeituraLista] = useState<LeituraListaMes[] | null>(null);
+  const [marcarMudancas, setMarcarMudancas] = useState(true);
+  // Trocar a parada refaz duas rotas (dias-resumo e gap-mensal) e leva alguns segundos. Sem
+  // sinal, o clique parece nao ter funcionado e o PCP clica de novo — e aí ve o numero
+  // pular duas vezes.
+  const [recalculandoParada, setRecalculandoParada] = useState(false);
+  const [avisoCenario, setAvisoCenario] = useState<string | null>(null);
+  // Minutos por peca MEDIDOS na fabrica (ago-out/26: 6,5566). null = ainda nao carregou.
+  const [minPecaMedido, setMinPecaMedido] = useState<number | null>(null);
   const indiceMensal = indiceMensalAtual;
-  const [rawData, setRawData] = useState<{ anoBase: number; anoDestino: number; skus: number; estoqueInicial: number; emProcesso: number; pedidosPendentes: number; estoqueFimDezembro: number; planoAteDezembro: number; capacidadeDiaria: number; baseSkus: BaseSku[]; capacidadePorMes: number[]; diasPorMes: number[]; pctContinuidade: PctContinuidade; vendas: VendasCanal; vendasHistoricas: VendasCanal; totalizadores: Record<string, Totalizador>; totalizadoresModeloBase: Record<string, Totalizador>; projecaoTotal: number[]; projecaoBaseCompleta: Record<string, number>; projecaoMatrizTotal: number[]; estoqueBaseReal: number; estoqueFisicoItems: number; agendaWip: Record<string, number>; agendaPendente: Record<string, number>; agendaMeta: { wipVencido: number }; posicao: Posicao; planoPeriodos: Record<string, PlanoPeriodo>; planoPorCurva: PlanoCurva; planoRestantePorPeriodo: Record<string, number>; planoMatrizPorPeriodo: Record<string, number>; demandaRestantePorMes: Record<string, number>; demandaCheiaPorMes: Record<string, number>; vendaRealMesCorrente: number; diasCompletosMes: number; elEstoque: number; elPendentes: number; elPlanoPorPeriodo: Record<string, number>; elDemandaPorMes: Record<string, number>; coberturaPorPeriodo: Record<string, { nec: number; disp: number; gap: number; ocup: number | null }>; planoPorMesReal: Record<string, { qtdLote: number; qtdGerouOp: number; qtdProcesso: number }>; fracaoMesBase: number; elRestanteMesCorrente: number | null; projOrigem: Record<string, { lancada: number; modelo: number }>; origemBasePorMes: Record<string, { lancada: number; modelo: number }> } & ProcessoCapacidade | null>(null);
+  const [rawData, setRawData] = useState<{ anoBase: number; anoDestino: number; disponivelAtual: number; disponivelCurvaHoje: Record<string, number>; skus: number; estoqueInicial: number; emProcesso: number; pedidosPendentes: number; estoqueFimDezembro: number; planoAteDezembro: number; capacidadeDiaria: number; baseSkus: BaseSku[]; capacidadePorMes: number[]; diasPorMes: number[]; pctContinuidade: PctContinuidade; vendas: VendasCanal; vendasHistoricas: VendasCanal; totalizadores: Record<string, Totalizador>; totalizadoresModeloBase: Record<string, Totalizador>; projecaoTotal: number[]; projecaoBaseCompleta: Record<string, number>; projecaoMatrizTotal: number[]; estoqueBaseReal: number; estoqueFisicoItems: number; agendaWip: Record<string, number>; agendaPendente: Record<string, number>; agendaMeta: { wipVencido: number }; posicao: Posicao; planoPeriodos: Record<string, PlanoPeriodo>; planoPorCurva: PlanoCurva; planoRestantePorPeriodo: Record<string, number>; planoMatrizPorPeriodo: Record<string, number>; demandaRestantePorMes: Record<string, number>; demandaCheiaPorMes: Record<string, number>; vendaRealMesCorrente: number; diasCompletosMes: number; elEstoque: number; elPendentes: number; elPlanoPorPeriodo: Record<string, number>; elDemandaPorMes: Record<string, number>; elLancadaPorMes: Record<string, { quantidade: number; skus: number }>; loteId: string; lotePeriodos: string[]; planoSimuladoPorPeriodo: Record<string, number>; coberturaSimuladaPorPeriodo: Record<string, { nec: number; disp: number; gap: number; ocup: number | null }>; coberturaPorPeriodo: Record<string, { nec: number; disp: number; gap: number; ocup: number | null; semPlano?: boolean }>; planoPorMesReal: Record<string, { qtdLote: number; qtdGerouOp: number; qtdProcesso: number; qtdLoteNoFiltro?: number }>; fracaoMesBase: number; elRestanteMesCorrente: number | null; projOrigem: Record<string, { lancada: number; modelo: number }>; origemBasePorMes: Record<string, { lancada: number; modelo: number }> } & ProcessoCapacidade | null>(null);
 
   // Cache das respostas que não mudam com o cenário (matriz, capacidade, curva ABC,
   // cortes mínimos, gravado e agenda). Preview e edição limitada carregam uma base neutra;
@@ -195,7 +355,7 @@ export default function VisaoGeral2Page() {
       // Etapa 3 (processo móvel): 6 meses de historico bastam pra media de dias de OP
       // nao ficar refem de um unico pico sazonal.
       const desdeLeadTime = new Date(hoje.getFullYear(), hoje.getMonth() - 6, hoje.getDate()).toISOString().slice(0, 10);
-      const [previewResponse, configResponse, matrixResponse, realResponse, realMesAtualResponse, curvaResponse, corteResponse, projBaseResponse, proj2027Response, planoResponse, lotesExecResponse, indicadoresOpResponse, agendaResponse, vendaMesResponse, planoMesRealResponse, gapMensalResponse] = await Promise.all([
+      const [previewResponse, configResponse, matrixResponse, realResponse, realMesAtualResponse, curvaResponse, corteResponse, projBaseResponse, proj2027Response, planoResponse, lotesExecResponse, indicadoresOpResponse, agendaResponse, vendaMesResponse, planoMesRealResponse, gapMensalResponse, simulacoesResponse] = await Promise.all([
         fetchNoCache(`${API_URL}/api/projecao-permanentes/preview?anoBase=${anoBase}&anoDestino=${anoDestino}&completarMesesAbertos=true&crescimentoFabrica=0${forcarTudo ? "&refresh=true" : ""}`, { headers: authHeaders() }, 300000),
         fetchCacheado(`${API_URL}/api/capacidade/config`, { headers: authHeaders() }),
         fetchCacheado(`${API_URL}/api/producao/matriz?limit=5000&prefer_cache=true&marca=LIEBE&status=EM%20LINHA%2CNOVA%20COLECAO`),
@@ -236,6 +396,9 @@ export default function VisaoGeral2Page() {
         // principal. Calcular por aqui daria um numero proximo mas diferente (as duas
         // rotas divergem ~2 dias no rateio entre grupos), e a tela voltaria a "nao bater".
         fetchOpcional(`${API_URL}/api/capacidade/gap-mensal`, { headers: authHeaders() }),
+        // Simulacoes salvas, para a tela conseguir mostrar um LOTE emitido na Sugestao de
+        // Plano antes de ele ser aprovado — que e exatamente quando o PCP precisa olhar.
+        fetchOpcional(`${API_URL}/api/simulacoes?limit=20`, { headers: authHeaders() }),
       ]);
       const preview = await previewResponse.json();
       if (!previewResponse.ok || !preview.success) throw new Error(preview.error || 'Erro ao carregar projeção');
@@ -328,20 +491,58 @@ export default function VisaoGeral2Page() {
       //
       // O ritmo medido NAO e extrapolado em linha reta — ver `aindaVendeDe` abaixo.
       const gapMensalJson = gapMensalResponse.ok ? await gapMensalResponse.json() : null;
+      // LOTE DE SIMULACAO mais recente. As simulacoes de um lote guardam o plano completo
+      // dos nove periodos por SKU, entao basta uma — as outras sao a mesma foto com outro
+      // periodo como alvo. Pendente ou aprovada, tanto faz: o objetivo e ver o efeito antes
+      // de decidir.
+      const simulacoesJson = simulacoesResponse.ok ? await simulacoesResponse.json() : null;
+      const simulacoesLista = Array.isArray(simulacoesJson?.data) ? simulacoesJson.data : [];
+      const simLote = simulacoesLista
+        .filter((x: { parametros?: { loteId?: string; planos?: unknown[] } }) => (
+          String(x?.parametros?.loteId || '').trim() && Array.isArray(x?.parametros?.planos)
+        ))
+        .sort((a: { createdAt?: number }, b: { createdAt?: number }) => Number(b?.createdAt || 0) - Number(a?.createdAt || 0))[0] || null;
+      const loteId = String(simLote?.parametros?.loteId || '').trim();
+      const lotePeriodos: string[] = Array.isArray(simLote?.parametros?.lotePeriodos)
+        ? simLote.parametros.lotePeriodos.map((x: unknown) => String(x).toUpperCase())
+        : [];
+      // Quantidade por periodo do lote, somada sobre os SKUs da simulacao.
+      const planoSimuladoPorPeriodo: Record<string, number> = {};
+      for (const p of (simLote?.parametros?.planos || []) as Record<string, number | string>[]) {
+        for (const per of lotePeriodos) {
+          const campo = per.toLowerCase();
+          planoSimuladoPorPeriodo[per] = (planoSimuladoPorPeriodo[per] || 0) + Number(p[campo] || 0);
+        }
+      }
+      // Gap com o lote sobreposto: e dele que saem ocupacao e dias dos periodos simulados.
+      let coberturaSimuladaPorPeriodo: Record<string, { nec: number; disp: number; gap: number; ocup: number | null }> = {};
+      if (loteId) {
+        try {
+          const rSim = await fetchOpcional(`${API_URL}/api/capacidade/gap-mensal?lote_id=${encodeURIComponent(loteId)}`, { headers: authHeaders() });
+          const jSim = rSim.ok ? await rSim.json() : null;
+          for (const m of (jSim?.meses || [])) {
+            const per = String(m?.periodo || '').trim().toUpperCase();
+            if (!per) continue;
+            const nec = Number(m?.diasNecessarios || 0);
+            const disp = Number(m?.diasDisponiveis || 0);
+            coberturaSimuladaPorPeriodo[per] = { nec, disp, gap: Number(m?.gap || 0), ocup: disp > 0 ? nec / disp : null };
+          }
+        } catch { coberturaSimuladaPorPeriodo = {}; }
+      }
       // Os quatro numeros vem JUNTOS de proposito: o gap, a ocupacao e os dois acumulados
       // que os originam. Guardar so o gap e recalcular o resto na tabela foi o que fez a
       // Ocupacao acumulada discordar dos dias — aqui `ocup`, `gap`, `nec` e `disp` sao a
       // mesma divisao vista de quatro jeitos, e nao podem se contradizer.
-      const coberturaPorPeriodo: Record<string, { nec: number; disp: number; gap: number; ocup: number | null }> = {};
+      const coberturaPorPeriodo: Record<string, { nec: number; disp: number; gap: number; ocup: number | null; semPlano?: boolean }> = {};
       for (const m of (gapMensalJson?.meses || [])) {
         const p = String(m?.periodo || '').trim().toUpperCase();
         if (!p) continue;
         const nec = Number(m?.diasNecessarios || 0);
         const disp = Number(m?.diasDisponiveis || 0);
-        coberturaPorPeriodo[p] = { nec, disp, gap: Number(m?.gap || 0), ocup: disp > 0 ? nec / disp : null };
+        coberturaPorPeriodo[p] = { nec, disp, gap: Number(m?.gap || 0), ocup: disp > 0 ? nec / disp : null, semPlano: Boolean(m?.semPlano) };
       }
       const planoMesRealJson = planoMesRealResponse.ok ? await planoMesRealResponse.json() : null;
-      const planoPorMesReal = (planoMesRealJson?.data || {}) as Record<string, { qtdLote: number; qtdGerouOp: number; qtdProcesso: number }>;
+      const planoPorMesReal = (planoMesRealJson?.data || {}) as Record<string, { qtdLote: number; qtdGerouOp: number; qtdProcesso: number; qtdLoteNoFiltro?: number }>;
       const vendaMesJson = vendaMesResponse.ok ? await vendaMesResponse.json() : null;
       const vendasMesAtual = (vendaMesJson?.data || {}) as Record<string, { completo: number; parcial: number }>;
       const diasCompletosMes = Number(vendaMesJson?.diasCompletos || 0);
@@ -352,6 +553,10 @@ export default function VisaoGeral2Page() {
       // sistematica — em out/2026 dava 141.044 contra ~155.000 pela curva.
       // `null` (historico curto) cai no linear de antes.
       const fracaoVendaEsperada = Number(vendaMesJson?.fracaoVendaEsperada || 0);
+      // Quanto do mes precisa ter decorrido, pela curva, para o ritmo MEDIDO valer mais que
+      // a projecao. Um quinto: pela curva medida isso e por volta do dia 8, quando a
+      // amostra ja atravessou um fim de semana inteiro e nao depende de um unico dia.
+      const FRACAO_MINIMA_RITMO = 0.20;
       /**
        * Quanto uma populacao ainda deve vender no mes em curso, em pecas.
        *
@@ -395,6 +600,23 @@ export default function VisaoGeral2Page() {
        */
       const fatorRitmoMes = (ids: string[], projecaoCheia: number) => {
         if (diasCompletosMes <= 0 || diasFaltantesMes <= 0 || projecaoCheia <= 0) return fracaoMesCorrente();
+        // MES RECEM-COMECADO NAO SE EXTRAPOLA.
+        //
+        // `aindaVendeDe` divide o vendido pela fatia da curva ja decorrida. Com o mes quase
+        // inteiro pela frente essa divisao vira ruido puro: em 03/11/2026 havia 2 dias
+        // "completos" — 1/nov foi DOMINGO e 2/nov foi FINADOS, ou seja, nenhum dia util.
+        // As 1.191 pecas residuais divididas pelos 5,04% que a curva esperava do dia 2
+        // davam 23.618 para o mes inteiro, contra 129.828 projetados: -82%.
+        //
+        // O erro nao ficava na linha de venda. Ele entrava no DISPONIVEL, porque a demanda
+        // do mes corrente alimenta a cadeia de estoque — e o horizonte inteiro subia junto
+        // (dez/27 aparecia com 491.655).
+        //
+        // A curva e por dia de CALENDARIO, medida na media de 21 meses: ela nao sabe que
+        // este dia 2 caiu em feriado. Exigir um quinto do mes decorrido e o que impede uma
+        // amostra de um ou dois dias atipicos de reescrever o mes inteiro. Abaixo disso
+        // vale a projecao pro-rata, que e o comportamento antigo.
+        if (!(fracaoVendaEsperada >= FRACAO_MINIMA_RITMO)) return fracaoMesCorrente();
         const { completo, parcial } = realizadoDe(ids);
         if (completo <= 0) return fracaoMesCorrente();
         return aindaVendeDe({ completo, parcial }) / projecaoCheia;
@@ -502,6 +724,36 @@ export default function VisaoGeral2Page() {
         posicao.estoqueDisponivel += Number(r.estoques?.estoque_disponivel || 0);
         posicao.emProcesso += Number(r.estoques?.em_processo || 0);
       }
+      // DISPONIVEL DE HOJE, pela MESMA conta do painel principal: estoque menos pedido
+      // pendente, SKU a SKU, somando so quem esta positivo. Quem ja esta negativo nao
+      // empresta saldo para quem esta sobrando — por isso o `max(0, ...)` por SKU e nao na
+      // soma. Medido em 04/11/2026: 192.035, contra 168.390 do liquido puro; a diferenca
+      // sao 23.645 de negativo que a soma simples esconderia.
+      //
+      // Este numero substitui a constante `REFERENCIA_OUTUBRO_2026 = 192541` que estava
+      // chumbada no grafico: era exatamente esta conta, congelada em outubro, e por isso a
+      // base do Disponivel pulou quando o mes virou.
+      //
+      // DECISAO DO PCP (11/11/2026): o grafico parte do MESMO numero do card, que e o
+      // liquido simples — estoque total menos carteira total. A conta por SKU com
+      // `max(0, ...)` descrita acima dava 194.623 contra 186.110 do card, e duas leituras
+      // de "disponivel hoje" na mesma tela nao se sustentam numa conversa. A diferenca sao
+      // 8.513 pecas de SKUs cuja carteira passa do estoque; elas voltam a ser contadas como
+      // divida, nao como zero.
+      const disponivelAtual = ((matrix.data || []) as MatrixRow[]).reduce((sum, r) => (
+        sum + Number(r.estoques?.estoque_atual || 0) - Number(r.demanda?.pedidos_pendentes || 0)
+      ), 0);
+      // DISPONIVEL DE HOJE ABERTO POR CURVA, pela MESMA conta acima — por SKU, so positivos.
+      // Serve de proporcao para abrir a linha do Disponivel mes a mes: o modelo nao projeta
+      // estoque por curva, entao a abertura e a fatia de HOJE mantida no horizonte. E
+      // premissa declarada, nao medicao, e a tela diz isso na dica.
+      const disponivelCurvaHoje: Record<string, number> = { A: 0, B: 0, C: 0, D: 0 };
+      for (const r of (matrix.data || []) as MatrixRow[]) {
+        const liquido = Number(r.estoques?.estoque_atual || 0) - Number(r.demanda?.pedidos_pendentes || 0);
+        if (liquido <= 0) continue;
+        const c = curvaPorRef.get(norm(r.produto?.referencia)) || 'B';
+        disponivelCurvaHoje[c] = (disponivelCurvaHoje[c] || 0) + liquido;
+      }
       const initial = items.reduce((sum, item) => sum + Number(matrixById.get(String(item.idproduto))?.estoques?.estoque_disponivel || 0), 0);
       // Estoque FÍSICO da mesma população que a projeção cobre (os permanentes do preview).
       // Os cards do topo somam a matriz inteira, que é outra população — por isso os dois
@@ -528,14 +780,15 @@ export default function VisaoGeral2Page() {
       // O `planoRestantePorPeriodo` acima varre so a populacao de permanentes do preview e
       // soma a edicao limitada por fora; quem nao caiu em nenhuma das duas sumia. Dezembro
       // vinha 107.070 em vez de 111.910 (4.840 a menos) e janeiro 138.230 em vez de 140.430.
+      // Todos os periodos, nao os quatro primeiros. Esta soma parava em QT: a linha "Plano
+      // (completo)" so tinha de onde tirar numero ate janeiro, e dali em diante dependia do
+      // lote lancado por mes — por isso mes sem lote aparecia sem plano nenhum no grafico,
+      // mesmo com a matriz tendo planejado para ele.
       const planoMatrizPorPeriodo = ((): Record<string, number> => {
-        const acc: Record<string, number> = { MA: 0, PX: 0, UL: 0, QT: 0 };
+        const acc: Record<string, number> = Object.fromEntries(PERIODOS_PLANO.map((p) => [p, 0]));
         for (const r of (matrix.data || []) as MatrixRow[]) {
-          const pl = r?.plano || {};
-          acc.MA += Number(pl.ma || 0);
-          acc.PX += Number(pl.px || 0);
-          acc.UL += Number(pl.ul || 0);
-          acc.QT += Number(pl.qt || 0);
+          const pl = (r?.plano || {}) as Record<string, number>;
+          for (const per of PERIODOS_PLANO) acc[per] += Number(pl[campoDoPeriodo(per)] || 0);
         }
         return acc;
       })();
@@ -613,7 +866,10 @@ export default function VisaoGeral2Page() {
       // Capacidade x Venda le a quantidade do modelo sazonal, que e outra base — aplicar um
       // fator calculado sobre esta base ali daria um numero sem sentido. `null` = sem venda
       // medida; o relatorio cai no pro-rata antigo.
-      const elRestanteMesCorrente = diasCompletosMes > 0 && diasFaltantesMes > 0 && elRealizadoMes.completo > 0
+      // Mesma trava da `fatorRitmoMes`: sem mes suficiente decorrido, `null` manda o
+      // relatorio cair no pro-rata em vez de confiar na extrapolacao.
+      const elRestanteMesCorrente = diasCompletosMes > 0 && diasFaltantesMes > 0
+        && fracaoVendaEsperada >= FRACAO_MINIMA_RITMO && elRealizadoMes.completo > 0
         ? aindaVendeDe(elRealizadoMes)
         : null;
       const elDemandaPorMes: Record<string, number> = {};
@@ -624,6 +880,31 @@ export default function VisaoGeral2Page() {
           mes,
           fatorElMes,
         ), 0);
+      }
+      // EDICAO LIMITADA LANCADA no ano de destino, por mes, somada nos MESMOS SKUs da matriz
+      // que a tela principal usa.
+      //
+      // Por que isto existe: a Capacidade x Venda lia a edicao limitada do modelo de colecao
+      // (`/api/projecao-edicao-limitada`), que nunca olha `app_projecoes`. Enquanto nada
+      // estava lancado para 2027 isso era o unico jeito. Depois que o PCP passou a lancar a EL
+      // por SKU, as duas telas ficaram com fontes diferentes para a MESMA linha e deixaram de
+      // bater: em fev/2027 o modelo dizia 25.599 e o lancado era 27.385; em mar/2027 o modelo
+      // dizia 26.952 e o lancado, 19.772. E nao adianta mexer nos permanentes para fechar a
+      // conta — os SKUs ajustados estao nas duas populacoes, entao os dois lados sobem juntos
+      // e a diferenca fica igual (medido: -6.295 antes e depois do ajuste de marco).
+      //
+      // A contagem de SKUs acompanha o valor porque "lancado" nao e "maior que zero": janeiro
+      // de 2027 tem 7 pecas em 4 SKUs, que e ruido de cadastro, nao plano. So vale como
+      // lancamento quando ha um numero de SKUs compativel com uma colecao de verdade.
+      const elLancadaPorMes: Record<string, { quantidade: number; skus: number }> = {};
+      for (let mes = 1; mes <= 12; mes += 1) {
+        let quantidade = 0;
+        let skus = 0;
+        for (const r of elRows) {
+          const v = Number(proj2027PorSku[String(r.produto?.idproduto || '')]?.[String(mes)] || 0);
+          if (v > 0) { quantidade += v; skus += 1; }
+        }
+        elLancadaPorMes[String(mes)] = { quantidade, skus };
       }
       // Composição medida no backend (producaoService: estoqueDisponivel = estoque + emProcesso):
       //   `estoque_disponivel` = estoque físico + em processo (NÃO abate pendente)
@@ -787,7 +1068,7 @@ export default function VisaoGeral2Page() {
       const diasUteisRestantes = capacidadeDiariaTotal > 0 ? cargaRestanteMA / capacidadeDiariaTotal : 0;
       const previsaoTermino = diasUteisRestantes > 0 ? addDiasUteis(hoje, diasUteisRestantes).toISOString().slice(0, 10) : null;
 
-      setRawData({ anoBase, anoDestino, skus: items.length, estoqueInicial: initial, estoqueBaseReal: initial, estoqueFisicoItems, agendaWip, agendaPendente, agendaMeta, posicao, emProcesso: process, pedidosPendentes, estoqueFimDezembro, planoAteDezembro: planToDecember, capacidadeDiaria: capacidadeDiariaTotal, baseSkus, capacidadePorMes, diasPorMes, pctContinuidade, vendas, vendasHistoricas, totalizadores, totalizadoresModeloBase, projecaoTotal, projecaoBaseCompleta, projecaoMatrizTotal, planoPeriodos, planoPorCurva, planoRestantePorPeriodo, planoMatrizPorPeriodo, demandaRestantePorMes, demandaCheiaPorMes, vendaRealMesCorrente, diasCompletosMes, elEstoque, elPendentes, elPlanoPorPeriodo, elDemandaPorMes, coberturaPorPeriodo, planoPorMesReal, fracaoMesBase: fracaoMesCorrente(), elRestanteMesCorrente, projOrigem, origemBasePorMes, processoPorPeriodo, leadTimeDias, cargaRestanteMA, capacidadeRestanteMes, minutosExecutadosMesAtual, diasUteisRestantes, previsaoTermino });
+      setRawData({ anoBase, anoDestino, disponivelAtual, disponivelCurvaHoje, skus: items.length, estoqueInicial: initial, estoqueBaseReal: initial, estoqueFisicoItems, agendaWip, agendaPendente, agendaMeta, posicao, emProcesso: process, pedidosPendentes, estoqueFimDezembro, planoAteDezembro: planToDecember, capacidadeDiaria: capacidadeDiariaTotal, baseSkus, capacidadePorMes, diasPorMes, pctContinuidade, vendas, vendasHistoricas, totalizadores, totalizadoresModeloBase, projecaoTotal, projecaoBaseCompleta, projecaoMatrizTotal, planoPeriodos, planoPorCurva, planoRestantePorPeriodo, planoMatrizPorPeriodo, demandaRestantePorMes, demandaCheiaPorMes, vendaRealMesCorrente, diasCompletosMes, elEstoque, elPendentes, elPlanoPorPeriodo, elDemandaPorMes, elLancadaPorMes, coberturaPorPeriodo, planoPorMesReal, loteId, lotePeriodos, planoSimuladoPorPeriodo, coberturaSimuladaPorPeriodo, fracaoMesBase: fracaoMesCorrente(), elRestanteMesCorrente, projOrigem, origemBasePorMes, processoPorPeriodo, leadTimeDias, cargaRestanteMA, capacidadeRestanteMes, minutosExecutadosMesAtual, diasUteisRestantes, previsaoTermino });
     } catch (e) { setError(e instanceof Error ? e.message : 'Erro ao carregar visão macro'); }
     finally { setLoading(false); }
   }
@@ -811,20 +1092,202 @@ export default function VisaoGeral2Page() {
     } catch { /* silencioso: mantém os valores padrão */ }
   }
 
-  useEffect(() => { if (!getToken()) { router.replace('/login'); return; } carregar(); buscarCfgCurvas(); carregarCapacidade(); carregarEdicaoLimitada(); carregarIndiceMensal(); }, [router]);
+  useEffect(() => { if (!getToken()) { router.replace('/login'); return; } carregar(); buscarCfgCurvas(); carregarCapacidade(); carregarEdicaoLimitada(); carregarIndiceMensal(); carregarMinPecaMedido(); carregarMinPecaMove(); carregarEstoqueLiebe(); listarCenarios(); }, [router]);
+  // Trocar o cenario de parada rebusca so os DIAS: a carga nao muda, quem muda e o
+  // denominador. Na primeira renderizacao o efeito de cima ja buscou, entao pula.
+  const feriasMontou = useRef(false);
+  useEffect(() => {
+    if (!feriasMontou.current) { feriasMontou.current = true; return; }
+    let vivo = true;
+    setRecalculandoParada(true);
+    Promise.all([
+      carregarCapacidade(comFerias),
+      carregarGapParada(comFerias),
+      carregarCapacidadeUnica(comFerias),
+    ])
+      .finally(() => { if (vivo) setRecalculandoParada(false); });
+    return () => { vivo = false; };
+  }, [comFerias, aplicarJornada42, ganhoEficiencia, sabadosParam, sabadosFamiliaParam]);
 
+  // INDICE MENSAL. Ele carrega o nivel de capacidade e a sazonalidade, e o modo como ele
+  // falhava era perigoso: sem indice, `fatorNivel` vira 1 e `idx` vira 1 em todo mes — a
+  // capacidade SOBE 4,7% e fica achatada, igual em todo mes de mesmo numero de dias. Em
+  // 06/11/2026 isso deu 100 mil pecas a mais no disponivel do fim do horizonte, sem um
+  // aviso na tela. Numero errado em silencio e pior que tela vazia.
+  //
+  // Duas defesas: TENTA DE NOVO (a tela dispara ~20 buscas no mesmo host e o navegador
+  // limita conexoes simultaneas — a lenta da vez e quem cai) e NAO APAGA o valor bom, para
+  // uma falha depois da primeira carga nao derrubar a leitura que ja estava certa.
   async function carregarIndiceMensal() {
     const buscar = async (sufixo: string) => {
-      try {
-        const r = await fetchNoCache(`${API_URL}/api/capacidade/indice-mensal${sufixo}`, { headers: authHeaders() });
-        const p = await r.json();
-        if (!r.ok || !p?.success) return null;
-        return { nivel: Number(p.nivel || 0), data: p.data || {} };
-      } catch {
-        return null;
+      for (let tentativa = 0; tentativa < 3; tentativa += 1) {
+        try {
+          const r = await fetchNoCache(`${API_URL}/api/capacidade/indice-mensal${sufixo}`, { headers: authHeaders() }, 120000);
+          const p = await r.json();
+          if (r.ok && p?.success && p.data && Object.keys(p.data).length) {
+            return { nivel: Number(p.nivel || 0), data: p.data as Record<string, number> };
+          }
+        } catch { /* tenta de novo */ }
+        await new Promise((ok) => setTimeout(ok, 1500 * (tentativa + 1)));
       }
+      return null;
     };
-    setIndiceMensalAtual(await buscar(''));
+    const novo = await buscar('');
+    // So substitui se veio bom. Falhou e ja havia um? Fica o anterior.
+    if (novo) setIndiceMensalAtual(novo);
+    else setIndiceMensalAtual((anterior) => anterior);
+  }
+
+  // MIN/PECA MEDIDO NA FABRICA. Substitui o mix da projecao como divisor da capacidade em
+  // pecas — ver o comentario em `minutosPorPeca`, abaixo. Falha em silencio: sem ele a
+  // conta cai no comportamento antigo em vez de a tela morrer.
+  async function listarCenarios() {
+    try {
+      const r = await fetchNoCache(`${API_URL}/api/capacidade/cenarios`, { headers: authHeaders() }, 60000);
+      const p = await r.json();
+      if (r.ok && p?.success && Array.isArray(p.data)) setCenarios(p.data);
+    } catch { /* lista vazia e um estado valido */ }
+  }
+
+  async function abrirCenario(id: string | number) {
+    setCarregandoCenario(true);
+    try {
+      const r = await fetchNoCache(`${API_URL}/api/capacidade/cenarios/${id}`, { headers: authHeaders() }, 120000);
+      const p = await r.json();
+      if (r.ok && p?.success) { setCenarioAberto(p.data); setVerFoto(false); }
+    } catch { setCenarioAberto(null); } finally { setCarregandoCenario(false); }
+  }
+
+  async function apagarCenario(id: string | number) {
+    try {
+      await fetchNoCache(`${API_URL}/api/capacidade/cenarios/${id}`, { method: 'DELETE', headers: authHeaders() }, 60000);
+      if (String(cenarioAberto?.id) === String(id)) setCenarioAberto(null);
+      listarCenarios();
+    } catch { /* o botao volta ao normal sozinho */ }
+  }
+
+  async function salvarCenario() {
+    if (!relatorioCapacidade || salvandoCenario) return;
+    const sugestao = `Cenário ${new Date().toLocaleDateString('pt-BR')}`;
+    const nome = window.prompt('Nome da foto deste cenário:', sugestao);
+    if (!nome) return;
+    setSalvandoCenario(true);
+    setAvisoCenario(null);
+    try {
+      // PARAMETROS junto da LEITURA, sempre. Ocupacao de 70% com 53.300 min/dia nao se
+      // compara com 70% a 57.660 — sem os parametros do dia, a foto engana em vez de provar.
+      const parametros = {
+        capacidadeDiaria: Number(resumoDiasEfetivo?.capacidadeDiaria || 0),
+        minPecaMedido,
+        cenarioFabrica,
+        comFerias,
+        aplicarJornada42,
+        ganhoEficiencia,
+        aplicarSabados,
+        sabadosPorPeriodo,
+        sabadosFamilia,
+        // Tendência de queda na venda: a % aplicada e em quais meses.
+        quedaVenda: relatorioCapacidade.quedaVenda ? { ...relatorioCapacidade.quedaVenda, horizonteMeses: quedaMeses } : null,
+        modoCobertura,
+        multiplicadorCobertura,
+        anoBase: data?.anoDestino ? data.anoDestino - 1 : null,
+        anoDestino: data?.anoDestino ?? null,
+        loteId: data?.loteId ?? null,
+        periodos: resumoDiasEfetivo?.periodos ?? {},
+      };
+      const leitura = {
+        abertura: relatorioCapacidade.abertura,
+        pedidosPendentes: relatorioCapacidade.pedidosPendentes,
+        emProcesso: data?.posicao?.emProcesso ?? null,
+        // As linhas inteiras: e o que a tela desenhou, e o unico jeito de a comparacao
+        // futura olhar mes a mes em vez de so o total.
+        meses: relatorioCapacidade.linhas,
+        ocupacaoPorGrupo: ocupacaoGrupo?.dados ?? null,
+        // Linha Σ Fábrica do plano pela lista (ocupação, empurra e ociosa por mês).
+        ocupacaoPelaLista: leituraLista,
+        fechamento,
+      };
+      const r = await fetchNoCache(`${API_URL}/api/capacidade/cenarios`, {
+        method: 'POST',
+        headers: { ...authHeaders(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome, parametros, leitura }),
+      }, 120000);
+      const p = await r.json();
+      if (!r.ok || !p?.success) throw new Error(p?.error || `HTTP ${r.status}`);
+      setAvisoCenario(`Salvo: ${p.data.nome} (#${p.data.id})`);
+      // Abre o painel ja com a foto nova na lista: salvar sem ver onde foi parar nao prova
+      // nada, e foi exatamente a duvida que o PCP levantou.
+      await listarCenarios();
+      setPainelCenarios(true);
+    } catch (e) {
+      setAvisoCenario(`Falhou: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setSalvandoCenario(false);
+    }
+  }
+
+  // GAP DO PLANO sob o cenario de parada. A ocupacao e o gap da linha "Plano (completo)"
+  // vem da `gap-mensal`, nao do calculo da tela — entao ligar as ferias mudava a capacidade
+  // em pecas e deixava o "97% · -2,12d" de fevereiro intacto: dois numeros contando
+  // historias diferentes na mesma linha.
+  //
+  // Rebusca so este pedaco e costura em `rawData`. Recarregar a tela inteira custaria o
+  // minuto da `carregar()` para trocar uma caixinha.
+  async function carregarGapParada(ferias: boolean, extra = cargaExtraRef.current) {
+    const pedido = ++sequenciaGap.current;
+    try {
+      const q = new URLSearchParams();
+      if (ferias) q.set('ferias', '1');
+      if (!aplicarJornada42) q.set('jornada', '44');
+      if (ganhoEficiencia) q.set('eficiencia', '2');
+      if (sabadosParam) q.set('sabados', sabadosParam);
+      if (sabadosFamiliaParam !== 'TODOS') q.set('sabados_familia', sabadosFamiliaParam);
+      if (extra) q.set('extra', extra);
+      const r = await fetchNoCache(`${API_URL}/api/capacidade/gap-mensal${q.toString() ? `?${q}` : ''}`, { headers: authHeaders() }, 300000);
+      const p = await r.json();
+      if (pedido !== sequenciaGap.current || !r.ok || !Array.isArray(p?.meses)) return;
+      const cobertura: Record<string, { nec: number; disp: number; gap: number; ocup: number | null }> = {};
+      for (const m of p.meses) {
+        const per = String(m?.periodo || '').trim().toUpperCase();
+        if (!per) continue;
+        const nec = Number(m?.diasNecessarios || 0);
+        const disp = Number(m?.diasDisponiveis || 0);
+        cobertura[per] = { nec, disp, gap: Number(m?.gap || 0), ocup: disp > 0 ? nec / disp : null };
+      }
+      setRawData((d) => (d ? { ...d, coberturaPorPeriodo: cobertura } : d));
+    } catch { /* fica o gap anterior, que e melhor que tela vazia */ }
+  }
+
+  async function carregarEstoqueLiebe() {
+    try {
+      // 4 minutos: a consulta leva ~80s na primeira chamada do processo (depois e cache).
+      // Com os 120s de antes ela estourava, caia no catch, e a linha do estoque fisico
+      // perdia a ancora sem avisar ninguem.
+      const r = await fetchNoCache(`${API_URL}/api/capacidade/estoque-liebe`, { headers: authHeaders() }, 240000);
+      const p = await r.json();
+      if (r.ok && p?.success && Number(p.fora) >= 0) setEstoqueFora(Number(p.fora));
+      if (r.ok && p?.success && Number(p.total) > 0) setEstoqueFisicoHoje(Number(p.total));
+    } catch { /* fica zero: a linha volta a mostrar so o recorte planejavel */ }
+  }
+
+  async function carregarMinPecaMove() {
+    try {
+      const r = await fetchNoCache(`${API_URL}/api/capacidade/min-peca-move`, { headers: authHeaders() }, 120000);
+      const p = await r.json();
+      if (!r.ok || !p?.success || !(Number(p.minPeca) > 0)) return;
+      setMoveMedido({ minPeca: Number(p.minPeca), comTempo: Number(p.comTempo), skus: Number(p.skus) });
+    } catch { /* mantem a media das referencias que a fabrica ja produz */ }
+  }
+
+  async function carregarMinPecaMedido() {
+    try {
+      const r = await fetchNoCache(`${API_URL}/api/capacidade/min-peca-medido`, { headers: authHeaders() });
+      const p = await r.json();
+      if (!r.ok || !p?.success || !(Number(p.minPeca) > 0)) return;
+      setMinPecaMedido(Number(p.minPeca));
+    } catch {
+      /* mantem o fallback */
+    }
   }
 
   async function carregarEdicaoLimitada(forcar = false) {
@@ -857,10 +1320,20 @@ export default function VisaoGeral2Page() {
     }
   }
 
-  async function carregarCapacidade() {
+  async function carregarCapacidade(ferias = comFerias) {
+    const pedido = ++sequenciaDias.current;
     try {
-      const r = await fetchNoCache(`${API_URL}/api/capacidade/dias-resumo`, { headers: authHeaders() }, 300000);
+      // `ferias=1` desconta a parada dos dias disponiveis. O backend cacheia por cenario,
+      // entao ligar e desligar o botao nao devolve a resposta do outro.
+      const q = new URLSearchParams();
+      if (ferias) q.set('ferias', '1');
+      if (!aplicarJornada42) q.set('jornada', '44');
+      if (ganhoEficiencia) q.set('eficiencia', '2');
+      if (sabadosParam) q.set('sabados', sabadosParam);
+      if (sabadosFamiliaParam !== 'TODOS') q.set('sabados_familia', sabadosFamiliaParam);
+      const r = await fetchNoCache(`${API_URL}/api/capacidade/dias-resumo?${q}`, { headers: authHeaders() }, 300000);
       const p = await r.json();
+      if (pedido !== sequenciaDias.current) return;
       if (!r.ok || !p?.success) throw new Error(p?.error || `HTTP ${r.status}`);
       setResumoDias({
         capacidadeDiaria: Number(p.capacidadeDiaria || 0),
@@ -869,10 +1342,122 @@ export default function VisaoGeral2Page() {
         periodos: p.periodos || {},
       });
     } catch (e) {
+      if (pedido !== sequenciaDias.current) return;
       setResumoDias(null);
       setError(`Capacidade não carregou (${e instanceof Error ? e.message : 'erro'}): a tabela Capacidade x Venda fica oculta. Clique em Atualizar.`);
     }
   }
+  // Tempos medidos por grupo de produto. Falha em silencio de proposito: sem eles o
+  // seletor da Move cai na media geral e a tela continua inteira — e so a premissa do
+  // tempo que fica mais grossa, nao a leitura do plano.
+  async function carregarTemposPorGrupo() {
+    try {
+      const r = await fetchNoCache(`${API_URL}/api/capacidade/tempos-por-grupo`, { headers: authHeaders() }, 300000);
+      const p = await r.json();
+      if (r.ok && p?.success && Array.isArray(p.data)) setTemposPorGrupo(p.data);
+    } catch {
+      setTemposPorGrupo([]);
+    }
+  }
+  useEffect(() => { carregarTemposPorGrupo(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
+
+  // CAPACIDADE UNICA (18/11/2026). A mesma da Distribuição, da Ocupação por grupo e do
+  // Laboratório: nível × sazonalidade × dias, repartida pelos grupos medidos, em peças pelo
+  // min/peça medido (`/api/capacidade/capacidade-mensal`). Antes o gráfico tinha conta
+  // própria (peças pelo mix do plano nos meses reais, simulação × 0,97 nos projetados) e
+  // ficava ~10% abaixo do que a distribuição usava — por isso as telas não batiam.
+  const [capacidadeUnica, setCapacidadeUnica] = useState<{ periodo: string; mes: string; dias: number; minutos: number; pecas: number | null; pecasBase?: number | null; perdaJornadaPecas?: number | null; sabadosEquivalentes?: number; fatorJornada?: number; jornadaHoras?: number }[] | null>(null);
+  async function carregarCapacidadeUnica(ferias = comFerias) {
+    const pedido = ++sequenciaCapacidade.current;
+    try {
+      const q = new URLSearchParams();
+      if (ferias) q.set('ferias', '1');
+      if (!aplicarJornada42) q.set('jornada', '44');
+      if (ganhoEficiencia) q.set('eficiencia', '2');
+      if (sabadosParam) q.set('sabados', sabadosParam);
+      if (sabadosFamiliaParam !== 'TODOS') q.set('sabados_familia', sabadosFamiliaParam);
+      const r = await fetchNoCache(`${API_URL}/api/capacidade/capacidade-mensal?${q}`, { headers: authHeaders() }, 300000);
+      const p = await r.json();
+      if (pedido === sequenciaCapacidade.current && r.ok && p?.success && Array.isArray(p.periodos)) setCapacidadeUnica(p.periodos);
+    } catch {
+      if (pedido === sequenciaCapacidade.current) setCapacidadeUnica(null);
+    }
+  }
+  useEffect(() => { carregarCapacidadeUnica(comFerias); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
+
+  // Ocupacao aberta por grupo de produto. Carrega por fora do `Promise.all` principal e
+  // falha em silencio: e abertura da tabela de cima, nao base dela — se nao vier, a Visao
+  // Geral continua inteira e so a quebra fica de fora.
+  //
+  // Segue o MESMO `lote_id` da cobertura simulada, senao o detalhe contaria uma historia e
+  // o total outra na mesma tela.
+  async function carregarOcupacaoPorGrupo(lote?: string, modo: 'lista' = 'lista', ferias = comFerias, extra = cargaExtraRef.current) {
+    setCarregandoOcup(true);
+    try {
+      const q = new URLSearchParams({ alocacao: modo });
+      if (lote) q.set('lote_id', lote);
+      // Mesma parada da tabela de cima. O rodape desta tela promete que o total "tem que
+      // bater com a ocupacao da tabela acima" — sem este parametro ela ficava intacta
+      // enquanto a de cima ja reagia, e a promessa virava mentira.
+      if (ferias) q.set('ferias', '1');
+      // Move, EL e previsto — ver `cargaExtraParam`. Sem isto a tabela de baixo mede outro
+      // plano que a de cima, e o rodape dela promete o contrario. A MOVE vai direcionada para
+      // a familia ANATOMIC (mix dela no ERP); o resto continua rateado.
+      // A MOVE vai direcionada à LIDERANÇA (mix anatomic no ERP), igual à Distribuição.
+      const move = cargaMoveRef.current;
+      if (extra) q.set('extra', move ? subtrairCarga(extra, move) : extra);
+      if (move) q.set('extra_grupo', `09 - LIDERANCA ANATOMIC>${move}`);
+      const r = await fetchNoCache(`${API_URL}/api/capacidade/ocupacao-por-grupo-produto?${q}`, { headers: authHeaders() }, 300000);
+      const p = await r.json();
+      if (r.ok && p?.success && Array.isArray(p.dados)) {
+        setOcupacaoGrupo({ dados: p.dados, capacidadeDiariaTotal: Number(p.capacidadeDiariaTotal || 0), temMedida: p.temMedida !== false });
+      }
+    } catch {
+      setOcupacaoGrupo(null);
+    } finally {
+      setCarregandoOcup(false);
+    }
+  }
+  useEffect(() => {
+    // `rawData` e a origem; `data` (o cenario derivado) so existe mais abaixo no arquivo.
+    //
+    // `cargaExtraParam` entra como DEPENDENCIA, nao por ref: ele so fica pronto depois do
+    // min/peca medido e do relatorio, e sem isto a tabela carregava uma vez sem a carga
+    // extra e nunca mais — o grafico mostrava 112% e ela 124% no mesmo mes.
+    // Substituída pelo Plano 2027 pela lista (19/11/2026): a rota não é mais chamada ao vivo.
+    if (!MOSTRAR_OCUPACAO_POR_GRUPO) return;
+    carregarOcupacaoPorGrupo(rawData?.loteId || undefined, alocacaoOcup, comFerias, extraParaRotas);
+    /* eslint-disable-next-line react-hooks/exhaustive-deps */
+  }, [rawData?.loteId, alocacaoOcup, extraParaRotas]);
+
+  // Fechamento dos meses que ja passaram. Independente do resto: o horizonte rola e leva o
+  // mes fechado embora, e e justamente ele que diz se a projecao acertou.
+  // TENTA DE NOVO (25/11/2026): a tendência de venda depende dele. Uma busca que caiu (o
+  // backend reiniciando) deixava a queda só com o mês corrente — −1,2% no lugar de ~−10%.
+  async function carregarFechamento() {
+    setCarregandoFechamento(true);
+    setErroFechamento(null);
+    let ultimoErro = 'Não foi possível carregar os meses fechados.';
+    try {
+      const ano = new Date().getFullYear();
+      for (let tentativa = 0; tentativa < 2; tentativa += 1) {
+        try {
+          const r = await fetchNoCache(`${API_URL}/api/analises/projetado-vs-realizado?ano=${ano}`, { headers: authHeaders() }, 60000);
+          const p = await r.json();
+          if (r.ok && p?.success && Array.isArray(p.meses) && (p.meses.length > 0 || new Date().getMonth() === 0)) {
+            setFechamento({ ano: p.ano, meses: p.meses }); return;
+          }
+          ultimoErro = String(p?.error || p?.aviso || 'A consulta voltou sem meses fechados.');
+        } catch (e) { ultimoErro = e instanceof Error ? e.message : ultimoErro; }
+        if (tentativa === 0) await new Promise((ok) => setTimeout(ok, 2000));
+      }
+      setErroFechamento(ultimoErro);
+    } finally {
+      setCarregandoFechamento(false);
+    }
+  }
+  useEffect(() => { carregarFechamento(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, []);
+
   // Aqui havia a troca para a variante "anterior" da capacidade (antes de desativar
   // Progresso e Oficina Atila), que vinha LIGADA por padrao. O cenario foi removido: vale
   // sempre a capacidade atual. O apelido fica porque toda a tela le por ele.
@@ -977,8 +1562,12 @@ export default function VisaoGeral2Page() {
       const demanda = dadosCenario.baseSkus.reduce((sum, s) => sum + Number(s.projecoes?.[mes] || 0), 0);
       const producaoPorCurva: Record<Curva, number> = { A: 0, B: 0, C: 0, D: 0 };
       let producao = 0; let carga = 0;
+      // Carga da DEMANDA: minutos que a venda projetada do mes pede. Serve para converter
+      // a capacidade em pecas sem depender do que se decidiu produzir — ver abaixo.
+      let cargaDemanda = 0;
       for (const s of dadosCenario.baseSkus) {
         const venda = Number(s.projecoes?.[mes] || 0);
+        cargaDemanda += venda * s.tempo;
         const atual = Number(corrente.get(s.id) || 0);
         // Piso em C x estoque mínimo. C sai da curva do SKU (política) ou do alvo único
         // escolhido na tela. Somar por curva aqui garante que os filhos fechem com o pai.
@@ -1007,15 +1596,49 @@ export default function VisaoGeral2Page() {
       // necessarios sairem sem sentido. Sem a medida carregada, fica zero — melhor em branco
       // do que um numero que nao existe na fabrica.
       const capDiariaMedida = Number(resumoDiasEfetivo?.capacidadeDiaria || 0);
-      const diasDisponiveis = Number(dadosCenario.diasPorMes[index] || 0);
+      // A PARADA entra aqui, e nao no `diasPorMes` gravado: o botao tem que responder sem
+      // refazer a carga inteira da tela. `diasPorMes` segue sendo o calendario puro.
+      const diasDisponiveis = Math.max(0, Number(dadosCenario.diasPorMes[index] || 0)
+        - (comFerias ? diasDeParadaNoMes(dadosCenario.anoDestino, index + 1) : 0));
       const capacidade = capDiariaMedida * diasDisponiveis;
       const estoque = Array.from(corrente.values()).reduce((sum, v) => sum + v, 0);
       const diasNecessarios = capDiariaMedida > 0 ? carga / capDiariaMedida : 0;
-      const minutosPorPeca = producao > 0 ? carga / producao : 0;
+      // MINUTOS POR PECA PELO MIX DA DEMANDA, nao da producao.
+      //
+      // A capacidade e desenhada como TETO: quantas pecas a fabrica aguenta. Mas ela vinha
+      // de `carga / producao`, o mix do que a SIMULACAO decidiu fazer — entao o teto se
+      // mexia junto com o plano. Medido entre 03 e 04/11/2026: so por ter corrigido a
+      // demanda do mes corrente, dezembro passou de 9,24 para 7,79 min/peca e a capacidade
+      // "aumentou" de 107.973 para 128.144 pecas sem a fabrica ter mudado nada. Uma
+      // referencia que anda quando a decisao anda nao serve de referencia.
+      //
+      // O mix da DEMANDA responde a pergunta certa — "quantas pecas DO QUE PRECISAMOS
+      // VENDER caberiam?" — e so muda quando a projecao ou os tempos de costura mudam.
+      // Sem demanda no mes (nao deve acontecer), cai no mix da producao.
+      // MIN/PECA: o MEDIDO na fabrica, nao o mix de mes nenhum.
+      //
+      // Ja saiu de `carga / producao` (o mix do que a SIMULACAO decidiu fazer) e depois de
+      // `cargaDemanda / demanda` (o mix da PROJECAO). As duas versoes tinham o mesmo vicio:
+      // o teto da fabrica andava junto com uma decisao nossa. Medido em 05/11/2026, a tela
+      // usava 7,13 min/peca em dez/26 e 5,86 no MESMO mes de 2027, e 5,60 em fev/27 — numa
+      // fabrica que pratica de 6,38 a 6,68. Fevereiro aparecia com 148.501 pecas de
+      // capacidade usando um ritmo 15% melhor do que ela ja conseguiu.
+      //
+      // Agora vem de `/api/capacidade/min-peca-medido`: minutos trabalhados sobre pecas
+      // produzidas nos meses fechados, as MESMAS fontes que sustentam o nivel de
+      // capacidade. A capacidade em pecas passa a variar so com dias uteis e sazonalidade —
+      // nunca com a projecao.
+      //
+      // Sem a medida carregada, cai no mix da demanda, que era o comportamento anterior.
+      const minutosPorPeca = Number(minPecaMedido || 0) > 0
+        ? Number(minPecaMedido)
+        : (demanda > 0 && cargaDemanda > 0
+            ? cargaDemanda / demanda
+            : (producao > 0 ? carga / producao : 0));
       const capacidadePecas = minutosPorPeca > 0 ? capacidade / minutosPorPeca : 0;
       return { mes, demanda, producao, producaoPorCurva, estoque, cobertura: demanda > 0 ? estoque / demanda : 0, carga, capacidade, capacidadePecas, diasDisponiveis, diasNecessarios, utilizacao: capacidade > 0 ? (carga / capacidade) * 100 : 0 };
     });
-  }, [dadosCenario, resumoDiasEfetivo, modoCobertura, multiplicadorCobertura, coberturaPorCurva, coberturaMaxPorCurva]);
+  }, [dadosCenario, resumoDiasEfetivo, modoCobertura, multiplicadorCobertura, coberturaPorCurva, coberturaMaxPorCurva, minPecaMedido, comFerias]);
   // `data` continua com o mesmo formato de antes, então todos os consumidores de
   // `data.meses` seguem funcionando sem alteração.
   const data = useMemo(() => (dadosCenario ? { ...dadosCenario, meses } : null), [dadosCenario, meses]);
@@ -1074,7 +1697,16 @@ export default function VisaoGeral2Page() {
     if (capDiaria <= 0 || !mesMA) return null;
     const anoBase = data.anoDestino - 1;
     const mesCorrenteBase = new Date().getMonth() + 1;
-    const el = (mes: number) => Number(projEdicaoLimitada?.[String(mes)] || 0);
+    // Edicao limitada do ano de destino. Lancamento por SKU GANHA do modelo de colecao: o
+    // modelo e uma estimativa sazonal, o lancamento e decisao tomada. Enquanto o mes nao tem
+    // lancamento (menos de 30 SKUs, que e ruido e nao colecao), vale o modelo, como antes.
+    // Sem isto esta tela e a principal mostram numeros diferentes para a mesma linha.
+    const EL_SKUS_MINIMO = 30;
+    const el = (mes: number) => {
+      const lancada = data.elLancadaPorMes?.[String(mes)];
+      if (lancada && lancada.skus >= EL_SKUS_MINIMO) return lancada.quantidade;
+      return Number(projEdicaoLimitada?.[String(mes)] || 0);
+    };
     // Quantidade de edicao limitada para um mes do ANO BASE (travado): usa o MESMO
     // modelo sazonal (o endpoint, chamado com anoDestino=anoBase), nao o calculo avulso
     // de elDemandaPorMes (soma de app_projecoes/media3m por SKU, sem nenhuma relacao com
@@ -1127,12 +1759,13 @@ export default function VisaoGeral2Page() {
     //    vez de `tempo_produzido_min`, aqui volta a precisar de desconto — e o numero
     //    certo seria os 7,36% medidos, nao 3%.
     const PERDA_FALTAS = 0;
-    //    Nos meses PROJETADOS a reserva continua. Nao e falta: e margem para a incerteza
+    //    Nos meses PROJETADOS a reserva agora é 2% (PCP, 02/12/2026).
+    //    Nao e falta adicional: e margem para a incerteza
     //    da simulacao. Ali a carga nao e medida — o mix sai do modelo de reposicao, que
     //    escolhe o que repor e tende a puxar peca leve, inflando as unidades. Nos meses
     //    com plano lancado a carga e o lote de verdade, com os tempos de verdade, e nao
     //    ha o que reservar.
-    const PERDA_FALTAS_PROJETADO = 0.03;
+    const RESERVA_PLANO_PROJETADO = 0.02;
     const AMORTECIMENTO_INDICE = 0.5;
     const capDiariaAtual = Number(resumoDiasEfetivo.capacidadeDiaria || 0);
     const nivelNovo = Number(indiceMensal?.nivel || 0);
@@ -1144,7 +1777,7 @@ export default function VisaoGeral2Page() {
     // MAIS dias. Se so as pecas caissem, a ocupacao leria "sobrou dia" quando o que houve
     // foi a fabrica render menos nos dias que teve.
     const fatorFalta = 1 - PERDA_FALTAS;
-    const fatorFaltaProjetado = 1 - PERDA_FALTAS_PROJETADO;
+    const fatorFaltaProjetado = 1 - RESERVA_PLANO_PROJETADO;
     // Fator de capacidade SEM a falta: nivel corrigido x sazonalidade amortecida.
     const idx = (mes: number) => {
       const bruto = Number(indiceMensal?.data?.[String(mes)] ?? 1) || 1;
@@ -1209,6 +1842,15 @@ export default function VisaoGeral2Page() {
           fonte: mes >= mesCorrenteBase ? 'projecao' : 'venda',
         };
 
+    // LOTE DO MES na MESMA populacao da matriz. `qtdLote` e o lote inteiro; `qtdLoteNoFiltro`
+    // e o que sobra depois do filtro de marca, status e meia de seda — o mesmo recorte que
+    // a matriz e a tela principal usam. Medido em fev/27: 136.690 contra 131.490. Mostrar o
+    // cheio aqui fazia o grafico discordar do card da Cobertura do Plano em 5.200 pecas,
+    // sem nada estar errado em nenhum dos dois: eram populacoes diferentes.
+    const loteDoMes = (ano: number, mes: number) => {
+      const r = data.planoPorMesReal?.[`${ano}-${String(mes).padStart(2, '0')}`];
+      return Number(r?.qtdLoteNoFiltro ?? r?.qtdLote ?? 0);
+    };
     const linhas: MesCapacidadeVenda[] = [];
     for (const p of PERIODOS_CAPACIDADE) {
       const mes = Number(resumoDiasEfetivo.periodos?.[p] || 0);
@@ -1223,6 +1865,7 @@ export default function VisaoGeral2Page() {
         + Number(data.processoPorPeriodo[p] || 0);
       linhas.push({
         mes: `${MES_ABREV[mes - 1]}/${String(ano).slice(2)}`,
+        mesNumero: mes,
         // No ano base a demanda vem da projecao gravada (mes corrente pro-rata pelos dias
         // uteis que faltam); de janeiro em diante, da projecao desta tela.
         demanda: ano === anoBase
@@ -1281,11 +1924,13 @@ export default function VisaoGeral2Page() {
         // matriz planejava 109.870, e mostrar so o lote faria dezembro parecer vazio.
         // Comparar com `planoPeriodos[p].qtdLote` nao serve — aquele e o balde do periodo,
         // justamente o que mistura os meses.
-        planoCompleto: Math.max(
-          Number(data.planoPorMesReal?.[`${ano}-${String(mes).padStart(2, '0')}`]?.qtdLote || 0),
-          Number(data.planoMatrizPorPeriodo?.[p] || 0),
-        ),
-        diasDisponiveisMes: diasDeFabricaNoMes(ano, mes),
+        // PLANO PENDENTE (PCP, 25/11/2026 — "a conta parte do processo, depois o pendente de
+        // nov, de dez, de jan..."): o lote do mês MENOS o que já virou OP, que é o plano da
+        // matriz. O lote cheio contava duas vezes a parte que já está em processo (jan/27:
+        // lote 140.300, OP 18.100, pendente 122.200). O processo entra por `emProcessoMes`,
+        // no mês em que a OP termina, e a carga do gráfico é processo + pendente.
+        planoCompleto: Number(data.planoMatrizPorPeriodo?.[p] || 0) || loteDoMes(ano, mes) || undefined,
+        diasDisponiveisMes: diasDeFabricaNoMes(ano, mes, comFerias),
         // Cobertura em DIAS, da mesma fonte do card da tela principal: necessarios e
         // disponiveis somados desde o primeiro mes, o gap entre eles e a ocupacao que a
         // divisao dos dois da. Positivo no gap = falta dia de fabrica.
@@ -1293,9 +1938,10 @@ export default function VisaoGeral2Page() {
         dispAcumPlano: data.coberturaPorPeriodo?.[p]?.disp,
         gapAcumPlano: data.coberturaPorPeriodo?.[p]?.gap,
         ocupAcumPlano: data.coberturaPorPeriodo?.[p]?.ocup ?? undefined,
+        semPlanoEmitido: data.coberturaPorPeriodo?.[p]?.semPlano,
         planoCompletoDias: pecasCarga > 0 && diasNecessarios > 0
           ? (diasNecessarios / fatorFalta) * (Math.max(
-              Number(data.planoPorMesReal?.[`${ano}-${String(mes).padStart(2, '0')}`]?.qtdLote || 0),
+              loteDoMes(ano, mes),
               Number(data.planoMatrizPorPeriodo?.[p] || 0),
             ) / pecasCarga)
           : 0,
@@ -1309,9 +1955,46 @@ export default function VisaoGeral2Page() {
         travado: true,
         // MA e o mes em curso: ja esta rodando, entao nem o teto de capacidade o levanta.
         mesCorrente: p === 'MA',
+        // Mes com lote lancado tambem leva a EL: o lote so tem permanente, porque a
+        // Sugestao de Plano nunca emitiu edicao limitada.
+        planoEl: ano === anoBase ? elTravado(mes) : el(mes),
+        // Pecas ja em processo que terminam NESTE periodo. Vao para o disponivel como
+        // producao: a partida do disponivel e o estoque atual, que ainda nao as contem.
+        emProcessoMes: Number(data.processoPorPeriodo[p] || 0),
       });
     }
 
+    // Mes -> periodo do plano, para os meses projetados que JA tem periodo (QU e SX hoje).
+    // A `gap-mensal` devolve os seis periodos com dias necessarios e disponiveis ACUMULADOS,
+    // mas so as linhas MA..QT liam esses campos — fevereiro e marco mostravam o plano sem o
+    // percentual de ocupacao e sem o gap em dias, que e justamente o que diz se ele cabe.
+    //
+    // CUIDADO COM O ANO. `resumoDiasEfetivo.periodos` indexa so pelo MES (1-12), sem ano, e
+    // este laco abaixo so percorre meses do ANO DESTINO. Com MA = out/26, o mapa ingenuo
+    // gravava 10->MA, 11->PX, 12->UL — e out/27, nov/27 e dez/27 colhiam a leitura
+    // acumulada de 2026: outubro/27 aparecia com a ocupacao de outubro/26 (704%). A linha
+    // Plano escondia isso por acidente, porque nao desenha gap onde nao ha plano; a linha
+    // da Liebe Move nao escondia, e foi ela que revelou.
+    //
+    // O filtro era `mes < mesMA`: periodo com mes >= o do MA pertenceria ao ano BASE e ja
+    // teria sido desenhado no laco de PERIODOS_CAPACIDADE. Isso valia enquanto o horizonte
+    // cabia em doze meses. Com CATORZE periodos ele passou a derrubar os dois ultimos: em
+    // 05/11/2026 o MA e novembro (11), e DT (nov/27) e QZ (dez/27) tem mes 11 e 12 — nao
+    // sao menores que 11, entao sumiam do mapa. As simulacoes de nov/27 (97.420) e dez/27
+    // (64.170) estavam salvas e nao chegavam na tela.
+    //
+    // Agora a posicao na LISTA decide: os periodos do ano base sao os primeiros, ate o
+    // primeiro que vira o ano. Dali em diante e ano destino, por mais longe que va.
+    const ordemMA = PERIODOS_PLANO.indexOf('MA');
+    const periodoDoMes: Record<number, string> = {};
+    PERIODOS_PLANO.forEach((per, i) => {
+      const n = Number(resumoDiasEfetivo.periodos?.[per] || 0);
+      if (n < 1 || n > 12) return;
+      // Quantos meses a frente do MA este periodo esta, e em que ano isso cai.
+      const offset = i - ordemMA;
+      const anoDoPer = mesMA - 1 + offset >= 12 ? 1 : 0;
+      if (anoDoPer === 1 && !periodoDoMes[n]) periodoDoMes[n] = per;
+    });
     const ultimoFechado = Number(resumoDiasEfetivo.periodos?.QT || 0);
     data.meses.forEach((m, i) => {
       const mes = i + 1;
@@ -1328,6 +2011,7 @@ export default function VisaoGeral2Page() {
       const demandaEl = el(mes);
       linhas.push({
         mes: `${m.mes}/${String(data.anoDestino).slice(2)}`,
+        mesNumero: mes,
         demanda: m.demanda,
         demandaEl,
         baseLancada: Number(data.projOrigem[m.mes]?.lancada || 0),
@@ -1340,14 +2024,164 @@ export default function VisaoGeral2Page() {
           return { demandaFabrica: c.fabrica, demandaLojas: c.lojas, demandaLojasPermanentes: c.lojasPermanentes, demandaLojasEdicaoLimitada: c.lojasEdicaoLimitada };
         })(),
         producao: m.producao + demandaEl,
+        // PLANO PREVISTO: so os PERMANENTES. A edicao limitada entra por `planoEl`, somada
+        // ao plano do mes tenha ele lote ou nao — somar aqui tambem contaria duas vezes.
+        planoPrevisto: m.producao,
+        planoEl: demandaEl,
+        // PLANO LANCADO num mes que a tabela trata como projetado. A linha "Plano (completo)"
+        // so existia ate janeiro, porque os periodos fechados vao de MA a QT e fevereiro em
+        // diante era so simulacao. Mas o plano de fevereiro foi emitido (131.550 pecas em
+        // `plano-por-mes-real`, o mesmo total da matriz), e nao aparecia em lugar nenhum
+        // aqui — a tela dizia "nao ha plano" para um mes que tem plano.
+        //
+        // Vem de `planoPorMesReal`, que e indexado pelo MES DE VERDADE do lote e nao pelo
+        // rotulo do periodo (o balde MA mistura meses). `undefined` quando nao ha lote, para
+        // a linha continuar em branco nos meses que de fato so tem projecao.
+        // Plano do mes: o lote lancado no ERP, ou — quando nao ha — o que a SIMULACAO salva
+        // na Sugestao de Plano propoe. A simulacao vem marcada para a tela pintar diferente:
+        // e proposta, nao compromisso, e o PCP precisa enxergar essa diferenca de relance.
+        ...(() => {
+          const per = periodoDoMes[mes];
+          const simulado = per && data.lotePeriodos?.includes(per) ? Number(data.planoSimuladoPorPeriodo?.[per] || 0) : 0;
+          // Pendente (matriz) quando houver; o lote só se a matriz não tiver o período.
+          const lancado = (per && Number(data.planoMatrizPorPeriodo?.[per] || 0)) || loteDoMes(data.anoDestino, mes);
+          if (simulado > 0 && simulado > lancado) return { planoCompleto: simulado, planoSimulado: true };
+          return { planoCompleto: lancado || undefined };
+        })(),
+        // Dias que esse plano consome, no ritmo do proprio mes: peca-por-dia sai da simulacao
+        // (producao / dias), e o plano e convertido pela mesma razao. Assim o gap do plano
+        // fica comparavel com os meses fechados, que usam a mesma ideia.
+        planoCompletoDias: pecasPorDia > 0
+          ? (loteDoMes(data.anoDestino, mes) / pecasPorDia) / fatorFaltaProjetado
+          : undefined,
         capacidadePecas: m.capacidadePecas * idx(mes) * fatorFaltaProjetado,
         diasNecessarios: (diasPerm + (pecasPorDia > 0 ? demandaEl / pecasPorDia : 0)) / fatorFaltaProjetado,
         diasDisponiveis: m.diasDisponiveis,
         pendenteBaixa: baixaDe(data.anoDestino, mes),
         pendenteSaldo: (saldoPendente = Math.max(0, saldoPendente - baixaDe(data.anoDestino, mes))),
+        // Ocupacao e gap ACUMULADOS, da mesma `gap-mensal` que alimenta as linhas fechadas e
+        // a Cobertura do Plano da tela principal. Fica indefinido nos meses sem periodo
+        // (abr/27 em diante), onde nao existe plano para ocupar nada.
+        ...(() => {
+          const per = periodoDoMes[mes];
+          if (!per) return {};
+          // Com simulacao no periodo, a ocupacao tem que refletir ELA — senao a tela mostra
+          // o plano proposto numa linha e a ocupacao de um mes vazio na outra.
+          const simulada = data.lotePeriodos?.includes(per) ? data.coberturaSimuladaPorPeriodo?.[per] : undefined;
+          const cob = simulada || data.coberturaPorPeriodo?.[per];
+          return cob
+            ? { necAcumPlano: cob.nec, dispAcumPlano: cob.disp, gapAcumPlano: cob.gap, ocupAcumPlano: cob.ocup ?? undefined }
+            : {};
+        })(),
         travado: false,
       });
     });
+
+    // CAPACIDADE UNICA nas linhas, pela POSICAO (as linhas seguem a ordem dos periodos).
+    // Sem ela carregada, fica a conta antiga — e a tela diz isso no rodapé do gráfico.
+    if (capacidadeUnica) {
+      linhas.forEach((l, i) => {
+        const c = capacidadeUnica[i];
+        if (c && Number(c.pecas) > 0) l.capacidadePecas = Number(c.pecas);
+      });
+    }
+
+    // ── TENDÊNCIA DE QUEDA NA VENDA ─────────────────────────────────────────────────
+    // Antes da Move de proposito: a queda e da Liebe, e o desvio do mes em curso tem de ser
+    // o mesmo que o rodape do grafico mostra sem a Move. SEMPRE OS DOIS ULTIMOS MESES (PCP,
+    // 25/11/2026 — "so um mes e loucura"):
+    //  - o ultimo mes FECHADO: realizado ÷ projetado dele (o mes do Projetado × realizado);
+    //  - o mes em curso: (vendido + o que falta) ÷ projetado do mes cheio (o "fecha em ·
+    //    projetado" do rodape do grafico).
+    // A queda e a media dos dois, so quando negativa. Faltando um deles (fechamento ainda
+    // carregando, mes sem venda), NAO calcula: a faixa diz o que falta. Vale do mes SEGUINTE ao
+    // corrente (o corrente ja tem venda real) por `quedaMeses` meses, sobre a venda da Liebe
+    // do mes — permanentes e edicao limitada.
+    //
+    // NAO desconta a venda (PCP, 24/11/2026): a linha continua com o valor de HOJE e o
+    // grafico desenha, embaixo de cada mes, a seta ate onde ela pode cair. A pergunta e
+    // "quanto pode cair", lida ao lado do que esta projetado — nao trocar a projecao.
+    const ultFechado = fechamento?.meses?.length ? fechamento.meses[fechamento.meses.length - 1] : null;
+    const desvioFechado = ultFechado && Number(ultFechado.projetado) > 0
+      ? Number(ultFechado.realizado || 0) / Number(ultFechado.projetado) - 1
+      : null;
+    const l0 = linhas[0];
+    const cheio0 = Number(l0?.demandaMesCheia || 0);
+    const desvioMes = l0?.mesCorrente && cheio0 > 0 && Number(l0.vendaRealizada || 0) > 0
+      ? (Number(l0.vendaRealizada) + Number(l0.demanda || 0) + Number(l0.demandaEl || 0)) / cheio0 - 1
+      : null;
+    const desvios = [desvioFechado, desvioMes].filter((v): v is number => v !== null && Number.isFinite(v));
+    const mediaDesvio = desvios.length === 2 ? (desvios[0] + desvios[1]) / 2 : 0;
+    const queda = Math.max(0, -mediaDesvio);
+    const primeiroQueda = l0?.mesCorrente ? 1 : 0;
+    const mesesComQueda: string[] = [];
+    let pecasQueda = 0;
+    if (queda > 0 && quedaMeses > 0) {
+      for (let i = primeiroQueda; i < Math.min(linhas.length, primeiroQueda + quedaMeses); i += 1) {
+        const l = linhas[i];
+        l.quedaVenda = queda;
+        pecasQueda += (Number(l.demanda || 0) + Number(l.demandaEl || 0)) * queda;
+        mesesComQueda.push(l.mes);
+      }
+    }
+    const quedaVenda = {
+      queda,
+      desvioFechado,
+      desvioMes,
+      ultimoFechado: ultFechado ? ultFechado.mes : null,
+      mesCorrente: l0?.mesCorrente ? l0.mes : null,
+      meses: mesesComQueda,
+      pecas: pecasQueda,
+    };
+
+    // ── LIEBE MOVE ────────────────────────────────────────────────────────────────────
+    // A marca nova entra como carga POR CIMA do plano que ja existe. Ela nao tem plano, nao
+    // esta na matriz e nao tem tempo de costura cadastrado, entao nao chega por nenhuma
+    // rota: vem da tabela do estudo e dos minutos por peca que a tela oferece como botao.
+    //
+    // O efeito que interessa e nos DIAS ACUMULADOS, nao nas pecas: a pergunta do PCP e "vai
+    // ter como produzir com essa nossa capacidade", e capacidade aqui sempre se le
+    // acumulada — o que nao cabe num mes transborda para o seguinte. Por isso o acrescimo e
+    // somado ao longo das linhas, na ordem do tempo, e nao mes a mes isolado.
+    //
+    // A Move e tratada como a EDICAO LIMITADA ja e: vende no mes, e produzida no mes, nao
+    // sobra nem falta no estoque — e OCUPA a fabrica. Por isso entra nas tres pontas ao
+    // mesmo tempo (demanda, producao e dias), e nao so nos dias. Somar so os dias era o erro
+    // da primeira versao: a ocupacao subia e nenhuma peca aparecia na tabela.
+    if (incluirMove && capDiaria > 0) {
+      let moveAcum = 0;
+      for (const l of linhas) {
+        const [abrev, anoCurto] = l.mes.split('/');
+        const mesMove = MES_ABREV.indexOf(abrev) + 1;
+        const anoLinha = 2000 + Number(anoCurto);
+        const pecas = mesMove >= 1 ? pecasMove(anoLinha, mesMove) : 0;
+        const diasMove = (pecas * minPecaMove) / capDiaria;
+        moveAcum += diasMove;
+        l.movePecas = pecas;
+        l.moveDias = diasMove;
+        l.moveMinPeca = minPecaMove;
+        // `demandaTotal` no componente ja soma `movePecas`, entao a projecao sobe sozinha.
+        // Aqui sobem as outras duas pontas, para a tabela fechar:
+        l.producao += pecas;
+        l.diasNecessarios += diasMove;
+        // O plano so CRESCE onde ja existe um. Criar plano onde nao ha (jul/27 em diante)
+        // encheria meio ano de linhas que dizem "plano = so a Move", o que nao e plano
+        // nenhum — e a Move ainda nem tem lote no ERP.
+        // `planoSimulado` NAO e tocado aqui. Ele diz de onde o plano VEIO — proposta salva
+        // na Sugestao de Plano, ainda fora do ERP. Somar a Move nao muda essa origem: o
+        // plano de jan/27 continua implantado. Marcar SIM num mes que o cabecalho mostra
+        // com cadeado "real" so faz a tela se contradizer.
+        if (l.planoCompleto !== undefined && pecas > 0) l.planoCompleto += pecas;
+        // So faz sentido somar onde JA existe uma leitura acumulada vinda da `gap-mensal`.
+        // Nos meses sem periodo de plano (abr/27 em diante, enquanto o Fagner nao cria os
+        // lotes) nao ha a que somar, e a celula continua vazia em vez de inventar um numero.
+        if (l.necAcumPlano !== undefined && l.dispAcumPlano !== undefined) {
+          l.necAcumMove = l.necAcumPlano + moveAcum;
+          l.gapAcumMove = l.necAcumMove - l.dispAcumPlano;
+          l.ocupAcumMove = l.dispAcumPlano > 0 ? l.necAcumMove / l.dispAcumPlano : undefined;
+        }
+      }
+    }
 
     // Abertura FISICA de hoje (estoque + em processo, sem abater pendente) e a carteira
     // pendente da MESMA populacao — permanentes do preview mais edicao limitada da matriz.
@@ -1355,8 +2189,110 @@ export default function VisaoGeral2Page() {
       linhas,
       abertura: Number(data.estoqueBaseReal || 0) + Number(data.elEstoque || 0),
       pedidosPendentes: Number(data.pedidosPendentes || 0) + Number(data.elPendentes || 0),
+      quedaVenda,
     };
-  }, [resumoDiasEfetivo, data, projEdicaoLimitada, elDetalhe, elDetalheBase, indiceMensal, cenarioFabrica]);
+  }, [resumoDiasEfetivo, data, projEdicaoLimitada, elDetalhe, elDetalheBase, indiceMensal, cenarioFabrica, incluirMove, minPecaMove, capacidadeUnica, fechamento, quedaMeses]);
+
+  // MODO FOTO. Com um cenario salvo aberto e o modo ligado, a tela inteira passa a ler a
+  // foto em vez de hoje: as mesmas linhas, a mesma abertura, a mesma ocupacao por grupo.
+  // Nao e um "comparativo ao lado" — e a tela daquele dia, porque e assim que se confere se
+  // o que esta na memoria bate com o que a tela mostrava.
+  //
+  // A leitura de HOJE continua disponivel em `relatorioCapacidade`, e e dela que sai a
+  // sobreposicao do que mudou.
+  const modoFoto = Boolean(verFoto && cenarioAberto?.leitura?.meses?.length);
+  const relatorioEfetivo = useMemo(() => {
+    if (!relatorioCapacidade) return null;
+    if (!modoFoto) return relatorioCapacidade;
+    const l = cenarioAberto!.leitura!;
+    return {
+      linhas: l.meses as MesCapacidadeVenda[],
+      abertura: Number(l.abertura ?? relatorioCapacidade.abertura),
+      pedidosPendentes: Number(l.pedidosPendentes ?? relatorioCapacidade.pedidosPendentes),
+    };
+  }, [relatorioCapacidade, modoFoto, cenarioAberto]);
+
+  // A ocupacao por grupo tambem tem foto. Sem isto a tabela de baixo seguiria mostrando
+  // hoje embaixo de um cabecalho que diz "voce esta vendo 05/11" — a pior das misturas.
+  const ocupacaoEfetiva = useMemo(() => {
+    if (!modoFoto) return ocupacaoGrupo;
+    const dados = (cenarioAberto?.leitura as { ocupacaoPorGrupo?: GrupoOcupacao[] } | undefined)?.ocupacaoPorGrupo;
+    if (!dados?.length) return null;
+    const cap = Number((cenarioAberto?.parametros as Record<string, number>)?.capacidadeDiaria || 0);
+    return { dados, capacidadeDiariaTotal: cap, temMedida: cap > 0 };
+  }, [modoFoto, cenarioAberto, ocupacaoGrupo]);
+
+  // CARGA EXTRA PARA AS ROTAS, em minutos por periodo.
+  //
+  // A tabela de cima media "plano + Move + edicao limitada + previsto"; a Ocupacao por grupo
+  // e o card mediam so o plano do ERP. O rodape daquela tabela promete bater com esta, e
+  // nunca batia — nao por erro de conta, mas porque tres pedacos da carga nascem AQUI e a
+  // rota nao os conhecia.
+  //
+  // Em vez de uma quarta conta, a tela manda o que sabe, em minutos. Fica uma conta so, do
+  // lado do banco, e as duas tabelas leem dela.
+  const cargaExtraParam = useMemo(() => {
+    if (!relatorioCapacidade || !resumoDiasEfetivo) return '';
+    const minPeca = Number(minPecaMedido || 0);
+    // PELA POSICAO, nao pelo numero do mes. Com catorze periodos novembro e dezembro
+    // aparecem duas vezes (MA/DT e PX/QZ), e `find` por mes devolvia sempre o primeiro: DT
+    // e QZ herdavam as linhas de nov/26 e dez/26, que tem lote real e portanto extra zero.
+    // As linhas estao na mesma ordem dos periodos, entao o indice e a chave certa.
+    const partes: string[] = [];
+    PERIODOS_PLANO.forEach((per, idx) => {
+      const linha = relatorioCapacidade.linhas[idx];
+      if (!linha) return;
+      // Move: tem min/peca proprio, medido nas referencias dela.
+      const minMove = Number(linha.movePecas || 0) * Number(linha.moveMinPeca || minPeca || 0);
+      // EL e previsto: so onde foram SOMADOS ao plano — mes com lote do ERP ja os contem.
+      const somaEl = (!linha.planoCompleto || linha.planoSimulado) ? Number(linha.planoEl || 0) : 0;
+      const somaPrev = !linha.planoCompleto ? Number(linha.planoPrevisto || 0) : 0;
+      const extra = minMove + (somaEl + somaPrev) * minPeca;
+      if (extra > 0) partes.push(`${per}:${Math.round(extra)}`);
+    });
+    return partes.join(',');
+  }, [relatorioCapacidade, resumoDiasEfetivo, minPecaMedido]);
+
+  // Só a LIEBE MOVE, no mesmo formato: o mix dela no ERP é anatomic (304 SKUs CA ANATOMIC,
+  // 8 SO ANATOMIC; 60 TERCEIROS), então ela vai direcionada para a LIDERANÇA na Distribuição
+  // e para a família ANATOMIC na Ocupação por grupo, em vez de rateada pela fábrica.
+  const cargaMoveParam = useMemo(() => {
+    if (!relatorioCapacidade) return '';
+    const minPeca = Number(minPecaMedido || 0);
+    const partes: string[] = [];
+    PERIODOS_PLANO.forEach((per, idx) => {
+      const linha = relatorioCapacidade.linhas[idx];
+      if (!linha) return;
+      const minMove = Number(linha.movePecas || 0) * Number(linha.moveMinPeca || minPeca || 0);
+      if (minMove > 0) partes.push(`${per}:${Math.round(minMove)}`);
+    });
+    return partes.join(',');
+  }, [relatorioCapacidade, minPecaMedido]);
+  const cargaExtraSemMove = useMemo(() => subtrairCarga(cargaExtraParam, cargaMoveParam), [cargaExtraParam, cargaMoveParam]);
+  // Plano pela lista com o plano DESTA tela: lote, edição limitada/previsto rateados, Move na
+  // LIDERANÇA e a parada de fevereiro. Só calcula depois que o relatório e o min/peça
+  // medido chegaram — antes disso a carga extra ainda está incompleta.
+  const parametrosLista = useMemo(() => (relatorioCapacidade && Number(minPecaMedido || 0) > 0
+    ? { lote: data?.loteId || '', extra: cargaExtraSemMove, extraMove: cargaMoveParam, ferias: comFerias,
+      jornada42: aplicarJornada42, eficiencia: ganhoEficiencia ? 2 : 0, sabados: sabadosParam, sabadosFamilia: sabadosFamiliaParam }
+    : null), [relatorioCapacidade, minPecaMedido, data?.loteId, cargaExtraSemMove, cargaMoveParam, comFerias, aplicarJornada42, ganhoEficiencia, sabadosParam, sabadosFamiliaParam]);
+  // Plano do gráfico por 'YYYY-MM', para a linha "Plano da Visão Geral" da matriz.
+  const planoTelaLista = useMemo(() => {
+    if (!planoDaTela.length) return null;
+    const { chaves } = calendario();
+    return Object.fromEntries(planoDaTela.map((v, i) => [chaves[i], v]).filter(([k]) => k));
+  }, [planoDaTela]);
+  cargaMoveRef.current = cargaMoveParam;
+
+  // O ref precisa estar atualizado ANTES do efeito da ocupacao rodar — por isso sincroniza
+  // durante a renderizacao, nao dentro de outro efeito.
+  cargaExtraRef.current = cargaExtraParam;
+  useEffect(() => {
+    setExtraParaRotas(cargaExtraParam);
+    if (!relatorioCapacidade) return;
+    carregarGapParada(comFerias, cargaExtraParam);
+    /* eslint-disable-next-line react-hooks/exhaustive-deps */
+  }, [cargaExtraParam, aplicarJornada42, ganhoEficiencia, sabadosParam, sabadosFamiliaParam]);
 
   const ultimo = data?.meses[data.meses.length - 1];
   const primeiroNegativo = data?.meses.find((m) => m.estoque < 0);
@@ -1586,9 +2522,9 @@ export default function VisaoGeral2Page() {
   };
 
   return <div className="min-h-screen bg-gray-100"><Sidebar onCollapse={setCollapsed} /><main className={`${collapsed ? 'ml-20' : 'ml-64'} p-6 transition-all`}>
-    <div className="flex items-start justify-between mb-6"><div><p className="text-xs uppercase tracking-widest text-gray-500">Planejamento agregado</p><h1 className="text-2xl font-bold text-gray-900">Visão Geral 2 (teste)</h1><p className="text-sm text-gray-500 mt-1">Projeção {data?.anoDestino || new Date().getFullYear() + 1}.1 usando permanentes com venda em 6m ou 3m.</p></div>
+    <div className="flex items-start justify-between mb-6"><div><p className="text-xs uppercase tracking-widest text-gray-500">Planejamento agregado</p><h1 className="text-2xl font-bold text-gray-900">Projeção x Capacidade</h1><p className="text-sm text-gray-500 mt-1">Projeção {data?.anoDestino || new Date().getFullYear() + 1}.1 usando permanentes com venda em 6m ou 3m.</p></div>
       <div className="flex items-center gap-3">
-        <button onClick={() => { carregar(true); carregarCapacidade(); carregarEdicaoLimitada(true); carregarIndiceMensal(); }} title="Busca tudo de novo, inclusive o que fica em cache entre os cenarios" className="flex items-center gap-2 px-3 py-2 bg-white border rounded-lg text-sm text-gray-700 hover:bg-gray-50"><RefreshCw size={16} /> Atualizar</button>
+        <button onClick={() => { carregar(true); carregarCapacidade(); carregarEdicaoLimitada(true); carregarIndiceMensal(); carregarMinPecaMedido(); carregarMinPecaMove(); carregarEstoqueLiebe(); }} title="Busca tudo de novo, inclusive o que fica em cache entre os cenarios" className="flex items-center gap-2 px-3 py-2 bg-white border rounded-lg text-sm text-gray-700 hover:bg-gray-50"><RefreshCw size={16} /> Atualizar</button>
       </div>
     </div>
     {error && <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
@@ -1711,17 +2647,447 @@ export default function VisaoGeral2Page() {
         />
       )}
 
-      {relatorioCapacidade && (
+      {/* O passado antes do futuro: o mes fechado e a referencia contra a qual se le o
+          horizonte logo abaixo. */}
+      {carregandoFechamento ? (
+        <div className="mb-6 animate-pulse rounded-lg border border-gray-200 bg-white px-5 py-4">
+          <div className="flex items-baseline justify-between gap-2">
+            <div>
+              <div className="h-4 w-72 rounded bg-gray-200" />
+              <div className="mt-2 h-3 w-96 rounded bg-gray-100" />
+            </div>
+            <div className="h-6 w-20 rounded bg-gray-200" />
+          </div>
+          <div className="mt-4 space-y-2">
+            <div className="h-3 w-full rounded bg-gray-100" />
+            <div className="h-3 w-full rounded bg-gray-100" />
+            <div className="h-3 w-5/6 rounded bg-gray-100" />
+          </div>
+          <div className="mt-3 text-[11px] text-gray-400">Carregando projetado × realizado dos meses fechados…</div>
+        </div>
+      ) : erroFechamento ? (
+        <div className="mb-6 flex flex-wrap items-center gap-3 rounded-lg border border-amber-300 bg-amber-50 px-5 py-3 text-sm text-amber-900">
+          <span>Projetado × realizado não carregou: {erroFechamento}</span>
+          <button type="button" onClick={() => carregarFechamento()}
+            className="rounded border border-amber-500 bg-white px-3 py-1.5 text-xs font-semibold hover:bg-amber-100">
+            Tentar novamente
+          </button>
+        </div>
+      ) : fechamento && fechamento.meses.length > 0 ? (
+        <ProjetadoVsRealizado ano={fechamento.ano} meses={fechamento.meses} />
+      ) : null}
+
+      {/* MODO FOTO: a faixa fica fixa no topo e e deliberadamente chamativa. Ler numero de
+          uma data achando que e de hoje e pior do que nao ter a foto. */}
+      {modoFoto && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border-2 border-amber-400 bg-amber-50 px-5 py-3">
+          <div className="text-sm text-amber-900">
+            <strong>Você está vendo a foto “{cenarioAberto?.nome}”</strong>
+            <span className="ml-2 text-amber-700">
+              salva em {cenarioAberto ? new Date(cenarioAberto.criado_em).toLocaleString('pt-BR') : ''} ·
+              capacidade {Math.round(Number((cenarioAberto?.parametros as Record<string, number>)?.capacidadeDiaria || 0)).toLocaleString('pt-BR')} min/dia
+            </span>
+            <div className="text-xs text-amber-700">
+              Toda a tela abaixo — relatório, gráfico e ocupação por grupo — está mostrando aquele dia, não hoje.
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setMarcarMudancas((v) => !v)}
+              title="Marca em âmbar, célula a célula, tudo que mudou entre esta foto e hoje — com o delta embaixo do número."
+              className={`rounded border px-3 py-2 text-xs font-semibold ${
+                marcarMudancas
+                  ? 'border-amber-500 bg-amber-200 text-amber-900'
+                  : 'border-amber-400 bg-white text-amber-900 hover:bg-amber-100'
+              }`}
+            >
+              {marcarMudancas ? 'Marcando o que mudou' : 'Mostrar o que mudou'}
+            </button>
+            <button
+              onClick={() => setVerFoto(false)}
+              className="rounded border border-amber-400 bg-white px-3 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+            >
+              Voltar para hoje
+            </button>
+          </div>
+        </div>
+      )}
+      {/* RESUMO EM TEXTO, logo abaixo da faixa. A marca celula a celula diz ONDE mudou; isto
+          diz O QUE mudou, sem obrigar a varrer a tabela para montar a historia. */}
+      {modoFoto && marcarMudancas && relatorioCapacidade && cenarioAberto?.leitura?.meses && (
+        <ResumoMudancas
+          foto={cenarioAberto.leitura.meses}
+          hoje={relatorioCapacidade.linhas}
+          parametrosFoto={(cenarioAberto.parametros || {}) as Record<string, unknown>}
+          parametrosHoje={{
+            capacidadeDiaria: Number(resumoDiasEfetivo?.capacidadeDiaria || 0),
+            minPecaMedido,
+            cenarioFabrica,
+            comFerias,
+            aplicarJornada42,
+            ganhoEficiencia,
+            aplicarSabados,
+            sabadosPorPeriodo,
+            sabadosFamilia,
+          }}
+          nomeFoto={cenarioAberto.nome}
+        />
+      )}
+      {painelCenarios && relatorioCapacidade && (
+        <CenariosSalvos
+          cenarios={cenarios}
+          aberto={cenarioAberto}
+          carregando={carregandoCenario}
+          mesesHoje={relatorioCapacidade.linhas}
+          onAbrir={abrirCenario}
+          onApagar={apagarCenario}
+          onFechar={() => setPainelCenarios(false)}
+          verFoto={verFoto}
+          onVerFoto={setVerFoto}
+        />
+      )}
+      {/* Enquanto a parada recalcula, o bloco inteiro fica apagado e sem clique: numero
+          velho com aparencia de novo e pior do que tela vazia. */}
+      <div className={recalculandoParada ? 'pointer-events-none opacity-50 transition-opacity' : 'transition-opacity'}>
+      {relatorioEfetivo && (
         <CapacidadeVsVenda
-          meses={relatorioCapacidade.linhas}
-          aberturaEstoque={relatorioCapacidade.abertura}
-          pedidosPendentes={relatorioCapacidade.pedidosPendentes}
+          meses={relatorioEfetivo.linhas}
+          // No modo foto o outro lado e HOJE: as celulas que mudaram ficam marcadas em
+          // ambar com o delta embaixo, e a dica diz quanto era. Fora do modo foto nao ha
+          // comparacao, entao nada e marcado.
+          mesesComparacao={modoFoto && marcarMudancas ? relatorioCapacidade?.linhas : undefined}
+          rotuloComparacao="hoje"
+          cargaExtraMin={cargaExtraParam.split(',').reduce((t, x) => t + (Number(x.split(':')[1]) || 0), 0)}
+          onOcupacaoPlano={setOcupPlanoDaTela}
+          onPlanoMes={setPlanoDaTela}
+          leituraLista={modoFoto ? undefined : leituraLista || undefined}
+          estoqueForaDoPlano={estoqueFora}
+          estoqueFisicoHoje={estoqueFisicoHoje}
+          indiceCarregado={Boolean(indiceMensal && Object.keys(indiceMensal.data || {}).length)}
+          disponivelCurvaHoje={data.disponivelCurvaHoje}
+          aberturaEstoque={relatorioEfetivo.abertura}
+          disponivelAtual={data.disponivelAtual}
+          pedidosPendentes={relatorioEfetivo.pedidosPendentes}
           emProcessoAtual={data.posicao.emProcesso}
           capacidadeDiariaAtual={resumoDias?.capacidadeDiaria}
           cenarioFabrica={cenarioFabrica}
           onCenarioFabrica={setCenarioFabrica}
+          controlesRapidos={(
+            <>
+              {!modoFoto && (
+                <label className="inline-flex items-center gap-2 rounded border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-900">
+                  <input type="checkbox" checked={ganhoEficiencia} onChange={(e) => setGanhoEficiencia(e.target.checked)}
+                    className="h-4 w-4 accent-emerald-700" />
+                  Meta +2% eficiência
+                </label>
+              )}
+              {(() => {
+                const ano = new Date().getFullYear() + 1;
+                const custo = diasDeParadaNoMes(ano, 2);
+                const p0 = paradasDoMes(ano, 2)[0];
+                if (!p0 || custo <= 0) return null;
+                const dd = (x: readonly [number, number]) => `${String(x[1]).padStart(2, '0')}/${String(x[0]).padStart(2, '0')}`;
+                return (
+                  <button type="button" onClick={() => setComFerias((v) => !v)} disabled={recalculandoParada}
+                    title={`${p0.nome}: ${dd(p0.inicio)} a ${dd(p0.fim)}/${ano}. Custa ${custo} dias de fábrica.`}
+                    className={`inline-flex items-center gap-1.5 rounded border px-3 py-2 text-xs font-semibold ${comFerias ? 'border-amber-300 bg-amber-50 text-amber-800' : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'}`}>
+                    {recalculandoParada ? <Loader2 size={14} className="animate-spin" /> : <CalendarOff size={14} />}
+                    Férias fev <span className="font-mono text-[11px] font-normal">{recalculandoParada ? 'recalculando…' : `−${custo}d`}</span>
+                  </button>
+                );
+              })()}
+            </>
+          )}
+          /* Os demais controles ficam no modal Ajustes. */
+          /* PARADA DE FABRICA. O rotulo traz os dias que ela custa DE VERDADE, nao os
+             corridos: 05 a 14/02 sao dez dias de calendario e QUATRO de producao, porque o
+             fim de semana e o Carnaval ja estavam fora da conta. Mostrar "10 dias" faria o
+             PCP descontar seis dias que nunca existiram. */
+          controleCabecalho={(
+            <>
+            {/* Foto e cenários ficam no mesmo modal das premissas que produziram a leitura. */}
+            <button
+              data-fechar-ajustes
+              onClick={salvarCenario}
+              disabled={salvandoCenario}
+              title={avisoCenario || 'Guarda o que esta tela mostra HOJE — as linhas mes a mes, a ocupação por grupo e os parâmetros que produziram a leitura — para comparar depois. O horizonte rola e a mesma tela conta outra história na semana seguinte.'}
+              className={`inline-flex items-center gap-1.5 rounded border px-3 py-2 text-xs font-semibold transition-colors ${
+                avisoCenario?.startsWith('Salvo')
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                  : avisoCenario
+                    ? 'border-red-300 bg-red-50 text-red-800'
+                    : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
+              } ${salvandoCenario ? 'opacity-60' : ''}`}
+            >
+              <Camera size={14} />
+              {salvandoCenario ? 'Salvando…' : 'Salvar cenário'}
+            </button>
+            <button
+              data-fechar-ajustes
+              onClick={() => setPainelCenarios((v) => !v)}
+              title="Abre as fotos já salvas e põe a escolhida ao lado da leitura de hoje, mês a mês."
+              className={`inline-flex items-center gap-1.5 rounded border px-3 py-2 text-xs font-semibold transition-colors ${
+                painelCenarios
+                  ? 'border-indigo-300 bg-indigo-50 text-indigo-800'
+                  : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
+              }`}
+            >
+              <History size={14} />
+              Cenários
+              {cenarios.length > 0 && (
+                <span className={`font-mono text-[11px] font-normal ${painelCenarios ? 'text-indigo-600' : 'text-gray-400'}`}>
+                  {cenarios.length}
+                </span>
+              )}
+            </button>
+            </>
+          )}
+          tendenciaVenda={(
+            <>
+            {/* A tendência altera a projeção de venda desenhada no gráfico. */}
+            {!modoFoto && relatorioCapacidade?.quedaVenda && (() => {
+              const q = relatorioCapacidade.quedaVenda;
+              const pctQ = (v: number | null) => (v === null ? '—' : `${v > 0 ? '+' : ''}${(v * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`);
+              const partes = [
+                q.desvioFechado !== null ? `${pctQ(q.desvioFechado)} em ${q.ultimoFechado ? MES_ABREV[q.ultimoFechado - 1] : '—'} (fechado)` : null,
+                q.desvioMes !== null ? `${pctQ(q.desvioMes)} em ${q.mesCorrente || 'mês corrente'} (fechando)` : null,
+              ].filter(Boolean);
+              return (
+                <div className="flex max-w-3xl flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm">
+                  <span className="font-semibold text-amber-950">Tendência de venda <span aria-hidden="true">→</span> projeção</span>
+                  {q.queda > 0 ? (
+                    <>
+                      <span className="font-mono font-bold text-red-700">−{(q.queda * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</span>
+                      <span className="inline-flex overflow-hidden rounded border border-red-300">
+                        {OPCOES_QUEDA_MESES.map((n) => (
+                          <button
+                            key={n}
+                            type="button"
+                            onClick={() => setQuedaMeses(n)}
+                            className={`px-2 py-0.5 text-xs font-semibold ${quedaMeses === n ? 'bg-red-600 text-white' : 'bg-white text-red-800 hover:bg-red-100'}`}
+                          >
+                            {n === 0 ? 'sem queda' : `${n} meses`}
+                          </button>
+                        ))}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-xs text-red-800">
+                      {erroFechamento ? 'mês fechado indisponível; tente novamente em Projetado × realizado'
+                        : q.desvioFechado === null || q.desvioMes === null
+                        ? `aguardando ${q.desvioFechado === null ? 'o último mês fechado' : 'a venda do mês em curso'} — a queda usa sempre os dois últimos meses${partes.length ? ` (${partes.join(' e ')})` : ''}`
+                        : `sem queda medida (${partes.join(' e ')})`}
+                    </span>
+                  )}
+                </div>
+              );
+            })()}
+            </>
+          )}
+          controles={(
+            <>
+            {/* Jornada escolhida afeta o gráfico, os dias e a distribuição. */}
+            {!modoFoto && capacidadeUnica && (() => {
+              const perda = capacidadeUnica.reduce((s, c) => s + Number(c.perdaJornadaPecas || 0), 0);
+              return (
+                <div className="mb-2 flex w-full max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm">
+                  <label className="flex items-center gap-2 font-semibold text-amber-900">
+                    <input type="checkbox" checked={aplicarJornada42} onChange={(e) => setAplicarJornada42(e.target.checked)}
+                      className="h-4 w-4 accent-amber-700" />
+                    Aplicar jornada 42 h/semana
+                  </label>
+                  <span className="text-xs text-amber-900" title="A capacidade medida no ERP é de uma jornada de 44 h. Com a jornada de 42 h a partir de 16/12/2026, cada dia rende 42/44 do que rendia. Dezembro entra pela média dos dias úteis antes e depois da mudança.">
+                    a partir de 16/12/2026: cada dia rende 42/44 (−4,5%) · impacto de <strong>{Math.round(perda).toLocaleString('pt-BR')} peças</strong> no horizonte ({aplicarJornada42 ? 'aplicado no gráfico' : 'fora do gráfico'})
+                  </span>
+                </div>
+              );
+            })()}
+            {!modoFoto && (
+              <div className="mb-2 flex w-full max-w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm">
+                <label className="flex items-center gap-2 font-semibold text-emerald-900">
+                  <input type="checkbox" checked={aplicarSabados} onChange={(e) => setAplicarSabados(e.target.checked)}
+                    className="h-4 w-4 accent-emerald-700" />
+                  Aplicar sábados planejados
+                </label>
+                <label className="flex items-center gap-2 text-xs font-semibold text-emerald-900">
+                  Para
+                  <select value={sabadosFamilia} onChange={(e) => setSabadosFamilia(e.target.value as 'TODOS' | 'SUTIA' | 'CALCINHA')}
+                    aria-label="Grupos que trabalham aos sábados"
+                    className="rounded border border-emerald-300 bg-white px-2 py-1 text-xs text-gray-900">
+                    <option value="TODOS">todos os grupos</option>
+                    <option value="SUTIA">só grupos de sutiã</option>
+                    <option value="CALCINHA">só grupos de calcinha</option>
+                  </select>
+                </label>
+                <button type="button" onClick={() => {
+                  if (!mostrarSabados) setSabadosRascunho({ ...sabadosPorPeriodo });
+                  setMostrarSabados((v) => !v);
+                }}
+                  className="rounded border border-emerald-600 bg-white px-2 py-1 text-xs font-semibold text-emerald-900 hover:bg-emerald-100">
+                  {mostrarSabados ? 'Fechar seleção' : `Escolher meses (${capacidadeUnica?.filter((c) => Number(sabadosPorPeriodo[c.periodo] || 0) > 0).length || 0})`}
+                </button>
+                <span className="text-xs text-emerald-800">Cada sábado vale 0,5 dia no grupo escolhido. Mês com 0 fica sem sábado.</span>
+                {mostrarSabados && capacidadeUnica && (() => {
+                  const anos = Array.from(new Set(capacidadeUnica.map((c) => c.mes.slice(0, 4))));
+                  const marcados = capacidadeUnica.filter((c) => Number(sabadosRascunho[c.periodo] || 0) > 0).length;
+                  return (
+                    <div className="w-full space-y-3 border-t border-emerald-200 pt-3">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-emerald-900">
+                        <strong>1. Marque os meses</strong>
+                        <button type="button" onClick={() => setSabadosRascunho(Object.fromEntries(PERIODOS_PLANO.map((per) => [per, 0])))}
+                          className="rounded border border-emerald-300 bg-white px-2 py-1 font-semibold hover:bg-emerald-100">Limpar todos</button>
+                        <button type="button" onClick={() => setSabadosRascunho(Object.fromEntries(PERIODOS_PLANO.map((per) => [per, sabadosPadrao])))}
+                          className="rounded border border-emerald-300 bg-white px-2 py-1 font-semibold hover:bg-emerald-100">Marcar todos</button>
+                        <span className="font-semibold">{marcados} de {capacidadeUnica.length} meses marcados</span>
+                        <span className="text-emerald-700">Para escolher só alguns: limpe todos e clique nos meses desejados.</span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-emerald-900">
+                        <label className="flex items-center gap-2 font-semibold">
+                          2. Sábados por mês marcado
+                          <select value={sabadosPadrao} onChange={(e) => {
+                            const n = Number(e.target.value);
+                            setSabadosPadrao(n);
+                            setSabadosRascunho((atual) => Object.fromEntries(PERIODOS_PLANO.map((per) => [per, Number(atual[per] || 0) > 0 ? n : 0])));
+                          }} className="rounded border border-emerald-300 bg-white px-2 py-1 text-gray-900">
+                            {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
+                          </select>
+                        </label>
+                        <button type="button" onClick={() => setAjustarSabadosMes((v) => !v)}
+                          className="rounded border border-emerald-300 bg-white px-2 py-1 font-semibold hover:bg-emerald-100">
+                          {ajustarSabadosMes ? 'Ocultar ajustes individuais' : 'Ajustar um mês específico'}
+                        </button>
+                      </div>
+                      {anos.map((ano) => {
+                        const mesesAno = capacidadeUnica.filter((c) => c.mes.startsWith(ano));
+                        return (
+                          <div key={ano} className="rounded border border-emerald-200 bg-white/70 p-2">
+                            <div className="mb-2 flex items-center gap-2 text-xs text-emerald-900">
+                              <strong>{ano}</strong>
+                              <button type="button" onClick={() => setSabadosRascunho((atual) => ({ ...atual, ...Object.fromEntries(mesesAno.map((c) => [c.periodo, sabadosPadrao])) }))}
+                                className="font-semibold underline">Marcar ano</button>
+                              <button type="button" onClick={() => setSabadosRascunho((atual) => ({ ...atual, ...Object.fromEntries(mesesAno.map((c) => [c.periodo, 0])) }))}
+                                className="font-semibold underline">Limpar ano</button>
+                              {mesesAno.length > 6 && (
+                                <>
+                                  <button type="button" onClick={() => setSabadosRascunho((atual) => ({ ...atual, ...Object.fromEntries(mesesAno.filter((c) => Number(c.mes.slice(5)) <= 6).map((c) => [c.periodo, sabadosPadrao])) }))}
+                                    className="font-semibold underline">Marcar jan–jun</button>
+                                  <button type="button" onClick={() => setSabadosRascunho((atual) => ({ ...atual, ...Object.fromEntries(mesesAno.filter((c) => Number(c.mes.slice(5)) >= 7).map((c) => [c.periodo, sabadosPadrao])) }))}
+                                    className="font-semibold underline">Marcar jul–dez</button>
+                                </>
+                              )}
+                            </div>
+                            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+                              {mesesAno.map((c) => {
+                                const quantidade = Number(sabadosRascunho[c.periodo] || 0);
+                                return (
+                                  <div key={c.periodo} className="min-w-0">
+                                    <button type="button" aria-pressed={quantidade > 0}
+                                      onClick={() => setSabadosRascunho((atual) => ({ ...atual, [c.periodo]: Number(atual[c.periodo] || 0) > 0 ? 0 : sabadosPadrao }))}
+                                      className={`w-full rounded border px-2 py-2 text-left text-xs font-semibold transition-colors ${quantidade > 0 ? 'border-emerald-700 bg-emerald-600 text-white hover:bg-emerald-700' : 'border-gray-300 bg-white text-gray-600 hover:border-emerald-600'}`}>
+                                      <span className="block uppercase">{MES_ABREV[Number(c.mes.slice(5)) - 1]} {c.mes.slice(2, 4)}</span>
+                                      <span className="block text-[11px]">{quantidade > 0 ? `${quantidade} sábados` : 'sem sábado'}</span>
+                                    </button>
+                                    {ajustarSabadosMes && quantidade > 0 && (
+                                      <select value={quantidade} onChange={(e) => setSabadosRascunho((atual) => ({ ...atual, [c.periodo]: Number(e.target.value) }))}
+                                        aria-label={`Quantidade de sábados em ${c.mes}`}
+                                        className="mt-1 w-full rounded border border-emerald-300 bg-white px-1 py-1 text-xs text-gray-900">
+                                        {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n} sáb.</option>)}
+                                      </select>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        );
+                      })}
+                      <div className="flex flex-wrap items-center gap-3 border-t border-emerald-200 pt-2">
+                        <button type="button" onClick={() => {
+                          setSabadosPorPeriodo({ ...sabadosRascunho });
+                          setAplicarSabados(marcados > 0);
+                          setMostrarSabados(false);
+                        }} className="rounded bg-emerald-700 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-800">
+                          Aplicar {marcados} {marcados === 1 ? 'mês' : 'meses'}
+                        </button>
+                        <span className="text-xs text-emerald-800">A conta atualiza uma vez, ao aplicar.</span>
+                      </div>
+                    </div>
+                  );
+                })()}
+                {capacidadeUnica && (ganhoEficiencia || Boolean(sabadosParam)) && (
+                  <strong className="text-xs text-emerald-950">
+                    +{Math.round(capacidadeUnica.reduce((s, c) => s + Number(c.pecas || 0) - Number(c.pecasBase || 0), 0)).toLocaleString('pt-BR')} peças de capacidade no horizonte deste cenário
+                  </strong>
+                )}
+              </div>
+            )}
+            <div className="flex w-full max-w-full flex-wrap items-center gap-x-3 gap-y-2 overflow-hidden rounded-lg border border-sky-200 bg-sky-50 px-4 py-2.5 text-sm">
+              <label className="flex items-center gap-2 font-semibold text-sky-900">
+                <input
+                  type="checkbox"
+                  checked={incluirMove}
+                  onChange={(e) => setIncluirMove(e.target.checked)}
+                  className="h-4 w-4 accent-sky-600"
+                />
+                Liebe Move
+              </label>
+              <span className="text-xs text-sky-800">
+                {TOTAL_ANO_MOVE.toLocaleString('pt-BR')} peças em 2027 · fev/27: {pecasMove(2027, 2).toLocaleString('pt-BR')}
+              </span>
+              <span className={`text-xs font-semibold ${incluirMove ? 'text-sky-900' : 'text-gray-400'}`}>
+                {minPecaMove.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} min/peça
+              </span>
+              <span
+                className="text-xs text-gray-600"
+                title="A Liebe Move ainda não tem tempo de costura cadastrado. Enquanto não tiver, vale a média das referências que a fábrica já produz com tempo medido."
+              >
+                {moveMedido && moveMedido.minPeca > 0 ? (
+                  <>
+                    tempo da própria Move, {moveMedido.comTempo} de {moveMedido.skus} SKUs cadastrados
+                    {moveMedido.comTempo < moveMedido.skus && (
+                      <strong className="ml-1 text-amber-700">
+                        — os {moveMedido.skus - moveMedido.comTempo} sem tempo entram como zero, então a carga está subestimada
+                      </strong>
+                    )}
+                  </>
+                ) : (
+                  <>tempo medido das {temposPorGrupo.reduce((a, t) => a + t.referencias, 0) || 223} referências que a fábrica já produz</>
+                )}
+              </span>
+              {/* Mapeamento familia -> grupo. Fica aberto, nao escondido atras de um
+                  "avancado": e a premissa que decide a resposta, e quem le a tela precisa
+                  ver de onde o minuto veio sem ter que procurar. */}
+
+            </div>
+            </>
+          )}
         />
       )}
+
+      {/* Abertura da tabela acima, por grupo de produto. O total dela tem que reproduzir a
+          ocupacao do conjunto — e a reconciliacao fica visivel no rodape de proposito. */}
+      {/* PLANO 2027 PELA LISTA — a análise principal da execução do plano (PCP, 19/11/2026).
+          Substitui a Ocupação por grupo de produto, que juntava a capacidade da família num
+          balde só. No modo foto, a foto antiga continua com a ocupação que tinha. */}
+      {!modoFoto && (
+        <div className="mb-6">
+          <PlanoPelaLista parametros={parametrosLista} planoTela={planoTelaLista} minPecaMove={minPecaMove} onLeitura={setLeituraLista} />
+        </div>
+      )}
+      {modoFoto && ocupacaoEfetiva && ocupacaoEfetiva.dados.length > 0 && (
+        <div>
+        <OcupacaoPorGrupo
+          dados={ocupacaoEfetiva.dados}
+          capacidadeDiariaTotal={ocupacaoEfetiva.capacidadeDiariaTotal}
+          temMedida={ocupacaoEfetiva.temMedida}
+          comSimulacao={Boolean(data.loteId)}
+          unidade={unidadeOcup}
+          onUnidade={setUnidadeOcup}
+          carregando={carregandoOcup}
+        />
+        </div>
+      )}
+      </div>
 
       {/* Tabela da Visao Geral OCULTA, nao removida. Para reexibir, troque a chave no
           topo do arquivo. */}

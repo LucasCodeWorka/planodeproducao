@@ -1,0 +1,1095 @@
+{
+  "fonte": "preparo.json",
+  "criterio": "ORCAMENTO_MAIS_COMPRADO_POR_MES__SO_CELULA_VAZIA",
+  "status": "PREPARADO_NAO_LANCADO",
+  "plano": 500,
+  "centroCusto": 506,
+  "despesas": 78,
+  "entradas": 80,
+  "totalCentavos": 4961067,
+  "totaisPorCompetencia": {
+    "2026-12": 0,
+    "2027-01": 739326,
+    "2027-02": 73679,
+    "2027-03": 48040,
+    "2027-04": 4100022
+  },
+  "lancamentos": [
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1460,
+      "sequenciaPlano": null,
+      "mps": [
+        "1016335"
+      ],
+      "valorCentavos": 223267
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1461,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015807"
+      ],
+      "valorCentavos": 6220
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1466,
+      "sequenciaPlano": null,
+      "mps": [
+        "1012650"
+      ],
+      "valorCentavos": 31276
+    },
+    {
+      "ano": 2027,
+      "mes": 1,
+      "competencia": "2027-01",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1471,
+      "sequenciaPlano": null,
+      "mps": [
+        "5000126"
+      ],
+      "valorCentavos": 20634
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1535,
+      "sequenciaPlano": null,
+      "mps": [
+        "1016981",
+        "1016983",
+        "1016980",
+        "1016982"
+      ],
+      "valorCentavos": 120350
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1538,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015954",
+        "1015955",
+        "1015953",
+        "1015956"
+      ],
+      "valorCentavos": 67363
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1576,
+      "sequenciaPlano": null,
+      "mps": [
+        "1013061"
+      ],
+      "valorCentavos": 34774
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1578,
+      "sequenciaPlano": null,
+      "mps": [
+        "1000607"
+      ],
+      "valorCentavos": 71665
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1586,
+      "sequenciaPlano": null,
+      "mps": [
+        "1000610"
+      ],
+      "valorCentavos": 60258
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1589,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015466"
+      ],
+      "valorCentavos": 36829
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1593,
+      "sequenciaPlano": null,
+      "mps": [
+        "1000991"
+      ],
+      "valorCentavos": 39518
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1597,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015504"
+      ],
+      "valorCentavos": 35560
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1605,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015124"
+      ],
+      "valorCentavos": 27992
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1606,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015123"
+      ],
+      "valorCentavos": 27992
+    },
+    {
+      "ano": 2027,
+      "mes": 2,
+      "competencia": "2027-02",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1609,
+      "sequenciaPlano": null,
+      "mps": [
+        "1011208"
+      ],
+      "valorCentavos": 15000
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1609,
+      "sequenciaPlano": null,
+      "mps": [
+        "1011208"
+      ],
+      "valorCentavos": 11666
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1610,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015446"
+      ],
+      "valorCentavos": 25920
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1611,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015878"
+      ],
+      "valorCentavos": 25920
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 1651,
+      "sequenciaPlano": null,
+      "mps": [
+        "1017012"
+      ],
+      "valorCentavos": 3701
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11054,
+      "sequenciaPlano": null,
+      "mps": [
+        "1010252"
+      ],
+      "valorCentavos": 127547
+    },
+    {
+      "ano": 2027,
+      "mes": 1,
+      "competencia": "2027-01",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11072,
+      "sequenciaPlano": null,
+      "mps": [
+        "1013521"
+      ],
+      "valorCentavos": 106292
+    },
+    {
+      "ano": 2027,
+      "mes": 2,
+      "competencia": "2027-02",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11118,
+      "sequenciaPlano": null,
+      "mps": [
+        "1013506"
+      ],
+      "valorCentavos": 58679
+    },
+    {
+      "ano": 2027,
+      "mes": 1,
+      "competencia": "2027-01",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11120,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015238"
+      ],
+      "valorCentavos": 42640
+    },
+    {
+      "ano": 2027,
+      "mes": 1,
+      "competencia": "2027-01",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11121,
+      "sequenciaPlano": null,
+      "mps": [
+        "1013505"
+      ],
+      "valorCentavos": 121455
+    },
+    {
+      "ano": 2027,
+      "mes": 1,
+      "competencia": "2027-01",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11122,
+      "sequenciaPlano": null,
+      "mps": [
+        "1013515"
+      ],
+      "valorCentavos": 33104
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11125,
+      "sequenciaPlano": null,
+      "mps": [
+        "1013553",
+        "1013554",
+        "1013551"
+      ],
+      "valorCentavos": 69374
+    },
+    {
+      "ano": 2027,
+      "mes": 1,
+      "competencia": "2027-01",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11164,
+      "sequenciaPlano": null,
+      "mps": [
+        "1007400"
+      ],
+      "valorCentavos": 1864
+    },
+    {
+      "ano": 2027,
+      "mes": 1,
+      "competencia": "2027-01",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11176,
+      "sequenciaPlano": null,
+      "mps": [
+        "1007402"
+      ],
+      "valorCentavos": 6405
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11263,
+      "sequenciaPlano": null,
+      "mps": [
+        "1003685"
+      ],
+      "valorCentavos": 37444
+    },
+    {
+      "ano": 2027,
+      "mes": 3,
+      "competencia": "2027-03",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11281,
+      "sequenciaPlano": null,
+      "mps": [
+        "1000993"
+      ],
+      "valorCentavos": 48040
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11283,
+      "sequenciaPlano": null,
+      "mps": [
+        "1000996"
+      ],
+      "valorCentavos": 115790
+    },
+    {
+      "ano": 2027,
+      "mes": 1,
+      "competencia": "2027-01",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11311,
+      "sequenciaPlano": null,
+      "mps": [
+        "1013476"
+      ],
+      "valorCentavos": 64460
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11353,
+      "sequenciaPlano": null,
+      "mps": [
+        "1003683"
+      ],
+      "valorCentavos": 103705
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11354,
+      "sequenciaPlano": null,
+      "mps": [
+        "1000603"
+      ],
+      "valorCentavos": 28975
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11355,
+      "sequenciaPlano": null,
+      "mps": [
+        "1003684"
+      ],
+      "valorCentavos": 53980
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11383,
+      "sequenciaPlano": null,
+      "mps": [
+        "1010251"
+      ],
+      "valorCentavos": 134425
+    },
+    {
+      "ano": 2027,
+      "mes": 1,
+      "competencia": "2027-01",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11401,
+      "sequenciaPlano": null,
+      "mps": [
+        "1011789"
+      ],
+      "valorCentavos": 252828
+    },
+    {
+      "ano": 2027,
+      "mes": 1,
+      "competencia": "2027-01",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11402,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015523"
+      ],
+      "valorCentavos": 89644
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11402,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015523"
+      ],
+      "valorCentavos": 35698
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11408,
+      "sequenciaPlano": null,
+      "mps": [
+        "1012649"
+      ],
+      "valorCentavos": 60693
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11412,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015725"
+      ],
+      "valorCentavos": 73808
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11420,
+      "sequenciaPlano": null,
+      "mps": [
+        "1016008",
+        "1016009",
+        "1016010",
+        "1016007",
+        "1016011",
+        "1016012",
+        "1016006",
+        "1016013"
+      ],
+      "valorCentavos": 170367
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11421,
+      "sequenciaPlano": null,
+      "mps": [
+        "1016020",
+        "1016019",
+        "1016021",
+        "1016018"
+      ],
+      "valorCentavos": 127073
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11422,
+      "sequenciaPlano": null,
+      "mps": [
+        "1016032",
+        "1016033",
+        "1016031",
+        "1016030"
+      ],
+      "valorCentavos": 101217
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11427,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015494",
+        "1015492",
+        "1015493",
+        "1015491"
+      ],
+      "valorCentavos": 66256
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11428,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015477",
+        "1015476",
+        "1015478",
+        "1015475"
+      ],
+      "valorCentavos": 56350
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11429,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015599",
+        "1015598",
+        "1015601",
+        "1015600"
+      ],
+      "valorCentavos": 30334
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11431,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015575",
+        "1015573",
+        "1015572",
+        "1015574"
+      ],
+      "valorCentavos": 66510
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11440,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015414"
+      ],
+      "valorCentavos": 25125
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11441,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015415"
+      ],
+      "valorCentavos": 16618
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11442,
+      "sequenciaPlano": null,
+      "mps": [
+        "1016317"
+      ],
+      "valorCentavos": 19151
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11443,
+      "sequenciaPlano": null,
+      "mps": [
+        "1016435"
+      ],
+      "valorCentavos": 25276
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11449,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015450"
+      ],
+      "valorCentavos": 25149
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11450,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015451"
+      ],
+      "valorCentavos": 25149
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11451,
+      "sequenciaPlano": null,
+      "mps": [
+        "1016146"
+      ],
+      "valorCentavos": 25449
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11458,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015412"
+      ],
+      "valorCentavos": 25125
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11459,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015413"
+      ],
+      "valorCentavos": 16618
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11460,
+      "sequenciaPlano": null,
+      "mps": [
+        "1016318"
+      ],
+      "valorCentavos": 19151
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11461,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015667"
+      ],
+      "valorCentavos": 15731
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11464,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015348"
+      ],
+      "valorCentavos": 48700
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11467,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015499"
+      ],
+      "valorCentavos": 22294
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11471,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015364"
+      ],
+      "valorCentavos": 54261
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11475,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015421"
+      ],
+      "valorCentavos": 52761
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11476,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015576"
+      ],
+      "valorCentavos": 120176
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11478,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015431"
+      ],
+      "valorCentavos": 61897
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11479,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015564"
+      ],
+      "valorCentavos": 73667
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11490,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015666"
+      ],
+      "valorCentavos": 53006
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11533,
+      "sequenciaPlano": null,
+      "mps": [
+        "1016186"
+      ],
+      "valorCentavos": 345546
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11561,
+      "sequenciaPlano": null,
+      "mps": [
+        "1016065"
+      ],
+      "valorCentavos": 33972
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11562,
+      "sequenciaPlano": null,
+      "mps": [
+        "1016066"
+      ],
+      "valorCentavos": 28170
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11592,
+      "sequenciaPlano": null,
+      "mps": [
+        "1014584"
+      ],
+      "valorCentavos": 152387
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11597,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015668"
+      ],
+      "valorCentavos": 25157
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11640,
+      "sequenciaPlano": null,
+      "mps": [
+        "1016685",
+        "1016683"
+      ],
+      "valorCentavos": 32600
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11641,
+      "sequenciaPlano": null,
+      "mps": [
+        "1016669",
+        "1016691",
+        "1016670"
+      ],
+      "valorCentavos": 91550
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11649,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015669"
+      ],
+      "valorCentavos": 25951
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11655,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015454"
+      ],
+      "valorCentavos": 25126
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11659,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015704"
+      ],
+      "valorCentavos": 25643
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11681,
+      "sequenciaPlano": null,
+      "mps": [
+        "1015522"
+      ],
+      "valorCentavos": 26420
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11692,
+      "sequenciaPlano": null,
+      "mps": [
+        "1006248"
+      ],
+      "valorCentavos": 126679
+    },
+    {
+      "ano": 2027,
+      "mes": 4,
+      "competencia": "2027-04",
+      "plano": 500,
+      "centroCusto": 506,
+      "despesa": 11704,
+      "sequenciaPlano": null,
+      "mps": [
+        "1000994"
+      ],
+      "valorCentavos": 125700
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "fonte": "C:/Users/ce_lu/AppData/Local/Temp/claude/78f7ac92d8b1c97b/5c31d147-41aa-4f89-9c6f-2c708c4a58d1/scratchpad/lista-0927/classificacao-revisar-como-criar.json",
+  "status": "PREPARADO_NAO_CRIADO",
+  "perfil": {
+    "pr_rateio": 100,
+    "tp_custodespesa": "2",
+    "tp_fixovariavel": "1",
+    "tp_diretoindireto": "3",
+    "in_padrao": "T",
+    "tp_ccusto": "1"
+  },
+  "despesas": 5,
+  "valorCentavos": 100003,
+  "recusados": [],
+  "itens": [
+    {
+      "seqgrupo": "11380",
+      "cor": "1785",
+      "descricao": "REGULADOR APR 000/B - 8MM PLAST CALLAS U",
+      "origemNome": "mp",
+      "linhaLocal": false,
+      "mps": [
+        "1014081"
+      ],
+      "valorCentavos": 25001
+    },
+    {
+      "seqgrupo": "11376",
+      "cor": "1697",
+      "descricao": "ARGOLA APA 000/B - 8MM PLAST NUDE U",
+      "origemNome": "mp",
+      "linhaLocal": false,
+      "mps": [
+        "1013981"
+      ],
+      "valorCentavos": 25001
+    },
+    {
+      "seqgrupo": "11376",
+      "cor": "1785",
+      "descricao": "ARGOLA APA 000/B - 8MM PLAST CALLAS U",
+      "origemNome": "mp",
+      "linhaLocal": false,
+      "mps": [
+        "1014079"
+      ],
+      "valorCentavos": 25001
+    },
+    {
+      "seqgrupo": "11376",
+      "cor": "500",
+      "descricao": "ARGOLA APA 000/B - 8MM PLAST CHOCOLATE U",
+      "origemNome": "mp",
+      "linhaLocal": false,
+      "mps": [
+        "1014078"
+      ],
+      "valorCentavos": 25000
+    },
+    {
+      "seqgrupo": "11376",
+      "cor": "100",
+      "descricao": "ARGOLA APA 000/B - 8MM PLAST BRANCO U",
+      "origemNome": "mp",
+      "linhaLocal": false,
+      "mps": [
+        "1010921"
+      ],
+      "valorCentavos": 0
+    }
+  ]
+}

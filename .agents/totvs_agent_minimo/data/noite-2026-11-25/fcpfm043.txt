@@ -1,0 +1,348 @@
+[1/143] c�digo 1478, filtro {'texto': '914 BRANCO U', 'resultados': 1}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 198, in <module>
+    registro = executar(item, modelo)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 162, in executar
+    raise RuntimeError(f"Sem confirma��o visual de sucesso: {caminho_depois}")
+RuntimeError: Sem confirma��o visual de sucesso: C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\noite_20261125\fcpfm043\185605_1478_confirmacao.png
+[1/142] código 1479, filtro {'texto': '05914 NUDE U', 'resultados': 1}
+CONFIRMADO 1479
+[2/142] código 1480, filtro {'texto': '914 AMEIXA U', 'resultados': 1}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 203, in <module>
+    registro = executar(item, modelo)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 107, in executar
+    popup_x, popup_y = _posicao_fcpfl020(hwnd)
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\main.py", line 164, in _posicao_fcpfl020
+    raise RuntimeError("botao fechar da janela FCPFL020 nao localizado")
+RuntimeError: botao fechar da janela FCPFL020 nao localizado
+[1/141] código 1480, filtro {'texto': '914 AMEIXA U', 'resultados': 1}
+CONFIRMADO 1480
+[2/141] código 1481, filtro {'texto': '313 BRANCO U', 'resultados': 1}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 215, in <module>
+    registro = executar(item, modelo)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 119, in executar
+    popup_x, popup_y = _posicao_fcpfl020(hwnd)
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\main.py", line 164, in _posicao_fcpfl020
+    raise RuntimeError("botao fechar da janela FCPFL020 nao localizado")
+RuntimeError: botao fechar da janela FCPFL020 nao localizado
+[1/140] código 1481, filtro {'texto': '313 BRANCO U', 'resultados': 1}
+CONFIRMADO 1481
+[2/140] código 1482, filtro {'texto': '4 MALAGUETA', 'resultados': 1}
+CONFIRMADO 1482
+[3/140] código 1483, filtro {'texto': '5914 OLIVE U', 'resultados': 1}
+CONFIRMADO 1483
+[4/140] código 1484, filtro {'texto': 'M 313 NUDE U', 'resultados': 1}
+CONFIRMADO 1484
+[5/140] código 1485, filtro {'texto': 'G ESTLIEBE 4', 'resultados': 1}
+CONFIRMADO 1485
+[6/140] código 1486, filtro {'texto': '13 MALAGUETA', 'resultados': 1}
+CONFIRMADO 1486
+[7/140] código 1487, filtro {'texto': '528 BRANCO U', 'resultados': 1}
+CONFIRMADO 1487
+[8/140] código 1488, filtro {'texto': 'D MILKSHAKE', 'resultados': 1}
+CONFIRMADO 1488
+[9/140] código 1489, filtro {'texto': 'SPAN PRETO U', 'resultados': 1}
+CONFIRMADO 1489
+[10/140] código 1490, filtro {'texto': 'ESTLIEBE 48', 'resultados': 1}
+CONFIRMADO 1490
+[11/140] código 1491, filtro {'texto': '94516 NAVY U', 'resultados': 1}
+CONFIRMADO 1491
+[12/140] código 1492, filtro {'texto': '12541 DUNA U', 'resultados': 1}
+CONFIRMADO 1492
+[13/140] código 1493, filtro {'texto': '313 PRETO U', 'resultados': 1}
+CONFIRMADO 1493
+[14/140] código 1494, filtro {'texto': '1 ROSEWOOD U', 'resultados': 1}
+CONFIRMADO 1494
+[15/140] código 1495, filtro {'texto': '5541 PRETO U', 'resultados': 1}
+CONFIRMADO 1495
+[16/140] código 1496, filtro {'texto': '541 BRANCO U', 'resultados': 1}
+CONFIRMADO 1496
+[17/140] código 1497, filtro {'texto': '28 MALAGUETA', 'resultados': 1}
+CONFIRMADO 1497
+[18/140] código 1498, filtro {'texto': 'PAN MALBEC U', 'resultados': 1}
+CONFIRMADO 1498
+[19/140] código 1499, filtro {'texto': '24KD PRETO U', 'resultados': 1}
+CONFIRMADO 1499
+[20/140] código 1500, filtro {'texto': 'KD MALAGUETA', 'resultados': 1}
+CONFIRMADO 1500
+[21/140] código 1501, filtro {'texto': '313 OLIVE U', 'resultados': 1}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 224, in <module>
+    registro = executar(item, modelo)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 100, in executar
+    raise RuntimeError("Pai PCP/506 não selecionado visualmente")
+RuntimeError: Pai PCP/506 não selecionado visualmente
+[1/120] código 1501, filtro {'texto': '313 OLIVE U', 'resultados': 1}
+CONFIRMADO 1501
+[2/120] código 1502, filtro {'texto': '12527 DUNA U', 'resultados': 1}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 216, in <module>
+    registro = executar(item, modelo)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 113, in executar
+    raise RuntimeError("PCP/506 não ficou selecionado (Sequência ≠ 26081 ou Despesa desabilitado)")
+RuntimeError: PCP/506 não ficou selecionado (Sequência ≠ 26081 ou Despesa desabilitado)
+[1/119] código 1502, filtro {'texto': '12527 DUNA U', 'resultados': 1}
+CONFIRMADO 1502
+[2/119] código 1503, filtro {'texto': '527 AMEIXA U', 'resultados': 1}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 220, in <module>
+    registro = executar(item, modelo)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 124, in executar
+    popup_x, popup_y = _posicao_fcpfl020(hwnd)
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\main.py", line 164, in _posicao_fcpfl020
+    raise RuntimeError("botao fechar da janela FCPFL020 nao localizado")
+RuntimeError: botao fechar da janela FCPFL020 nao localizado
+[1/118] código 1503, filtro {'texto': '527 AMEIXA U', 'resultados': 1}
+CONFIRMADO 1503
+[2/118] código 1504, filtro {'texto': '4K VANILLA U', 'resultados': 1}
+CONFIRMADO 1504
+[3/118] código 1505, filtro {'texto': '4K AMENDOA U', 'resultados': 1}
+CONFIRMADO 1505
+[4/118] código 1506, filtro {'texto': '2541 OLIVE U', 'resultados': 1}
+CONFIRMADO 1506
+[5/118] código 1507, filtro {'texto': 'E  A CHOCOLA', 'resultados': 1}
+CONFIRMADO 1507
+[6/118] código 1508, filtro {'texto': '624K PRETO U', 'resultados': 1}
+CONFIRMADO 1508
+[7/118] código 1510, filtro {'texto': '200G PRETO U', 'resultados': 1}
+CONFIRMADO 1510
+[8/118] código 1511, filtro {'texto': '0G CHOCOLATE', 'resultados': 1}
+CONFIRMADO 1511
+[9/118] código 1512, filtro {'texto': 'A 10MM BRANC', 'resultados': 1}
+CONFIRMADO 1512
+[10/118] código 1513, filtro {'texto': '5 ROSEWOOD U', 'resultados': 1}
+CONFIRMADO 1513
+[11/118] código 1514, filtro {'texto': '2525 PRETO U', 'resultados': 1}
+CONFIRMADO 1514
+[12/118] código 1515, filtro {'texto': 'E  A PRETO U', 'resultados': 1}
+CONFIRMADO 1515
+[13/118] código 1516, filtro {'texto': '00G CALLAS U', 'resultados': 1}
+CONFIRMADO 1516
+[14/118] código 1517, filtro {'texto': 'A 10MM CHOCO', 'resultados': 1}
+CONFIRMADO 1517
+[15/118] código 1518, filtro {'texto': '715 PEROLA U', 'resultados': 1}
+CONFIRMADO 1518
+[16/118] código 1519, filtro {'texto': '313 AMEIXA U', 'resultados': 1}
+CONFIRMADO 1519
+[17/118] código 1520, filtro {'texto': '4 MM BRANCO', 'resultados': 1}
+CONFIRMADO 1520
+[18/118] código 1521, filtro {'texto': '0MT BRANCO U', 'resultados': 1}
+CONFIRMADO 1521
+[19/118] código 1522, filtro {'texto': '4 BERINGELA', 'resultados': 1}
+CONFIRMADO 1522
+[20/118] código 1525, filtro {'texto': '00G NUDE', 'resultados': 1}
+CONFIRMADO 1525
+[21/118] código 1526, filtro {'texto': '00G BRANCO U', 'resultados': 1}
+CONFIRMADO 1526
+[22/118] código 1527, filtro {'texto': '10MM NAVY U', 'resultados': 1}
+CONFIRMADO 1527
+[23/118] código 1528, filtro {'texto': '45 CHOCOLATE', 'resultados': 1}
+CONFIRMADO 1528
+[24/118] código 1529, filtro {'texto': 'SE  A NUDE U', 'resultados': 1}
+CONFIRMADO 1529
+[25/118] código 1530, filtro {'texto': 'E  A BRANCO', 'resultados': 1}
+CONFIRMADO 1530
+[26/118] código 1531, filtro {'texto': '3MM CHOCOLAT', 'resultados': 1}
+CONFIRMADO 1531
+[27/118] código 1532, filtro {'texto': 'G NAVY U', 'resultados': 1}
+CONFIRMADO 1532
+[28/118] código 1533, filtro {'texto': 'IDA MALBEC U', 'resultados': 1}
+CONFIRMADO 1533
+[29/118] código 1534, filtro {'texto': 'O 10MM CHOCO', 'resultados': 1}
+CONFIRMADO 1534
+[30/118] código 1535, filtro {'texto': 'EL AMEIXA 10', 'resultados': 1}
+CONFIRMADO 1535
+[31/118] código 1537, filtro {'texto': 'IANO UNICA U', 'resultados': 1}
+CONFIRMADO 1537
+[32/118] código 1538, filtro {'texto': '3 REMOVIVEL', 'resultados': 1}
+CONFIRMADO 1538
+[33/118] código 1539, filtro {'texto': '3MM BRANCO U', 'resultados': 1}
+CONFIRMADO 1539
+[34/118] código 1540, filtro {'texto': '200G MAUVE U', 'resultados': 1}
+CONFIRMADO 1540
+[35/118] código 1542, filtro {'texto': 'DA AZUL AURA', 'resultados': 1}
+CONFIRMADO 1542
+[36/118] código 1543, filtro {'texto': '352 BRANCO U', 'resultados': 1}
+CONFIRMADO 1543
+[37/118] código 1544, filtro {'texto': '483 CALLAS U', 'resultados': 1}
+CONFIRMADO 1544
+[38/118] código 1545, filtro {'texto': '0718 PRETO U', 'resultados': 1}
+CONFIRMADO 1545
+[39/118] código 1546, filtro {'texto': '25MM PRETO U', 'resultados': 1}
+CONFIRMADO 1546
+[40/118] código 1547, filtro {'texto': 'I 10MM CHOCO', 'resultados': 1}
+CONFIRMADO 1547
+[41/118] código 1548, filtro {'texto': '8485 SUEDE U', 'resultados': 1}
+CONFIRMADO 1548
+[42/118] código 1550, filtro {'texto': '4 MM CHOCOLA', 'resultados': 1}
+CONFIRMADO 1550
+[43/118] código 1552, filtro {'texto': 'E 13MM TRUFA', 'resultados': 1}
+CONFIRMADO 1552
+[44/118] código 1554, filtro {'texto': 'LAST TRUFA U', 'resultados': 1}
+CONFIRMADO 1554
+[45/118] código 1555, filtro {'texto': '482 BRANCO U', 'resultados': 1}
+CONFIRMADO 1555
+[46/118] código 1557, filtro {'texto': '2 MM BRANCO', 'resultados': 1}
+CONFIRMADO 1557
+[47/118] código 1558, filtro {'texto': 'SO 10MM PRET', 'resultados': 1}
+CONFIRMADO 1558
+[48/118] código 1559, filtro {'texto': 'O 10MM NUDE', 'resultados': 1}
+CONFIRMADO 1559
+[49/118] código 1560, filtro {'texto': '12 MM NUDE U', 'resultados': 1}
+CONFIRMADO 1560
+[50/118] código 1561, filtro {'texto': '2 MM PRETO U', 'resultados': 1}
+CONFIRMADO 1561
+[51/118] código 1562, filtro {'texto': '4MM AMENDOA', 'resultados': 1}
+CONFIRMADO 1562
+[52/118] código 1563, filtro {'texto': '14 MM NUDE U', 'resultados': 1}
+CONFIRMADO 1563
+[53/118] código 1564, filtro {'texto': 'G RED VELVET', 'resultados': 1}
+CONFIRMADO 1564
+[54/118] código 1565, filtro {'texto': 'O 18MM SUEDE', 'resultados': 1}
+CONFIRMADO 1565
+[55/118] código 1566, filtro {'texto': '483 BRANCO U', 'resultados': 1}
+CONFIRMADO 1566
+[56/118] código 1568, filtro {'texto': 'O 10MM TRUFA', 'resultados': 1}
+CONFIRMADO 1568
+[57/118] código 1569, filtro {'texto': '2045 NUDE U', 'resultados': 1}
+CONFIRMADO 1569
+[58/118] código 1570, filtro {'texto': '0MT CALLAS U', 'resultados': 1}
+CONFIRMADO 1570
+[59/118] código 1571, filtro {'texto': '4MM CALLAS U', 'resultados': 1}
+CONFIRMADO 1571
+[60/118] código 1572, filtro {'texto': 'SO 13MM AMEN', 'resultados': 1}
+CONFIRMADO 1572
+[61/118] código 1573, filtro {'texto': '25MM NUDE U', 'resultados': 1}
+CONFIRMADO 1573
+[62/118] código 1574, filtro {'texto': 'S 4MM MALAGU', 'resultados': 1}
+CONFIRMADO 1574
+[63/118] código 1575, filtro {'texto': 'TANO MAUVE U', 'resultados': 1}
+CONFIRMADO 1575
+[64/118] código 1576, filtro {'texto': 'CA CALLAS 48', 'resultados': 1}
+CONFIRMADO 1576
+[65/118] código 1577, filtro {'texto': '200G TRUFA U', 'resultados': 1}
+CONFIRMADO 1577
+[66/118] código 1578, filtro {'texto': 'M 48 PRETO U', 'resultados': 1}
+CONFIRMADO 1578
+[67/118] código 1579, filtro {'texto': '4 MM CALLAS', 'resultados': 1}
+CONFIRMADO 1579
+[68/118] código 1581, filtro {'texto': 'TO 13MM AMEN', 'resultados': 1}
+CONFIRMADO 1581
+[69/118] código 1582, filtro {'texto': 'E 13MM VANIL', 'resultados': 1}
+CONFIRMADO 1582
+[70/118] código 1583, filtro {'texto': 'READ 00019 U', 'resultados': 1}
+CONFIRMADO 1583
+[71/118] código 1585, filtro {'texto': 'EIRO NUDE 46', 'resultados': 1}
+CONFIRMADO 1585
+[72/118] código 1586, filtro {'texto': 'M 50 PRETO U', 'resultados': 1}
+CONFIRMADO 1586
+[73/118] código 1587, filtro {'texto': '2045 MAUVE U', 'resultados': 1}
+CONFIRMADO 1587
+[74/118] código 1588, filtro {'texto': 'A 10MM MALAG', 'resultados': 1}
+CONFIRMADO 1588
+[75/118] código 1589, filtro {'texto': '5MM OLIVE U', 'resultados': 1}
+CONFIRMADO 1589
+[76/118] código 1590, filtro {'texto': 'M 52 AMEIXA', 'resultados': 1}
+CONFIRMADO 1590
+[77/118] código 1591, filtro {'texto': '482 CALLAS U', 'resultados': 1}
+CONFIRMADO 1591
+[78/118] código 1592, filtro {'texto': '14 MM DUNA U', 'resultados': 1}
+CONFIRMADO 1592
+[79/118] código 1593, filtro {'texto': 'M 52 PRETO U', 'resultados': 1}
+CONFIRMADO 1593
+[80/118] código 1594, filtro {'texto': '0041 PRETO U', 'resultados': 1}
+CONFIRMADO 1594
+[81/118] código 1595, filtro {'texto': 'I 5MM DUNA U', 'resultados': 1}
+CONFIRMADO 1595
+[82/118] código 1596, filtro {'texto': '7068 PRETO U', 'resultados': 1}
+CONFIRMADO 1596
+[83/118] código 1597, filtro {'texto': '8482 OLIVE U', 'resultados': 1}
+CONFIRMADO 1597
+[84/118] código 1598, filtro {'texto': '14MM MALAGUE', 'resultados': 1}
+CONFIRMADO 1598
+[85/118] código 1599, filtro {'texto': '58482 DUNA U', 'resultados': 1}
+CONFIRMADO 1599
+[86/118] código 1600, filtro {'texto': '4 MM OLIVE U', 'resultados': 1}
+CONFIRMADO 1600
+[87/118] código 1601, filtro {'texto': '3MM ROSEWOOD', 'resultados': 1}
+CONFIRMADO 1601
+[88/118] código 1603, filtro {'texto': '2483 PRETO U', 'resultados': 1}
+CONFIRMADO 1603
+[89/118] código 1604, filtro {'texto': '25MM TRUFA U', 'resultados': 1}
+CONFIRMADO 1604
+[90/118] código 1605, filtro {'texto': '0 7MM DOURAD', 'resultados': 1}
+CONFIRMADO 1605
+[91/118] código 1606, filtro {'texto': '07MM DOURADO', 'resultados': 1}
+CONFIRMADO 1606
+[92/118] código 1607, filtro {'texto': '2 MM CALLAS', 'resultados': 1}
+CONFIRMADO 1607
+[93/118] código 1610, filtro {'texto': '18352 DUNA U', 'resultados': 1}
+CONFIRMADO 1610
+[94/118] código 1611, filtro {'texto': '8352 OLIVE U', 'resultados': 1}
+CONFIRMADO 1611
+[95/118] código 1612, filtro {'texto': 'IDI BRANCO U', 'resultados': 1}
+CONFIRMADO 1612
+[96/118] código 1613, filtro {'texto': '17MM TRUFA U', 'resultados': 1}
+CONFIRMADO 1613
+[97/118] código 1614, filtro {'texto': 'MIDI TRUFA U', 'resultados': 1}
+CONFIRMADO 1614
+[98/118] código 1615, filtro {'texto': '068 CHOCOLAT', 'resultados': 1}
+CONFIRMADO 1615
+[99/118] código 1616, filtro {'texto': '41 CHOCOLATE', 'resultados': 1}
+CONFIRMADO 1616
+[100/118] código 1617, filtro {'texto': '041 BRANCO U', 'resultados': 1}
+CONFIRMADO 1617
+[101/118] código 1618, filtro {'texto': '068 BRANCO U', 'resultados': 1}
+CONFIRMADO 1618
+[102/118] código 1619, filtro {'texto': '168 CHOCOLAT', 'resultados': 1}
+CONFIRMADO 1619
+[103/118] código 1620, filtro {'texto': '5 10MM BRANC', 'resultados': 1}
+CONFIRMADO 1620
+[104/118] código 1622, filtro {'texto': '5 10MM CHOCO', 'resultados': 1}
+CONFIRMADO 1622
+[105/118] código 1623, filtro {'texto': '7MM BERINGE', 'resultados': 1}
+CONFIRMADO 1623
+[106/118] código 1625, filtro {'texto': '5 10MM MAUVE', 'resultados': 1}
+CONFIRMADO 1625
+[107/118] código 1509, filtro {'texto': 'IDA BRANCO U', 'resultados': 2}
+CONFIRMADO 1509
+[108/118] código 1523, filtro {'texto': 'AR CXS RLO C', 'resultados': 2}
+CONFIRMADO 1523
+[109/118] código 1536, filtro {'texto': 'MIDA PRETO U', 'resultados': 2}
+CONFIRMADO 1536
+[110/118] código 1541, filtro {'texto': 'O LINHA MIST', 'resultados': 2}
+CONFIRMADO 1541
+[111/118] código 1551, filtro {'texto': 'MIDA PRETO U', 'resultados': 2}
+CONFIRMADO 1551
+[112/118] código 1556, filtro {'texto': 'ANO CALLAS U', 'resultados': 2}
+CONFIRMADO 1556
+[113/118] código 1580, filtro {'texto': '0G MALAGUETA', 'resultados': 2}
+CONFIRMADO 1580
+[114/118] código 1602, filtro {'texto': 'IDA BRANCO U', 'resultados': 2}
+CONFIRMADO 1602
+[115/118] código 1609, filtro {'texto': 'O LINHA MIST', 'resultados': 2}
+CONFIRMADO 1609
+[116/118] código 1584, filtro {'texto': 'POLIAMIDA 26', 'resultados': 3}
+CONFIRMADO 1584
+[117/118] código 1621, filtro {'texto': 'GO CHOCOLATE', 'resultados': 3}
+CONFIRMADO 1621
+[118/118] código 1624, filtro {'texto': 'LOGO PRE', 'resultados': 3}
+CONFIRMADO 1624
+Concluídos nesta execução: 118

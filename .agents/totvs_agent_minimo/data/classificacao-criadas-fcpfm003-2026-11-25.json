@@ -1,0 +1,1189 @@
+{
+  "fonte": "C:\\Users\\ce_lu\\OneDrive\\Documentos\\Nova pasta (4)\\planodeproducao\\.agents\\totvs_agent_minimo\\data\\lote-criacao-fcpfm003-2026-11-25.json",
+  "itens": [
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1478,
+      "mp": "1011793",
+      "futuroCentavos": 7600000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA ZG05914 BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1479,
+      "mp": "1011795",
+      "futuroCentavos": 3735000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA ZG05914 NUDE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1480,
+      "mp": "1015524",
+      "futuroCentavos": 3577300,
+      "compradoCentavos": 0,
+      "descricao": "RENDA ZG05914 AMEIXA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1481,
+      "mp": "1014170",
+      "futuroCentavos": 2990000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA FM 313 BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1482,
+      "mp": "1015716",
+      "futuroCentavos": 2963100,
+      "compradoCentavos": 0,
+      "descricao": "RENDA ZG05914 MALAGUETA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1483,
+      "mp": "1015818",
+      "futuroCentavos": 2805400,
+      "compradoCentavos": 0,
+      "descricao": "RENDA ZG05914 OLIVE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1484,
+      "mp": "1014171",
+      "futuroCentavos": 2415000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA FM 313 NUDE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1485,
+      "mp": "1012368,1012367,1012369,1012366",
+      "futuroCentavos": 2348030,
+      "compradoCentavos": 0,
+      "descricao": "BJ 17-026 COPA CASCA TRIANG ESTLIEBE 44"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1486,
+      "mp": "1015821",
+      "futuroCentavos": 2254000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA FM 313 MALAGUETA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1487,
+      "mp": "1015620",
+      "futuroCentavos": 2200000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA SEL 12528 BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1488,
+      "mp": "1015623",
+      "futuroCentavos": 2160000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA 12524KD MILKSHAKE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1489,
+      "mp": "1013500",
+      "futuroCentavos": 2023962,
+      "compradoCentavos": 0,
+      "descricao": "GLOSS SPAN PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1490,
+      "mp": "1017200,1017198,1017199,1017196,1017197,1017201",
+      "futuroCentavos": 1657209,
+      "compradoCentavos": 0,
+      "descricao": "BJ 21-030 CASCA C/ ALCA ESTLIEBE 48"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1491,
+      "mp": "1008472",
+      "futuroCentavos": 1348562,
+      "compradoCentavos": 0,
+      "descricao": "MICROFIBRA LUXURIUS 94516 NAVY U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1492,
+      "mp": "1015604",
+      "futuroCentavos": 1225400,
+      "compradoCentavos": 0,
+      "descricao": "RENDA SJL 12541 DUNA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1493,
+      "mp": "1014169",
+      "futuroCentavos": 1182200,
+      "compradoCentavos": 0,
+      "descricao": "RENDA FM 313 PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1494,
+      "mp": "1016332",
+      "futuroCentavos": 1164213,
+      "compradoCentavos": 0,
+      "descricao": "TEC DE MALHA PLUME ACABADO 158746001011 ROSEWOOD U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1495,
+      "mp": "1015714",
+      "futuroCentavos": 1144000,
+      "compradoCentavos": 0,
+      "descricao": "RENDAO TULLE 5541 PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1496,
+      "mp": "1015715",
+      "futuroCentavos": 1144000,
+      "compradoCentavos": 0,
+      "descricao": "RENDAO TULLE 5541 BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1497,
+      "mp": "1015619",
+      "futuroCentavos": 1133000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA SEL 12528 MALAGUETA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1498,
+      "mp": "1015824",
+      "futuroCentavos": 1096200,
+      "compradoCentavos": 0,
+      "descricao": "GLOSS SPAN MALBEC U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1499,
+      "mp": "1015621",
+      "futuroCentavos": 1094800,
+      "compradoCentavos": 0,
+      "descricao": "RENDA 12524KD PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1500,
+      "mp": "1015622",
+      "futuroCentavos": 1094800,
+      "compradoCentavos": 0,
+      "descricao": "RENDA 12524KD MALAGUETA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1501,
+      "mp": "1015713",
+      "futuroCentavos": 1004870,
+      "compradoCentavos": 0,
+      "descricao": "RENDA FM 313 OLIVE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1502,
+      "mp": "1015624",
+      "futuroCentavos": 1000000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA JL12527 DUNA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1503,
+      "mp": "1015625",
+      "futuroCentavos": 1000000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA JL12527 AMEIXA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1504,
+      "mp": "1015626",
+      "futuroCentavos": 990000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA 12624K VANILLA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1505,
+      "mp": "1015645",
+      "futuroCentavos": 990000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA 12624K AMENDOA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1506,
+      "mp": "1015605",
+      "futuroCentavos": 980100,
+      "compradoCentavos": 0,
+      "descricao": "RENDA SJL 12541 OLIVE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1507,
+      "mp": "1001737",
+      "futuroCentavos": 804000,
+      "compradoCentavos": 0,
+      "descricao": "LINHA BONFIO CLASSE  A CHOCOLATE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1508,
+      "mp": "1015628",
+      "futuroCentavos": 803000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA 12624K PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1509,
+      "mp": "1005839",
+      "futuroCentavos": 792002,
+      "compradoCentavos": 0,
+      "descricao": "RENDA 171145 100%POLIAMIDA BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1510,
+      "mp": "1001705",
+      "futuroCentavos": 762360,
+      "compradoCentavos": 0,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1511,
+      "mp": "1001706",
+      "futuroCentavos": 762360,
+      "compradoCentavos": 0,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CHOCOLATE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1512,
+      "mp": "1001632",
+      "futuroCentavos": 684799,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. DONNA 10MM BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1513,
+      "mp": "1015615",
+      "futuroCentavos": 649000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA JL 312525 ROSEWOOD U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1514,
+      "mp": "1015616",
+      "futuroCentavos": 649000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA JL 312525 PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1515,
+      "mp": "1001736",
+      "futuroCentavos": 626800,
+      "compradoCentavos": 0,
+      "descricao": "LINHA BONFIO CLASSE  A PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1516,
+      "mp": "1010800",
+      "futuroCentavos": 607500,
+      "compradoCentavos": 0,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G CALLAS U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1517,
+      "mp": "1001634",
+      "futuroCentavos": 582812,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. DONNA 10MM CHOCOLATE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1518,
+      "mp": "1012860",
+      "futuroCentavos": 575000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA 110715 PEROLA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1519,
+      "mp": "1015820",
+      "futuroCentavos": 529000,
+      "compradoCentavos": 0,
+      "descricao": "RENDA FM 313 AMEIXA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1520,
+      "mp": "1001449",
+      "futuroCentavos": 509105,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. PAJAU 14 MM BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1521,
+      "mp": "1001350",
+      "futuroCentavos": 479427,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. NILLO 16MM C/100MT BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1522,
+      "mp": "1015819",
+      "futuroCentavos": 464800,
+      "compradoCentavos": 0,
+      "descricao": "RENDA ZG05914 BERINGELA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1523,
+      "mp": "5000157",
+      "futuroCentavos": 433954,
+      "compradoCentavos": 0,
+      "descricao": "FITA ADESIVA 70MM P/FECHAR CXS RLO C/1,5"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1524,
+      "mp": "1006526",
+      "futuroCentavos": 418366,
+      "compradoCentavos": 0,
+      "descricao": "CADARCO JO 11MM REF. BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1525,
+      "mp": "1001728",
+      "futuroCentavos": 381180,
+      "compradoCentavos": 0,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G NUDE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1526,
+      "mp": "1001704",
+      "futuroCentavos": 381180,
+      "compradoCentavos": 0,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1527,
+      "mp": "1007389",
+      "futuroCentavos": 342399,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. DONNA 10MM NAVY U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1528,
+      "mp": "1010031",
+      "futuroCentavos": 320886,
+      "compradoCentavos": 0,
+      "descricao": "MEIA MALHA CARDADA BACTERICIDA 2045 CHOCOLATE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1529,
+      "mp": "1001755",
+      "futuroCentavos": 313400,
+      "compradoCentavos": 0,
+      "descricao": "LINHA BONFIO CLASSE  A NUDE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1530,
+      "mp": "1001735",
+      "futuroCentavos": 313400,
+      "compradoCentavos": 0,
+      "descricao": "LINHA BONFIO CLASSE  A BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1531,
+      "mp": "1016495",
+      "futuroCentavos": 289394,
+      "compradoCentavos": 0,
+      "descricao": "ELAST MANACA BRILHOSO 13MM CHOCOLATE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1532,
+      "mp": "1007386",
+      "futuroCentavos": 285885,
+      "compradoCentavos": 0,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G NAVY U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1533,
+      "mp": "1015823",
+      "futuroCentavos": 277200,
+      "compradoCentavos": 0,
+      "descricao": "RENDA 171145 100%POLIAMIDA MALBEC U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1534,
+      "mp": "1016486",
+      "futuroCentavos": 271282,
+      "compradoCentavos": 0,
+      "descricao": "ELAST MANACA BRILHOSO 10MM CHOCOLATE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1535,
+      "mp": "1016981,1016983,1016980,1016982",
+      "futuroCentavos": 259600,
+      "compradoCentavos": 0,
+      "descricao": "BJ 904.731 REMOVIVEL AMEIXA 10"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1536,
+      "mp": "1005840",
+      "futuroCentavos": 254087,
+      "compradoCentavos": 0,
+      "descricao": "RENDA 171145 100%POLIAMIDA PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1537,
+      "mp": "1004745",
+      "futuroCentavos": 254000,
+      "compradoCentavos": 0,
+      "descricao": "TAG BOLINHA FORRO ANTIBACTERIANO UNICA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1538,
+      "mp": "1015954,1015955,1015953,1015956",
+      "futuroCentavos": 242120,
+      "compradoCentavos": 0,
+      "descricao": "BJ 13-023 REMOVIVEL MALAGUETA 44"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1539,
+      "mp": "1016201",
+      "futuroCentavos": 238000,
+      "compradoCentavos": 0,
+      "descricao": "ELAST MANACA BRILHOSO 13MM BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1540,
+      "mp": "1014386",
+      "futuroCentavos": 228708,
+      "compradoCentavos": 0,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G MAUVE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1541,
+      "mp": "1010812",
+      "futuroCentavos": 216925,
+      "compradoCentavos": 0,
+      "descricao": "AVIAMENTO LINHA MISTA 2.500 METROS (CA02) CALLAS U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1542,
+      "mp": "1015237",
+      "futuroCentavos": 203332,
+      "compradoCentavos": 0,
+      "descricao": "RENDA 171145 100%POLIAMIDA AZUL AURA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1543,
+      "mp": "1002896",
+      "futuroCentavos": 191980,
+      "compradoCentavos": 0,
+      "descricao": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1544,
+      "mp": "1011453",
+      "futuroCentavos": 186000,
+      "compradoCentavos": 0,
+      "descricao": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 CALLAS U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1545,
+      "mp": "1013129",
+      "futuroCentavos": 180000,
+      "compradoCentavos": 0,
+      "descricao": "LAISE TELADA ZG10718 PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1546,
+      "mp": "1001373",
+      "futuroCentavos": 179004,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. NILLO 25MM PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1547,
+      "mp": "1001528",
+      "futuroCentavos": 176200,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. JATAI 10MM CHOCOLATE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1548,
+      "mp": "1015870",
+      "futuroCentavos": 175000,
+      "compradoCentavos": 0,
+      "descricao": "ABOTOADOR 100MM X 05 REGULAGEM - 8758485 SUEDE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1549,
+      "mp": "1014470",
+      "futuroCentavos": 173540,
+      "compradoCentavos": 0,
+      "descricao": "LINHA MISTA 2.500 METROS (CA02) MAUVE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1550,
+      "mp": "1001451",
+      "futuroCentavos": 171974,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. PAJAU 14 MM CHOCOLATE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1551,
+      "mp": "1000100",
+      "futuroCentavos": 169541,
+      "compradoCentavos": 0,
+      "descricao": "TULE (TELINHA) 100%POLIAMIDA PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1552,
+      "mp": "1014576",
+      "futuroCentavos": 169456,
+      "compradoCentavos": 0,
+      "descricao": "ELASTICO MYCORE 13MM TRUFA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1553,
+      "mp": "1010816",
+      "futuroCentavos": 160300,
+      "compradoCentavos": 0,
+      "descricao": "CADARCO JO 11MM REF. CALLAS U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1554,
+      "mp": "1014203",
+      "futuroCentavos": 158693,
+      "compradoCentavos": 0,
+      "descricao": "TULE PELLE 88,80% POLIAMIDA 11,20% ELAST TRUFA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1555,
+      "mp": "1002831",
+      "futuroCentavos": 156406,
+      "compradoCentavos": 0,
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1556,
+      "mp": "1011308",
+      "futuroCentavos": 154137,
+      "compradoCentavos": 0,
+      "descricao": "PELLE 5330 79% POLIAMIDA 21% ELASTANO CALLAS U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1557,
+      "mp": "1001499",
+      "futuroCentavos": 151722,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. PAJAU 12 MM BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1558,
+      "mp": "1014232",
+      "futuroCentavos": 148372,
+      "compradoCentavos": 0,
+      "descricao": "ELAST MANACA BRILHOSO 10MM PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1559,
+      "mp": "1016487",
+      "futuroCentavos": 146748,
+      "compradoCentavos": 0,
+      "descricao": "ELAST MANACA BRILHOSO 10MM NUDE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1560,
+      "mp": "1001510",
+      "futuroCentavos": 126000,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. PAJAU 12 MM NUDE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1561,
+      "mp": "1001500",
+      "futuroCentavos": 123800,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. PAJAU 12 MM PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1562,
+      "mp": "1015723",
+      "futuroCentavos": 118085,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. JATAI 14MM AMENDOA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1563,
+      "mp": "1001462",
+      "futuroCentavos": 114704,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. PAJAU 14 MM NUDE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1564,
+      "mp": "1003670",
+      "futuroCentavos": 114354,
+      "compradoCentavos": 0,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G RED VELVET U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1565,
+      "mp": "1015344",
+      "futuroCentavos": 113095,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. TATTO 18MM SUEDE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1566,
+      "mp": "1001287",
+      "futuroCentavos": 109630,
+      "compradoCentavos": 0,
+      "descricao": "ABOTOADOR 60MM X 03 REGULAGEM - 8758483 BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1567,
+      "mp": "1015204",
+      "futuroCentavos": 104124,
+      "compradoCentavos": 0,
+      "descricao": "LINHA MISTA 2.500 METROS (CA02) NAVY U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1568,
+      "mp": "1016492",
+      "futuroCentavos": 98263,
+      "compradoCentavos": 0,
+      "descricao": "ELAST MANACA BRILHOSO 10MM TRUFA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1569,
+      "mp": "1009918",
+      "futuroCentavos": 98145,
+      "compradoCentavos": 0,
+      "descricao": "MEIA MALHA CARDADA BACTERICIDA 2045 NUDE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1570,
+      "mp": "1010814",
+      "futuroCentavos": 96790,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. NILLO 16MM C/100MT CALLAS U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1571,
+      "mp": "1011139",
+      "futuroCentavos": 95665,
+      "compradoCentavos": 0,
+      "descricao": "AVIAMENTO ELAST. DONNA 14MM CALLAS U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1572,
+      "mp": "1016466",
+      "futuroCentavos": 95319,
+      "compradoCentavos": 0,
+      "descricao": "ELAST MANACA BRILHOSO 13MM AMENDOA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1573,
+      "mp": "1001379",
+      "futuroCentavos": 90140,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. NILLO 25MM NUDE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1574,
+      "mp": "1015566",
+      "futuroCentavos": 89000,
+      "compradoCentavos": 0,
+      "descricao": "ELAST LOTUS 4MM MALAGUETA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1575,
+      "mp": "1014515",
+      "futuroCentavos": 82357,
+      "compradoCentavos": 0,
+      "descricao": "PELLE 5330 79% POLIAMIDA 21% ELASTANO MAUVE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1576,
+      "mp": "1013061",
+      "futuroCentavos": 81834,
+      "compradoCentavos": 0,
+      "descricao": "BJ 7004 TQC CASCA CALLAS 48"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1577,
+      "mp": "1014198",
+      "futuroCentavos": 78164,
+      "compradoCentavos": 0,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G TRUFA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1578,
+      "mp": "1000607",
+      "futuroCentavos": 71665,
+      "compradoCentavos": 0,
+      "descricao": "BJ 213.385 EXT CONFORT TAM 48 PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1579,
+      "mp": "1011882",
+      "futuroCentavos": 70180,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. PAJAU 14 MM CALLAS U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1580,
+      "mp": "1015562",
+      "futuroCentavos": 69853,
+      "compradoCentavos": 0,
+      "descricao": "FIO  STICK HELANCA 100%POLIAMIDA C/200G MALAGUETA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1581,
+      "mp": "1015830",
+      "futuroCentavos": 67545,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. TATTO 13MM AMENDOA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1582,
+      "mp": "1015249",
+      "futuroCentavos": 66520,
+      "compradoCentavos": 0,
+      "descricao": "ELASTICO MYCORE 13MM VANILLA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1583,
+      "mp": "1015817",
+      "futuroCentavos": 65670,
+      "compradoCentavos": 0,
+      "descricao": "TULE INVISIBLE M11TL0139CTLG BREAD 00019 U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1584,
+      "mp": "1000087",
+      "futuroCentavos": 63709,
+      "compradoCentavos": 0,
+      "descricao": "LYCRA 5381- ATLETIKA 73,75%POLIAMIDA 26, PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1585,
+      "mp": "1013959",
+      "futuroCentavos": 61180,
+      "compradoCentavos": 0,
+      "descricao": "BJ 311.922 TQC INTEIRO NUDE 46"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1586,
+      "mp": "1000610",
+      "futuroCentavos": 60258,
+      "compradoCentavos": 0,
+      "descricao": "BJ 213.385 EXT CONFORT TAM 50 PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1587,
+      "mp": "1014444",
+      "futuroCentavos": 53559,
+      "compradoCentavos": 0,
+      "descricao": "MEIA MALHA CARDADA BACTERICIDA 2045 MAUVE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1588,
+      "mp": "1016043",
+      "futuroCentavos": 44984,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. DONNA 10MM MALAGUETA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1589,
+      "mp": "1015466",
+      "futuroCentavos": 41697,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. TUI 5MM OLIVE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1590,
+      "mp": "1016254",
+      "futuroCentavos": 41480,
+      "compradoCentavos": 0,
+      "descricao": "BJ 213.385 EXT CONFORT TAM 52 AMEIXA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1591,
+      "mp": "1011447",
+      "futuroCentavos": 40246,
+      "compradoCentavos": 0,
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 CALLAS U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1592,
+      "mp": "1015448",
+      "futuroCentavos": 39740,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. PAJAU 14 MM DUNA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1593,
+      "mp": "1000991",
+      "futuroCentavos": 39518,
+      "compradoCentavos": 0,
+      "descricao": "BJ 213.385 EXT CONFORT TAM 52 PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1594,
+      "mp": "1002246",
+      "futuroCentavos": 37054,
+      "compradoCentavos": 0,
+      "descricao": "REGULADOR PLAST 10MM  APR 001 20041 PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1595,
+      "mp": "1015400",
+      "futuroCentavos": 36671,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. TUI 5MM DUNA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1596,
+      "mp": "1002169",
+      "futuroCentavos": 35895,
+      "compradoCentavos": 0,
+      "descricao": "ARGOLA PLAST 10MM  APA 001- 27068 PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1597,
+      "mp": "1015504",
+      "futuroCentavos": 35560,
+      "compradoCentavos": 0,
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 OLIVE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1598,
+      "mp": "1015685",
+      "futuroCentavos": 34739,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. DONNA 14MM MALAGUETA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1599,
+      "mp": "1015505",
+      "futuroCentavos": 34240,
+      "compradoCentavos": 0,
+      "descricao": "ABOTOADOR 40MM X 03 REGULAGEM - 8758482 DUNA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1600,
+      "mp": "1015507",
+      "futuroCentavos": 33308,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. PAJAU 14 MM OLIVE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1601,
+      "mp": "1016227",
+      "futuroCentavos": 31355,
+      "compradoCentavos": 0,
+      "descricao": "ELAST MANACA BRILHOSO 13MM ROSEWOOD U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1602,
+      "mp": "1000099",
+      "futuroCentavos": 30463,
+      "compradoCentavos": 0,
+      "descricao": "TULE (TELINHA) 100%POLIAMIDA BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1603,
+      "mp": "1013617",
+      "futuroCentavos": 29680,
+      "compradoCentavos": 0,
+      "descricao": "ABOTOADOR 60MM X 04 REGULAGEM - 2752483 PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1604,
+      "mp": "1014860",
+      "futuroCentavos": 28488,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. NILLO 25MM TRUFA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1605,
+      "mp": "1015124",
+      "futuroCentavos": 28026,
+      "compradoCentavos": 0,
+      "descricao": "REGULADOR METAL AMR 000 7MM DOURADO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1606,
+      "mp": "1015123",
+      "futuroCentavos": 28026,
+      "compradoCentavos": 0,
+      "descricao": "ARGOLA METAL AMA 07MM DOURADO DOURADO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1607,
+      "mp": "1011874",
+      "futuroCentavos": 27013,
+      "compradoCentavos": 0,
+      "descricao": "AVIAMENTO ELAST. PAJAU 12 MM CALLAS U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1608,
+      "mp": "1015444",
+      "futuroCentavos": 26835,
+      "compradoCentavos": 0,
+      "descricao": "CADARCO JO 11MM REF. DUNA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1609,
+      "mp": "1011208",
+      "futuroCentavos": 26666,
+      "compradoCentavos": 0,
+      "descricao": "AVIAMENTO LINHA MISTA 2.500 METROS (CA02) LOVE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1610,
+      "mp": "1015446",
+      "futuroCentavos": 25920,
+      "compradoCentavos": 0,
+      "descricao": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 DUNA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1611,
+      "mp": "1015878",
+      "futuroCentavos": 25920,
+      "compradoCentavos": 0,
+      "descricao": "ABOTOADOR 30MM X 03 REGULAGEM - 8418352 OLIVE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1612,
+      "mp": "1002756",
+      "futuroCentavos": 25745,
+      "compradoCentavos": 0,
+      "descricao": "LACO MIDI BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1613,
+      "mp": "1014862",
+      "futuroCentavos": 25340,
+      "compradoCentavos": 0,
+      "descricao": "ELAST. DONNA 17MM TRUFA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1614,
+      "mp": "1015346",
+      "futuroCentavos": 25033,
+      "compradoCentavos": 0,
+      "descricao": "LACO MIDI TRUFA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1615,
+      "mp": "1002170",
+      "futuroCentavos": 25006,
+      "compradoCentavos": 0,
+      "descricao": "ARGOLA PLAST 10MM  APA 001- 27068 CHOCOLATE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1616,
+      "mp": "1002247",
+      "futuroCentavos": 25005,
+      "compradoCentavos": 0,
+      "descricao": "REGULADOR PLAST 10MM  APR 001 20041 CHOCOLATE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1617,
+      "mp": "1002245",
+      "futuroCentavos": 25005,
+      "compradoCentavos": 0,
+      "descricao": "REGULADOR PLAST 10MM  APR 001 20041 BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1618,
+      "mp": "1002168",
+      "futuroCentavos": 25004,
+      "compradoCentavos": 0,
+      "descricao": "ARGOLA PLAST 10MM  APA 001- 27068 BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1619,
+      "mp": "1004041",
+      "futuroCentavos": 25004,
+      "compradoCentavos": 0,
+      "descricao": "REGULADOR APR 002 POM  12 MM 27168 CHOCOLATE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1620,
+      "mp": "1002509",
+      "futuroCentavos": 25004,
+      "compradoCentavos": 0,
+      "descricao": "GANCHO APG 005 10MM BRANCO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1621,
+      "mp": "1002449",
+      "futuroCentavos": 25004,
+      "compradoCentavos": 0,
+      "descricao": "FECHO GIRATORIO 18 MM C/ LOGO CHOCOLATE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1622,
+      "mp": "1002511",
+      "futuroCentavos": 25003,
+      "compradoCentavos": 0,
+      "descricao": "GANCHO APG 005 10MM CHOCOLATE U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1623,
+      "mp": "1016502",
+      "futuroCentavos": 14600,
+      "compradoCentavos": 0,
+      "descricao": "ELAST MANACA BRILHOSO 7MM BERINGELA U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1624,
+      "mp": "1002448",
+      "futuroCentavos": 0,
+      "compradoCentavos": 0,
+      "descricao": "FECHO GIRATORIO 18 MM C/ LOGO PRETO U"
+    },
+    {
+      "acao": "VINCULAR_PLANO",
+      "despesa": 1625,
+      "mp": "1014690",
+      "futuroCentavos": 0,
+      "compradoCentavos": 0,
+      "descricao": "GANCHO APG 005 10MM MAUVE U"
+    }
+  ]
+}

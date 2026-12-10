@@ -1,0 +1,351 @@
+Lote 138 pares ano/despesa; pendentes nesta execução 138
+[1/138] 2026/1490: {11: 52743, 12: 249724}
+  VERIFICADO: 3024.67
+[2/138] 2026/1523: {11: 22691, 12: 65049}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 286, in <module>
+    executar(parser.parse_args())
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 218, in executar
+    img = aguardar_linha(hwnd, ano, despesa, modelos, consultar(hwnd, ano, despesa, modelos))
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 87, in consultar
+    raise RuntimeError(f"Consulta nao carregou ano={ano}, despesa={despesa}")
+RuntimeError: Consulta nao carregou ano=2026, despesa=1523
+Lote 138 pares ano/despesa; pendentes nesta execução 137
+[1/137] 2026/1523: {11: 22691, 12: 65049}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 294, in <module>
+    executar(parser.parse_args())
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 226, in executar
+    img = aguardar_linha(hwnd, ano, despesa, modelos, consultar(hwnd, ano, despesa, modelos))
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 95, in consultar
+    raise RuntimeError(f"Consulta nao carregou ano={ano}, despesa={despesa}")
+RuntimeError: Consulta nao carregou ano=2026, despesa=1523
+Lote 138 pares ano/despesa; pendentes nesta execução 137
+[1/137] 2026/1523: {11: 22691, 12: 65049}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 294, in <module>
+    executar(parser.parse_args())
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 226, in executar
+    img = aguardar_linha(hwnd, ano, despesa, modelos, consultar(hwnd, ano, despesa, modelos))
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 95, in consultar
+    raise RuntimeError(f"Consulta nao carregou ano={ano}, despesa={despesa}")
+RuntimeError: Consulta nao carregou ano=2026, despesa=1523
+Lote 138 pares ano/despesa; pendentes nesta execução 137
+[1/137] 2026/1523: {11: 22691, 12: 65049}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 294, in <module>
+    executar(parser.parse_args())
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 226, in executar
+    img = aguardar_linha(hwnd, ano, despesa, modelos, consultar(hwnd, ano, despesa, modelos))
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 95, in consultar
+    raise RuntimeError(f"Consulta nao carregou ano={ano}, despesa={despesa}")
+RuntimeError: Consulta nao carregou ano=2026, despesa=1523
+Lote 66 pares ano/despesa; pendentes nesta execução 65
+[1/65] 2026/11070: {11: 6692}
+  VERIFICADO: 66.92
+[2/65] 2026/11072: {12: 106292}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 294, in <module>
+    executar(parser.parse_args())
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 225, in executar
+    configurar_filtro(hwnd, ano, despesa, modelos)
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 146, in configurar_filtro
+    raise RuntimeError(
+RuntimeError: Filtro digitado incorretamente: '11070' a '11070', esperado 11072
+Lote 66 pares ano/despesa; pendentes nesta execução 64
+[1/64] 2026/11072: {12: 106292}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 294, in <module>
+    executar(parser.parse_args())
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 225, in executar
+    configurar_filtro(hwnd, ano, despesa, modelos)
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 146, in configurar_filtro
+    raise RuntimeError(
+RuntimeError: Filtro digitado incorretamente: '11070' a '11070', esperado 11072
+Lote 66 pares ano/despesa; pendentes nesta execução 64
+[1/64] 2026/11072: {12: 106292}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 294, in <module>
+    executar(parser.parse_args())
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 225, in executar
+    configurar_filtro(hwnd, ano, despesa, modelos)
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 146, in configurar_filtro
+    raise RuntimeError(
+RuntimeError: Filtro digitado incorretamente: '11070' a '11070', esperado 11072
+Lote 66 pares ano/despesa; pendentes nesta execução 64
+[1/64] 2026/11072: {12: 106292}
+  VERIFICADO: 1062.92
+[2/64] 2026/11090: {11: 8538}
+  VERIFICADO: 85.38
+[3/64] 2026/11094: {12: 8858}
+  VERIFICADO: 88.58
+[4/64] 2026/11116: {12: 260311}
+  VERIFICADO: 2603.11
+[5/64] 2026/11118: {12: 112578}
+  VERIFICADO: 1125.78
+[6/64] 2026/11123: {12: 30600}
+  VERIFICADO: 306.00
+[7/64] 2026/11164: {12: 1923}
+  VERIFICADO: 19.23
+[8/64] 2026/11176: {12: 6444}
+  VERIFICADO: 64.44
+[9/64] 2026/11311: {12: 64460}
+  VERIFICADO: 644.60
+[10/64] 2027/1485: {1: 15598, 2: 758228, 3: 1574204}
+  VERIFICADO: 23480.30
+[11/64] 2027/1489: {3: 336162}
+  VERIFICADO: 3361.62
+[12/64] 2027/1490: {1: 397780, 2: 368062, 3: 629340}
+  VERIFICADO: 13951.82
+[13/64] 2027/1491: {3: 150063}
+  VERIFICADO: 1500.63
+[14/64] 2027/1494: {3: 43461}
+  VERIFICADO: 434.61
+[15/64] 2027/11001: {1: 24423, 2: 24189, 3: 32464}
+  VERIFICADO: 810.76
+[16/64] 2027/11020: {2: 11924, 3: 13078}
+  VERIFICADO: 250.02
+[17/64] 2027/11021: {2: 4564, 3: 20680}
+  VERIFICADO: 252.44
+[18/64] 2027/11029: {3: 60787}
+  VERIFICADO: 607.87
+[19/64] 2027/11030: {3: 80573}
+  VERIFICADO: 805.73
+[20/64] 2027/11033: {3: 179925}
+  VERIFICADO: 1799.25
+[21/64] 2027/11070: {3: 21326}
+  VERIFICADO: 213.26
+[22/64] 2027/11072: {3: 36236}
+  VERIFICADO: 362.36
+[23/64] 2027/11083: {3: 27799}
+  VERIFICADO: 277.99
+[24/64] 2027/11088: {1: 23871, 2: 74817, 3: 145663}
+  VERIFICADO: 2443.51
+[25/64] 2027/11090: {1: 37890, 2: 38909, 3: 72421}
+  VERIFICADO: 1492.20
+[26/64] 2027/11093: {2: 87963, 3: 283015}
+  VERIFICADO: 3709.78
+[27/64] 2027/11094: {1: 66439, 2: 136928, 3: 159611}
+  VERIFICADO: 3629.78
+[28/64] 2027/11101: {3: 175485}
+  VERIFICADO: 1754.85
+[29/64] 2027/11102: {3: 406472}
+  VERIFICADO: 4064.72
+[30/64] 2027/11115: {3: 108019}
+  VERIFICADO: 1080.19
+[31/64] 2027/11116: {1: 292222, 3: 744646}
+  VERIFICADO: 10368.68
+[32/64] 2027/11118: {1: 58679, 3: 83455}
+  VERIFICADO: 1421.34
+[33/64] 2027/11125: {2: 30360, 3: 69374}
+  VERIFICADO: 997.34
+[34/64] 2027/11126: {3: 62328}
+  VERIFICADO: 623.28
+[35/64] 2027/11127: {2: 760, 3: 24242}
+  VERIFICADO: 250.02
+[36/64] 2027/11163: {3: 28434}
+  VERIFICADO: 284.34
+[37/64] 2027/11164: {3: 23078}
+  VERIFICADO: 230.78
+[38/64] 2027/11169: {1: 8024, 2: 8575, 3: 8407}
+  VERIFICADO: 250.06
+[39/64] 2027/11175: {3: 25004}
+  VERIFICADO: 250.04
+[40/64] 2027/11176: {3: 18557}
+  VERIFICADO: 185.57
+[41/64] 2027/11205: {2: 17429, 3: 41393}
+  VERIFICADO: 588.22
+[42/64] 2027/11263: {2: 15705, 3: 104699}
+  VERIFICADO: 1204.04
+[43/64] 2027/11282: {2: 54424, 3: 102044}
+  VERIFICADO: 1564.68
+[44/64] 2027/11283: {2: 1930, 3: 115790}
+  VERIFICADO: 1177.20
+[45/64] 2027/11289: {3: 47484}
+  VERIFICADO: 474.84
+[46/64] 2027/11293: {3: 477223}
+  VERIFICADO: 4772.23
+[47/64] 2027/11304: {3: 47084}
+  VERIFICADO: 470.84
+[48/64] 2027/11306: {3: 1263035}
+  VERIFICADO: 12630.35
+[49/64] 2027/11312: {1: 4503, 2: 53038, 3: 317227}
+  VERIFICADO: 3747.68
+[50/64] 2027/11322: {3: 84408}
+  VERIFICADO: 844.08
+[51/64] 2027/11330: {3: 285452}
+  VERIFICADO: 2854.52
+[52/64] 2027/11331: {3: 131812}
+  VERIFICADO: 1318.12
+[53/64] 2027/11333: {3: 160432}
+  VERIFICADO: 1604.32
+[54/64] 2027/11335: {3: 29185}
+  VERIFICADO: 291.85
+[55/64] 2027/11336: {2: 162020, 3: 337745}
+  VERIFICADO: 4997.65
+[56/64] 2027/11337: {3: 405463}
+  VERIFICADO: 4054.63
+[57/64] 2027/11349: {3: 248608}
+  VERIFICADO: 2486.08
+[58/64] 2027/11350: {3: 189076}
+  VERIFICADO: 1890.76
+[59/64] 2027/11354: {3: 28975}
+  VERIFICADO: 289.75
+[60/64] 2027/11355: {2: 53980, 3: 53980}
+  VERIFICADO: 1079.60
+[61/64] 2027/11663: {1: 707177, 2: 944139, 3: 951037}
+  VERIFICADO: 26023.53
+[62/64] 2027/11667: {3: 103858}
+  VERIFICADO: 1038.58
+[63/64] 2027/11686: {2: 40544, 3: 125828}
+  VERIFICADO: 1663.72
+[64/64] 2027/11704: {2: 53469, 3: 178231}
+  VERIFICADO: 2317.00
+Lote 54 pares ano/despesa; pendentes nesta execução 54
+[1/54] 2026/1523: {11: 21814, 12: 64960}
+  VERIFICADO: 867.74
+[2/54] 2026/1538: {12: 103856}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 311, in <module>
+    executar(parser.parse_args())
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 282, in executar
+    raise RuntimeError(f"Valor digitado não confere em {ano}/{despesa}/{mes}: {lido!r} != {esperado!r}")
+RuntimeError: Valor digitado não confere em 2026/1538/12: '' != '1.038,56'
+Lote 54 pares ano/despesa; pendentes nesta execução 53
+[1/53] 2026/1538: {12: 103856}
+  VERIFICADO: 1038.56
+[2/53] 2027/1517: {3: 27712}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 311, in <module>
+    executar(parser.parse_args())
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 243, in executar
+    img = aguardar_linha(hwnd, ano, despesa, modelos, consultar(hwnd, ano, despesa, modelos))
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 64, in consultar
+    img = tirar(hwnd)
+          ^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 34, in tirar
+    raise RuntimeError(f"Captura ou resolução inesperada: {getattr(img, 'size', None)}; {metodo}")
+RuntimeError: Captura ou resolução inesperada: None; falhou
+Lote 54 pares ano/despesa; pendentes nesta execução 52
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 311, in <module>
+    executar(parser.parse_args())
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\lancar_lote_fcpfm017.py", line 231, in executar
+    raise RuntimeError("TOTVS fechado")
+RuntimeError: TOTVS fechado
+Lote 52 pares ano/despesa; pendentes nesta execução 50
+[1/50] 2027/1517: {3: 27712}
+  VERIFICADO: 277.12
+[2/50] 2027/1520: {2: 10378, 3: 134727}
+  VERIFICADO: 1451.05
+[3/50] 2027/1521: {3: 54226}
+  VERIFICADO: 542.26
+[4/50] 2027/1523: {1: 98496, 2: 109272, 3: 137351}
+  VERIFICADO: 3451.19
+[5/50] 2027/1528: {3: 332630}
+  VERIFICADO: 3326.30
+[6/50] 2027/1531: {3: 53179}
+  VERIFICADO: 531.79
+[7/50] 2027/1534: {3: 131669}
+  VERIFICADO: 1316.69
+[8/50] 2027/1535: {2: 10050, 3: 120350}
+  VERIFICADO: 1304.00
+[9/50] 2027/1538: {1: 46538, 2: 39798, 3: 51928}
+  VERIFICADO: 1382.64
+[10/50] 2027/1543: {3: 99980}
+  VERIFICADO: 999.80
+[11/50] 2027/1550: {3: 85487}
+  VERIFICADO: 854.87
+[12/50] 2027/1557: {3: 27922}
+  VERIFICADO: 279.22
+[13/50] 2027/1561: {3: 48523}
+  VERIFICADO: 485.23
+[14/50] 2027/1563: {3: 111064}
+  VERIFICADO: 1110.64
+[15/50] 2027/1569: {3: 112965}
+  VERIFICADO: 1129.65
+[16/50] 2027/1570: {3: 93731}
+  VERIFICADO: 937.31
+[17/50] 2027/1576: {1: 71004, 3: 54270}
+  VERIFICADO: 1252.74
+[18/50] 2027/1578: {3: 71665}
+  VERIFICADO: 716.65
+[19/50] 2027/1579: {3: 66540}
+  VERIFICADO: 665.40
+[20/50] 2027/1580: {1: 28127, 2: 18866, 3: 22861}
+  VERIFICADO: 698.54
+[21/50] 2027/1582: {3: 66520}
+  VERIFICADO: 665.20
+[22/50] 2027/1585: {2: 6392, 3: 54788}
+  VERIFICADO: 611.80
+[23/50] 2027/1586: {3: 60258}
+  VERIFICADO: 602.58
+[24/50] 2027/1587: {3: 51660}
+  VERIFICADO: 516.60
+[25/50] 2027/1589: {2: 5340, 3: 36357}
+  VERIFICADO: 416.97
+[26/50] 2027/1591: {3: 40246}
+  VERIFICADO: 402.46
+[27/50] 2027/1593: {3: 39518}
+  VERIFICADO: 395.18
+[28/50] 2027/1594: {3: 36314}
+  VERIFICADO: 363.14
+[29/50] 2027/1596: {2: 1084, 3: 34121}
+  VERIFICADO: 352.05
+[30/50] 2027/1597: {3: 35560}
+  VERIFICADO: 355.60
+[31/50] 2027/1599: {3: 34240}
+  VERIFICADO: 342.40
+[32/50] 2027/1604: {3: 28488}
+  VERIFICADO: 284.88
+[33/50] 2027/1605: {3: 27993}
+  VERIFICADO: 279.93
+[34/50] 2027/1606: {3: 27993}
+  VERIFICADO: 279.93
+[35/50] 2027/1607: {3: 27013}
+  VERIFICADO: 270.13
+[36/50] 2027/1609: {1: 15000, 3: 11666}
+  VERIFICADO: 266.66
+[37/50] 2027/1610: {3: 25920}
+  VERIFICADO: 259.20
+[38/50] 2027/1611: {3: 25920}
+  VERIFICADO: 259.20
+[39/50] 2027/1612: {1: 1851, 2: 12122, 3: 11767}
+  VERIFICADO: 257.40
+[40/50] 2027/1614: {3: 25033}
+  VERIFICADO: 250.33
+[41/50] 2027/1615: {3: 25008}
+  VERIFICADO: 250.08
+[42/50] 2027/1616: {3: 25008}
+  VERIFICADO: 250.08
+[43/50] 2027/1617: {2: 6733, 3: 18272}
+  VERIFICADO: 250.05
+[44/50] 2027/1618: {2: 4739, 3: 20265}
+  VERIFICADO: 250.04
+[45/50] 2027/1619: {2: 7421, 3: 17583}
+  VERIFICADO: 250.04
+[46/50] 2027/1620: {2: 4354, 3: 20650}
+  VERIFICADO: 250.04
+[47/50] 2027/1621: {3: 25004}
+  VERIFICADO: 250.04
+[48/50] 2027/1622: {3: 25003}
+  VERIFICADO: 250.03
+[49/50] 2027/11071: {3: 66631}
+  VERIFICADO: 666.31
+[50/50] 2027/11490: {3: 53006}
+  VERIFICADO: 530.06

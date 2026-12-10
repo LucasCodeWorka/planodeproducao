@@ -1,0 +1,30 @@
+[1/11] código 1643, filtro {'texto': 'O 13MM CALLA', 'resultados': 1}
+CONFIRMADO 1643
+[2/11] código 1644, filtro {'texto': '2 MM CHOCOLA', 'resultados': 1}
+CONFIRMADO 1644
+[3/11] código 1645, filtro {'texto': '2483 TRUFA U', 'resultados': 1}
+
+Traceback (most recent call last):
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 223, in <module>
+    registro = executar(item, modelo)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\scripts\vincular_42_fcpfm043_2026_10_16.py", line 187, in executar
+    raise RuntimeError(f"Sem confirmação visual de sucesso: {caminho_depois}")
+RuntimeError: Sem confirmação visual de sucesso: C:\Users\ce_lu\OneDrive\Documentos\Nova pasta (4)\planodeproducao\.agents\totvs_agent_minimo\shots\paridade_20261201\fcpfm043_inicial\003617_1645_confirmacao.png
+[1/8] código 11262, filtro {'texto': '15MM CHOCOLA', 'resultados': 1}
+NAO_ENCONTRADO 11262
+[2/8] código 1646, filtro {'texto': 'M  18 MM PRE', 'resultados': 1}
+CONFIRMADO 1646
+[3/8] código 1647, filtro {'texto': '3MM ESTLIEBE', 'resultados': 1}
+CONFIRMADO 1647
+[4/8] código 1648, filtro {'texto': '005 PRETO U', 'resultados': 1}
+CONFIRMADO 1648
+[5/8] código 1649, filtro {'texto': '8485 PRETO U', 'resultados': 1}
+CONFIRMADO 1649
+[6/8] código 1650, filtro {'texto': 'E(ESSENCE) U', 'resultados': 1}
+CONFIRMADO 1650
+[7/8] código 1652, filtro {'texto': '5 10MM PRETO', 'resultados': 1}
+CONFIRMADO 1652
+[8/8] código 1651, filtro {'texto': '200G MALBEC', 'resultados': 2}
+CONFIRMADO 1651
+Concluídos nesta execução: 8
