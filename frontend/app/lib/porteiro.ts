@@ -1,0 +1,173 @@
+// Entrada obrigatória pelo Liebe Hub (login central da Liebe). Roda no middleware do Next; sem dependência nova.
+//
+// Liga com LIEBE_HUB_OBRIGATORIO=1 (no planodeproducao-web E no planodeproducao-api) e:
+//   planodeproducao-web: LIEBE_HUB_URL, LIEBE_HUB_CLIENT_ID, LIEBE_HUB_CLIENT_SECRET, LIEBE_HUB_RETORNO (https://planodeproducao-web.../auth/hub/volta),
+//              PLANO_API_URL (https://planodeproducao-api...), LIEBE_PORTEIRO_CHAVE (a mesma no planodeproducao-api), LIEBE_HUB_SESSAO_HORAS (padrão 12)
+//              e NEXT_PUBLIC_API_URL com o endereço do PRÓPRIO planodeproducao-web (vale no build): a tela passa a chamar /api daqui.
+//   planodeproducao-api: LIEBE_PORTEIRO_CHAVE
+// A tela vira a porta única: confere a sessão e repassa /api ao planodeproducao-api com a chave. A API recusa quem chega direto.
+// Desligado (padrão), tudo funciona como antes.
+
+export type Config = { url: string; clientId: string; clientSecret: string; retorno: string; api: string; chave: string; horas: number };
+export type Pessoa = { sub: string; email: string; nome: string; permissoes: string[]; exp: number };
+type Fluxo = { s: string; n: string; v: string; voltar: string; exp: number };
+
+const COOKIE_FLUXO = "plano_hub_fluxo";
+const COOKIE_SESSAO = "plano_hub_sessao";
+const enc = new TextEncoder();
+
+const b64 = (b: ArrayBuffer | Uint8Array) => {
+  let s = "";
+  for (const x of Array.from(new Uint8Array(b))) s += String.fromCharCode(x);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+};
+const deB64 = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+const texto = (v: unknown) => b64(enc.encode(JSON.stringify(v)));
+const objeto = (s: string) => JSON.parse(new TextDecoder().decode(deB64(s)));
+const aleatorio = (n: number) => b64(crypto.getRandomValues(new Uint8Array(n)));
+const agora = () => Math.floor(Date.now() / 1000);
+
+export function caminhoInterno(v: unknown): string {
+  return typeof v === "string" && /^\/(?![/\\])/.test(v) && v.length <= 2000 ? v : "/";
+}
+
+export function configDoAmbiente(env: Record<string, string | undefined>): Config | null {
+  if ((env.LIEBE_HUB_OBRIGATORIO || "").trim() !== "1") return null;
+  const t = (k: string) => (env[k] || "").trim();
+  const c: Config = {
+    url: t("LIEBE_HUB_URL").replace(/\/$/, ""), clientId: t("LIEBE_HUB_CLIENT_ID"), clientSecret: t("LIEBE_HUB_CLIENT_SECRET"),
+    retorno: t("LIEBE_HUB_RETORNO"), api: t("PLANO_API_URL").replace(/\/$/, ""), chave: t("LIEBE_PORTEIRO_CHAVE"),
+    horas: Math.max(1, Number(t("LIEBE_HUB_SESSAO_HORAS")) || 12),
+  };
+  const falta = Object.entries(c).filter(([, v]) => !v).map(([k]) => k);
+  // Pediu para ligar mas faltou configuração: não abre por engano.
+  if (falta.length) throw new Error(`LIEBE_HUB_OBRIGATORIO=1, mas faltam: ${falta.join(", ")}`);
+  return c;
+}
+
+export type Decisao =
+  | { tipo: "resposta"; resposta: Response }
+  | { tipo: "seguir"; pessoa: Pessoa }
+  | { tipo: "api"; pessoa: Pessoa; destino: string };
+
+let chaves: { de: string; em: number; keys: (JsonWebKey & { kid?: string })[] } = { de: "", em: 0, keys: [] };
+
+export function criarPorteiro(c: Config) {
+  const segura = c.retorno.startsWith("https://");
+  const origem = new URL(c.retorno).origin;
+  const cookie = (nome: string, valor: string, maxSeg: number) =>
+    `${nome}=${valor}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxSeg}${segura ? "; Secure" : ""}`;
+  const chaveMac = crypto.subtle.importKey("raw", enc.encode(`app:${c.clientSecret}`), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+
+  // O tipo (fluxo ou sessão) entra na assinatura: um cookie nunca vale no lugar do outro
+  async function assinar(tipo: string, v: object) {
+    const corpo = texto(v);
+    return `${corpo}.${b64(await crypto.subtle.sign("HMAC", await chaveMac, enc.encode(`${tipo}:${corpo}`)))}`;
+  }
+  async function abrir<T extends { exp: number }>(tipo: string, req: Request): Promise<T | null> {
+    const par = (req.headers.get("cookie") || "").split(";").map((x) => x.trim()).find((x) => x.startsWith(`${tipo}=`));
+    const [corpo, mac] = par ? par.slice(tipo.length + 1).split(".") : [];
+    if (!corpo || !mac) return null;
+    try {
+      if (!(await crypto.subtle.verify("HMAC", await chaveMac, deB64(mac), enc.encode(`${tipo}:${corpo}`)))) return null;
+      const o = objeto(corpo) as T;
+      return o.exp > agora() ? o : null;
+    } catch { return null; }
+  }
+
+  const resposta = (status: number, corpo: string | null, cab: Record<string, string> = {}, cookies: string[] = []) => {
+    const h = new Headers({ "cache-control": "no-store", ...cab });
+    for (const k of cookies) h.append("set-cookie", k);
+    return new Response(corpo, { status, headers: h });
+  };
+  const ir = (status: number, para: string, cookies: string[] = []) => resposta(status, null, { location: para }, cookies);
+  const json = (status: number, v: object) => resposta(status, JSON.stringify(v), { "content-type": "application/json" });
+  const pagina = (status: number, msg: string, link: string, rotulo: string, cookies: string[] = []) => {
+    const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch] as string);
+    return resposta(status, `<!doctype html><meta charset="utf-8"><title>Liebe</title><body style="font-family:system-ui;display:grid;place-items:center;height:100vh;margin:0;background:#f6f1f2"><div style="text-align:center"><p>${esc(msg)}</p><p><a href="${esc(link)}">${esc(rotulo)}</a></p></div>`,
+      { "content-type": "text/html; charset=utf-8" }, cookies);
+  };
+
+  async function chavePublica(kid: string) {
+    for (let i = 0; i < 2; i++) {
+      if (i === 1 || chaves.de !== c.url || Date.now() - chaves.em > 3600000) {
+        const r = await fetch(`${c.url}/oidc/jwks`, { signal: AbortSignal.timeout(10000) });
+        if (!r.ok) throw new Error(`jwks ${r.status}`);
+        chaves = { de: c.url, em: Date.now(), keys: (await r.json()).keys || [] };
+      }
+      const k = chaves.keys.find((x) => x.kid === kid);
+      if (k) return crypto.subtle.importKey("jwk", k, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    }
+    throw new Error("chave desconhecida");
+  }
+
+  async function conferirIdToken(token: string, nonce: string) {
+    const [h, p, s] = token.split(".");
+    const cab = objeto(h);
+    if (cab.alg !== "RS256") throw new Error("alg");
+    if (!(await crypto.subtle.verify("RSASSA-PKCS1-v1_5", await chavePublica(cab.kid), deB64(s), enc.encode(`${h}.${p}`)))) throw new Error("assinatura");
+    const d = objeto(p);
+    if (d.iss !== c.url) throw new Error("iss");
+    if (d.aud !== c.clientId) throw new Error("aud");
+    if (!(d.exp > agora() - 120)) throw new Error("exp");
+    if (!nonce || d.nonce !== nonce) throw new Error("nonce");
+    return d;
+  }
+
+  async function mandarParaOHub(voltar: string) {
+    const f: Fluxo = { s: aleatorio(16), n: aleatorio(16), v: aleatorio(32), voltar: caminhoInterno(voltar), exp: agora() + 600 };
+    const desafio = b64(await crypto.subtle.digest("SHA-256", enc.encode(f.v)));
+    const q = new URLSearchParams({ client_id: c.clientId, redirect_uri: c.retorno, response_type: "code", scope: "openid profile email",
+      state: f.s, nonce: f.n, code_challenge: desafio, code_challenge_method: "S256" });
+    return ir(302, `${c.url}/oidc/autorizar?${q}`, [cookie(COOKIE_FLUXO, await assinar(COOKIE_FLUXO, f), 600)]);
+  }
+
+  async function volta(req: Request, q: URLSearchParams) {
+    const f = await abrir<Fluxo>(COOKIE_FLUXO, req);
+    const limpa = cookie(COOKIE_FLUXO, "", 0);
+    if (q.get("error") === "access_denied") return pagina(403, "Você ainda não tem acesso ao Plano de Produção. Peça à TI pelo Liebe Hub.", c.url, "Voltar", [limpa]);
+    // Sem recomeçar sozinho: com cookies bloqueados, o navegador ficaria girando entre o site e o Hub
+    if (!f || !q.get("state") || q.get("state") !== f.s) return pagina(400, "A entrada expirou ou foi aberta em outra aba.", f?.voltar || "/", "Entrar de novo", [limpa]);
+    if (q.get("error") || !q.get("code")) return pagina(400, "A entrada pelo Liebe Hub não terminou. Tente de novo.", "/", "Entrar de novo", [limpa]);
+    try {
+      const r = await fetch(`${c.url}/oidc/token`, { method: "POST", signal: AbortSignal.timeout(15000), headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ grant_type: "authorization_code", code: q.get("code") as string, redirect_uri: c.retorno, client_id: c.clientId, client_secret: c.clientSecret, code_verifier: f.v }).toString() });
+      if (!r.ok) throw new Error(`token ${r.status}`);
+      const d = await conferirIdToken((await r.json()).id_token, f.n);
+      const pessoa: Pessoa = { sub: d.sub, email: d.email, nome: d.name || d.email, permissoes: d.liebe_permissoes || [], exp: agora() + c.horas * 3600 };
+      return ir(303, origem + f.voltar, [limpa, cookie(COOKIE_SESSAO, await assinar(COOKIE_SESSAO, pessoa), c.horas * 3600)]);
+    } catch (e) {
+      console.error("[hub] entrada falhou:", (e as Error).message);
+      return pagina(502, "Não deu para confirmar a entrada com o Liebe Hub. Tente de novo.", "/", "Entrar de novo", [limpa]);
+    }
+  }
+
+  // Decide o que fazer com cada pedido. `caminho` é o pathname já tratado pelo Next.
+  async function decidir(req: Request, caminho: string, busca: string): Promise<Decisao> {
+    const fim = (resposta: Response): Decisao => ({ tipo: "resposta", resposta });
+    if (caminho === "/auth/hub/volta") return fim(await volta(req, new URLSearchParams(busca)));
+    if (caminho === "/auth/hub/painel") return fim(ir(302, `${c.url}/`)); // volta ao Hub, sem sair
+    if (caminho === "/auth/hub/sair") return fim(ir(302, `${c.url}/oidc/sair?client_id=${encodeURIComponent(c.clientId)}`, [cookie(COOKIE_SESSAO, "", 0)])); // sai de vez: deste site e do Hub
+    const ehApi = /^\/api(\/|$)/i.test(caminho);
+    const pessoa = await abrir<Pessoa>(COOKIE_SESSAO, req);
+    if (!pessoa) {
+      // Só abrir uma página leva ao Hub. Imagem, script e API não: trocariam o cookie do login em andamento.
+      const abrindo = req.method === "GET" && !ehApi && !caminho.startsWith("/auth/") && (req.headers.get("accept") || "").includes("text/html");
+      return fim(abrindo ? await mandarParaOHub(caminho + busca) : json(401, { detail: "Entre pelo Liebe Hub." }));
+    }
+    if (caminho === "/auth/hub/eu") return fim(json(200, { nome: pessoa.nome, email: pessoa.email }));
+    if (!pessoa.permissoes.includes("acessar")) return fim(json(403, { detail: "Você não tem permissão para isto." }));
+    return ehApi ? { tipo: "api", pessoa, destino: c.api + caminho + busca } : { tipo: "seguir", pessoa };
+  }
+
+  // Cabeçalhos do pedido à API: prova de que passou pela porta e quem é. Os cookies não seguem para lá.
+  function cabecalhosDaApi(originais: Headers, pessoa: Pessoa) {
+    const h = new Headers(originais);
+    for (const k of ["cookie", "authorization", "x-usuario"]) h.delete(k);
+    h.set("x-liebe-porteiro", c.chave);
+    h.set("x-liebe-usuario", encodeURIComponent(pessoa.nome));
+    return h;
+  }
+
+  return { decidir, cabecalhosDaApi };
+}

@@ -40,6 +40,8 @@ app.use(cors({
   credentials: true
 }));
 
+require("./liebe-hub").protegerApi(app); // login pelo Liebe Hub (só com LIEBE_HUB_OBRIGATORIO=1)
+
 app.use(express.json({ limit: "10mb" }));
 app.use(express.text({ type: 'text/plain', limit: '10mb' }));
 

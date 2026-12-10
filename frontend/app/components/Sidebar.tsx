@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import { Factory, ChevronLeft, ChevronRight, ChevronDown, LogOut, Settings, TrendingDown, CheckSquare, SlidersHorizontal, CalendarClock, Gauge, Boxes, PackagePlus, BarChart3, WalletCards, GitCompareArrows, AlertTriangle, MinusCircle, CalendarRange, LineChart } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
-import { clearToken } from '../lib/auth';
+import { clearToken, COM_HUB } from '../lib/auth';
+import { PessoaHub } from './PessoaHub';
 
 interface SidebarProps {
   onCollapse?: (collapsed: boolean) => void;
@@ -286,23 +287,27 @@ export default function Sidebar({ onCollapse }: SidebarProps) {
           </div>
         )}
 
-        <button
-          onClick={() => router.push('/login')}
-          className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-700 w-full text-left text-sm font-medium transition-colors"
-        >
-          <Settings size={20} className="shrink-0" />
-          {!collapsed && <span>Admin / Cache</span>}
-        </button>
+        {!COM_HUB && (
+          <button
+            onClick={() => router.push('/login')}
+            className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-700 w-full text-left text-sm font-medium transition-colors"
+          >
+            <Settings size={20} className="shrink-0" />
+            {!collapsed && <span>Admin / Cache</span>}
+          </button>
+        )}
       </nav>
 
       <div className="border-t border-gray-700 p-2">
-        <button
-          onClick={sair}
-          className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-brand-secondary hover:text-white w-full text-left text-sm font-medium transition-colors"
-        >
-          <LogOut size={20} className="shrink-0" />
-          {!collapsed && <span>Sair</span>}
-        </button>
+        {COM_HUB ? <PessoaHub collapsed={collapsed} /> : (
+          <button
+            onClick={sair}
+            className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-brand-secondary hover:text-white w-full text-left text-sm font-medium transition-colors"
+          >
+            <LogOut size={20} className="shrink-0" />
+            {!collapsed && <span>Sair</span>}
+          </button>
+        )}
       </div>
     </aside>
   );
