@@ -23,6 +23,7 @@
 // boot (`aquecer`) refaz as rotas mais caras.
 
 const http = require('http');
+const { cabecalhoInterno } = require('../liebe-hub');
 
 const MIN = 60 * 1000;
 // Prefixos cobertos e quanto tempo a resposta conta como nova.
@@ -105,7 +106,7 @@ function refazer(chave) {
   return new Promise((ok) => {
     const req = http.request({
       host: '127.0.0.1', port: porta, path: e.url, method: 'GET',
-      headers: { ...(e.auth ? { authorization: e.auth } : {}), 'x-cache-refazer': '1' },
+      headers: { ...(e.auth ? { authorization: e.auth } : {}), 'x-cache-refazer': '1', ...cabecalhoInterno() },
       timeout: 10 * MIN,
     }, (res) => { res.resume(); res.on('end', ok); res.on('error', ok); });
     req.on('error', ok);
@@ -198,7 +199,7 @@ async function aquecer(urls) {
   const t0 = Date.now();
   for (const url of urls) {
     await new Promise((ok) => {
-      const req = http.request({ host: '127.0.0.1', port: porta, path: url, method: 'GET', headers: { authorization: auth }, timeout: 10 * MIN },
+      const req = http.request({ host: '127.0.0.1', port: porta, path: url, method: 'GET', headers: { authorization: auth, ...cabecalhoInterno() }, timeout: 10 * MIN },
         (res) => { res.resume(); res.on('end', ok); res.on('error', ok); });
       req.on('error', ok);
       req.on('timeout', () => { req.destroy(); ok(); });

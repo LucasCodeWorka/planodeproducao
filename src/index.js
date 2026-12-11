@@ -43,6 +43,8 @@ app.use(cors({
   credentials: true
 }));
 
+require("./liebe-hub").protegerApi(app); // login pelo Liebe Hub (só com LIEBE_HUB_OBRIGATORIO=1)
+
 // GZIP: a distribuição tem 1,5 MB de JSON e a Visão Geral pede ~20 rotas; comprimido cai a
 // uma fração e a tela no Render abre bem mais rápido.
 app.use(compression());
