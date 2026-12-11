@@ -36,3 +36,35 @@ export function somaPeriodos(plano: Partial<Record<CampoPeriodo, number>> | null
   if (!plano) return 0;
   return PERIODOS_PLANO.reduce((total, p) => total + Math.round(Number(plano[campoDoPeriodo(p)] || 0)), 0);
 }
+
+// OS ROTULOS ANDAM (11/12/2026). Espelha `src/lib/planoEfetivo.js`: uma simulacao guarda o
+// plano pelos rotulos do dia em que foi gerada (no lote de 05/11, MA = nov/26 e "NV" =
+// jul/27). Um mes depois o "NV" de hoje e ago/27. Mesma regra do horizonte do backend: no
+// ultimo dia do mes o MA ja e o mes seguinte.
+const MESES_ABREV = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+function inicioDoHorizonte(ref: Date): Date {
+  const ultimoDia = new Date(ref.getFullYear(), ref.getMonth() + 1, 0).getDate();
+  return new Date(ref.getFullYear(), ref.getMonth() + (ref.getDate() === ultimoDia ? 1 : 0), 1);
+}
+const indiceMes = (d: Date) => d.getFullYear() * 12 + d.getMonth();
+
+/** Quantos meses o horizonte andou desde `createdAt` (ms). 0 se não andou ou sem data. */
+export function deslocamentoDesde(createdAt: number | null | undefined, hoje: Date = new Date()): number {
+  const criado = Number(createdAt || 0);
+  if (!(criado > 0)) return 0;
+  const d = indiceMes(inicioDoHorizonte(hoje)) - indiceMes(inicioDoHorizonte(new Date(criado)));
+  return d > 0 ? d : 0;
+}
+
+/** Rótulo de hoje para um período gravado `d` meses atrás (null = esse mês já passou). */
+export function periodoDeHoje(per: string, d: number): PeriodoPlano | null {
+  const i = PERIODOS_PLANO.indexOf(String(per).toUpperCase() as PeriodoPlano) - d;
+  return i >= 0 ? PERIODOS_PLANO[i] : null;
+}
+
+/** "jul/27" do período, contado a partir de `ref` (padrão: hoje). */
+export function rotuloMesDoPeriodo(per: PeriodoPlano, ref: Date = new Date()): string {
+  const ini = inicioDoHorizonte(ref);
+  const d = new Date(ini.getFullYear(), ini.getMonth() + ordemDoPeriodo(per), 1);
+  return `${MESES_ABREV[d.getMonth()]}/${String(d.getFullYear()).slice(2)}`;
+}

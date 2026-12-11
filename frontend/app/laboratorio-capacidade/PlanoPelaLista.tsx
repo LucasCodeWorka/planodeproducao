@@ -69,6 +69,7 @@ function urlDoCenario(p: ParametrosPlano, modo: ModoEsperanca, comLista: boolean
   if (p.eficiencia) qs.set('eficiencia', String(p.eficiencia));
   if (p.sabados) qs.set('sabados', String(p.sabados));
   if (p.sabados && p.sabadosFamilia && p.sabadosFamilia !== 'TODOS') qs.set('sabados_familia', p.sabadosFamilia);
+  if (p.grupoSimulado) qs.set('grupo_simulado', p.grupoSimulado);
   return `${API_URL}/api/capacidade/distribuicao-sugerida?${qs}`;
 }
 
@@ -91,6 +92,8 @@ export type ParametrosPlano = {
   eficiencia?: number;
   sabados?: string;
   sabadosFamilia?: 'TODOS' | 'SUTIA' | 'CALCINHA';
+  /** Grupo novo de sutiã simulado, cópia da POSITIVO: `PESSOAS@AAAA-MM` ('' = desligado). */
+  grupoSimulado?: string;
 };
 
 function PlanoPelaLista({
@@ -144,11 +147,13 @@ function PlanoPelaLista({
   // Chave do quadro comparativo: ESPERANÇA | lista | puxar.
   const k = (m: ModoEsperanca, l: boolean, a: number) => `${m}|${l ? 1 : 0}|${a}`;
 
-  const chave = parametros ? `${parametros.lote}|${parametros.extra}|${parametros.extraMove}|${parametros.ferias ? 1 : 0}|${parametros.jornada42 === false ? 44 : 42}|${parametros.eficiencia || 0}|${parametros.sabados || 0}|${parametros.sabadosFamilia || 'TODOS'}|${modo}|${comLista ? 1 : 0}|${antecipar}` : '';
+  const chave = parametros ? `${parametros.lote}|${parametros.extra}|${parametros.extraMove}|${parametros.ferias ? 1 : 0}|${parametros.jornada42 === false ? 44 : 42}|${parametros.eficiencia || 0}|${parametros.sabados || 0}|${parametros.sabadosFamilia || 'TODOS'}|${parametros.grupoSimulado || ''}|${modo}|${comLista ? 1 : 0}|${antecipar}` : '';
   // Aplica uma resposta na tela.
   const aplicar = (j: DistribuicaoDados) => {
     if (!parametros) return;
-    const { lote, extra, extraMove, ferias, jornada42, eficiencia, sabados, sabadosFamilia } = parametros;
+    const { lote, extra, extraMove, ferias, jornada42, eficiencia, sabados, sabadosFamilia, grupoSimulado } = parametros;
+    const [simPessoas, simDesde] = String(grupoSimulado || '').split('@');
+    const simRotulo = grupoSimulado ? `grupo novo de sutiã (cópia da POSITIVO): ${simPessoas} pessoas desde ${simDesde?.slice(5, 7)}/${simDesde?.slice(2, 4)}` : '';
     const mapa: FamiliaPorGrupo = {};
     for (const g of (j?.grupos || []) as { grupo: string; familia?: string; perfil?: string | null; viraFamilia?: string | null }[]) {
       mapa[g.grupo] = { familia: g.familia || 'Outros', perfil: g.perfil || null, vira: g.viraFamilia || null };
@@ -163,13 +168,14 @@ function PlanoPelaLista({
       ...(ferias ? [{ rotulo: 'férias de fevereiro', simulacao: false }] : []),
       { rotulo: `jornada ${jornada42 === false ? 44 : 42} h/semana`, simulacao: jornada42 === false },
       ...(eficiencia ? [{ rotulo: 'meta de eficiência +2%', simulacao: true }] : []),
+      ...(simRotulo ? [{ rotulo: simRotulo, simulacao: true }] : []),
       ...(sabados ? [{ rotulo: `sábados por mês: ${sabadosFamilia === 'SUTIA' ? 'só sutiã' : sabadosFamilia === 'CALCINHA' ? 'só calcinha' : 'todos os grupos'}`, simulacao: true }] : []),
       // A regra real (ERP) não ganha etiqueta: é como a fábrica é. Só as de comparação aparecem.
       ...(MODOS_ESPERANCA[modo].real ? [] : modo !== 'calcinha' ? [{ rotulo: `ESPERANÇA: ${MODOS_ESPERANCA[modo].selo}`, simulacao: true }] : [{ rotulo: 'ESPERANÇA na calcinha (como era)', simulacao: true }]),
       ...(comLista ? [{ rotulo: `SUPERAÇÃO: + lista ${LISTA_APONTAMENTO.refs.length} refs`, simulacao: true }] : []),
       ...(antecipar > 0 ? [{ rotulo: `puxa da frente: até ${antecipar} ${antecipar === 1 ? 'mês' : 'meses'}`, simulacao: true }] : []),
     ]);
-    setCenario(`lote ${lote || '—'}${extra ? ', edição limitada como carga extra rateada' : ''}${extraMove ? ', Liebe Move na LIDERANÇA e na folga da Noite' : ''}${ferias ? ', com as férias de fevereiro' : ''}, jornada ${jornada42 === false ? 44 : 42} h/semana${eficiencia ? ', meta de eficiência +2%' : ''}${sabados ? `, sábados planejados ${sabadosFamilia === 'SUTIA' ? 'só para sutiã' : sabadosFamilia === 'CALCINHA' ? 'só para calcinha' : 'para todos'}` : ''}${MODOS_ESPERANCA[modo].cenario}${comLista ? `, lista de ${LISTA_APONTAMENTO.refs.length} refs apontada para a SUPERAÇÃO` : ''}${antecipar > 0 ? `, capacidade parada puxando o plano de até ${antecipar} ${antecipar === 1 ? 'mês' : 'meses'} à frente` : ''}`);
+    setCenario(`lote ${lote || '—'}${extra ? ', edição limitada como carga extra rateada' : ''}${extraMove ? ', Liebe Move na LIDERANÇA e na folga da Noite' : ''}${ferias ? ', com as férias de fevereiro' : ''}, jornada ${jornada42 === false ? 44 : 42} h/semana${eficiencia ? ', meta de eficiência +2%' : ''}${sabados ? `, sábados planejados ${sabadosFamilia === 'SUTIA' ? 'só para sutiã' : sabadosFamilia === 'CALCINHA' ? 'só para calcinha' : 'para todos'}` : ''}${simRotulo ? `, ${simRotulo}` : ''}${MODOS_ESPERANCA[modo].cenario}${comLista ? `, lista de ${LISTA_APONTAMENTO.refs.length} refs apontada para a SUPERAÇÃO` : ''}${antecipar > 0 ? `, capacidade parada puxando o plano de até ${antecipar} ${antecipar === 1 ? 'mês' : 'meses'} à frente` : ''}`);
     setErro(null);
   };
   useEffect(() => {

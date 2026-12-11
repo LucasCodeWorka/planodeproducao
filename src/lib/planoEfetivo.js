@@ -7,7 +7,7 @@
 //   1. a simulação só vale nos períodos dela (`lotePeriodos`); sem a lista, em todos;
 //   2. e só em período SEM lote lançado — período com plano na matriz usa a matriz (o
 //      restante do lote; o que já virou OP entra como processo, não de novo como plano).
-const { PERIODOS_PLANO } = require('../services/periodoPlanoService');
+const { PERIODOS_PLANO, calcularPeriodosPlano } = require('../services/periodoPlanoService');
 
 const CAMPOS = PERIODOS_PLANO.map((p) => p.toLowerCase());
 
@@ -21,12 +21,39 @@ function periodosLancados(matrizRows) {
   return new Set(PERIODOS_PLANO.filter((p, i) => soma[CAMPOS[i]] > 0));
 }
 
-/** Guarda o plano simulado de um SKU junto com os períodos que a simulação cobre. */
-function entradaSimulada(plano, parametros) {
+// OS ROTULOS ANDAM (11/12/2026). A simulacao guarda o plano pelos rotulos do DIA em que foi
+// gerada: o lote de 05/11 tinha MA = nov/26, entao o "NV" dele e jul/27. Em dezembro o MA
+// virou dez/26 e o "NV" de hoje e ago/27 — lida sem ajuste, a sugestao caia um mes adiante.
+// O deslocamento e a distancia entre o MA de quando ela foi criada e o MA de agora, pela
+// mesma regra do horizonte (ultimo dia do mes ja conta o seguinte).
+function mesIndice(data) { return data.getFullYear() * 12 + data.getMonth(); }
+function deslocamentoDesde(createdAt, hoje = new Date()) {
+  const criado = Number(createdAt || 0);
+  if (!(criado > 0)) return 0;
+  const d = mesIndice(calcularPeriodosPlano(hoje).datas.MA) - mesIndice(calcularPeriodosPlano(new Date(criado)).datas.MA);
+  return d > 0 ? d : 0;
+}
+
+/** Guarda o plano simulado de um SKU junto com os períodos que a simulação cobre, já nos
+ *  rótulos de HOJE (`createdAt` = quando a simulação foi gerada; sem ele, nada desloca). */
+function entradaSimulada(plano, parametros, createdAt) {
+  const d = deslocamentoDesde(createdAt);
   const lista = Array.isArray(parametros?.lotePeriodos)
     ? parametros.lotePeriodos.map((p) => String(p).toUpperCase())
     : null;
-  return { plano, periodos: lista && lista.length ? new Set(lista) : null };
+  if (!d) return { plano, periodos: lista && lista.length ? new Set(lista) : null };
+  // Período de hoje na posição j = o da simulação na posição j + d. O que já passou cai fora;
+  // os últimos d períodos de hoje ficam sem simulação (ela não chegava até lá).
+  const deslocado = {};
+  CAMPOS.forEach((c, j) => {
+    const origem = CAMPOS[j + d];
+    if (origem !== undefined && plano?.[origem] !== undefined) deslocado[c] = plano[origem];
+  });
+  const periodos = lista
+    ? lista.map((p) => PERIODOS_PLANO.indexOf(p) - d).filter((i) => i >= 0).map((i) => PERIODOS_PLANO[i])
+    : null;
+  // Lista que ficou vazia (todos os meses dela já passaram) = não vale em período nenhum.
+  return { plano: deslocado, periodos: lista ? new Set(periodos) : null, deslocamento: d };
 }
 
 /**
@@ -58,4 +85,4 @@ function lancadosDe(matrizRows) {
   return cacheLancados.get(matrizRows);
 }
 
-module.exports = { periodosLancados, entradaSimulada, planoEfetivo, lancadosDe };
+module.exports = { periodosLancados, entradaSimulada, planoEfetivo, lancadosDe, deslocamentoDesde };

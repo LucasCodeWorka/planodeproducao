@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import MatrizPlanejamentoTable, { type GrupoTotais } from './components/MatrizPlanejamentoTable';
-import { PERIODOS_PLANO, campoDoPeriodo, type CampoPeriodo, type PeriodoPlano } from './lib/periodos';
+import { PERIODOS_PLANO, campoDoPeriodo, deslocamentoDesde, type CampoPeriodo, type PeriodoPlano } from './lib/periodos';
 
 // Quantos cards da Cobertura do Plano ficam visiveis de uma vez. SEIS era o horizonte
 // inteiro antes de ST, OT e NV entrarem; virou o tamanho da janela para a leitura nao
@@ -914,15 +914,22 @@ export default function Home() {
     for (const a of ordenadas) {
       const planos = Array.isArray(a?.parametros?.planos) ? a.parametros!.planos! : [];
       const alvo = String((a?.parametros as { periodoAlvo?: string } | undefined)?.periodoAlvo || '').trim().toUpperCase();
-      const campos = (PERIODOS_PLANO as readonly string[]).includes(alvo)
-        ? [campoDoPeriodo(alvo as PeriodoPlano)]
-        : PERIODOS_PLANO.map(campoDoPeriodo);
+      // Rotulos da epoca -> rotulos de hoje (11/12/2026): a sugestao de 05/11 com alvo "NV"
+      // (jul/27) e o "OT" de dezembro. Indice de hoje j = indice gravado - deslocamento.
+      const desloc = deslocamentoDesde(a.createdAt);
+      const gravados = (PERIODOS_PLANO as readonly string[]).includes(alvo)
+        ? [alvo as PeriodoPlano]
+        : [...PERIODOS_PLANO];
+      const pares = gravados
+        .map((g) => ({ de: campoDoPeriodo(g), j: PERIODOS_PLANO.indexOf(g) - desloc }))
+        .filter((x) => x.j >= 0)
+        .map((x) => ({ de: x.de, para: campoDoPeriodo(PERIODOS_PLANO[x.j]) }));
       for (const p of planos) {
         const k = String(p?.chave || '').trim();
         if (!k) continue;
         const atual = map.get(k) || {};
-        for (const campo of campos) {
-          atual[campo] = Number((p as unknown as Record<string, number>)[campo] || 0);
+        for (const { de, para } of pares) {
+          atual[para] = Number((p as unknown as Record<string, number>)[de] || 0);
         }
         map.set(k, atual);
       }

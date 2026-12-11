@@ -15,8 +15,9 @@ teoria, e mudança reversível.
   `cd frontend && npx tsc --noEmit -p .` e `node -e "require('./src/routes/<rota>.js')"`.
 - **Sem teste de navegador**: validação estática; o olho na tela é do usuário.
 - **Git**: commitar só quando pedido. "Publicar"/"push" = **os dois remotes**:
-  `git push origin HEAD:master` e `git push lucas HEAD:master`, conferidos com
-  `git ls-remote origin master` / `git ls-remote lucas master`. Nunca commitar `.env`,
+  `git push origin HEAD:master HEAD:main` e `git push lucas HEAD:master HEAD:main` (o Render
+  publica pelo **main**), conferidos com `git ls-remote origin main master` /
+  `git ls-remote lucas main master`. Nunca commitar `.env`,
   `.claude/settings.local.json` nem `data/backup_projecoes_antes_*.csv`.
 - **Não usar modais de pergunta**: investigar e agir; perguntar em texto, uma coisa por vez.
 - **TOTVS**: antes de soltar robô, `python .agents/totvs_agent_minimo/main.py ver-tela` e conferir
