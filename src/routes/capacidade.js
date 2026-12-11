@@ -1145,7 +1145,9 @@ router.get("/estoque-liebe", auth, async (req, res) => {
 
 // Cache de 30 min: a consulta leva ~50 s (classificacao por produto em toda a base) e o
 // tempo da Move so muda quando alguem cadastra operacao nova. `?refresh=true` ignora.
-const minPecaMoveCache = { data: null, timestamp: 0 };
+// Uma consulta por vez (11/12/2026): sem isso, cada tela aberta com o cache frio disparava
+// outra copia; no Render ficaram 8 rodando 16 min, segurando o pool e as vagas do banco.
+const minPecaMoveCache = { data: null, timestamp: 0, emAndamento: null };
 
 router.get("/min-peca-move", auth, async (req, res) => {
   try {
@@ -1154,6 +1156,17 @@ router.get("/min-peca-move", auth, async (req, res) => {
     if (req.query.refresh !== "true" && minPecaMoveCache.data && Date.now() - minPecaMoveCache.timestamp < 30 * 60 * 1000) {
       return res.json({ ...minPecaMoveCache.data, fromCache: true });
     }
+    if (!minPecaMoveCache.emAndamento) {
+      minPecaMoveCache.emAndamento = calcularMinPecaMove(pool).finally(() => { minPecaMoveCache.emAndamento = null; });
+    }
+    res.json(await minPecaMoveCache.emAndamento);
+  } catch (err) {
+    console.error("[capacidade] min-peca-move:", err.message);
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+async function calcularMinPecaMove(pool) {
     const r = await pool.query(`
       WITH move AS (
         SELECT a.cd_produto FROM vr_prd_produto a
@@ -1178,7 +1191,7 @@ router.get("/min-peca-move", auth, async (req, res) => {
         FROM t`);
     const x = r.rows[0];
     minPecaMoveCache.timestamp = Date.now();
-    res.json(minPecaMoveCache.data = {
+    return (minPecaMoveCache.data = {
       success: true,
       skus: x.skus,
       comTempo: x.com_tempo,
@@ -1189,11 +1202,7 @@ router.get("/min-peca-move", auth, async (req, res) => {
       // Para conferencia: so os que tem tempo.
       minPecaMedidos: Number(Number(x.media_medidos).toFixed(4)),
     });
-  } catch (err) {
-    console.error("[capacidade] min-peca-move:", err.message);
-    res.status(500).json({ success: false, error: err.message });
-  }
-});
+}
 
 router.get("/real", auth, async (req, res) => {
   try {
