@@ -134,6 +134,7 @@ export function criarPorteiro(c: Config) {
         body: new URLSearchParams({ grant_type: "authorization_code", code: q.get("code") as string, redirect_uri: c.retorno, client_id: c.clientId, client_secret: c.clientSecret, code_verifier: f.v }).toString() });
       if (!r.ok) throw new Error(`token ${r.status}`);
       const d = await conferirIdToken((await r.json()).id_token, f.n);
+      conferidos.delete(d.sub);
       const pessoa: Pessoa = { sub: d.sub, email: d.email, nome: d.name || d.email, permissoes: d.liebe_permissoes || [], exp: agora() + c.horas * 3600 };
       return ir(303, origem + f.voltar, [limpa, cookie(COOKIE_SESSAO, await assinar(COOKIE_SESSAO, pessoa), c.horas * 3600)]);
     } catch (e) {
@@ -142,6 +143,32 @@ export function criarPorteiro(c: Config) {
     }
   }
 
+  // De 10 em 10 minutos pergunta ao Hub se a pessoa ainda pode entrar: perder o acesso (ou o super admin) vale logo, sem
+  // esperar a sessão vencer. Se o Hub não responder, vale a sessão assinada.
+  type Resposta = { entra: boolean; liebe_permissoes?: string[] } | null;
+  const conferidos = new Map<string, { em: number; p: Promise<Resposta> }>();
+  function conferir(sub: string): Promise<Resposta> {
+    let x = conferidos.get(sub);
+    if (!x || Date.now() - x.em > 600000) {
+      if (conferidos.size > 5000) conferidos.clear();
+      const antes = x?.p;
+      const p = fetch(`${c.url}/oidc/conferir`, { method: "POST", signal: AbortSignal.timeout(5000), headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ client_id: c.clientId, client_secret: c.clientSecret, sub }) })
+        .then(async (r) => { if (!r.ok) throw new Error(`conferir ${r.status}`); return (await r.json()) as Resposta; })
+        .catch(() => antes ?? null);
+      x = { em: Date.now(), p };
+      conferidos.set(sub, x);
+    }
+    return x.p;
+  }
+  const pessoaDe = async (req: Request): Promise<Pessoa | null> => {
+    const pessoa = await abrir<Pessoa>(COOKIE_SESSAO, req);
+    if (!pessoa?.sub) return pessoa;
+    const r = await conferir(pessoa.sub);
+    if (!r) return pessoa;
+    return r.entra ? { ...pessoa, permissoes: r.liebe_permissoes || [] } : null;
+  };
+
   // Decide o que fazer com cada pedido. `caminho` é o pathname já tratado pelo Next.
   async function decidir(req: Request, caminho: string, busca: string): Promise<Decisao> {
     const fim = (resposta: Response): Decisao => ({ tipo: "resposta", resposta });
@@ -149,7 +176,7 @@ export function criarPorteiro(c: Config) {
     if (caminho === "/auth/hub/painel") return fim(ir(302, `${c.url}/`)); // volta ao Hub, sem sair
     if (caminho === "/auth/hub/sair") return fim(ir(302, `${c.url}/oidc/sair?client_id=${encodeURIComponent(c.clientId)}`, [cookie(COOKIE_SESSAO, "", 0)])); // sai de vez: deste site e do Hub
     const ehApi = /^\/api(\/|$)/i.test(caminho);
-    const pessoa = await abrir<Pessoa>(COOKIE_SESSAO, req);
+    const pessoa = await pessoaDe(req);
     if (!pessoa) {
       // Só abrir uma página leva ao Hub. Imagem, script e API não: trocariam o cookie do login em andamento.
       const abrindo = req.method === "GET" && !ehApi && !caminho.startsWith("/auth/") && (req.headers.get("accept") || "").includes("text/html");
