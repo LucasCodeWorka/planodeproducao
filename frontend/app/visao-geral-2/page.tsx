@@ -16,7 +16,7 @@ import ResumoMudancas from '../components/ResumoMudancas';
 import { diasDeFabricaNoMes, diasDeParadaNoMes, diasUteisNoMes, paradasDoMes } from '../lib/feriados';
 import { authHeaders, getToken } from '../lib/auth';
 import { fetchNoCache } from '../lib/api';
-import { PERIODOS_PLANO, campoDoPeriodo } from '../lib/periodos';
+import { PERIODOS_PLANO, campoDoPeriodo, deslocamentoDesde, periodoDeHoje, type PeriodoPlano } from '../lib/periodos';
 import { CRESCIMENTO_FABRICA_PADRAO, fatorFabricaMes } from '../lib/regraProjecao';
 import { MIN_PECA_MOVE_PADRAO, TOTAL_ANO_MOVE, pecasMove } from '../lib/liebeMove';
 
@@ -63,6 +63,7 @@ const MOSTRAR_PREVISAO_TERMINO = false;
 const OPCOES_QUEDA_MESES = [4, 6, 8, 0] as const;
 const QUEDA_MESES_PADRAO = 4;
 const CHAVE_QUEDA_MESES = 'vg2.quedaVendaMeses';
+const CHAVE_GRUPO_SIMULADO = 'vg2.grupoSimulado.v1';
 const CORES_MES = [
   { th: 'text-blue-700',    td: 'bg-blue-50/60' },
   { th: 'text-violet-700',  td: 'bg-violet-50/60' },
@@ -267,6 +268,25 @@ export default function VisaoGeral2Page() {
   const sabadosParam = useMemo(() => aplicarSabados ? Object.entries(sabadosPorPeriodo)
     .filter(([, n]) => n > 0).map(([per, n]) => `${per}:${n}`).join(',') : '', [aplicarSabados, sabadosPorPeriodo]);
   const sabadosFamiliaParam = aplicarSabados && sabadosParam ? sabadosFamilia : 'TODOS';
+  // GRUPO SIMULADO DE SUTIÃ (PCP, 03/12/2026): um grupo que ainda não existe, cópia da
+  // POSITIVO, com N pessoas a partir de um mês. A capacidade é a da POSITIVO medida por pessoa;
+  // nada é gravado. Fica lembrado neste navegador.
+  const [grupoSimulado, setGrupoSimuladoEstado] = useState<{ ligado: boolean; pessoas: number; desde: string }>({ ligado: true, pessoas: 10, desde: '2027-02' });
+  const [pessoasRascunho, setPessoasRascunho] = useState('10');
+  useEffect(() => {
+    try {
+      const salvo = JSON.parse(window.localStorage.getItem(CHAVE_GRUPO_SIMULADO) || 'null');
+      if (salvo && typeof salvo.ligado === 'boolean' && Number(salvo.pessoas) > 0 && /^\d{4}-\d{2}$/.test(String(salvo.desde))) {
+        setGrupoSimuladoEstado(salvo);
+        setPessoasRascunho(String(salvo.pessoas));
+      }
+    } catch { /* sem storage: fica o padrão */ }
+  }, []);
+  const setGrupoSimulado = (novo: { ligado: boolean; pessoas: number; desde: string }) => {
+    setGrupoSimuladoEstado(novo);
+    try { window.localStorage.setItem(CHAVE_GRUPO_SIMULADO, JSON.stringify(novo)); } catch { /* sem storage */ }
+  };
+  const grupoSimuladoParam = grupoSimulado.ligado ? `${grupoSimulado.pessoas}@${grupoSimulado.desde}` : '';
   const sequenciaDias = useRef(0);
   const sequenciaGap = useRef(0);
   const sequenciaCapacidade = useRef(0);
@@ -503,15 +523,22 @@ export default function VisaoGeral2Page() {
         ))
         .sort((a: { createdAt?: number }, b: { createdAt?: number }) => Number(b?.createdAt || 0) - Number(a?.createdAt || 0))[0] || null;
       const loteId = String(simLote?.parametros?.loteId || '').trim();
-      const lotePeriodos: string[] = Array.isArray(simLote?.parametros?.lotePeriodos)
+      // O lote guarda os rotulos do dia em que foi gerado (05/11: "NV" = jul/27); aqui eles
+      // viram os rotulos de hoje, como faz o backend (`entradaSimulada`).
+      const deslocLote = deslocamentoDesde(simLote?.createdAt);
+      const lotePeriodosGravados: string[] = Array.isArray(simLote?.parametros?.lotePeriodos)
         ? simLote.parametros.lotePeriodos.map((x: unknown) => String(x).toUpperCase())
         : [];
+      const lotePeriodos: string[] = lotePeriodosGravados
+        .map((per) => periodoDeHoje(per, deslocLote))
+        .filter((per): per is PeriodoPlano => Boolean(per));
       // Quantidade por periodo do lote, somada sobre os SKUs da simulacao.
       const planoSimuladoPorPeriodo: Record<string, number> = {};
       for (const p of (simLote?.parametros?.planos || []) as Record<string, number | string>[]) {
-        for (const per of lotePeriodos) {
-          const campo = per.toLowerCase();
-          planoSimuladoPorPeriodo[per] = (planoSimuladoPorPeriodo[per] || 0) + Number(p[campo] || 0);
+        for (const gravado of lotePeriodosGravados) {
+          const per = periodoDeHoje(gravado, deslocLote);
+          if (!per) continue;
+          planoSimuladoPorPeriodo[per] = (planoSimuladoPorPeriodo[per] || 0) + Number(p[gravado.toLowerCase()] || 0);
         }
       }
       // Gap com o lote sobreposto: e dele que saem ocupacao e dias dos periodos simulados.
@@ -1107,7 +1134,7 @@ export default function VisaoGeral2Page() {
     ])
       .finally(() => { if (vivo) setRecalculandoParada(false); });
     return () => { vivo = false; };
-  }, [comFerias, aplicarJornada42, ganhoEficiencia, sabadosParam, sabadosFamiliaParam]);
+  }, [comFerias, aplicarJornada42, ganhoEficiencia, sabadosParam, sabadosFamiliaParam, grupoSimuladoParam]);
 
   // INDICE MENSAL. Ele carrega o nivel de capacidade e a sazonalidade, e o modo como ele
   // falhava era perigoso: sem indice, `fatorNivel` vira 1 e `idx` vira 1 em todo mes — a
@@ -1186,6 +1213,7 @@ export default function VisaoGeral2Page() {
         aplicarSabados,
         sabadosPorPeriodo,
         sabadosFamilia,
+        grupoSimulado: grupoSimuladoParam || null,
         // Tendência de queda na venda: a % aplicada e em quais meses.
         quedaVenda: relatorioCapacidade.quedaVenda ? { ...relatorioCapacidade.quedaVenda, horizonteMeses: quedaMeses } : null,
         modoCobertura,
@@ -1242,6 +1270,7 @@ export default function VisaoGeral2Page() {
       if (ganhoEficiencia) q.set('eficiencia', '2');
       if (sabadosParam) q.set('sabados', sabadosParam);
       if (sabadosFamiliaParam !== 'TODOS') q.set('sabados_familia', sabadosFamiliaParam);
+      if (grupoSimuladoParam) q.set('grupo_simulado', grupoSimuladoParam);
       if (extra) q.set('extra', extra);
       const r = await fetchNoCache(`${API_URL}/api/capacidade/gap-mensal${q.toString() ? `?${q}` : ''}`, { headers: authHeaders() }, 300000);
       const p = await r.json();
@@ -1331,6 +1360,7 @@ export default function VisaoGeral2Page() {
       if (ganhoEficiencia) q.set('eficiencia', '2');
       if (sabadosParam) q.set('sabados', sabadosParam);
       if (sabadosFamiliaParam !== 'TODOS') q.set('sabados_familia', sabadosFamiliaParam);
+      if (grupoSimuladoParam) q.set('grupo_simulado', grupoSimuladoParam);
       const r = await fetchNoCache(`${API_URL}/api/capacidade/dias-resumo?${q}`, { headers: authHeaders() }, 300000);
       const p = await r.json();
       if (pedido !== sequenciaDias.current) return;
@@ -1366,7 +1396,8 @@ export default function VisaoGeral2Page() {
   // min/peça medido (`/api/capacidade/capacidade-mensal`). Antes o gráfico tinha conta
   // própria (peças pelo mix do plano nos meses reais, simulação × 0,97 nos projetados) e
   // ficava ~10% abaixo do que a distribuição usava — por isso as telas não batiam.
-  const [capacidadeUnica, setCapacidadeUnica] = useState<{ periodo: string; mes: string; dias: number; minutos: number; pecas: number | null; pecasBase?: number | null; perdaJornadaPecas?: number | null; sabadosEquivalentes?: number; fatorJornada?: number; jornadaHoras?: number }[] | null>(null);
+  const [capacidadeUnica, setCapacidadeUnica] = useState<{ periodo: string; mes: string; dias: number; minutos: number; pecas: number | null; pecasBase?: number | null; perdaJornadaPecas?: number | null; sabadosEquivalentes?: number; fatorJornada?: number; jornadaHoras?: number; simuladoPecas?: number | null; simuladoMinutos?: number }[] | null>(null);
+  const [infoGrupoSimulado, setInfoGrupoSimulado] = useState<{ pessoasModelo: number; fator: number; capDiaria: number; capDiariaModelo: number; erro: string | null } | null>(null);
   async function carregarCapacidadeUnica(ferias = comFerias) {
     const pedido = ++sequenciaCapacidade.current;
     try {
@@ -1376,9 +1407,13 @@ export default function VisaoGeral2Page() {
       if (ganhoEficiencia) q.set('eficiencia', '2');
       if (sabadosParam) q.set('sabados', sabadosParam);
       if (sabadosFamiliaParam !== 'TODOS') q.set('sabados_familia', sabadosFamiliaParam);
+      if (grupoSimuladoParam) q.set('grupo_simulado', grupoSimuladoParam);
       const r = await fetchNoCache(`${API_URL}/api/capacidade/capacidade-mensal?${q}`, { headers: authHeaders() }, 300000);
       const p = await r.json();
-      if (pedido === sequenciaCapacidade.current && r.ok && p?.success && Array.isArray(p.periodos)) setCapacidadeUnica(p.periodos);
+      if (pedido === sequenciaCapacidade.current && r.ok && p?.success && Array.isArray(p.periodos)) {
+        setCapacidadeUnica(p.periodos);
+        setInfoGrupoSimulado(p.grupoSimulado || null);
+      }
     } catch {
       if (pedido === sequenciaCapacidade.current) setCapacidadeUnica(null);
     }
@@ -2274,8 +2309,8 @@ export default function VisaoGeral2Page() {
   // medido chegaram — antes disso a carga extra ainda está incompleta.
   const parametrosLista = useMemo(() => (relatorioCapacidade && Number(minPecaMedido || 0) > 0
     ? { lote: data?.loteId || '', extra: cargaExtraSemMove, extraMove: cargaMoveParam, ferias: comFerias,
-      jornada42: aplicarJornada42, eficiencia: ganhoEficiencia ? 2 : 0, sabados: sabadosParam, sabadosFamilia: sabadosFamiliaParam }
-    : null), [relatorioCapacidade, minPecaMedido, data?.loteId, cargaExtraSemMove, cargaMoveParam, comFerias, aplicarJornada42, ganhoEficiencia, sabadosParam, sabadosFamiliaParam]);
+      jornada42: aplicarJornada42, eficiencia: ganhoEficiencia ? 2 : 0, sabados: sabadosParam, sabadosFamilia: sabadosFamiliaParam, grupoSimulado: grupoSimuladoParam }
+    : null), [relatorioCapacidade, minPecaMedido, data?.loteId, cargaExtraSemMove, cargaMoveParam, comFerias, aplicarJornada42, ganhoEficiencia, sabadosParam, sabadosFamiliaParam, grupoSimuladoParam]);
   // Plano do gráfico por 'YYYY-MM', para a linha "Plano da Visão Geral" da matriz.
   const planoTelaLista = useMemo(() => {
     if (!planoDaTela.length) return null;
@@ -2292,7 +2327,7 @@ export default function VisaoGeral2Page() {
     if (!relatorioCapacidade) return;
     carregarGapParada(comFerias, cargaExtraParam);
     /* eslint-disable-next-line react-hooks/exhaustive-deps */
-  }, [cargaExtraParam, aplicarJornada42, ganhoEficiencia, sabadosParam, sabadosFamiliaParam]);
+  }, [cargaExtraParam, aplicarJornada42, ganhoEficiencia, sabadosParam, sabadosFamiliaParam, grupoSimuladoParam]);
 
   const ultimo = data?.meses[data.meses.length - 1];
   const primeiroNegativo = data?.meses.find((m) => m.estoque < 0);
@@ -2729,6 +2764,7 @@ export default function VisaoGeral2Page() {
             aplicarSabados,
             sabadosPorPeriodo,
             sabadosFamilia,
+            grupoSimulado: grupoSimuladoParam || null,
           }}
           nomeFoto={cenarioAberto.nome}
         />
@@ -3016,11 +3052,56 @@ export default function VisaoGeral2Page() {
                 })()}
                 {capacidadeUnica && (ganhoEficiencia || Boolean(sabadosParam)) && (
                   <strong className="text-xs text-emerald-950">
-                    +{Math.round(capacidadeUnica.reduce((s, c) => s + Number(c.pecas || 0) - Number(c.pecasBase || 0), 0)).toLocaleString('pt-BR')} peças de capacidade no horizonte deste cenário
+                    +{Math.round(capacidadeUnica.reduce((s, c) => s + Number(c.pecas || 0) - Number(c.pecasBase || 0) - Number(c.simuladoPecas || 0), 0)).toLocaleString('pt-BR')} peças de capacidade no horizonte deste cenário
                   </strong>
                 )}
               </div>
             )}
+            {!modoFoto && (() => {
+              // Grupo simulado de sutiã: capacidade extra a partir do mês escolhido.
+              const MESES_ABREV = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+              const rotuloMes = (m: string) => `${MESES_ABREV[Number(m.slice(5, 7)) - 1]}/${m.slice(2, 4)}`;
+              const opcoesMes = capacidadeUnica?.map((c) => c.mes) || [grupoSimulado.desde];
+              if (!opcoesMes.includes(grupoSimulado.desde)) opcoesMes.unshift(grupoSimulado.desde);
+              const ganho = capacidadeUnica ? capacidadeUnica.reduce((s, c) => s + Number(c.simuladoPecas || 0), 0) : 0;
+              const aplicarPessoas = () => {
+                const n = Number(String(pessoasRascunho).replace(',', '.'));
+                if (n > 0 && n <= 200 && n !== grupoSimulado.pessoas) setGrupoSimulado({ ...grupoSimulado, pessoas: n });
+                else setPessoasRascunho(String(grupoSimulado.pessoas));
+              };
+              return (
+                <div className="mb-2 flex w-full max-w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-violet-200 bg-violet-50 px-4 py-2.5 text-sm">
+                  <label className="flex items-center gap-2 font-semibold text-violet-900">
+                    <input type="checkbox" checked={grupoSimulado.ligado} onChange={(e) => setGrupoSimulado({ ...grupoSimulado, ligado: e.target.checked })}
+                      className="h-4 w-4 accent-violet-700" />
+                    Grupo novo de sutiã (simulação, cópia da POSITIVO)
+                  </label>
+                  <label className="flex items-center gap-2 text-xs font-semibold text-violet-900">
+                    Pessoas
+                    <input type="number" min={1} max={200} step={1} value={pessoasRascunho}
+                      onChange={(e) => setPessoasRascunho(e.target.value)}
+                      onBlur={aplicarPessoas}
+                      onKeyDown={(e) => { if (e.key === 'Enter') aplicarPessoas(); }}
+                      aria-label="Pessoas do grupo simulado"
+                      className="w-16 rounded border border-violet-300 bg-white px-2 py-1 text-xs text-gray-900" />
+                  </label>
+                  <label className="flex items-center gap-2 text-xs font-semibold text-violet-900">
+                    A partir de
+                    <select value={grupoSimulado.desde} onChange={(e) => setGrupoSimulado({ ...grupoSimulado, desde: e.target.value })}
+                      aria-label="Mês em que o grupo simulado começa"
+                      className="rounded border border-violet-300 bg-white px-2 py-1 text-xs text-gray-900">
+                      {opcoesMes.map((m) => <option key={m} value={m}>{rotuloMes(m)}</option>)}
+                    </select>
+                  </label>
+                  <span className="text-xs text-violet-800" title="A capacidade do grupo novo é a da POSITIVO medida no ERP (últimos 3 meses) dividida pelas pessoas medidas dela e multiplicada pelas pessoas do grupo novo. Ele faz as referências da POSITIVO, logo depois dela e da ESPERANÇA. Nada é gravado.">
+                    {!grupoSimulado.ligado ? 'desligado: a capacidade é só a dos grupos reais'
+                      : infoGrupoSimulado?.erro ? infoGrupoSimulado.erro
+                      : infoGrupoSimulado ? <>POSITIVO: {infoGrupoSimulado.capDiariaModelo.toLocaleString('pt-BR')} min/dia com {infoGrupoSimulado.pessoasModelo.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} pessoas → grupo novo {infoGrupoSimulado.capDiaria.toLocaleString('pt-BR')} min/dia · <strong>+{Math.round(ganho).toLocaleString('pt-BR')} peças</strong> de capacidade no horizonte</>
+                      : 'calculando…'}
+                  </span>
+                </div>
+              );
+            })()}
             <div className="flex w-full max-w-full flex-wrap items-center gap-x-3 gap-y-2 overflow-hidden rounded-lg border border-sky-200 bg-sky-50 px-4 py-2.5 text-sm">
               <label className="flex items-center gap-2 font-semibold text-sky-900">
                 <input

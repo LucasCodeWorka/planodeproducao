@@ -259,9 +259,19 @@ export default function LaboratorioCapacidadePage() {
 
   // O plano 2027 pela lista espera o plano da Visão Geral (lote e carga extra). Se ele
   // falhar, roda com o lote mais recente, sem carga extra, e o aviso amarelo diz por quê.
-  const parametrosLista = planoVG
-    ? { lote: planoVG.loteId || '', extra: planoVG.extraParam, extraMove: planoVG.extraMoveParam }
-    : planoVGFalhou ? { lote: '', extra: '', extraMove: '' } : null;
+  // Grupo novo de sutiã simulado: o mesmo que a Projeção x Capacidade guardou neste navegador
+  // (padrão: ligado, 10 pessoas desde fev/27), para as duas telas contarem a mesma história.
+  const [grupoSimulado, setGrupoSimulado] = useState('10@2027-02');
+  useEffect(() => {
+    try {
+      const salvo = JSON.parse(window.localStorage.getItem('vg2.grupoSimulado.v1') || 'null');
+      if (salvo && typeof salvo.ligado === 'boolean' && Number(salvo.pessoas) > 0 && /^\d{4}-\d{2}$/.test(String(salvo.desde)))
+        setGrupoSimulado(salvo.ligado ? `${salvo.pessoas}@${salvo.desde}` : '');
+    } catch { /* sem storage: fica o padrão */ }
+  }, []);
+  const parametrosLista = useMemo(() => (planoVG
+    ? { lote: planoVG.loteId || '', extra: planoVG.extraParam, extraMove: planoVG.extraMoveParam, grupoSimulado }
+    : planoVGFalhou ? { lote: '', extra: '', extraMove: '', grupoSimulado } : null), [planoVG, planoVGFalhou, grupoSimulado]);
 
   // Busca por referência ou descrição: mostra só os grupos que a produziram, já abertos
   // e só com as referências que casam.

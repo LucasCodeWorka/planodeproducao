@@ -17,7 +17,7 @@ export type Selecao =
 
 const num = (v: number) => Math.round(v || 0).toLocaleString('pt-BR');
 const curto = (g: string) => (g.includes(' - ') ? g.split(' - ')[1] : g);
-const ORIGEM: Record<string, string> = { historico: 'histórico', mix: 'mix', coringa: 'coringa', apontado: 'apontado', pcp: 'PCP' };
+const ORIGEM: Record<string, string> = { historico: 'histórico', mix: 'mix', coringa: 'coringa', apontado: 'apontado', pcp: 'PCP', simulado: 'simulado' };
 
 export default function PainelDetalhe({ sel, dados, matriz, meses, cols, rotuloProximo, onFechar, onSel }: {
   sel: Selecao;

@@ -155,7 +155,7 @@ router.get('/especializacao', auth, async (req, res) => {
       for (const s of await lerSimulacoesDoLote(pool, loteId)) {
         for (const p of s.parametros.planos) {
           const k = String(p?.chave || '').trim();
-          if (k) planosSimulados.set(k, entradaSimulada(p, s.parametros));
+          if (k) planosSimulados.set(k, entradaSimulada(p, s.parametros, s.createdAt));
         }
       }
     }
@@ -551,7 +551,7 @@ router.get('/plano-ano', auth, async (req, res) => {
       for (const s of await lerSimulacoesDoLote(pool, loteId)) {
         for (const p of s.parametros.planos) {
           const k = String(p?.chave || '').trim();
-          if (k) planosSimulados.set(k, entradaSimulada(p, s.parametros));
+          if (k) planosSimulados.set(k, entradaSimulada(p, s.parametros, s.createdAt));
         }
       }
     }
@@ -703,7 +703,7 @@ router.get('/por-mix', auth, async (req, res) => {
       for (const s of await lerSimulacoesDoLote(pool, loteId)) {
         for (const p of s.parametros.planos) {
           const k = String(p?.chave || '').trim();
-          if (k) planosSimulados.set(k, entradaSimulada(p, s.parametros));
+          if (k) planosSimulados.set(k, entradaSimulada(p, s.parametros, s.createdAt));
         }
       }
     }
@@ -920,7 +920,7 @@ router.get('/setup-mix', auth, async (req, res) => {
       for (const s of await lerSimulacoesDoLote(pool, loteId)) {
         for (const p of s.parametros.planos) {
           const k = String(p?.chave || '').trim();
-          if (k) planosSimulados.set(k, entradaSimulada(p, s.parametros));
+          if (k) planosSimulados.set(k, entradaSimulada(p, s.parametros, s.createdAt));
         }
       }
     }
@@ -1152,7 +1152,7 @@ async function calcularPlanoPorGrupo(pool, query = {}) {
       for (const s of await lerSimulacoesDoLote(pool, loteId)) {
         for (const p of s.parametros.planos) {
           const k = String(p?.chave || '').trim();
-          if (k) planosSimulados.set(k, entradaSimulada(p, s.parametros));
+          if (k) planosSimulados.set(k, entradaSimulada(p, s.parametros, s.createdAt));
         }
       }
     }

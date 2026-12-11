@@ -6,21 +6,23 @@ import Sidebar from '../components/Sidebar';
 import { PeriodosPlano, Planejamento, ProjecoesMap } from '../types';
 import { authHeaders, getToken } from '../lib/auth';
 import { projecaoMesPlanejamento } from '../lib/projecao';
-import { PERIODOS_PLANO, campoDoPeriodo, somaPeriodos, type CampoPeriodo, type PeriodoPlano } from '../lib/periodos';
+import { PERIODOS_PLANO, campoDoPeriodo, deslocamentoDesde, periodoDeHoje, rotuloMesDoPeriodo, somaPeriodos, type CampoPeriodo, type PeriodoPlano } from '../lib/periodos';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 const MARCA_FIXA = 'LIEBE';
 const STATUS_FIXO = 'EM LINHA';
-const SUGESTOES_LIMIT = 10;
+// Sem janela de data (11/12/2026): a tela buscava so os ultimos 10 dias e no maximo 10
+// sugestoes, e o lote jul-dez/27 de 05/11, ainda pendente, sumiu da lista sem ninguem
+// excluir. Pendente nao envelhece; o limite so corta o historico de aprovadas.
+const SUGESTOES_LIMIT = 30;
 
-function dateInputValue(date: Date) {
-  return date.toISOString().slice(0, 10);
-}
-
-function defaultDataDe() {
-  const date = new Date();
-  date.setDate(date.getDate() - 10);
-  return dateInputValue(date);
+/** Mês real de uma sugestão: o período dela visto hoje (a sugestão guarda o rótulo da época). */
+function mesDaSugestao(s: { createdAt: number; parametros?: { periodoAlvo?: string } }): { periodo: PeriodoPlano | null; mes: string } {
+  const alvo = String(s.parametros?.periodoAlvo || '').trim().toUpperCase();
+  if (!(PERIODOS_PLANO as readonly string[]).includes(alvo)) return { periodo: null, mes: '' };
+  const hoje = periodoDeHoje(alvo, deslocamentoDesde(s.createdAt));
+  // Mês calculado pela data de criação: vale mesmo quando ele já saiu do horizonte.
+  return { periodo: hoje, mes: rotuloMesDoPeriodo(alvo as PeriodoPlano, new Date(s.createdAt)) };
 }
 
 // Os campos de periodo vem por indice, nao escritos um a um: a lista anterior parava em
@@ -121,8 +123,6 @@ export default function SugestoesAprovacoesPage() {
       const paramsSugestoes = new URLSearchParams({
         tipo: 'LAB_SUGESTAO_RETIRADA,SUGESTAO_PLANO',
         limit: String(SUGESTOES_LIMIT),
-        de: defaultDataDe(),
-        ate: dateInputValue(new Date()),
       });
       const [rMatriz, rAnalises, rProj] = await Promise.all([
         fetch(`${API_URL}/api/producao/matriz?${params}`),
@@ -136,7 +136,10 @@ export default function SugestoesAprovacoesPage() {
       const pAnalises = await rAnalises.json();
       const pProj = await rProj.json();
       const base = (pMatriz.data || []) as Planejamento[];
-      const sugs = (Array.isArray(pAnalises?.data) ? pAnalises.data : []) as Suggestion[];
+      // Pendentes primeiro, da mais nova para a mais velha; depois as aprovadas.
+      const sugs = ((Array.isArray(pAnalises?.data) ? pAnalises.data : []) as Suggestion[])
+        .sort((a, b) => (Number(a.parametros?.statusAprovacao === 'APROVADA') - Number(b.parametros?.statusAprovacao === 'APROVADA'))
+          || Number(b.createdAt || 0) - Number(a.createdAt || 0));
       setDadosBase(base);
       setProjecoes((pProj && pProj.data) || {});
       if (pProj && pProj.periodos) setPeriodos(pProj.periodos as PeriodosPlano);
@@ -161,10 +164,9 @@ export default function SugestoesAprovacoesPage() {
   // MESMO plano completo dos nove periodos — o que as distingue e so este campo. Sem ele
   // na tela, tres sugestoes diferentes parecem identicas, que foi exatamente o que o Fagner
   // relatou ao tentar importar ST, OT e NV.
-  const periodoDaSugestao = useMemo<PeriodoPlano | null>(() => {
-    const p = String(selecionada?.parametros?.periodoAlvo || '').trim().toUpperCase();
-    return (PERIODOS_PLANO as readonly string[]).includes(p) ? (p as PeriodoPlano) : null;
-  }, [selecionada]);
+  // Ja no rotulo de HOJE: a sugestao de 05/11 com alvo "NV" (jul/27) e o "OT" de dezembro.
+  const periodoDaSugestao = useMemo<PeriodoPlano | null>(() => (selecionada ? mesDaSugestao(selecionada).periodo : null), [selecionada]);
+  const deslocamento = useMemo(() => deslocamentoDesde(selecionada?.createdAt), [selecionada]);
 
   const linhasAlteradas = useMemo(() => {
     if (!selecionada) return [];
@@ -181,12 +183,16 @@ export default function SugestoesAprovacoesPage() {
         const base = {} as Record<CampoPeriodo, number>;
         const cenario = {} as Record<CampoPeriodo, number>;
         const delta = {} as Record<CampoPeriodo, number>;
-        for (const per of PERIODOS_PLANO) {
+        // A sugestao guarda os rotulos da epoca: o periodo de hoje na posicao j e o dela na
+        // posicao j + deslocamento. Onde ela nao chega (fim do horizonte), fica o plano atual.
+        PERIODOS_PLANO.forEach((per, j) => {
           const campo = campoDoPeriodo(per);
+          const origem = PERIODOS_PLANO[j + deslocamento];
           base[campo] = Math.round(Number((b.plano as unknown as Record<string, number> | undefined)?.[campo] || 0));
-          cenario[campo] = Math.round(Number((p as unknown as Record<string, number>)[campo] || 0));
+          const valor = origem ? (p as unknown as Record<string, number>)[campoDoPeriodo(origem)] : undefined;
+          cenario[campo] = valor === undefined ? base[campo] : Math.round(Number(valor || 0));
           delta[campo] = cenario[campo] - base[campo];
-        }
+        });
         return {
           chave: p.chave,
           referencia: b.produto.referencia || '-',
@@ -206,7 +212,7 @@ export default function SugestoesAprovacoesPage() {
       })
       .filter((v): v is NonNullable<typeof v> => Boolean(v))
       .sort((a, b) => a.referencia.localeCompare(b.referencia));
-  }, [dadosBase, selecionada, projecoes, periodos]);
+  }, [dadosBase, selecionada, projecoes, periodos, deslocamento]);
 
   async function aprovarSelecionada() {
     if (!selecionada) return;
@@ -303,7 +309,7 @@ export default function SugestoesAprovacoesPage() {
     a.href = url;
     // O periodo entra no NOME. Baixando as tres sugestoes de um lote, os arquivos tinham o
     // mesmo nome e o navegador salvava "(1)", "(2)" — ninguem sabia qual era qual.
-    a.download = `planos_aprovados_${periodoDaSugestao ? `${periodoDaSugestao}_` : ''}${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `planos_aprovados_${periodoDaSugestao ? `${periodoDaSugestao}_${rotuloMesDoPeriodo(periodoDaSugestao).replace('/', '-')}_` : ''}${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -345,6 +351,11 @@ export default function SugestoesAprovacoesPage() {
                     className={`w-full text-left p-2 rounded border ${selectedId === s.id ? 'border-brand-primary bg-brand-primary/5' : 'border-gray-200 hover:bg-gray-50'}`}
                   >
                     <div className="text-xs font-semibold text-gray-800">{s.nome}</div>
+                    {mesDaSugestao(s).mes && (
+                      <div className="text-[11px] font-semibold text-brand-dark">
+                        Plano de {mesDaSugestao(s).mes}{mesDaSugestao(s).periodo ? ` · hoje é o ${mesDaSugestao(s).periodo}` : ' · mês já passou'}
+                      </div>
+                    )}
                     <div className="text-[11px] text-gray-500">{new Date(s.createdAt).toLocaleString('pt-BR')}</div>
                     <div className={`text-[11px] mt-1 inline-block px-1.5 py-0.5 rounded ${s.parametros?.statusAprovacao === 'APROVADA' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
                       {s.parametros?.statusAprovacao === 'APROVADA' ? 'APROVADA' : 'PENDENTE'}
@@ -363,6 +374,12 @@ export default function SugestoesAprovacoesPage() {
                     <div>
                       <div className="text-sm font-bold text-brand-dark">{selecionada.nome}</div>
                       <div className="text-xs text-gray-500">{new Date(selecionada.createdAt).toLocaleString('pt-BR')}</div>
+                      {mesDaSugestao(selecionada).mes && (
+                        <div className="text-xs font-semibold text-amber-800">
+                          Plano de {mesDaSugestao(selecionada).mes}
+                          {deslocamento > 0 && ` · gerada com os rótulos de ${rotuloMesDoPeriodo('MA', new Date(selecionada.createdAt))}; a tabela já está alinhada aos meses de hoje`}
+                        </div>
+                      )}
                     </div>
                     <div className="flex items-center gap-2">
                       <button onClick={aprovarSelecionada} disabled={aprovando || selecionada.parametros?.statusAprovacao === 'APROVADA'} className="px-3 py-2 text-xs font-semibold bg-emerald-600 text-white rounded disabled:opacity-60">
@@ -392,7 +409,7 @@ export default function SugestoesAprovacoesPage() {
                           <th className="text-left px-2 py-2">Ref</th>
                           <th className="text-left px-2 py-2">Cor</th>
                           <th className="text-left px-2 py-2">Tam</th>
-                          <th className="text-left px-2 py-2">Plano ({PERIODOS_PLANO.join('/')})</th>
+                          <th className="text-left px-2 py-2">Plano ({PERIODOS_PLANO.map((p) => rotuloMesDoPeriodo(p)).join(' / ')})</th>
                           <th className="text-left px-2 py-2">Disp. (MA/PX/UL/QT)</th>
                           <th className="text-left px-2 py-2">Cob. (MA/PX/UL/QT)</th>
                           <th className="text-right px-2 py-2">Δ Total</th>
