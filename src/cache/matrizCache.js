@@ -71,6 +71,11 @@ async function readCacheByKey(key = CACHE_KEY) {
     return montarLeitura(cache, timestamp);
   } catch (err) {
     console.error(`[matrizCache] readCache erro (${key}):`, err.message);
+    // Banco sem vaga (11/12/2026, "remaining connection slots"): a leitura falhava, a rota
+    // caia na consulta direta, que tambem falhava, e a tela dava 500. Se ja temos a copia
+    // em memoria, ela serve: e o mesmo dado que estava no banco na ultima leitura.
+    const memo = _memo.get(key);
+    if (memo) return montarLeitura(memo.cache, memo.timestamp);
     return null;
   }
 }

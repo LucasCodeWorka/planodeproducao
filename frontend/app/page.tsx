@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import MatrizPlanejamentoTable, { type GrupoTotais } from './components/MatrizPlanejamentoTable';
-import { PERIODOS_PLANO, campoDoPeriodo, deslocamentoDesde, type CampoPeriodo, type PeriodoPlano } from './lib/periodos';
+import { PERIODOS_PLANO, campoDoPeriodo, deslocamentoDesde, rotuloMesDoPeriodo, type CampoPeriodo, type PeriodoPlano } from './lib/periodos';
 
 // Quantos cards da Cobertura do Plano ficam visiveis de uma vez. SEIS era o horizonte
 // inteiro antes de ST, OT e NV entrarem; virou o tamanho da janela para a leitura nao
@@ -29,27 +29,17 @@ function marcasValidas(valor: string): string {
 const STATUS_FIXO = 'EM LINHA,NOVA COLECAO';
 const CENARIO_STORAGE_KEY = 'pp_cenario_projecao';
 const CENARIO_MODO_STORAGE_KEY = 'pp_cenario_modo';
-const APROVADAS_LIMIT = 10;
+const APROVADAS_LIMIT = 30;
 const DIAS_RECUPERAR_NEGATIVOS = new Set([1, 10, 20]);
 const PARAM_SIMULAR_DIA_ROTINA = 'simularDiaRotina';
 const PERIODOS_RECUPERAR_NEGATIVOS = ['MA', 'PX', 'UL', 'QT', 'QU', 'SX'] as const;
 const MESES_PT = ['', 'jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-
-function dateInputValue(date: Date) {
-  return date.toISOString().slice(0, 10);
-}
 
 function dataLocalInputValue(date: Date) {
   const ano = date.getFullYear();
   const mes = String(date.getMonth() + 1).padStart(2, '0');
   const dia = String(date.getDate()).padStart(2, '0');
   return `${ano}-${mes}-${dia}`;
-}
-
-function defaultDataDe() {
-  const date = new Date();
-  date.setDate(date.getDate() - 10);
-  return dateInputValue(date);
 }
 
 function isSimulandoDiaRotina() {
@@ -127,9 +117,17 @@ type AnaliseAprovada = {
   parametros?: {
     tipo?: string;
     statusAprovacao?: 'PENDENTE' | 'APROVADA';
+    periodoAlvo?: string;
     planos?: PlanoSnapshotItem[];
   };
 };
+
+/** Mês real da aprovada (a sugestão guarda o rótulo relativo da data em que foi criada). */
+function mesDaAprovada(a: AnaliseAprovada): string {
+  const alvo = String(a.parametros?.periodoAlvo || '').trim().toUpperCase();
+  if (!(PERIODOS_PLANO as readonly string[]).includes(alvo)) return '';
+  return rotuloMesDoPeriodo(alvo as PeriodoPlano, new Date(a.createdAt));
+}
 
 type RotinaNegativosInfo = {
   inicio: string;
@@ -638,9 +636,9 @@ export default function Home() {
       const params = new URLSearchParams({
         tipo: 'SUGESTAO_PLANO,LAB_SUGESTAO_RETIRADA',
         statusAprovacao: 'APROVADA',
+        // Sem janela de data (11/12/2026): com os 10 dias, o lote jul-dez/27 de 05/11
+        // aprovado hoje nao aparecia no filtro. O limite corta so o historico antigo.
         limit: String(APROVADAS_LIMIT),
-        de: defaultDataDe(),
-        ate: dateInputValue(new Date()),
       });
       const res = await fetchNoCache(`${API_URL}/api/simulacoes?${params}`, { headers: authHeaders() });
       console.log('[buscarAprovadas] Resposta:', res.status, res.ok);
@@ -654,10 +652,24 @@ export default function Home() {
       const aprov = lista.filter((a) => Array.isArray(a?.parametros?.planos));
       console.log('[buscarAprovadas] Aprovadas com planos:', aprov.length);
       setAprovadas(aprov);
+      // Marcação padrão: a aprovada mais nova de cada mês que ainda está no horizonte.
+      // Sem a janela de 10 dias a lista traz aprovações antigas; marcar todas aplicaria
+      // planos velhos de meses que outra aprovação já substituiu.
+      const padrao: string[] = [];
+      const mesesVistos = new Set<number>();
+      for (const a of [...aprov].sort((x, y) => Number(y.createdAt || 0) - Number(x.createdAt || 0))) {
+        const alvo = String(a.parametros?.periodoAlvo || '').trim().toUpperCase();
+        const idx = (PERIODOS_PLANO as readonly string[]).indexOf(alvo);
+        if (idx < 0) continue;
+        const idxHoje = idx - deslocamentoDesde(a.createdAt);
+        if (idxHoje < 0 || mesesVistos.has(idxHoje)) continue;
+        mesesVistos.add(idxHoje);
+        padrao.push(a.id);
+      }
       setAprovadasSelecionadasIds((prev) => {
-        if (!prev.length) return aprov.map((a) => a.id);
+        if (!prev.length) return padrao;
         const validos = prev.filter((id) => aprov.some((a) => a.id === id));
-        return validos.length ? validos : aprov.map((a) => a.id);
+        return validos.length ? validos : padrao;
       });
     } catch (err) {
       console.error('[buscarAprovadas] Erro:', err);
@@ -1992,7 +2004,7 @@ export default function Home() {
                         {abrirSeletorAprovadas && (
                           <div className="absolute z-[200] mt-1 w-full border border-gray-300 rounded p-2 bg-white shadow-xl">
                             <div className="mb-1 flex items-center justify-between">
-                              <span className="text-[11px] text-gray-500">Ultimas {APROVADAS_LIMIT} aprovadas</span>
+                              <span className="text-[11px] text-gray-500">Últimas {APROVADAS_LIMIT} aprovadas</span>
                               <div className="flex items-center gap-1">
                                 <button
                                   type="button"
@@ -2025,6 +2037,7 @@ export default function Home() {
                                     }}
                                   />
                                   <span className="truncate">
+                                    {mesDaAprovada(a) ? <b>{mesDaAprovada(a)} · </b> : null}
                                     {new Date(a.createdAt).toLocaleDateString('pt-BR')} · {String((a as { nome?: string }).nome || a.id)}
                                   </span>
                                 </label>
