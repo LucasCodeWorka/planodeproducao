@@ -3,12 +3,26 @@
 // LIEBE_PORTEIRO_CHAVE (a mesma nos dois serviços). Sem a chave, o pedido é recusado: ninguém usa a API direto.
 const crypto = require("crypto");
 
+// Fechada por padrão em produção (NODE_ENV=production ou RENDER=true). LIEBE_HUB_OBRIGATORIO=0 só abre junto de
+// LIEBE_HUB_SEM_PORTAO_ATE (data ISO, no máximo 24 h à frente); um 0 sem data válida é ignorado.
+function ligadaPeloAmbiente(env = process.env, agora = Date.now(), log = console.warn) {
+  const chave = String(env.LIEBE_HUB_OBRIGATORIO || "").trim();
+  const producao = env.NODE_ENV === "production" || String(env.RENDER || "") === "true";
+  if (chave === "0") {
+    const ate = Date.parse(String(env.LIEBE_HUB_SEM_PORTAO_ATE || "").trim());
+    if (ate > agora && ate <= agora + 24 * 3600000) { log(`[hub] API SEM PORTÃO até ${new Date(ate).toISOString()}: ABERTA.`); return false; }
+    log("[hub] LIEBE_HUB_OBRIGATORIO=0 ignorado na API: falta LIEBE_HUB_SEM_PORTAO_ATE válida (até 24 h). Continua fechada.");
+    return true;
+  }
+  return chave ? true : producao;
+}
+
 function protegerApi(app, env = process.env) {
-  if (String(env.LIEBE_HUB_OBRIGATORIO || "").trim() !== "1") return false;
+  if (!ligadaPeloAmbiente(env)) return false;
   const chave = String(env.LIEBE_PORTEIRO_CHAVE || "").trim();
   const senha = String(env.ADMIN_PASSWORD || "").trim();
   // Pediu para ligar mas faltou configuração: não sobe aberto por engano.
-  if (chave.length < 32) throw new Error("LIEBE_HUB_OBRIGATORIO=1, mas LIEBE_PORTEIRO_CHAVE falta ou é curta (mínimo 32).");
+  if (chave.length < 32) throw new Error("O porteiro da API está ligado, mas LIEBE_PORTEIRO_CHAVE falta ou é curta (mínimo 32).");
   const hash = (v) => crypto.createHash("sha256").update(String(v || "")).digest();
   const esperado = hash(chave);
   app.use((req, res, next) => {
@@ -24,7 +38,7 @@ function protegerApi(app, env = process.env) {
 
 // Para os pedidos que a API faz a si mesma (aquecer o cache): eles também passam pela porta.
 function cabecalhoInterno(env = process.env) {
-  return String(env.LIEBE_HUB_OBRIGATORIO || "").trim() === "1" ? { "x-liebe-porteiro": String(env.LIEBE_PORTEIRO_CHAVE || "").trim() } : {};
+  return ligadaPeloAmbiente(env, Date.now(), () => {}) ? { "x-liebe-porteiro": String(env.LIEBE_PORTEIRO_CHAVE || "").trim() } : {};
 }
 
-module.exports = { protegerApi, cabecalhoInterno };
+module.exports = { protegerApi, cabecalhoInterno, ligadaPeloAmbiente };
