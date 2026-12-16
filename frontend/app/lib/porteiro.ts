@@ -9,7 +9,7 @@
 // Desligado (padrão), tudo funciona como antes.
 
 export type Config = { url: string; clientId: string; clientSecret: string; retorno: string; api: string; chave: string; horas: number };
-export type Pessoa = { sub: string; email: string; nome: string; permissoes: string[]; exp: number };
+export type Pessoa = { sub: string; email: string; nome: string; permissoes: string[]; exp: number; visao?: { por: string } };
 type Fluxo = { s: string; n: string; v: string; voltar: string; exp: number };
 
 const COOKIE_FLUXO = "plano_hub_fluxo";
@@ -31,7 +31,7 @@ export function caminhoInterno(v: unknown): string {
   return typeof v === "string" && /^\/(?![/\\])/.test(v) && v.length <= 2000 ? v : "/";
 }
 
-export const VERSAO_PORTEIRO = "2026-12-14.2";
+export const VERSAO_PORTEIRO = "2026-12-16.1";
 
 // Fechado por padrão (em produção). Só abre com LIEBE_HUB_OBRIGATORIO=0 junto de LIEBE_HUB_SEM_PORTAO_ATE (data ISO, no máximo 24 h à frente):
 // um 0 sem data válida é ignorado e o site continua fechado. Fora de produção (sem NODE_ENV=production nem RENDER) fica desligado.
@@ -146,12 +146,15 @@ export function criarPorteiro(c: Config) {
     if (q.get("error") || !q.get("code")) return pagina(400, "A entrada pelo Liebe Hub não terminou. Tente de novo.", "/", "Entrar de novo", [limpa]);
     try {
       const r = await fetch(`${c.url}/oidc/token`, { method: "POST", signal: AbortSignal.timeout(15000), headers: { "content-type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ grant_type: "authorization_code", code: q.get("code") as string, redirect_uri: c.retorno, client_id: c.clientId, client_secret: c.clientSecret, code_verifier: f.v }).toString() });
+        body: new URLSearchParams({ grant_type: "authorization_code", code: q.get("code") as string, redirect_uri: c.retorno, client_id: c.clientId, client_secret: c.clientSecret, code_verifier: f.v, porteiro_versao: VERSAO_PORTEIRO }).toString() });
       if (!r.ok) throw new Error(`token ${r.status}`);
       const d = await conferirIdToken((await r.json()).id_token, f.n);
-      conferidos.delete(d.sub);
-      const pessoa: Pessoa = { sub: d.sub, email: d.email, nome: d.name || d.email, permissoes: d.liebe_permissoes || [], exp: agora() + c.horas * 3600 };
-      return ir(303, origem + f.voltar, [limpa, cookie(COOKIE_SESSAO, await assinar(COOKIE_SESSAO, pessoa), c.horas * 3600)]);
+      // "Ver como": um super admin vendo este site com a visão de outra pessoa. Só leitura, e a sessão não passa do fim da visão.
+      const visao = d.liebe_somente_leitura === true && d.liebe_visto_por && d.liebe_visao_ate ? { por: String(d.liebe_visto_por), ate: Number(d.liebe_visao_ate) } : null;
+      const seg = visao ? Math.max(1, Math.min(c.horas * 3600, visao.ate - agora())) : c.horas * 3600;
+      const pessoa: Pessoa = { sub: d.sub, email: d.email, nome: d.name || d.email, permissoes: d.liebe_permissoes || [], exp: agora() + seg, ...(visao ? { visao: { por: visao.por } } : {}) };
+      conferidos.delete(chaveConferida(pessoa));
+      return ir(303, origem + f.voltar, [limpa, cookie(COOKIE_SESSAO, await assinar(COOKIE_SESSAO, pessoa), seg)]);
     } catch (e) {
       console.error("[hub] entrada falhou:", (e as Error).message);
       return pagina(502, "Não deu para confirmar a entrada com o Liebe Hub. Tente de novo.", "/", "Entrar de novo", [limpa]);
@@ -163,18 +166,21 @@ export function criarPorteiro(c: Config) {
   type Resposta = { entra: boolean; liebe_permissoes?: string[] } | null;
   const conferidos = new Map<string, { em: number; vale: number; bom?: { r: Resposta; em: number }; p: Promise<Resposta> }>();
   const VALIDADE_SEM_HUB = 2 * 3600000;
-  function conferir(sub: string): Promise<Resposta> {
+  const chaveConferida = (p: { sub: string; visao?: { por: string } }) => `${p.sub}:${p.visao?.por || ""}`; // a visão de alguém não se mistura com a sessão da própria pessoa
+  function conferir(p: Pessoa): Promise<Resposta> {
+    const sub = p.sub;
+    const chave = chaveConferida(p);
     const agoraMs = Date.now();
-    let x = conferidos.get(sub);
+    let x = conferidos.get(chave);
     if (!x || agoraMs - x.em > x.vale) {
       if (conferidos.size > 5000) conferidos.clear();
       const antes = x?.bom;
-      const nx: { em: number; vale: number; bom?: { r: Resposta; em: number }; p: Promise<Resposta> } = { em: agoraMs, vale: 600000, bom: antes, p: Promise.resolve(null) };
+      const nx: { em: number; vale: number; bom?: { r: Resposta; em: number }; p: Promise<Resposta> } = { em: agoraMs, vale: p.visao ? 60000 : 600000, bom: antes, p: Promise.resolve(null) }; // a visão confere a cada minuto: ao voltar a ser o admin, o site derruba logo
       nx.p = fetch(`${c.url}/oidc/conferir`, { method: "POST", signal: AbortSignal.timeout(5000), headers: { "content-type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ client_id: c.clientId, client_secret: c.clientSecret, sub }) })
+        body: new URLSearchParams({ client_id: c.clientId, client_secret: c.clientSecret, sub, porteiro_versao: VERSAO_PORTEIRO, ...(p.visao ? { visto_por: p.visao.por } : {}) }) })
         .then(async (r) => { if (!r.ok) throw new Error(`conferir ${r.status}`); const j = (await r.json()) as Resposta; nx.bom = { r: j, em: agoraMs }; return j; })
-        .catch(() => { nx.vale = 15000; return antes && agoraMs - antes.em <= VALIDADE_SEM_HUB ? antes.r : null; }); // Hub fora: tenta de novo em 15 s
-      conferidos.set(sub, nx);
+        .catch(() => { nx.vale = 15000; return !p.visao && antes && agoraMs - antes.em <= VALIDADE_SEM_HUB ? antes.r : null; }); // Hub fora: tenta de novo em 15 s; a visão nunca vale com o Hub fora
+      conferidos.set(chave, nx);
       x = nx;
     }
     return x.p;
@@ -184,7 +190,7 @@ export function criarPorteiro(c: Config) {
     const pessoa = await abrir<Pessoa>(COOKIE_SESSAO, req);
     if (!pessoa) return null;
     if (!pessoa.sub) return null;
-    const r = await conferir(pessoa.sub);
+    const r = await conferir(pessoa);
     if (!r) return "sem-hub";
     return r.entra ? { ...pessoa, permissoes: r.liebe_permissoes || [] } : null;
   };
@@ -209,6 +215,8 @@ export function criarPorteiro(c: Config) {
       const abrindo = req.method === "GET" && !ehApi && !caminho.startsWith("/auth/") && (req.headers.get("accept") || "").includes("text/html");
       return fim(abrindo ? await mandarParaOHub(caminho + busca) : json(401, { detail: "Entre pelo Liebe Hub." }));
     }
+    // Visão de outra pessoa: nada que não seja leitura passa, nem para as telas nem para a API
+    if (pessoa.visao && !["GET", "HEAD", "OPTIONS"].includes(req.method)) return fim(json(403, { detail: "Modo visualização: nada pode ser enviado. Volte a ser você no Liebe Hub." }));
     if (caminho === "/auth/hub/eu") return fim(json(200, { nome: pessoa.nome, email: pessoa.email }));
     if (!pessoa.permissoes.includes("acessar")) return fim(json(403, { detail: "Você não tem permissão para isto." }));
     return ehApi ? { tipo: "api", pessoa, destino: c.api + caminho + busca } : { tipo: "seguir", pessoa };
