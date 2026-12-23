@@ -3,18 +3,11 @@
 // LIEBE_PORTEIRO_CHAVE (a mesma nos dois serviços). Sem a chave, o pedido é recusado: ninguém usa a API direto.
 const crypto = require("crypto");
 
-// Fechada por padrão em produção (NODE_ENV=production ou RENDER=true). LIEBE_HUB_OBRIGATORIO=0 só abre junto de
-// LIEBE_HUB_SEM_PORTAO_ATE (data ISO, no máximo 24 h à frente); um 0 sem data válida é ignorado.
-function ligadaPeloAmbiente(env = process.env, agora = Date.now(), log = console.warn) {
-  const chave = String(env.LIEBE_HUB_OBRIGATORIO || "").trim();
-  const producao = env.NODE_ENV === "production" || String(env.RENDER || "") === "true";
-  if (chave === "0") {
-    const ate = Date.parse(String(env.LIEBE_HUB_SEM_PORTAO_ATE || "").trim());
-    if (ate > agora && ate <= agora + 24 * 3600000) { log(`[hub] API SEM PORTÃO até ${new Date(ate).toISOString()}: ABERTA.`); return false; }
-    log("[hub] LIEBE_HUB_OBRIGATORIO=0 ignorado na API: falta LIEBE_HUB_SEM_PORTAO_ATE válida (até 24 h). Continua fechada.");
-    return true;
-  }
-  return chave ? true : producao;
+// Liga só com LIEBE_HUB_OBRIGATORIO=1. 23/12/2026: o "fechado por padrão em produção" (14/12) subiu no Render
+// sem o acesso pelo Hub configurado e a API passou a dar 401 para todo mundo (tela do plano parada). Volta a ser
+// opt-in até o Hub estar pronto; para fechar, é só LIEBE_HUB_OBRIGATORIO=1 nos dois serviços.
+function ligadaPeloAmbiente(env = process.env, _agora = Date.now(), _log = console.warn) {
+  return String(env.LIEBE_HUB_OBRIGATORIO || "").trim() === "1";
 }
 
 function protegerApi(app, env = process.env) {

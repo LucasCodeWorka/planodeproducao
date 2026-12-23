@@ -9,21 +9,19 @@ const CHAVE = "k".repeat(32);
 const AGORA = Date.parse("2026-12-14T12:00:00Z");
 const em = (h) => new Date(AGORA + h * 3600000).toISOString();
 
-test("em produção, sem a variável, a API liga sozinha (e exige a chave)", () => {
-  assert.equal(ligadaPeloAmbiente({ NODE_ENV: "production" }, AGORA, () => {}), true);
+// 23/12/2026: opt-in de novo — só liga com LIEBE_HUB_OBRIGATORIO=1, em produção ou não.
+test("só liga com OBRIGATORIO=1; sem a variável (ou com 0) fica desligada, mesmo em produção", () => {
+  assert.equal(ligadaPeloAmbiente({ LIEBE_HUB_OBRIGATORIO: "1" }, AGORA, () => {}), true);
+  assert.equal(ligadaPeloAmbiente({ NODE_ENV: "production" }, AGORA, () => {}), false);
+  assert.equal(ligadaPeloAmbiente({ RENDER: "true", LIEBE_HUB_OBRIGATORIO: "0", LIEBE_HUB_SEM_PORTAO_ATE: em(25) }, AGORA, () => {}), false);
   assert.equal(ligadaPeloAmbiente({}, AGORA, () => {}), false);
 });
-test("OBRIGATORIO=0 só vale com data de até 24 h", () => {
-  assert.equal(ligadaPeloAmbiente({ NODE_ENV: "production", LIEBE_HUB_OBRIGATORIO: "0" }, AGORA, () => {}), true);
-  assert.equal(ligadaPeloAmbiente({ NODE_ENV: "production", LIEBE_HUB_OBRIGATORIO: "0", LIEBE_HUB_SEM_PORTAO_ATE: em(25) }, AGORA, () => {}), true);
-  assert.equal(ligadaPeloAmbiente({ NODE_ENV: "production", LIEBE_HUB_OBRIGATORIO: "0", LIEBE_HUB_SEM_PORTAO_ATE: em(3) }, AGORA, () => {}), false);
-});
 test("ligada sem a chave do porteiro: não sobe", () => {
-  assert.throws(() => protegerApi(express(), { NODE_ENV: "production" }), /LIEBE_PORTEIRO_CHAVE/);
+  assert.throws(() => protegerApi(express(), { LIEBE_HUB_OBRIGATORIO: "1" }), /LIEBE_PORTEIRO_CHAVE/);
 });
 test("ligada: sem a chave 401; com a chave passa; /health livre", async () => {
   const app = express();
-  protegerApi(app, { NODE_ENV: "production", LIEBE_PORTEIRO_CHAVE: CHAVE, ADMIN_PASSWORD: "x" });
+  protegerApi(app, { LIEBE_HUB_OBRIGATORIO: "1", LIEBE_PORTEIRO_CHAVE: CHAVE, ADMIN_PASSWORD: "x" });
   app.get("/api/dado", (_q, r) => r.json({ ok: 1 }));
   app.get("/health", (_q, r) => r.json({ ok: 1 }));
   const s = await new Promise((ok) => { const x = app.listen(0, () => ok(x)); });

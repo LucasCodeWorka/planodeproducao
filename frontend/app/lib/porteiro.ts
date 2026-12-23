@@ -38,16 +38,10 @@ export const VERSAO_PORTEIRO = "2026-12-16.1";
 // No build do Next não há configuração do Hub: não liga nem derruba.
 export function configDoAmbiente(env: Record<string, string | undefined>, ts: number = Date.now(), log: (m: string) => void = console.warn): Config | null {
   if (env.NEXT_PHASE === "phase-production-build") return null;
-  const chave = (env.LIEBE_HUB_OBRIGATORIO || "").trim();
-  const producao = env.NODE_ENV === "production" || (env.RENDER || "") === "true";
-  if (chave === "0") {
-    const ate = Date.parse((env.LIEBE_HUB_SEM_PORTAO_ATE || "").trim());
-    if (ate > ts && ate <= ts + 24 * 3600000) {
-      log(`[hub] SEM PORTÃO até ${new Date(ate).toISOString()}: este site está ABERTO. Volte LIEBE_HUB_OBRIGATORIO para 1.`);
-      return null;
-    }
-    log("[hub] LIEBE_HUB_OBRIGATORIO=0 ignorado: falta LIEBE_HUB_SEM_PORTAO_ATE válida (até 24 h à frente). O site continua fechado.");
-  } else if (!chave && !producao) return null;
+  // Liga só com LIEBE_HUB_OBRIGATORIO=1 (23/12/2026: o fechado-por-padrão de 14/12 deixou a tela em 401 no Render
+  // sem o acesso pelo Hub configurado). Mesma regra da API (src/liebe-hub.js).
+  void ts; void log;
+  if ((env.LIEBE_HUB_OBRIGATORIO || "").trim() !== "1") return null;
   const t = (k: string) => (env[k] || "").trim();
   const c: Config = {
     url: t("LIEBE_HUB_URL").replace(/\/$/, ""), clientId: t("LIEBE_HUB_CLIENT_ID"), clientSecret: t("LIEBE_HUB_CLIENT_SECRET"),

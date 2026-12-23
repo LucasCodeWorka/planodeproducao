@@ -10,18 +10,15 @@ const HUB = { LIEBE_HUB_URL: "http://127.0.0.1:9", LIEBE_HUB_CLIENT_ID: "plano-p
 const AGORA = Date.parse("2026-12-14T12:00:00Z");
 const em = (h) => new Date(AGORA + h * 3600000).toISOString();
 
-test("em produção, sem a chave, liga sozinho; fora de produção fica desligado", () => {
-  assert.ok(configDoAmbiente({ ...HUB, NODE_ENV: "production" }, AGORA, () => {}));
+// 23/12/2026: opt-in de novo — só liga com LIEBE_HUB_OBRIGATORIO=1, em produção ou não.
+test("só liga com OBRIGATORIO=1; sem a variável (ou com 0) fica desligado, mesmo em produção", () => {
+  assert.ok(configDoAmbiente({ ...HUB, LIEBE_HUB_OBRIGATORIO: "1" }, AGORA, () => {}));
+  assert.equal(configDoAmbiente({ ...HUB, NODE_ENV: "production" }, AGORA, () => {}), null);
+  assert.equal(configDoAmbiente({ ...HUB, RENDER: "true", LIEBE_HUB_OBRIGATORIO: "0", LIEBE_HUB_SEM_PORTAO_ATE: em(25) }, AGORA, () => {}), null);
   assert.equal(configDoAmbiente({}, AGORA, () => {}), null);
 });
 test("ligado sem configuração: não sobe aberto", () => {
-  assert.throws(() => configDoAmbiente({ NODE_ENV: "production" }, AGORA, () => {}), /faltam/);
-});
-test("OBRIGATORIO=0 só vale com data de até 24 h; senão é ignorado", () => {
-  for (const ate of [undefined, em(-1), em(25), "amanhã"]) {
-    assert.ok(configDoAmbiente({ ...HUB, NODE_ENV: "production", LIEBE_HUB_OBRIGATORIO: "0", LIEBE_HUB_SEM_PORTAO_ATE: ate }, AGORA, () => {}), String(ate));
-  }
-  assert.equal(configDoAmbiente({ ...HUB, LIEBE_HUB_OBRIGATORIO: "0", LIEBE_HUB_SEM_PORTAO_ATE: em(5) }, AGORA, () => {}), null);
+  assert.throws(() => configDoAmbiente({ NODE_ENV: "production", LIEBE_HUB_OBRIGATORIO: "1" }, AGORA, () => {}), /faltam/);
 });
 test("no build do Next não liga nem derruba", () => {
   assert.equal(configDoAmbiente({ NODE_ENV: "production", NEXT_PHASE: "phase-production-build" }, AGORA, () => {}), null);
