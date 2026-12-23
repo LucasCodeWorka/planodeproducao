@@ -49,6 +49,7 @@ require("./liebe-hub").protegerApi(app); // login pelo Liebe Hub (só com LIEBE_
 // uma fração e a tela no Render abre bem mais rápido.
 app.use(compression());
 app.use(express.json({ limit: "10mb" }));
+app.use(require("./erro-seguro").erroSeguro); // erro técnico só no log
 app.use(express.text({ type: 'text/plain', limit: '10mb' }));
 
 const {
@@ -76,7 +77,9 @@ const pool = new Pool({
   database: DB_NAME,
   user: DB_USER,
   password: DB_PASSWORD,
-  max: 20,
+  // O banco aceita 97 conexões para todos os sites juntos: teto pequeno aqui (DB_POOL_MAX ajusta sem mexer no código)
+  max: Number(process.env.DB_POOL_MAX) || 10,
+  application_name: "plano_producao",
   idleTimeoutMillis: Number(DB_IDLE_TIMEOUT_MS) || 60000,
   connectionTimeoutMillis: Number(DB_CONNECTION_TIMEOUT_MS) || 60000,
   query_timeout: Number(DB_QUERY_TIMEOUT_MS) || 0,

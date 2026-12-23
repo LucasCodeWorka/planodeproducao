@@ -9,7 +9,7 @@
 // Desligado (padrão), tudo funciona como antes.
 
 export type Config = { url: string; clientId: string; clientSecret: string; retorno: string; api: string; chave: string; horas: number };
-export type Pessoa = { sub: string; email: string; nome: string; permissoes: string[]; exp: number };
+export type Pessoa = { sub: string; email: string; nome: string; permissoes: string[]; exp: number; visao?: { por: string } };
 type Fluxo = { s: string; n: string; v: string; voltar: string; exp: number };
 
 const COOKIE_FLUXO = "plano_hub_fluxo";
@@ -31,8 +31,23 @@ export function caminhoInterno(v: unknown): string {
   return typeof v === "string" && /^\/(?![/\\])/.test(v) && v.length <= 2000 ? v : "/";
 }
 
-export function configDoAmbiente(env: Record<string, string | undefined>): Config | null {
-  if ((env.LIEBE_HUB_OBRIGATORIO || "").trim() !== "1") return null;
+export const VERSAO_PORTEIRO = "2026-12-16.1";
+
+// Fechado por padrão (em produção). Só abre com LIEBE_HUB_OBRIGATORIO=0 junto de LIEBE_HUB_SEM_PORTAO_ATE (data ISO, no máximo 24 h à frente):
+// um 0 sem data válida é ignorado e o site continua fechado. Fora de produção (sem NODE_ENV=production nem RENDER) fica desligado.
+// No build do Next não há configuração do Hub: não liga nem derruba.
+export function configDoAmbiente(env: Record<string, string | undefined>, ts: number = Date.now(), log: (m: string) => void = console.warn): Config | null {
+  if (env.NEXT_PHASE === "phase-production-build") return null;
+  const chave = (env.LIEBE_HUB_OBRIGATORIO || "").trim();
+  const producao = env.NODE_ENV === "production" || (env.RENDER || "") === "true";
+  if (chave === "0") {
+    const ate = Date.parse((env.LIEBE_HUB_SEM_PORTAO_ATE || "").trim());
+    if (ate > ts && ate <= ts + 24 * 3600000) {
+      log(`[hub] SEM PORTÃO até ${new Date(ate).toISOString()}: este site está ABERTO. Volte LIEBE_HUB_OBRIGATORIO para 1.`);
+      return null;
+    }
+    log("[hub] LIEBE_HUB_OBRIGATORIO=0 ignorado: falta LIEBE_HUB_SEM_PORTAO_ATE válida (até 24 h à frente). O site continua fechado.");
+  } else if (!chave && !producao) return null;
   const t = (k: string) => (env[k] || "").trim();
   const c: Config = {
     url: t("LIEBE_HUB_URL").replace(/\/$/, ""), clientId: t("LIEBE_HUB_CLIENT_ID"), clientSecret: t("LIEBE_HUB_CLIENT_SECRET"),
@@ -41,7 +56,7 @@ export function configDoAmbiente(env: Record<string, string | undefined>): Confi
   };
   const falta = Object.entries(c).filter(([, v]) => !v).map(([k]) => k);
   // Pediu para ligar mas faltou configuração: não abre por engano.
-  if (falta.length) throw new Error(`LIEBE_HUB_OBRIGATORIO=1, mas faltam: ${falta.join(", ")}`);
+  if (falta.length) throw new Error(`Porteiro do Liebe Hub ligado, mas faltam: ${falta.join(", ")}`);
   return c;
 }
 
@@ -131,12 +146,15 @@ export function criarPorteiro(c: Config) {
     if (q.get("error") || !q.get("code")) return pagina(400, "A entrada pelo Liebe Hub não terminou. Tente de novo.", "/", "Entrar de novo", [limpa]);
     try {
       const r = await fetch(`${c.url}/oidc/token`, { method: "POST", signal: AbortSignal.timeout(15000), headers: { "content-type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ grant_type: "authorization_code", code: q.get("code") as string, redirect_uri: c.retorno, client_id: c.clientId, client_secret: c.clientSecret, code_verifier: f.v }).toString() });
+        body: new URLSearchParams({ grant_type: "authorization_code", code: q.get("code") as string, redirect_uri: c.retorno, client_id: c.clientId, client_secret: c.clientSecret, code_verifier: f.v, porteiro_versao: VERSAO_PORTEIRO }).toString() });
       if (!r.ok) throw new Error(`token ${r.status}`);
       const d = await conferirIdToken((await r.json()).id_token, f.n);
-      conferidos.delete(d.sub);
-      const pessoa: Pessoa = { sub: d.sub, email: d.email, nome: d.name || d.email, permissoes: d.liebe_permissoes || [], exp: agora() + c.horas * 3600 };
-      return ir(303, origem + f.voltar, [limpa, cookie(COOKIE_SESSAO, await assinar(COOKIE_SESSAO, pessoa), c.horas * 3600)]);
+      // "Ver como": um super admin vendo este site com a visão de outra pessoa. Só leitura, e a sessão não passa do fim da visão.
+      const visao = d.liebe_somente_leitura === true && d.liebe_visto_por && d.liebe_visao_ate ? { por: String(d.liebe_visto_por), ate: Number(d.liebe_visao_ate) } : null;
+      const seg = visao ? Math.max(1, Math.min(c.horas * 3600, visao.ate - agora())) : c.horas * 3600;
+      const pessoa: Pessoa = { sub: d.sub, email: d.email, nome: d.name || d.email, permissoes: d.liebe_permissoes || [], exp: agora() + seg, ...(visao ? { visao: { por: visao.por } } : {}) };
+      conferidos.delete(chaveConferida(pessoa));
+      return ir(303, origem + f.voltar, [limpa, cookie(COOKIE_SESSAO, await assinar(COOKIE_SESSAO, pessoa), seg)]);
     } catch (e) {
       console.error("[hub] entrada falhou:", (e as Error).message);
       return pagina(502, "Não deu para confirmar a entrada com o Liebe Hub. Tente de novo.", "/", "Entrar de novo", [limpa]);
@@ -144,44 +162,61 @@ export function criarPorteiro(c: Config) {
   }
 
   // De 10 em 10 minutos pergunta ao Hub se a pessoa ainda pode entrar: perder o acesso (ou o super admin) vale logo, sem
-  // esperar a sessão vencer. Se o Hub não responder, vale a sessão assinada.
+  // esperar a sessão vencer. Hub fora do ar: vale a última resposta por até 2 h; sem resposta, o site NÃO deixa passar (503).
   type Resposta = { entra: boolean; liebe_permissoes?: string[] } | null;
-  const conferidos = new Map<string, { em: number; p: Promise<Resposta> }>();
-  function conferir(sub: string): Promise<Resposta> {
-    let x = conferidos.get(sub);
-    if (!x || Date.now() - x.em > 600000) {
+  const conferidos = new Map<string, { em: number; vale: number; bom?: { r: Resposta; em: number }; p: Promise<Resposta> }>();
+  const VALIDADE_SEM_HUB = 2 * 3600000;
+  const chaveConferida = (p: { sub: string; visao?: { por: string } }) => `${p.sub}:${p.visao?.por || ""}`; // a visão de alguém não se mistura com a sessão da própria pessoa
+  function conferir(p: Pessoa): Promise<Resposta> {
+    const sub = p.sub;
+    const chave = chaveConferida(p);
+    const agoraMs = Date.now();
+    let x = conferidos.get(chave);
+    if (!x || agoraMs - x.em > x.vale) {
       if (conferidos.size > 5000) conferidos.clear();
-      const antes = x?.p;
-      const p = fetch(`${c.url}/oidc/conferir`, { method: "POST", signal: AbortSignal.timeout(5000), headers: { "content-type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ client_id: c.clientId, client_secret: c.clientSecret, sub }) })
-        .then(async (r) => { if (!r.ok) throw new Error(`conferir ${r.status}`); return (await r.json()) as Resposta; })
-        .catch(() => antes ?? null);
-      x = { em: Date.now(), p };
-      conferidos.set(sub, x);
+      const antes = x?.bom;
+      const nx: { em: number; vale: number; bom?: { r: Resposta; em: number }; p: Promise<Resposta> } = { em: agoraMs, vale: p.visao ? 60000 : 600000, bom: antes, p: Promise.resolve(null) }; // a visão confere a cada minuto: ao voltar a ser o admin, o site derruba logo
+      nx.p = fetch(`${c.url}/oidc/conferir`, { method: "POST", signal: AbortSignal.timeout(5000), headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ client_id: c.clientId, client_secret: c.clientSecret, sub, porteiro_versao: VERSAO_PORTEIRO, ...(p.visao ? { visto_por: p.visao.por } : {}) }) })
+        .then(async (r) => { if (!r.ok) throw new Error(`conferir ${r.status}`); const j = (await r.json()) as Resposta; nx.bom = { r: j, em: agoraMs }; return j; })
+        .catch(() => { nx.vale = 15000; return !p.visao && antes && agoraMs - antes.em <= VALIDADE_SEM_HUB ? antes.r : null; }); // Hub fora: tenta de novo em 15 s; a visão nunca vale com o Hub fora
+      conferidos.set(chave, nx);
+      x = nx;
     }
     return x.p;
   }
-  const pessoaDe = async (req: Request): Promise<Pessoa | null> => {
+  // "sem-hub": o Hub não respondeu e não há resposta recente para valer
+  const pessoaDe = async (req: Request): Promise<Pessoa | null | "sem-hub"> => {
     const pessoa = await abrir<Pessoa>(COOKIE_SESSAO, req);
-    if (!pessoa?.sub) return pessoa;
-    const r = await conferir(pessoa.sub);
-    if (!r) return pessoa;
+    if (!pessoa) return null;
+    if (!pessoa.sub) return null;
+    const r = await conferir(pessoa);
+    if (!r) return "sem-hub";
     return r.entra ? { ...pessoa, permissoes: r.liebe_permissoes || [] } : null;
   };
 
   // Decide o que fazer com cada pedido. `caminho` é o pathname já tratado pelo Next.
   async function decidir(req: Request, caminho: string, busca: string): Promise<Decisao> {
     const fim = (resposta: Response): Decisao => ({ tipo: "resposta", resposta });
+    if (caminho === "/auth/hub/versao" && req.method === "GET") { // o vigia confere o que está no ar; só dados públicos
+      return fim(json(200, { commit: (process.env.RENDER_GIT_COMMIT || "").slice(0, 7), branch: process.env.RENDER_GIT_BRANCH || "", porteiro: VERSAO_PORTEIRO }));
+    }
     if (caminho === "/auth/hub/volta") return fim(await volta(req, new URLSearchParams(busca)));
     if (caminho === "/auth/hub/painel") return fim(ir(302, `${c.url}/`)); // volta ao Hub, sem sair
     if (caminho === "/auth/hub/sair") return fim(ir(302, `${c.url}/oidc/sair?client_id=${encodeURIComponent(c.clientId)}`, [cookie(COOKIE_SESSAO, "", 0)])); // sai de vez: deste site e do Hub
     const ehApi = /^\/api(\/|$)/i.test(caminho);
     const pessoa = await pessoaDe(req);
+    if (pessoa === "sem-hub") {
+      const abrindo = req.method === "GET" && !ehApi && !caminho.startsWith("/auth/") && (req.headers.get("accept") || "").includes("text/html");
+      return fim(abrindo ? pagina(503, "O Liebe Hub está acordando. Tente de novo em 1 minuto.", caminho + busca, "Tentar de novo") : json(503, { detail: "O Liebe Hub não respondeu. Tente de novo em 1 minuto." }));
+    }
     if (!pessoa) {
       // Só abrir uma página leva ao Hub. Imagem, script e API não: trocariam o cookie do login em andamento.
       const abrindo = req.method === "GET" && !ehApi && !caminho.startsWith("/auth/") && (req.headers.get("accept") || "").includes("text/html");
       return fim(abrindo ? await mandarParaOHub(caminho + busca) : json(401, { detail: "Entre pelo Liebe Hub." }));
     }
+    // Visão de outra pessoa: nada que não seja leitura passa, nem para as telas nem para a API
+    if (pessoa.visao && !["GET", "HEAD", "OPTIONS"].includes(req.method)) return fim(json(403, { detail: "Modo visualização: nada pode ser enviado. Volte a ser você no Liebe Hub." }));
     if (caminho === "/auth/hub/eu") return fim(json(200, { nome: pessoa.nome, email: pessoa.email }));
     if (!pessoa.permissoes.includes("acessar")) return fim(json(403, { detail: "Você não tem permissão para isto." }));
     return ehApi ? { tipo: "api", pessoa, destino: c.api + caminho + busca } : { tipo: "seguir", pessoa };
